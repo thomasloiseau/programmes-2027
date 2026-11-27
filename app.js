@@ -89,6 +89,10 @@ function profilePortrait(person, lazy = false) {
   </span>`;
 }
 
+function hideFailedPortrait(event) {
+  if (event.target instanceof HTMLImageElement) event.target.hidden = true;
+}
+
 function profileLink(url, label) {
   return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 }
@@ -96,10 +100,7 @@ function profileLink(url, label) {
 function setupProfiles() {
   const chooser = $('#profileChooser');
   const section = $('#candidats');
-  // The initials already sit behind each portrait as a compact fallback.
-  section.addEventListener('error', event => {
-    if (event.target instanceof HTMLImageElement) event.target.hidden = true;
-  }, true);
+  section.addEventListener('error', hideFailedPortrait, true);
 
   chooser.innerHTML = data.candidates.map(person => `
     <button type="button" data-profile="${esc(person.id)}" aria-pressed="false" aria-controls="candidateProfile">
@@ -317,45 +318,140 @@ function renderQuiz(focus = false) {
   if (focus) (root.querySelector('[data-quiz-focus]') ?? root.querySelector('button'))?.focus();
 }
 
+const newsFormatStyles = { Article: 'article', Interview: 'interview', Vidéo: 'video', Vérification: 'check' };
+let newsCandidate = '';
+const selectedNewsFormats = new Set();
+
 function setupNews() {
-  $('#newsCandidate').innerHTML += data.candidates.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
-  $('#newsFormat').innerHTML += [...new Set(data.articles.map(a => a.format))].sort().map(format => `<option>${esc(format)}</option>`).join('');
+  const candidateChoices = $('#newsCandidates');
+  const formatChoices = $('#newsFormats');
+  candidateChoices.addEventListener('error', hideFailedPortrait, true);
+  candidateChoices.innerHTML = `<button type="button" class="news-person" data-news-candidate="" aria-pressed="true">
+      <span class="news-all-portrait" aria-hidden="true"><i></i><i></i><i></i></span><span>Tous les candidats</span>
+    </button>` + data.candidates.map(person => `<button type="button" class="news-person" data-news-candidate="${esc(person.id)}" aria-pressed="false">
+      ${profilePortrait(person, true)}<span>${esc(person.name)}</span>
+    </button>`).join('');
+
+  const formats = [...new Set([...data.articles.map(article => article.format), 'Vérification'])].sort((a, b) => a.localeCompare(b, 'fr'));
+  formatChoices.innerHTML = '<button type="button" class="news-chip" data-news-format="" aria-pressed="true">Tous</button>' + formats.map(format =>
+    `<button type="button" class="news-chip" data-tone="${newsFormatStyles[format] ?? 'article'}" data-news-format="${esc(format)}" aria-pressed="false">${esc(format)}</button>`
+  ).join('');
+
+  candidateChoices.addEventListener('click', event => {
+    const button = event.target.closest('[data-news-candidate]');
+    if (!button) return;
+    newsCandidate = button.dataset.newsCandidate;
+    renderNews();
+  });
+
+  formatChoices.addEventListener('click', event => {
+    const button = event.target.closest('[data-news-format]');
+    if (!button) return;
+    const format = button.dataset.newsFormat;
+    if (!format) selectedNewsFormats.clear();
+    else if (selectedNewsFormats.has(format)) selectedNewsFormats.delete(format);
+    else selectedNewsFormats.add(format);
+    renderNews();
+  });
+
+  $('#newsSearch').addEventListener('input', renderNews);
+  $('#newsDate').addEventListener('input', renderNews);
+  $('#resetNews').addEventListener('click', () => {
+    resetNewsFilters();
+    $('#newsCandidates button').focus();
+    renderNews();
+  });
+
   $('#mediaList').innerHTML = Object.values(data.media).map(m => `<li>${profileLink(m.url, m.name)} <span class="aux-note">· ${esc(m.kind)}</span></li>`).join('');
-  $('#newsFilters').addEventListener('change', renderNews);
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-news-person]');
     if (!button) return;
-    $('#newsCandidate').value = button.dataset.newsPerson;
-    $('#newsFormat').value = '';
+    resetNewsFilters();
+    newsCandidate = button.dataset.newsPerson;
     renderNews();
     changeView('actualites');
     $('#actualites').scrollIntoView({ block: 'start' });
+    const current = candidateChoices.querySelector('[aria-pressed="true"]');
+    current?.focus({ preventScroll: true });
+    candidateChoices.scrollLeft = current ? current.offsetLeft - candidateChoices.offsetLeft : 0;
   });
   renderNews();
 }
+
+function resetNewsFilters() {
+  newsCandidate = '';
+  selectedNewsFormats.clear();
+  $('#newsSearch').value = '';
+  $('#newsDate').value = '';
+}
+
 function renderNews() {
-  const person = $('#newsCandidate').value;
-  const format = $('#newsFormat').value;
-  const articles = data.articles.filter(a => (!person || a.people.includes(person)) && (!format || a.format === format));
-  const checks = data.factChecks.filter(f => !person || f.people.includes(person));
-  $('#articleCount').textContent = articles.length + (articles.length === 1 ? ' publication' : ' publications');
-  $('#articles').innerHTML = articles.length ? articles.map(a => `
-    <article class="aux-card">
-      <p class="aux-meta">${esc(data.media[a.media].name)} · ${esc(a.format)}${a.date ? ' · ' + fmt(a.date) : ''}</p>
-      <h3>${profileLink(a.url, a.title)}</h3>
-      <p>${esc(a.summary)}</p>
-      <p class="aux-note">${a.people.map(id => esc(candidate(id).name)).join(' · ')}</p>
-    </article>`).join('') : '<p>Aucune publication dans cette sélection.</p>';
-  $('#factChecks').innerHTML = checks.length ? checks.map(f => `
-    <article class="aux-card">
-      <p class="aux-meta">${esc(f.speaker)}${f.date ? ' · ' + fmt(f.date) : ''}</p>
-      <h4>${esc(f.title)}</h4>
-      <p class="check-statement">${esc(f.statement)}</p>
-      <strong>${esc(f.verdict)}</strong>
-      <p>${esc(f.check)}</p>
-      <details><summary>Comprendre le sujet</summary><p>${esc(f.context)}</p></details>
-      <ul class="source-links">${f.sources.map(s => `<li>${profileLink(s.url, s.label)}</li>`).join('')}</ul>
-    </article>`).join('') : '<p>Aucune déclaration vérifiée dans cette sélection.</p>';
+  const text = $('#newsSearch').value.trim();
+  const date = $('#newsDate').value;
+  const words = text ? normalize(text).split(/\s+/) : [];
+  function matchesNews(item, format, ...fields) {
+    if (newsCandidate && !item.people.includes(newsCandidate)) return false;
+    if (selectedNewsFormats.size && !selectedNewsFormats.has(format)) return false;
+    if (date && item.date !== date) return false;
+    if (!words.length) return true;
+
+    const names = item.people.map(id => candidate(id).name);
+    const content = normalize([item.title, format, ...names, ...fields].join(' '));
+    return words.every(word => content.includes(word));
+  }
+
+  const articles = data.articles.filter(a => matchesNews(a, a.format, a.summary, data.media[a.media].name));
+  const checks = data.factChecks.filter(f => matchesNews(f, 'Vérification', f.speaker, f.statement, f.verdict, f.check, f.context, ...f.sources.map(s => s.label)));
+
+  for (const button of $('#newsCandidates').querySelectorAll('[data-news-candidate]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.newsCandidate === newsCandidate));
+  }
+  for (const button of $('#newsFormats').querySelectorAll('[data-news-format]')) {
+    const { newsFormat } = button.dataset;
+    const pressed = newsFormat ? selectedNewsFormats.has(newsFormat) : !selectedNewsFormats.size;
+    button.setAttribute('aria-pressed', String(pressed));
+  }
+
+  $('#resetNews').hidden = !(newsCandidate || selectedNewsFormats.size || text || date);
+  $('#articleCount').textContent = `${articles.length} publication${articles.length === 1 ? '' : 's'} · ${checks.length} déclaration${checks.length === 1 ? ' vérifiée' : 's vérifiées'}`;
+  $('#newsEmpty').hidden = Boolean(articles.length || checks.length);
+  $('#articles').hidden = !articles.length;
+  $('#articles').innerHTML = articles.map(renderNewsArticle).join('');
+  $('#newsChecks').hidden = !checks.length;
+  $('#factChecks').innerHTML = checks.map(renderNewsCheck).join('');
+}
+
+function renderNewsArticle(article) {
+  const media = data.media[article.media];
+  const tone = newsFormatStyles[article.format] ?? 'article';
+  return `<article class="news-card" data-tone="${tone}">
+    <div class="news-card-top">
+      <span class="news-tag">${esc(article.format)}</span>
+      ${article.date ? `<time datetime="${esc(article.date)}">${fmt(article.date)}</time>` : '<span>Date non précisée</span>'}
+    </div>
+    <p class="news-byline">${esc(media.name)}</p>
+    <h3>${profileLink(article.url, article.title)}</h3>
+    <p class="news-card-copy">${esc(article.summary)}</p>
+    <ul class="news-card-people" aria-label="Candidats cités">${article.people.map(id => {
+      const person = candidate(id);
+      return `<li style="--candidate:${esc(person.color)}">${esc(person.name)}</li>`;
+    }).join('')}</ul>
+  </article>`;
+}
+
+function renderNewsCheck(check) {
+  return `<article class="news-card news-check-card" data-tone="check">
+    <div class="news-card-top">
+      <span class="news-tag">${esc(check.verdict)}</span>
+      ${check.date ? `<time datetime="${esc(check.date)}">${fmt(check.date)}</time>` : ''}
+    </div>
+    <p class="news-byline">${esc(check.speaker)}</p>
+    <h4>${esc(check.title)}</h4>
+    <p class="news-statement">${esc(check.statement)}</p>
+    <p class="news-card-copy">${esc(check.check)}</p>
+    <details><summary>Comprendre le sujet</summary><p>${esc(check.context)}</p></details>
+    <ul class="source-links">${check.sources.map(source => `<li>${profileLink(source.url, source.label)}</li>`).join('')}</ul>
+  </article>`;
 }
 function renderCoherence(pairs) {
   if (!pairs.length) return '<p>Taux indisponible. Aucun rapprochement documenté dans ce corpus.</p>';
