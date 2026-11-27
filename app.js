@@ -9,7 +9,7 @@ function matchesSelection(p){return (!selected.size||selected.has(p.candidate))&
 function normalize(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function avatar(c){return '<span class="avatar" style="--candidate:'+c.color+'">'+c.initials+'</span>';}
 function sourceLink(p){const s=data.sources[p.source];return '<a href="'+esc(s.url+(p.page?'#page='+p.page:''))+'" target="_blank" rel="noopener noreferrer" title="'+esc(s.label)+'">Consulter la source</a>';}
-function card(p){const c=candidate(p.candidate),s=data.sources[p.source],isSaved=saved.has(p.id);return '<article class="card"><div class="card-top"><span class="pill">'+topic(p.theme)+'</span><button class="bookmark" data-save="'+p.id+'" aria-pressed="'+isSaved+'" aria-label="'+(isSaved?'Retirer des':'Ajouter aux')+' favoris : '+esc(p.title)+'">'+(isSaved?'★':'☆')+'</button></div><h3>'+esc(p.title)+'</h3>'+(p.detail?'<p class="detail">'+esc(p.detail)+'</p>':'')+'<div class="candidate-line">'+avatar(c)+'<strong>'+c.name+'</strong></div><div class="kind">'+s.type+'</div><div class="card-source">'+sourceLink(p)+'<span>Vérifié le '+fmt(p.checked)+'</span></div><details class="source-details"><summary>Contexte de la source</summary><p>'+esc(s.label)+'<br>Publication : '+esc(s.dateLabel||fmt(s.date))+'<br>'+esc(s.context||'Campagne 2027')+(p.page?'<br>Page '+p.page:'')+'<br>Résumé reformulé</p></details></article>';}
+function card(p){const c=candidate(p.candidate),s=data.sources[p.source],isSaved=saved.has(p.id);return '<article class="card"><div class="card-top"><span class="pill">'+topic(p.theme)+'</span><button class="bookmark" data-save="'+p.id+'" aria-pressed="'+isSaved+'" aria-label="'+(isSaved?'Retirer des':'Ajouter aux')+' favoris : '+esc(p.title)+'">'+(isSaved?'★':'☆')+'</button></div><h3>'+esc(p.title)+'</h3>'+(p.detail?'<p class="detail">'+esc(p.detail)+'</p>':'')+'<div class="candidate-line">'+profilePortrait(c, true)+'<strong>'+esc(c.name)+'</strong></div><div class="kind">'+s.type+'</div><div class="card-source">'+sourceLink(p)+'<span>Vérifié le '+fmt(p.checked)+'</span></div><details class="source-details"><summary>Contexte de la source</summary><p>'+esc(s.label)+'<br>Publication : '+esc(s.dateLabel||fmt(s.date))+'<br>'+esc(s.context||'Campagne 2027')+(p.page?'<br>Page '+p.page:'')+'<br>Résumé reformulé</p></details></article>';}
 function renderNavigation() {
   $('.hero').hidden = ['candidats','quiz','actualites'].includes(view);
   $('#quiz').hidden = view !== 'quiz';
@@ -23,7 +23,7 @@ function renderNavigation() {
   }
 }
 
-function render(){renderNavigation();$('#savedCount').textContent=saved.size;if(view==='candidats'){if(!$('#profileChooser').hasChildNodes()) setupProfiles();return;}if(!['explore','compare','saved'].includes(view))return;const inScope=data.proposals.filter(matchesSelection);const results=inScope.filter(p=>theme==='all'||p.theme===theme);$('#candidateFilters').innerHTML=data.candidates.map(c=>'<button class="candidate-button" data-candidate="'+c.id+'" aria-pressed="'+selected.has(c.id)+'">'+avatar(c)+'<span><b>'+c.name+'</b><small>'+c.party+'</small></span></button>').join('');$('#themeFilters').innerHTML=data.themes.map(t=>'<button class="theme-button" data-theme="'+t[0]+'" aria-pressed="'+(theme===t[0])+'"><span class="theme-icon" aria-hidden="true">'+t[2]+'</span>'+t[1]+'<span class="num">'+inScope.filter(p=>t[0]==='all'||p.theme===t[0]).length+'</span></button>').join('');$('#sectionTitle').textContent=view==='compare'?'Comparer les propositions':view==='saved'?'Vos propositions favorites':'Les propositions, par thématique';$('#sectionKicker').textContent=view==='compare'?'METTRE LES IDÉES EN REGARD':view==='saved'?'VOTRE SÉLECTION PERSONNELLE':'EXPLORER LES PROGRAMMES';$('#resultCount').textContent=results.length+' proposition'+(results.length!==1?'s':'')+' dans cette sélection';if(view==='compare'){renderCompare(results);return;}$('#content').innerHTML=results.length?'<div class="cards">'+results.map(card).join('')+'</div>':'<div class="empty"><h3>'+ (view==='saved'?'Votre sélection commence ici.':'Aucune proposition dans cette sélection.')+'</h3><p>'+(view==='saved'?'Utilisez l’étoile sur une proposition pour la retrouver ici.':'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.')+'</p></div>';}
+function render(){renderNavigation();$('#savedCount').textContent=saved.size;if(view==='candidats'){if(!$('#profileChooser').hasChildNodes()) setupProfiles();return;}if(!['explore','compare','saved'].includes(view))return;const inScope=data.proposals.filter(matchesSelection);const results=inScope.filter(p=>theme==='all'||p.theme===theme);for(const button of $('#candidateFilters').querySelectorAll('[data-candidate]'))button.setAttribute('aria-pressed',String(selected.has(button.dataset.candidate)));$('#themeFilters').innerHTML=data.themes.map(t=>'<button class="theme-button" data-theme="'+t[0]+'" aria-pressed="'+(theme===t[0])+'"><span class="theme-icon" aria-hidden="true">'+t[2]+'</span>'+t[1]+'<span class="num">'+inScope.filter(p=>t[0]==='all'||p.theme===t[0]).length+'</span></button>').join('');$('#sectionTitle').textContent=view==='compare'?'Comparer les propositions':view==='saved'?'Vos propositions favorites':'Les propositions, par thématique';$('#sectionKicker').textContent=view==='compare'?'METTRE LES IDÉES EN REGARD':view==='saved'?'VOTRE SÉLECTION PERSONNELLE':'EXPLORER LES PROGRAMMES';$('#resultCount').textContent=results.length+' proposition'+(results.length!==1?'s':'')+' dans cette sélection';if(view==='compare'){renderCompare(results);return;}$('#content').innerHTML=results.length?'<div class="cards">'+results.map(card).join('')+'</div>':'<div class="empty"><h3>'+ (view==='saved'?'Votre sélection commence ici.':'Aucune proposition dans cette sélection.')+'</h3><p>'+(view==='saved'?'Utilisez l’étoile sur une proposition pour la retrouver ici.':'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.')+'</p></div>';}
 function renderCompare(results){const cs=data.candidates.filter(c=>selected.has(c.id));let intro='<p class="compare-prompt">Sélectionnez au moins 2 personnalités ci-dessus, puis un thème. Les éléments rapprochés concernent une même thématique ; ils ne sont pas nécessairement équivalents. Les données absentes sont signalées.</p>';if(cs.length<2){$('#content').innerHTML=intro+'<div class="empty"><h3>Quelles idées souhaitez-vous comparer ?</h3><p>Sélectionnez au moins deux personnalités.</p></div>';return;}const ts=data.themes.filter(t=>t[0]!=='all'&&(theme==='all'||t[0]===theme));$('#content').innerHTML=intro+'<div class="table-wrap" tabindex="0" aria-label="Tableau de comparaison défilant"><table><caption class="sr-only">Comparaison thématique des propositions sourcées</caption><thead><tr><th scope="col">Thématique</th>'+cs.map(c=>'<th scope="col">'+c.name+'</th>').join('')+'</tr></thead><tbody>'+ts.map(t=>'<tr><th scope="row">'+t[1]+'</th>'+cs.map(c=>{const ps=results.filter(p=>p.candidate===c.id&&p.theme===t[0]);return '<td>'+(ps.length?ps.map(p=>'<div class="table-item"><strong>'+esc(p.title)+'</strong>'+(p.detail?'<p>'+esc(p.detail)+'</p>':'')+'<small>'+data.sources[p.source].type+'</small>'+sourceLink(p)+'</div>').join(''):'<span class="missing">Aucune mesure recensée dans les filtres actuels.<br>Position non documentée dans ce corpus.</span>')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';}
 
 function setupFaq() {
@@ -83,9 +83,9 @@ function ageInYears(birthDate, now = new Date()) {
 }
 
 function profilePortrait(person, lazy = false) {
+  const photo = person.profile.photo;
   return `<span class="profile-photo" style="--candidate:${esc(person.color)}" aria-hidden="true">
-    <span>${esc(person.initials)}</span>
-    <img src="${esc(person.profile.photo.url)}" alt="" decoding="async" referrerpolicy="no-referrer"${lazy ? ' loading="lazy"' : ''}>
+    <span>${esc(person.initials)}</span>${photo ? `<img src="${esc(photo.url)}" alt="" decoding="async" referrerpolicy="no-referrer"${lazy ? ' loading="lazy"' : ''}>` : ''}
   </span>`;
 }
 
@@ -97,21 +97,76 @@ function profileLink(url, label) {
   return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 }
 
-function setupProfiles() {
-  const chooser = $('#profileChooser');
-  const section = $('#candidats');
-  section.addEventListener('error', hideFailedPortrait, true);
 
-  chooser.innerHTML = data.candidates.map(person => `
-    <button type="button" data-profile="${esc(person.id)}" aria-pressed="false" aria-controls="candidateProfile">
+const candidacyLabels = {
+  declared: 'Candidature déclarée',
+  nominated: 'Désignation par un parti',
+  intention: 'Intention annoncée',
+  official: 'Candidature validée'
+};
+
+function renderRosterNote() {
+  const roster = data.roster;
+  if (!roster) return;
+  const official = roster.kind === 'official';
+  const label = official ? 'Candidatures validées' : 'Candidatures et intentions annoncées';
+  const note = official ? 'La liste a été publiée par le Conseil constitutionnel.'
+    : 'La liste officielle sera publiée par le Conseil constitutionnel après examen des parrainages.';
+  const number = data.candidates.length;
+  const sources = official ? [roster.authority] : [roster.directory, roster.authority];
+  $('#rosterStatus').innerHTML = `<strong>${number} ${label.toLowerCase()}</strong><span>Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${sources.map(source => profileLink(source.url, source.label)).join(' · ')}</span>`;
+  $('#proposalRosterStatus').textContent = official ? 'Liste officielle du Conseil constitutionnel' : 'Liste provisoire · Candidatures et intentions annoncées';
+  $('#rosterReference').innerHTML = sources.map(source => profileLink(source.url, source.label)).join(' · ')
+    + (roster.repository ? ' · ' + profileLink(roster.repository.url, roster.repository.label) : '');
+}
+
+function candidateChoices(input) {
+  const words = normalize(input.value).match(/[a-z0-9]+/g) ?? [];
+  return data.candidates.filter(person => {
+    const nameAndParty = normalize(person.name + ' ' + person.party);
+    return words.every(word => nameAndParty.includes(word));
+  });
+}
+
+function renderProposalCandidates() {
+  const choices = candidateChoices($('#proposalCandidateSearch'));
+  $('#candidateFilters').innerHTML = choices.length ? choices.map(person => `
+    <button type="button" class="candidate-button" data-candidate="${esc(person.id)}" aria-pressed="${selected.has(person.id)}">
+      ${profilePortrait(person, true)}
+      <span><b>${esc(person.name)}</b><small>${esc(person.party)}</small></span>
+    </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>';
+}
+
+let activeProfile;
+function renderProfileChoices() {
+  const choices = candidateChoices($('#profileSearch'));
+  $('#profileChooser').innerHTML = choices.length ? choices.map(person => `
+    <button type="button" data-profile="${esc(person.id)}" aria-pressed="${person.id === activeProfile}" aria-controls="candidateProfile">
       ${profilePortrait(person, true)}
       <span><strong>${esc(person.name)}</strong><small>${esc(person.profile.affiliationLabel ?? person.party)}</small></span>
-    </button>`).join('');
+    </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>';
+}
+
+function setupProfiles() {
+  const chooser = $('#profileChooser');
+  $('#candidats').addEventListener('error', hideFailedPortrait, true);
+  $('#profileSearch').addEventListener('input', renderProfileChoices);
   chooser.addEventListener('click', event => {
     const button = event.target.closest('[data-profile]');
-    if (button && button.getAttribute('aria-pressed') !== 'true') showProfile(button.dataset.profile);
+    if (button && button.dataset.profile !== activeProfile) showProfile(button.dataset.profile);
   });
-  showProfile(data.candidates[0].id);
+  renderProfileChoices();
+  if (data.candidates.length) showProfile(data.candidates[0].id);
+}
+
+function renderCandidacy(candidacy) {
+  if (!candidacy) return '';
+  const { status, date, source, directory } = candidacy;
+  return `<div class="profile-candidacy">
+    <p><strong>${esc(candidacyLabels[status])}</strong>${date ? ` · <time datetime="${esc(date)}">${fmt(date)}</time>` : ''}</p>
+    ${profileLink(source.url, source.label)}
+    ${source.url === directory.url ? '' : `<br>${profileLink(directory.url, directory.label)}`}
+  </div>`;
 }
 
 const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
@@ -195,34 +250,37 @@ function renderCareerChart(periods = [], checked) {
 }
 
 function showProfile(id) {
+  activeProfile = id;
   const person = candidate(id);
-  const { birthDate, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo, timeline, currentMandates, careerPeriods } = person.profile;
+  const { birthDate, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo, timeline = [], currentMandates, careerPeriods, programme } = person.profile;
   for (const button of $('#profileChooser').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.profile === id));
   }
 
-  const birth = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(birthDate + 'T12:00:00'));
+  const proposalCount = data.proposals.filter(proposal => proposal.candidate === id).length;
+  const birth = birthDate ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(birthDate + 'T12:00:00')) : '';
   $('#candidateProfile').innerHTML = `
     <div class="profile-identity">
       <div class="profile-portrait">
         ${profilePortrait(person)}
-        <p class="profile-credit">Photo ${profileLink(photo.source, photo.author)} · ${profileLink(photo.licenseUrl, photo.license)}${photo.cropped ? ' · Recadrage Commons' : ''}</p>
+        ${photo ? `<p class="profile-credit">Photo ${profileLink(photo.source, photo.author)} · ${profileLink(photo.licenseUrl, photo.license)}${photo.cropped ? ' · Recadrage Commons' : ''}</p>` : ''}
       </div>
       <div class="profile-info">
         <h3>${esc(person.name)}</h3>
         <p class="profile-party">${esc(affiliationLabel ?? person.party)}</p>
-        <p class="profile-affiliation">${profileLink(affiliationUrl, affiliationLinkLabel ?? 'Site officiel du parti')}</p>
-        <div class="profile-birth">
+        ${affiliationUrl ? `<p class="profile-affiliation">${profileLink(affiliationUrl, affiliationLinkLabel ?? 'Site officiel du parti')}</p>` : ''}
+        ${renderCandidacy(person.candidacy)}
+        ${birth ? `<div class="profile-birth">
           <strong>${ageInYears(birthDate)} ans</strong>
           <span><time datetime="${esc(birthDate)}">${esc(birth)}</time> · ${esc(birthPlace)}</span>
           ${profileLink(birthSource.url, 'Source biographique · ' + birthSource.label)}
-        </div>
+        </div>` : ''}
       </div>
     </div>
     <div class="profile-career">
-      ${renderMandates(currentMandates)}
-      ${renderCareerChart(careerPeriods, data.profilesChecked)}
-      <h4>Parcours professionnel et politique</h4>
+      ${currentMandates ? renderMandates(currentMandates) : ''}
+      ${careerPeriods ? renderCareerChart(careerPeriods, data.profilesChecked) : ''}
+      ${timeline.length ? `<h4>Parcours professionnel et politique</h4>
       <ol class="profile-timeline">
         ${timeline.map(step => `
           <li>
@@ -231,9 +289,11 @@ function showProfile(id) {
             <p>${esc(step.detail)}</p>
             ${profileLink(step.source.url, step.source.label)}
           </li>`).join('')}
-      </ol>
+      </ol>` : `<h4>Programme et propositions</h4>
+      <p>${proposalCount ? `${proposalCount} proposition${proposalCount === 1 ? ' recensée' : 's recensées'} dans le comparateur.` : 'Aucune proposition intégrée à ce stade.'}</p>
+      ${programme ? profileLink(programme.url, programme.label) : ''}`}
     </div>
-    ${renderDossier(person)}`;
+    ${currentMandates || person.profile.budget || person.profile.supports ? renderDossier(person) : ''}`;
   wireVotes(person);
 }
 
@@ -309,9 +369,12 @@ function renderQuiz(focus = false) {
       const answered = [...answers.values()].filter(Number.isInteger).length;
       const ranking = data.candidates.map(person => scoreQuiz(person, answers))
         .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || b.comparable.length - a.comparable.length);
+      const scored = ranking.filter(item => item.score !== null);
+      const unscored = ranking.filter(item => item.score === null);
       root.innerHTML = `<h3 data-quiz-focus tabindex="-1">Vos résultats</h3>
-        <p class="aux-note">${answered} réponse${answered === 1 ? '' : 's'} sur ${questions.length}. Le score porte sur vos réponses auxquelles correspond une position documentée. Teddy Riner est absent des données de MonVote2027.</p>
-        ${answered ? `<div class="aux-grid">${ranking.map(quizResult).join('')}</div>` : '<p>Répondez à au moins une question pour comparer vos positions.</p>'}
+        <p class="aux-note">${answered} réponse${answered === 1 ? '' : 's'} sur ${questions.length}. Le score porte sur vos réponses auxquelles correspond une position documentée par MonVote2027.</p>
+        ${answered ? `<div class="aux-grid">${scored.map(quizResult).join('')}</div>
+          ${unscored.length ? `<details class="quiz-unscored"><summary>${unscored.length} candidatures sans score comparable</summary><ul>${unscored.map(item => `<li>${esc(item.person.name)}</li>`).join('')}</ul></details>` : ''}` : '<p>Répondez à au moins une question pour comparer vos positions.</p>'}
         <div class="aux-actions"><button type="button" class="secondary" data-back>Revenir aux réponses</button><button type="button" class="aux-primary" data-restart>Choisir un questionnaire</button></div>${credit}`;
     }
   }
@@ -325,6 +388,7 @@ const selectedNewsFormats = new Set();
 function setupNews() {
   const candidateChoices = $('#newsCandidates');
   const formatChoices = $('#newsFormats');
+  candidateChoices.classList.toggle('candidate-strip', data.candidates.length > 9);
   candidateChoices.addEventListener('error', hideFailedPortrait, true);
   candidateChoices.innerHTML = `<button type="button" class="news-person" data-news-candidate="" aria-pressed="true">
       <span class="news-all-portrait" aria-hidden="true"><i></i><i></i><i></i></span><span>Tous les candidats</span>
@@ -592,7 +656,7 @@ function restoreViewFromUrl() {
 window.addEventListener('popstate', restoreViewFromUrl);
 window.addEventListener('hashchange', restoreViewFromUrl);
 document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v)changeView(v.dataset.view);const c=e.target.closest('[data-candidate]');if(c){selected.has(c.dataset.candidate)?selected.delete(c.dataset.candidate):selected.add(c.dataset.candidate);render();}const t=e.target.closest('[data-theme]');if(t){theme=t.dataset.theme;render();}const b=e.target.closest('[data-save]');if(b){saved.has(b.dataset.save)?saved.delete(b.dataset.save):saved.add(b.dataset.save);try{localStorage.setItem('comparateur-favoris',JSON.stringify([...saved]));}catch{}render();}});
-$('#search').addEventListener('input',e=>{query=e.target.value;render();});$('#sourceType').addEventListener('change',e=>{sourceType=e.target.value;render();});$('#reset').addEventListener('click',()=>{selected.clear();theme='all';query='';sourceType='all';$('#search').value='';$('#sourceType').value='all';render();});$('#export').addEventListener('click',()=>{const ps=data.proposals.filter(matches), csv=[['Candidat','Thématique','Proposition','Précisions','Type de source','Source','URL','Date de publication','Vérification'],...ps.map(p=>[candidate(p.candidate).name,topic(p.theme),p.title,p.detail,data.sources[p.source].type,data.sources[p.source].label,data.sources[p.source].url,data.sources[p.source].dateLabel||data.sources[p.source].date||'Non précisée',p.checked])].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='propositions-2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#toast').textContent=ps.length+' propositions exportées';$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2500);});
+$('#search').addEventListener('input',e=>{query=e.target.value;render();});$('#sourceType').addEventListener('change',e=>{sourceType=e.target.value;render();});$('#reset').addEventListener('click',()=>{selected.clear();theme='all';query='';sourceType='all';$('#search').value='';$('#sourceType').value='all';$('#proposalCandidateSearch').value='';renderProposalCandidates();render();});$('#export').addEventListener('click',()=>{const ps=data.proposals.filter(matches), csv=[['Candidat','Thématique','Proposition','Précisions','Type de source','Source','URL','Date de publication','Vérification'],...ps.map(p=>[candidate(p.candidate).name,topic(p.theme),p.title,p.detail,data.sources[p.source].type,data.sources[p.source].label,data.sources[p.source].url,data.sources[p.source].dateLabel||data.sources[p.source].date||'Non précisée',p.checked])].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='propositions-2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#toast').textContent=ps.length+' propositions exportées';$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2500);});
 renderNavigation();
 
-($('#programmeData') ? Promise.resolve(JSON.parse($('#programmeData').textContent)) : jsonFrom('data.json?v=dossiers')).then(d=>{data=d;$('#candidateTotal').textContent=data.candidates.length;$('#proposalTotal').textContent=data.proposals.length;$('#methodProposalTotal').textContent=data.proposals.length;$('#methodCandidateTotal').textContent=data.candidates.length;saved=new Set([...saved].filter(id=>data.proposals.some(p=>p.id===id)));$('#coverage').innerHTML=data.candidates.map(c=>'<article><h3>'+c.name+'</h3><p>'+c.note+'</p><span class="pill">'+data.proposals.filter(p=>p.candidate===c.id).length+' mesures recensées</span></article>').join('');$('#sourceList').innerHTML=Object.values(data.sources).map(s=>'<article class="source-row"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a><p>'+s.type+' · Publication : '+esc(s.dateLabel||fmt(s.date))+' · Consulté le 27/11/2026</p></article>').join('');setupFaq();setupQuiz();setupNews();render();}).catch(()=>{const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';$('#content').innerHTML=message;$('#candidateProfile').innerHTML=message;$('#quizContent').innerHTML=message;$('#articles').innerHTML=message;$('#faqAnswers').innerHTML=message;});
+($('#programmeData') ? Promise.resolve(JSON.parse($('#programmeData').textContent)) : jsonFrom('data.json?v=candidatures')).then(d=>{data=d;$('#candidateTotal').textContent=data.candidates.length;$('#proposalTotal').textContent=data.proposals.length;$('#methodProposalTotal').textContent=data.proposals.length;$('#methodCandidateTotal').textContent=data.candidates.length;saved=new Set([...saved].filter(id=>data.proposals.some(p=>p.id===id)));$('#coverage').innerHTML=data.candidates.map(c=>'<article><h3>'+c.name+'</h3><p>'+esc(c.note ?? 'Candidature à la présidentielle 2027 recensée dans le répertoire.')+'</p><span class="pill">'+data.proposals.filter(p=>p.candidate===c.id).length+' mesures recensées</span></article>').join('');$('#sourceList').innerHTML=Object.values(data.sources).map(s=>'<article class="source-row"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a><p>'+s.type+' · Publication : '+esc(s.dateLabel||fmt(s.date))+' · Consulté le 27/11/2026</p></article>').join('');renderRosterNote();$('#workspace').addEventListener('error', hideFailedPortrait, true);$('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);renderProposalCandidates();setupFaq();setupQuiz();setupNews();render();}).catch(()=>{const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';$('#content').innerHTML=message;$('#candidateProfile').innerHTML=message;$('#quizContent').innerHTML=message;$('#articles').innerHTML=message;$('#faqAnswers').innerHTML=message;});

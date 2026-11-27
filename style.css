@@ -518,3 +518,47 @@ header nav{flex-wrap:wrap}
   .news-search { max-width: none; }
   .news-grid { grid-template-columns: 1fr; }
 }
+
+.candidate-search-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 18px; margin-bottom: 10px; }
+.candidate-search-row input {
+  width: min(100%, 340px);
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid #cbdad0;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+}
+.candidate-search-row small { color: #436358; font-size: .85rem; }
+.candidate-filters, .profile-chooser {
+  max-block-size: 250px;
+  overflow: auto;
+  padding: 3px 4px 5px 3px;
+  scrollbar-width: thin;
+  scrollbar-color: #a7bfb0 transparent;
+}
+.candidate-button .profile-photo { width: 39px; height: 39px; font-size: .75rem; }
+.candidate-line .profile-photo { width: 28px; height: 28px; font-size: .65rem; }
+.candidate-button b, .profile-chooser strong { overflow-wrap: anywhere; }
+.candidate-empty { grid-column: 1/-1; margin: 5px; color: var(--muted); font-size: .9rem; }
+.roster-status { display: grid; gap: 3px; padding: 13px 16px; margin: 0 0 16px; border: 1px solid #d4e3da; border-radius: 8px; background: #eaf3ed; color: #264b3c; }
+.roster-status span { font-size: .875rem; }
+.roster-status a { color: #225743; text-underline-offset: 2px; }
+.profile-candidacy { padding-top: 10px; line-height: 1.5; font-size: .9rem; overflow-wrap: anywhere; }
+.profile-candidacy p { margin: 0 0 5px; }
+.news-candidates.candidate-strip {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(89px, 8.2vw, 112px);
+  overflow-x: auto;
+  padding: 2px 2px 7px;
+  scrollbar-width: thin;
+  scrollbar-color: #9eb9ac transparent;
+}
+.quiz-unscored { margin: 16px 0; }
+.quiz-unscored summary { font-weight: 700; cursor: pointer; color: #194f43; }
+.quiz-unscored ul { padding-inline-start: 1.35em; columns: 2 160px; color: #45615a; }
+@media (max-width: 720px) {
+  .candidate-button .profile-photo { width: 33px; height: 33px; }
+  .candidate-filters .candidate-button { padding-inline: 7px; }
+}
