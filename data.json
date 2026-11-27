@@ -7,7 +7,76 @@
       "party": "Nouvelle Énergie",
       "initials": "DL",
       "color": "#40617b",
-      "note": "Programme de Nouvelle Énergie : premières mesures indexées."
+      "note": "Programme de Nouvelle Énergie : premières mesures indexées.",
+      "profile": {
+        "birthDate": "1969-02-02",
+        "birthPlace": "Limoges",
+        "birthSource": {
+          "label": "Haute Autorité pour la transparence de la vie publique",
+          "url": "https://www.hatvp.fr/livraison/dossiers/lisnard-david-dim29314-departement-06.pdf"
+        },
+        "affiliationUrl": "https://www.unenouvelleenergie.fr/",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/500px-David_Lisnard_en_2026.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
+          "author": "Grégor Sauvagère",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+          "cropped": false
+        },
+        "timeline": [
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature à la présidentielle de 2027",
+            "detail": "Il se présente sous la bannière de Nouvelle Énergie.",
+            "source": {
+              "label": "Nouvelle Énergie · Candidature",
+              "url": "https://www.unenouvelleenergie.fr/questions/qui-est-david-lisnard/"
+            }
+          },
+          {
+            "period": "2021",
+            "category": "Mandat",
+            "title": "Élu président de l’Association des maires de France",
+            "detail": "Il prend la présidence de l’AMF après en avoir été vice-président.",
+            "source": {
+              "label": "Nouvelle Énergie",
+              "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+            }
+          },
+          {
+            "period": "2014",
+            "category": "Mandat",
+            "title": "Élu maire de Cannes",
+            "detail": "Il est réélu en 2020 puis en 2026.",
+            "source": {
+              "label": "Ville de Cannes",
+              "url": "https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html"
+            }
+          },
+          {
+            "period": "1999",
+            "category": "Travail",
+            "title": "Retour à Cannes",
+            "detail": "Il gère le commerce familial et travaille à la Fondation Sophia-Antipolis.",
+            "source": {
+              "label": "Nouvelle Énergie",
+              "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+            }
+          },
+          {
+            "period": "1996–1999",
+            "category": "Travail",
+            "title": "Directeur de cabinet et attaché parlementaire",
+            "detail": "Il travaille auprès de Jacques Pélissard, député-maire de Lons-le-Saunier.",
+            "source": {
+              "label": "Nouvelle Énergie",
+              "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "melenchon",
@@ -15,7 +84,96 @@
       "party": "La France insoumise",
       "initials": "JM",
       "color": "#9d4b47",
-      "note": "L’Avenir en commun 2027 : sélection initiale de mesures."
+      "note": "L’Avenir en commun 2027 : sélection initiale de mesures.",
+      "profile": {
+        "birthDate": "1951-08-19",
+        "birthPlace": "Tanger (Maroc)",
+        "birthSource": {
+          "label": "Assemblée nationale",
+          "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
+        },
+        "affiliationUrl": "https://lafranceinsoumise.fr/",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg/500px-Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg",
+          "author": "jlm2017.fr",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+          "cropped": true
+        },
+        "timeline": [
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Engage sa quatrième campagne présidentielle",
+            "detail": "Il s’était présenté en 2012, 2017 et 2022.",
+            "source": {
+              "label": "Associated Press · Entretien",
+              "url": "https://apnews.com/article/045d056318bc6fb64a55ef25f10f1285"
+            }
+          },
+          {
+            "period": "2017–2022",
+            "category": "Mandat",
+            "title": "Député des Bouches-du-Rhône",
+            "detail": "Il représente la quatrième circonscription, à Marseille.",
+            "source": {
+              "label": "Assemblée nationale",
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
+            }
+          },
+          {
+            "period": "2016",
+            "category": "Parti",
+            "title": "Fonde La France insoumise",
+            "detail": "Le mouvement est lancé en vue de l’élection présidentielle de 2017.",
+            "source": {
+              "label": "Institut La Boétie",
+              "url": "https://institutlaboetie.fr/auteurs/jean-luc-melenchon/"
+            }
+          },
+          {
+            "period": "2009–2017",
+            "category": "Mandat",
+            "title": "Député européen",
+            "detail": "Il siège au Parlement européen avant son élection à l’Assemblée nationale.",
+            "source": {
+              "label": "Parlement européen",
+              "url": "https://www.europarl.europa.eu/meps/fr/96742/JEAN-LUC_MELENCHON/history/8"
+            }
+          },
+          {
+            "period": "2000–2002",
+            "category": "Gouvernement",
+            "title": "Ministre délégué à l’Enseignement professionnel",
+            "detail": "Il exerce cette fonction dans le gouvernement de Lionel Jospin.",
+            "source": {
+              "label": "Biographie de Jean-Luc Mélenchon",
+              "url": "https://melenchon.fr/biographie/"
+            }
+          },
+          {
+            "period": "1986",
+            "category": "Mandat",
+            "title": "Élu sénateur de l’Essonne",
+            "detail": "Il exerce plusieurs mandats au Sénat.",
+            "source": {
+              "label": "Sénat",
+              "url": "https://www.senat.fr/senateur/melenchon_jean_luc86039k.html"
+            }
+          },
+          {
+            "period": "Avant ses mandats nationaux",
+            "category": "Travail",
+            "title": "Professeur",
+            "detail": "Il enseigne avant d’exercer des mandats nationaux.",
+            "source": {
+              "label": "Assemblée nationale",
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "lepen",
@@ -23,7 +181,76 @@
       "party": "Rassemblement national",
       "initials": "ML",
       "color": "#344d78",
-      "note": "Une annonce fiscale recensée. Aucun programme complet indexé ici."
+      "note": "Une annonce fiscale recensée. Aucun programme complet indexé ici.",
+      "profile": {
+        "birthDate": "1968-08-05",
+        "birthPlace": "Neuilly-sur-Seine",
+        "birthSource": {
+          "label": "Assemblée nationale",
+          "url": "https://www2.assemblee-nationale.fr/sycomore/fiche/19249"
+        },
+        "affiliationUrl": "https://rassemblementnational.fr/",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/500px-Marine_Le_Pen_2025_%28cropped%29.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg",
+          "author": "Vox España",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+          "cropped": true
+        },
+        "timeline": [
+          {
+            "period": "2022",
+            "category": "Présidentielle",
+            "title": "Accède au second tour pour la deuxième fois",
+            "detail": "Elle affronte Emmanuel Macron au second tour, comme en 2017.",
+            "source": {
+              "label": "Associated Press",
+              "url": "https://apnews.com/article/afd3adefcaf2d814e94e63d4495a3697"
+            }
+          },
+          {
+            "period": "2017",
+            "category": "Mandat",
+            "title": "Élue députée du Pas-de-Calais",
+            "detail": "Elle est réélue dans la onzième circonscription en 2022 et en 2024.",
+            "source": {
+              "label": "Assemblée nationale",
+              "url": "https://www2.assemblee-nationale.fr/sycomore/fiche/19249"
+            }
+          },
+          {
+            "period": "2011–2021",
+            "category": "Parti",
+            "title": "Préside le Front national, devenu Rassemblement national",
+            "detail": "Le parti prend le nom de Rassemblement national en 2018.",
+            "source": {
+              "label": "Larousse",
+              "url": "https://www.larousse.fr/encyclopedie/personnage/wd/185781"
+            }
+          },
+          {
+            "period": "2004–2017",
+            "category": "Mandat",
+            "title": "Députée européenne",
+            "detail": "Elle siège au Parlement européen durant trois législatures.",
+            "source": {
+              "label": "Parlement européen",
+              "url": "https://www.europarl.europa.eu/meps/fr/28210/MARINE_LE%2BPEN/history/8"
+            }
+          },
+          {
+            "period": "1992–1998",
+            "category": "Travail",
+            "title": "Avocate au barreau de Paris",
+            "detail": "Elle rejoint ensuite le service juridique du Front national.",
+            "source": {
+              "label": "Larousse",
+              "url": "https://www.larousse.fr/encyclopedie/personnage/wd/185781"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "attal",
@@ -31,7 +258,86 @@
       "party": "Renaissance",
       "initials": "GA",
       "color": "#8a6841",
-      "note": "Premières orientations sur l’éducation recensées dans un entretien."
+      "note": "Premières orientations sur l’éducation recensées dans un entretien.",
+      "profile": {
+        "birthDate": "1989-03-16",
+        "birthPlace": "Clamart",
+        "birthSource": {
+          "label": "Gouvernement",
+          "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+        },
+        "affiliationUrl": "https://parti-renaissance.fr/",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/500px-Gabriel_Attal_2025_%28close_crop%29.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg",
+          "author": "Ismail Aissoub",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+          "cropped": true
+        },
+        "timeline": [
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature à la présidentielle de 2027",
+            "detail": "Il se lance dans la campagne en mai.",
+            "source": {
+              "label": "Le Figaro",
+              "url": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-gabriel-attal-candidat-renaissance-20261013"
+            }
+          },
+          {
+            "period": "Décembre 2024",
+            "category": "Parti",
+            "title": "Élu secrétaire général de Renaissance",
+            "detail": "Le conseil national du parti le choisit le 8 décembre.",
+            "source": {
+              "label": "Renaissance",
+              "url": "https://parti-renaissance.fr/le-parti"
+            }
+          },
+          {
+            "period": "Janvier–septembre 2024",
+            "category": "Gouvernement",
+            "title": "Premier ministre",
+            "detail": "Il est nommé à Matignon après avoir dirigé le ministère de l’Éducation nationale.",
+            "source": {
+              "label": "Gouvernement",
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+            }
+          },
+          {
+            "period": "2020–2024",
+            "category": "Gouvernement",
+            "title": "Porte-parole, puis ministre",
+            "detail": "Il est porte-parole du gouvernement, ministre délégué aux Comptes publics, puis ministre de l’Éducation nationale.",
+            "source": {
+              "label": "Gouvernement",
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+            }
+          },
+          {
+            "period": "2017",
+            "category": "Mandat",
+            "title": "Élu député des Hauts-de-Seine",
+            "detail": "Il représente la dixième circonscription.",
+            "source": {
+              "label": "Gouvernement",
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+            }
+          },
+          {
+            "period": "2012",
+            "category": "Travail",
+            "title": "Rejoint le cabinet de Marisol Touraine",
+            "detail": "Il travaille auprès de la ministre des Affaires sociales et de la Santé.",
+            "source": {
+              "label": "Le Figaro",
+              "url": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-gabriel-attal-candidat-renaissance-20261013"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "philippe",
@@ -39,7 +345,86 @@
       "party": "Horizons",
       "initials": "EP",
       "color": "#397b7c",
-      "note": "Programme publié progressivement : sélection de mesures."
+      "note": "Programme publié progressivement : sélection de mesures.",
+      "profile": {
+        "birthDate": "1970-11-28",
+        "birthPlace": "Rouen",
+        "birthSource": {
+          "label": "Gouvernement",
+          "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/edouard-philippe"
+        },
+        "affiliationUrl": "https://horizonsleparti.fr/",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edouard_Philippe_en_2025.png/500px-Edouard_Philippe_en_2025.png",
+          "source": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_en_2025.png",
+          "author": "Maxime Davaine",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+          "cropped": false
+        },
+        "timeline": [
+          {
+            "period": "2024",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature pour 2027",
+            "detail": "Il rend publique sa décision en septembre 2024.",
+            "source": {
+              "label": "Le Point · Entretien de candidature",
+              "url": "https://www.lepoint.fr/politique/exclusif-edouard-philippe-je-serai-candidat-a-la-prochaine-election-presidentielle-03-09-2024-2569359_20.php"
+            }
+          },
+          {
+            "period": "2021",
+            "category": "Parti",
+            "title": "Fonde Horizons",
+            "detail": "Il lance le parti au Havre.",
+            "source": {
+              "label": "Avec Édouard 2027",
+              "url": "https://www.edouardphilippe.fr/edouard-philippe"
+            }
+          },
+          {
+            "period": "2017–2020",
+            "category": "Gouvernement",
+            "title": "Premier ministre",
+            "detail": "Il dirige le gouvernement durant le premier quinquennat d’Emmanuel Macron, puis retrouve la mairie du Havre en 2020.",
+            "source": {
+              "label": "Gouvernement",
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/edouard-philippe"
+            }
+          },
+          {
+            "period": "2010",
+            "category": "Mandat",
+            "title": "Devient maire du Havre",
+            "detail": "Il succède à Antoine Rufenacht et est élu au premier tour en 2014.",
+            "source": {
+              "label": "Gouvernement",
+              "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+            }
+          },
+          {
+            "period": "2007–2010",
+            "category": "Travail",
+            "title": "Directeur des affaires publiques d’Areva",
+            "detail": "Il rejoint le groupe industriel après avoir travaillé comme avocat.",
+            "source": {
+              "label": "Gouvernement",
+              "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+            }
+          },
+          {
+            "period": "1997",
+            "category": "Travail",
+            "title": "Entre au Conseil d’État",
+            "detail": "Il débute au Conseil d’État à sa sortie de l’ENA.",
+            "source": {
+              "label": "Gouvernement",
+              "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "riner",
@@ -47,7 +432,78 @@
       "party": "La France qu’on veut",
       "initials": "TR",
       "color": "#725789",
-      "note": "Première orientation sur les retraites. Programme détaillé non indexé."
+      "note": "Première orientation sur les retraites. Programme détaillé non indexé.",
+      "profile": {
+        "birthDate": "1989-04-07",
+        "birthPlace": "Pointe-à-Pitre (Guadeloupe)",
+        "birthSource": {
+          "label": "Équipe de France olympique",
+          "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+        },
+        "affiliationLabel": "La France qu’on veut · Campagne",
+        "affiliationUrl": "https://www.teddyriner.com/",
+        "affiliationLinkLabel": "Site officiel de Teddy Riner",
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Teddy_Riner_Cannes_2016.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg",
+          "author": "Georges Biard",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.fr",
+          "cropped": false
+        },
+        "timeline": [
+          {
+            "period": "Novembre 2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature à la présidentielle de 2027",
+            "detail": "Il présente son initiative sous le nom « La France qu’on veut ».",
+            "source": {
+              "label": "Le Parisien · Entretien de candidature",
+              "url": "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-je-suis-candidat-pour-dire-quon-peut-relever-la-france-teddy-riner-se-lance-dans-la-competition-09-11-2026-36MFSFMWDFGATLM2YGR3MDF4QI.php"
+            }
+          },
+          {
+            "period": "2024",
+            "category": "Sport",
+            "title": "Deux médailles d’or aux Jeux de Paris",
+            "detail": "Il remporte le titre individuel des plus de 100 kg et celui par équipes mixtes.",
+            "source": {
+              "label": "Équipe de France olympique",
+              "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+            }
+          },
+          {
+            "period": "2021",
+            "category": "Sport",
+            "title": "Champion olympique par équipes à Tokyo",
+            "detail": "Aux Jeux de Tokyo 2020, disputés en 2021, il décroche aussi le bronze en individuel.",
+            "source": {
+              "label": "Équipe de France olympique",
+              "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+            }
+          },
+          {
+            "period": "2012 et 2016",
+            "category": "Sport",
+            "title": "Champion olympique à Londres et à Rio",
+            "detail": "Il remporte l’or dans la catégorie des plus de 100 kg aux deux éditions.",
+            "source": {
+              "label": "Équipe de France olympique",
+              "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+            }
+          },
+          {
+            "period": "2007",
+            "category": "Sport",
+            "title": "Premier titre mondial senior",
+            "detail": "Il devient champion du monde à 18 ans dans la catégorie des plus de 100 kg.",
+            "source": {
+              "label": "Équipe de France olympique",
+              "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "glucksmann",
@@ -55,7 +511,76 @@
       "party": "Place publique",
       "initials": "RG",
       "color": "#a44f73",
-      "note": "Première sélection du livret de campagne Révolution écologique, présenté avec Yannick Jadot le 9 novembre 2026. Programme non exhaustif."
+      "note": "Première sélection du livret de campagne Révolution écologique, présenté avec Yannick Jadot le 9 novembre 2026. Programme non exhaustif.",
+      "profile": {
+        "birthDate": "1979-10-15",
+        "birthPlace": "Boulogne-Billancourt",
+        "birthSource": {
+          "label": "Parlement européen",
+          "url": "https://www.europarl.europa.eu/meps/fr/197694/name/cv"
+        },
+        "affiliationUrl": "https://place-publique.eu/",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Rapha%C3%ABl_Glucksmann-1040808_%28cropped%29.jpg/500px-Rapha%C3%ABl_Glucksmann-1040808_%28cropped%29.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040808_(cropped).jpg",
+          "author": "Harald Krichel",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+          "cropped": true
+        },
+        "timeline": [
+          {
+            "period": "2024",
+            "category": "Mandat",
+            "title": "Réélu au Parlement européen",
+            "detail": "Il conduit de nouveau la liste commune de Place publique et du Parti socialiste.",
+            "source": {
+              "label": "Place publique",
+              "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+            }
+          },
+          {
+            "period": "2019",
+            "category": "Mandat",
+            "title": "Élu député européen",
+            "detail": "Il conduit la liste d’alliance entre le Parti socialiste et Place publique.",
+            "source": {
+              "label": "Parlement européen",
+              "url": "https://www.europarl.europa.eu/meps/fr/197694/name/cv"
+            }
+          },
+          {
+            "period": "2018",
+            "category": "Parti",
+            "title": "Cofonde Place publique",
+            "detail": "Il participe au lancement du mouvement politique.",
+            "source": {
+              "label": "Place publique",
+              "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+            }
+          },
+          {
+            "period": "2008–2013",
+            "category": "Travail",
+            "title": "Conseiller auprès du président géorgien",
+            "detail": "Il travaille auprès de Mikheïl Saakachvili sur l’intégration européenne de la Géorgie.",
+            "source": {
+              "label": "Place publique",
+              "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+            }
+          },
+          {
+            "period": "2002–2004",
+            "category": "Travail",
+            "title": "Journaliste puis coréalisateur de documentaire",
+            "detail": "Il commence comme journaliste en Algérie et coréalise « Tuez-les tous ! », sur le génocide des Tutsis au Rwanda.",
+            "source": {
+              "label": "Place publique",
+              "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "retailleau",
@@ -63,7 +588,86 @@
       "party": "Les Républicains",
       "initials": "BR",
       "color": "#365b96",
-      "note": "Sélection du livret collectif LR Le travail gagnant, préfacé par Bruno Retailleau. Socle de son parti, distinct d’un programme présidentiel personnel complet."
+      "note": "Sélection du livret collectif LR Le travail gagnant, préfacé par Bruno Retailleau. Socle de son parti, distinct d’un programme présidentiel personnel complet.",
+      "profile": {
+        "birthDate": "1960-11-20",
+        "birthPlace": "Cholet",
+        "birthSource": {
+          "label": "Ministère de l’Intérieur",
+          "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"
+        },
+        "affiliationUrl": "https://republicains.fr/",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg/500px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l'Int%C3%A9rieur_fran%C3%A7ais_(3x4_cropped).jpg",
+          "author": "Anthony Montardy",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+          "cropped": true
+        },
+        "timeline": [
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Désigné candidat des Républicains pour 2027",
+            "detail": "La désignation est annoncée à l’issue d’une consultation des adhérents en avril.",
+            "source": {
+              "label": "Les Républicains",
+              "url": "https://republicains.fr/actualites/2026/04/20/bruno-retailleau-largement-designe-comme-candidat-des-republicains-pour-lelection-presidentielle/"
+            }
+          },
+          {
+            "period": "2025",
+            "category": "Parti",
+            "title": "Élu président des Républicains",
+            "detail": "Il prend la tête du parti en mai.",
+            "source": {
+              "label": "Les Républicains",
+              "url": "https://republicains.fr/actualites/2025/07/18/bruno-retailleau-en-2027-je-ferai-tout-pour-faire-gagner-la-droite/"
+            }
+          },
+          {
+            "period": "2024–2025",
+            "category": "Gouvernement",
+            "title": "Ministre de l’Intérieur",
+            "detail": "Il occupe la fonction dans les gouvernements de Michel Barnier, de François Bayrou et dans le premier gouvernement de Sébastien Lecornu.",
+            "source": {
+              "label": "Ministère de l’Intérieur",
+              "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"
+            }
+          },
+          {
+            "period": "2016–2017",
+            "category": "Mandat",
+            "title": "Président de la région Pays de la Loire",
+            "detail": "Il préside le conseil régional avant de se recentrer sur son mandat national.",
+            "source": {
+              "label": "Ministère de l’Intérieur",
+              "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"
+            }
+          },
+          {
+            "period": "2004",
+            "category": "Mandat",
+            "title": "Élu sénateur de la Vendée",
+            "detail": "Il préside le groupe UMP puis Les Républicains au Sénat de 2014 à 2024.",
+            "source": {
+              "label": "Sénat",
+              "url": "https://www.senat.fr/senateur/retailleau_bruno04033b.html"
+            }
+          },
+          {
+            "period": "1985–1994",
+            "category": "Travail",
+            "title": "Travaille dans la radio et la formation",
+            "detail": "Il est directeur général adjoint d’Alouette, puis dirige l’école de communication Sciencescom.",
+            "source": {
+              "label": "Sud Radio",
+              "url": "https://www.sudradio.fr/la-biographie-et-le-cv-de-bruno-retailleau"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "tondelier",
@@ -71,7 +675,76 @@
       "party": "Les Écologistes",
       "initials": "MT",
       "color": "#56803e",
-      "note": "Pour une prospérité écologique · Programme collectif des Écologistes (juillet 2026). Le parti annonce 557 mesures. Le corpus couvre plusieurs chapitres, dont l’accès aux soins et les retraites, et reste partiel."
+      "note": "Pour une prospérité écologique · Programme collectif des Écologistes (juillet 2026). Le parti annonce 557 mesures. Le corpus couvre plusieurs chapitres, dont l’accès aux soins et les retraites, et reste partiel.",
+      "profile": {
+        "birthDate": "1986-08-23",
+        "birthPlace": "Bois-Bernard",
+        "birthSource": {
+          "label": "Polifra · Répertoire des personnalités politiques",
+          "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+        },
+        "affiliationUrl": "https://lesecologistes.fr/",
+        "photo": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Huma2023MarineTondelier_%28cropped%29.jpg/500px-Huma2023MarineTondelier_%28cropped%29.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg",
+          "author": "Selbymay",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+          "cropped": true
+        },
+        "timeline": [
+          {
+            "period": "Décembre 2025",
+            "category": "Présidentielle",
+            "title": "Désignée pour représenter Les Écologistes",
+            "detail": "Le vote interne la désigne comme représentante du parti pour la primaire de la gauche et des écologistes.",
+            "source": {
+              "label": "Les Écologistes",
+              "url": "https://lesecologistes.fr/posts/4DGpyusxBAU4xQPexfncsx/marine-tondelier-designee-pour-representer-les-ecologistes-a-l-election-presidentielle"
+            }
+          },
+          {
+            "period": "2022",
+            "category": "Parti",
+            "title": "Élue secrétaire nationale des écologistes",
+            "detail": "Elle succède à Julien Bayou et est réélue à la tête du parti en 2025.",
+            "source": {
+              "label": "Les Écologistes Pays de la Loire",
+              "url": "https://pays-de-la-loire.lesecologistes.fr/posts/5aXIhuLIawWxNmLO6qMVDN/a-la-suite-du-congres-national-les-ligerien-ne-s-se-renforcent-dans-les-instances-nationales"
+            }
+          },
+          {
+            "period": "2021",
+            "category": "Mandat",
+            "title": "Élue conseillère régionale des Hauts-de-France",
+            "detail": "Elle rejoint le conseil régional à la suite des élections de 2021.",
+            "source": {
+              "label": "Région Hauts-de-France",
+              "url": "https://cartes.hautsdefrance.fr/system/files/7252-02_repartition_geographique_conseillers_regionaux_1er_juin_2025_et%20_elus_parlementaires.pdf"
+            }
+          },
+          {
+            "period": "2014–2026",
+            "category": "Mandat",
+            "title": "Conseillère municipale à Hénin-Beaumont",
+            "detail": "Elle siège dans l’opposition au conseil municipal.",
+            "source": {
+              "label": "Polifra · Répertoire des personnalités politiques",
+              "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+            }
+          },
+          {
+            "period": "2011–2017",
+            "category": "Travail",
+            "title": "Collaboratrice parlementaire",
+            "detail": "Elle travaille auprès de la sénatrice Aline Archimbaud, puis de la députée Cécile Duflot.",
+            "source": {
+              "label": "RTL",
+              "url": "https://www.rtl.fr/actu/politique/legislatives-2024-qui-est-marine-tondelier-figure-incontournable-dans-cette-campagne-7900400213"
+            }
+          }
+        ]
+      }
     }
   ],
   "themes": [

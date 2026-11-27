@@ -41,3 +41,146 @@
   nav { flex-wrap: wrap; }
   .faq-answers { grid-template-columns: 1fr; }
 }
+
+.hero[hidden] { display: none; }
+#candidats { padding-top: 35px; }
+.profile-chooser {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.profile-chooser button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  text-align: left;
+}
+.profile-chooser button:hover { border-color: var(--green); }
+.profile-chooser button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: #e2ebdf;
+}
+.profile-chooser strong, .profile-chooser small { display: block; }
+.profile-chooser small { margin-top: 2px; color: #52635a; font-size: 0.875rem; }
+.profile-photo {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--candidate);
+  color: white;
+  font-weight: 700;
+}
+.profile-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+.profile-photo img[hidden] { display: none; }
+.profile {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+.profile-identity {
+  padding: clamp(18px, 3vw, 32px);
+  border-inline-end: 1px solid var(--line);
+}
+.profile-portrait { max-width: 250px; }
+.profile-portrait .profile-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  font-size: 2rem;
+}
+.profile-credit {
+  margin: 7px 0 18px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.profile h3 {
+  margin: 0;
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  line-height: 1.2;
+}
+.profile-party { margin: 6px 0; }
+.profile-affiliation { margin: 0; font-size: 0.875rem; }
+.profile a { color: var(--green); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.profile-birth {
+  display: grid;
+  gap: 5px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.profile-birth strong { font-size: 1.125rem; }
+.profile-birth a { font-size: 0.8125rem; }
+.profile-career { padding: clamp(18px, 3vw, 32px); min-width: 0; }
+.profile-career h4 { margin: 0 0 22px; font-size: 1.15rem; }
+.profile-timeline { list-style: none; padding: 0; margin: 0; }
+.profile-timeline li {
+  position: relative;
+  padding: 0 0 23px 18px;
+  border-inline-start: 1px solid #aebfb2;
+}
+.profile-timeline li:last-child { padding-bottom: 0; border-color: transparent; }
+.profile-timeline li::before {
+  content: "";
+  position: absolute;
+  inset: 6px auto auto -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.profile-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 0.875rem;
+  color: var(--green);
+}
+.profile-period span { color: var(--muted); }
+.profile-timeline h5 { margin: 5px 0 3px; font-size: 1rem; }
+.profile-timeline p { margin: 0 0 3px; line-height: 1.55; }
+.profile-timeline a { font-size: 0.875rem; }
+@media (max-width: 760px) {
+  .profile-chooser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile { grid-template-columns: 1fr; }
+  .profile-identity {
+    display: grid;
+    grid-template-columns: minmax(100px, 145px) minmax(0, 1fr);
+    gap: 15px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .profile-credit { margin-bottom: 0; }
+}
+@media (max-width: 460px) {
+  .profile-chooser { gap: 6px; }
+  .profile-chooser button { padding: 8px; gap: 7px; }
+  .profile-chooser .profile-photo { width: 32px; height: 32px; font-size: 0.75rem; }
+  .profile-chooser strong { font-size: 0.875rem; }
+  .profile-chooser small { font-size: 0.8125rem; }
+}
