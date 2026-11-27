@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'medias-2027-v2';
+const DATA_VERSION = 'votes-faq-2027';
 const tabs = new Set(['explore', 'compare', 'faq', 'candidats', 'quiz', 'actualites', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed'];
 
@@ -153,16 +153,24 @@ function ensureFaqLoaded() {
   });
 }
 
+let activeFaqId;
+
 function setupFaq() {
   const questions = $('#faqQuestions');
-  questions.innerHTML = faqData.faq.map(question => `
+  questions.innerHTML = faqData.faq.map(question => {
+    const count = Object.keys(question.answers || {}).length;
+    return `
     <button type="button" data-faq-question="${esc(question.id)}" aria-pressed="false" aria-controls="faqResult">
-      ${esc(question.label)}
-    </button>`).join('');
+      ${esc(question.label)} <span class="faq-q-count">${count}</span>
+    </button>`;
+  }).join('');
 
   questions.addEventListener('click', event => {
     const button = event.target.closest('[data-faq-question]');
     if (button) showFaqQuestion(button.dataset.faqQuestion);
+  });
+  $('#faqHideMissing')?.addEventListener('change', () => {
+    if (activeFaqId) showFaqQuestion(activeFaqId);
   });
   const requested = new URLSearchParams(location.search).get('question');
   const entry = faqData.faq.find(question => question.id === requested) ?? faqData.faq[0];
@@ -172,6 +180,7 @@ function setupFaq() {
 function showFaqQuestion(id) {
   const question = faqData.faq.find(entry => entry.id === id);
   if (!question) return;
+  activeFaqId = id;
 
   for (const button of $('#faqQuestions').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.faqQuestion === id));
@@ -179,12 +188,17 @@ function showFaqQuestion(id) {
   $('#faqQuestion').textContent = question.title;
   const candidatesWithAnswers = core.candidates.filter(person => question.answers[person.id]);
   const candidatesWithoutAnswers = core.candidates.filter(person => !question.answers[person.id]);
-  const orderedCandidates = [...candidatesWithAnswers, ...candidatesWithoutAnswers];
+  const hideMissing = Boolean($('#faqHideMissing')?.checked);
+  const orderedCandidates = hideMissing ? candidatesWithAnswers : [...candidatesWithAnswers, ...candidatesWithoutAnswers];
+  const cov = $('#faqCoverage');
+  if (cov) {
+    cov.textContent = `${candidatesWithAnswers.length} personnalité${candidatesWithAnswers.length > 1 ? 's' : ''} documentée${candidatesWithAnswers.length > 1 ? 's' : ''} sur ${core.candidates.length}`;
+  }
   $('#faqAnswers').innerHTML = orderedCandidates.map(person => {
     const answer = question.answers[person.id];
     return `
       <article class="faq-card${answer ? '' : ' faq-card-missing'}">
-        <div class="faq-person">${avatar(person)}<div>
+        <div class="faq-person">${profilePortrait(person, true)}<div>
           <h4>${esc(person.name)}</h4><p>${esc(person.party)}</p>
         </div></div>
         <p class="faq-answer">${esc(answer?.text ?? 'Aucune réponse vérifiée sur cette question dans le corpus.')}</p>
@@ -524,15 +538,28 @@ function renderProfileVotes(person, profile) {
   const auxiliaryVotes = profilesData.otherVotes[person.id] ?? [];
   const hasScrutins = Boolean(hasAssemblyVotes || auxiliaryVotes.length);
   return `<h4>Votes parlementaires et programme</h4>
-    ${voteNote ? `<p>${esc(voteNote)}</p>` : ''}
-    ${voteLinks.length ? `<ul class="source-links">${voteLinks.map(s => `<li>${profileLink(s.url, s.label)}</li>`).join('')}</ul>` : ''}
-    ${hasScrutins ? `<details id="candidateVotes"><summary>Consulter les scrutins nominatifs</summary><p class="aux-note">Le registre reprend les mentions nominatives des archives parlementaires.</p>
-      <div class="aux-filters"><label>Rechercher un scrutin<input type="search" data-vote-query placeholder="Ex. retraites, Ukraine"></label>
-        <label>Position<select data-vote-position><option value="">Toutes les positions</option><option>Pour</option><option>Contre</option><option>Abstention</option><option>Non-votant</option></select></label></div>
-      <p data-vote-status role="status"></p><ul class="record-list" data-vote-records></ul><button class="secondary" type="button" data-vote-more hidden>Voir plus de scrutins</button>
-    </details>` : '<p>Aucun scrutin nominatif intégré pour cette fiche.</p>'}
-    ${hasScrutins || coherence.length ? `<details class="coherence"><summary>Concordance avec le programme</summary>
-    <p class="aux-note">Le taux correspond à la part des votes concordants parmi les rapprochements documentés. Les votes comparables sont affichés ci-dessous.</p>${renderCoherence(coherence)}</details>` : ''}`;
+    ${voteNote ? `<p class="votes-note">${esc(voteNote)}</p>` : ''}
+    ${hasScrutins ? `
+      <div id="votesDashboard" class="votes-dashboard">
+        <p class="aux-note">Chargement des statistiques et graphiques de scrutins…</p>
+      </div>
+      <details id="candidateVotes" class="votes-detail-box">
+        <summary>Consulter le détail des scrutins nominatifs <span data-vote-summary-count></span></summary>
+        <p class="aux-note">Cliquez sur un graphique ci-dessus ou utilisez les filtres ci-dessous pour explorer chaque scrutin.</p>
+        <div class="aux-filters votes-filters">
+          <label>Rechercher un scrutin<input type="search" data-vote-query placeholder="Ex. retraites, budget, Ukraine"></label>
+          <label>Position<select data-vote-position><option value="">Toutes</option><option>Pour</option><option>Contre</option><option>Abstention</option><option>Non-votant</option></select></label>
+          <label>Année<select data-vote-year><option value="">Toutes</option></select></label>
+          <label>Thème<select data-vote-theme><option value="">Tous les thèmes</option></select></label>
+          <button type="button" class="news-reset votes-reset" data-vote-reset hidden>Réinitialiser</button>
+        </div>
+        <p data-vote-status class="votes-status" role="status"></p>
+        <ul class="record-list votes-record-list" data-vote-records></ul>
+        <button class="secondary" type="button" data-vote-more hidden>Voir plus de scrutins</button>
+      </details>` : '<p class="aux-note">Aucun scrutin nominatif intégré pour cette fiche.</p>'}
+    ${hasScrutins || coherence.length ? `<details class="coherence"><summary>Concordance avec le programme${coherence.length ? ` (${Math.round(100 * coherence.filter(c => c.aligned).length / coherence.length)} %)` : ''}</summary>
+    <p class="aux-note">Le taux correspond à la part des votes concordants parmi les rapprochements documentés. Les votes comparables sont affichés ci-dessous.</p>${renderCoherence(coherence)}</details>` : ''}
+    ${voteLinks.length ? `<div class="votes-archive-links"><h5>Archives parlementaires officielles</h5><ul class="source-links">${voteLinks.map(s => `<li>${profileLink(s.url, s.label)}</li>`).join('')}</ul></div>` : ''}`;
 }
 
 function renderProfileNews(person) {
@@ -1212,52 +1239,282 @@ function renderNewsCheck(check) {
 /* ===========================
    VOTES (LAZY)
    =========================== */
+const votePositionsMeta = [
+  { key: 'Pour', label: 'Pour', color: '#1f7a53', cls: 'pos-pour' },
+  { key: 'Contre', label: 'Contre', color: '#c4453d', cls: 'pos-contre' },
+  { key: 'Abstention', label: 'Abstention', color: '#cf8a29', cls: 'pos-abstention' },
+  { key: 'Non-votant', label: 'Non-votant', color: '#7c8b85', cls: 'pos-nonvotant' }
+];
+
+const voteThemeRules = [
+  ['Finances & budget', /\b(finances|budget|fiscal|impot|taxe|tva|pouvoir d'achat|plf|plfss|dette|recettes|depenses|tresor|financement de la securite)\b/],
+  ['Travail & retraites', /\b(retraite|travail|emploi|salaire|smic|chomage|syndicat|entreprise|apprentissage|cotisation|pensions)\b/],
+  ['Santé & solidarité', /\b(sante|hopital|medical|soins|securite sociale|handicap|solidarite|vieillissement|fin de vie|bioethique|famille|precarite)\b/],
+  ['Sécurité & justice', /\b(securite|police|justice|penal|prison|delinquance|terrorisme|narcotrafic|gendarmerie|judiciaire|peine|crime)\b/],
+  ['Immigration', /\b(immigration|asile|etranger|frontiere|nationalite|sejour|visa|expulsion|integration)\b/],
+  ['Écologie & énergie', /\b(energie|climat|nucleaire|electricite|ecologie|environnement|eau|agriculture|agricole|transport|ferroviaire|renouvelable|carbone)\b/],
+  ['Europe & international', /\b(europe|europeen|ukraine|defense|armee|militaire|international|traite|otan|outre-mer|diplomati)\b/],
+  ['Institutions & éducation', /\b(constitution|election|electoral|parlement|motion de censure|education|ecole|universite|logement|collectivite|commune|territoir)\b/]
+];
+
+function classifyVoteTheme(title) {
+  const n = normalize(title);
+  for (const [label, re] of voteThemeRules) {
+    if (re.test(n)) return label;
+  }
+  return 'Autres textes';
+}
+
 function renderCoherence(pairs) {
   if (!pairs.length) return '<p>Taux indisponible. Aucun rapprochement documenté dans ce corpus.</p>';
   const yes = pairs.filter(pair => pair.aligned).length;
-  return `<p><strong>${Math.round(100 * yes / pairs.length)} % de concordance</strong> · ${yes} sur ${pairs.length} rapprochement${pairs.length === 1 ? '' : 's'}. ${pairs.length === 1 ? 'Un seul rapprochement documenté.' : ''}</p>
-    <ul class="record-list">${pairs.map(pair => `<li><h5>${esc(pair.title)} · ${pair.aligned ? 'Concordant' : 'Écart'}</h5><p>${esc(pair.detail)}</p>
+  const pct = Math.round(100 * yes / pairs.length);
+  return `<div class="coherence-meter">
+      <p><strong>${pct} % de concordance</strong> · ${yes} sur ${pairs.length} rapprochement${pairs.length === 1 ? '' : 's'}. ${pairs.length === 1 ? 'Un seul rapprochement documenté.' : ''}</p>
+      <meter max="100" value="${pct}" aria-label="Taux de concordance ${pct} %"></meter>
+    </div>
+    <ul class="record-list">${pairs.map(pair => `<li><h5>${esc(pair.title)} · <span class="vote-badge ${pair.aligned ? 'pos-pour' : 'pos-contre'}">${pair.aligned ? 'Concordant' : 'Écart'}</span></h5><p>${esc(pair.detail)}</p>
       ${profileLink(pair.program.url, pair.program.label)} · ${profileLink(pair.vote.url, pair.vote.label)}</li>`).join('')}</ul>`;
+}
+
+function renderVotesDashboard(rows, profile) {
+  const total = rows.length;
+  if (!total) return '<p class="aux-note">Aucun scrutin disponible.</p>';
+
+  const counts = { Pour: 0, Contre: 0, Abstention: 0, 'Non-votant': 0 };
+  const byYear = new Map();
+  const byTheme = new Map();
+  const legs = new Set();
+  let minDate = rows[0].date, maxDate = rows[0].date;
+
+  for (const r of rows) {
+    counts[r.position] = (counts[r.position] || 0) + 1;
+    if (r.date < minDate) minDate = r.date;
+    if (r.date > maxDate) maxDate = r.date;
+    if (r.legislature) legs.add(r.legislature);
+    const yr = r.date.slice(0, 4);
+    if (!byYear.has(yr)) byYear.set(yr, { total: 0, Pour: 0, Contre: 0, Abstention: 0, 'Non-votant': 0 });
+    const yObj = byYear.get(yr);
+    yObj.total++;
+    yObj[r.position] = (yObj[r.position] || 0) + 1;
+
+    if (!byTheme.has(r.theme)) byTheme.set(r.theme, { total: 0, Pour: 0, Contre: 0, Abstention: 0, 'Non-votant': 0 });
+    const tObj = byTheme.get(r.theme);
+    tObj.total++;
+    tObj[r.position] = (tObj[r.position] || 0) + 1;
+  }
+
+  const fmtInt = new Intl.NumberFormat('fr-FR');
+  const sortedYears = [...byYear.keys()].sort();
+  const maxYearVal = Math.max(...sortedYears.map(y => byYear.get(y).total), 1);
+  const sortedThemes = [...byTheme.entries()]
+    .filter(([k]) => k !== 'Autres textes')
+    .sort((a, b) => b[1].total - a[1].total);
+  const otherTheme = byTheme.get('Autres textes');
+  if (otherTheme && sortedThemes.length < 4) sortedThemes.push(['Autres textes', otherTheme]);
+
+  const topPos = [...votePositionsMeta].sort((a, b) => (counts[b.key] || 0) - (counts[a.key] || 0))[0];
+  const legLabel = legs.size ? [...legs].sort((a, b) => a - b).map(l => l + 'e').join(', ') + ' lég.' : 'Hors AN';
+  const periodLabel = minDate.slice(0, 4) === maxDate.slice(0, 4) ? minDate.slice(0, 4) : `${minDate.slice(0, 4)} – ${maxDate.slice(0, 4)}`;
+
+  // SVG Donut calculation (r=52, circumference = 2*pi*52 = 326.7256)
+  const r = 52;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  const donutSegments = votePositionsMeta.map(m => {
+    const val = counts[m.key] || 0;
+    if (!val) return '';
+    const len = (val / total) * circ;
+    const seg = `<circle class="donut-seg" cx="70" cy="70" r="${r}" fill="none" stroke="${m.color}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" data-chart-pos="${esc(m.key)}"><title>${m.label} : ${fmtInt.format(val)} (${percent.format(val / total)})</title></circle>`;
+    offset += len;
+    return seg;
+  }).join('');
+
+  const coh = profile.coherence || [];
+  const cohValue = coh.length ? `${Math.round(100 * coh.filter(c => c.aligned).length / coh.length)} %` : '—';
+  const cohSub = coh.length ? `${coh.filter(c => c.aligned).length}/${coh.length} rapprochement${coh.length > 1 ? 's' : ''}` : 'Non documentée';
+
+  return `
+    <div class="votes-kpis">
+      <div class="vote-kpi"><span>Scrutins recensés</span><strong>${fmtInt.format(total)}</strong><small>${esc(legLabel)}</small></div>
+      <div class="vote-kpi"><span>Période couverte</span><strong>${esc(periodLabel)}</strong><small>Du ${fmt(minDate)} au ${fmt(maxDate)}</small></div>
+      <div class="vote-kpi"><span>Position majoritaire</span><strong class="${topPos.cls}-text">${percent.format((counts[topPos.key] || 0) / total)}</strong><small>${esc(topPos.label)} (${fmtInt.format(counts[topPos.key] || 0)})</small></div>
+      <div class="vote-kpi"><span>Concordance</span><strong>${esc(cohValue)}</strong><small>${esc(cohSub)}</small></div>
+    </div>
+
+    <div class="votes-charts-grid">
+      <section class="vote-chart-card" aria-label="Répartition des positions de vote">
+        <h5>Répartition des votes</h5>
+        <div class="donut-wrap">
+          <svg class="vote-donut" viewBox="0 0 140 140" role="img" aria-label="Répartition : ${counts.Pour} Pour, ${counts.Contre} Contre, ${counts.Abstention} Abstentions">
+            <circle cx="70" cy="70" r="${r}" fill="none" stroke="#e9efea" stroke-width="18"></circle>
+            <g transform="rotate(-90 70 70)">${donutSegments}</g>
+            <text x="70" y="67" text-anchor="middle" class="donut-total">${fmtInt.format(total)}</text>
+            <text x="70" y="83" text-anchor="middle" class="donut-sub">scrutin${total > 1 ? 's' : ''}</text>
+          </svg>
+          <ul class="donut-legend">
+            ${votePositionsMeta.filter(m => (counts[m.key] || 0) > 0).map(m => {
+              const val = counts[m.key] || 0;
+              return `<li><button type="button" class="donut-legend-btn" data-chart-pos="${esc(m.key)}" title="Filtrer les scrutins : ${esc(m.label)}">
+                <span class="vote-swatch" style="background:${m.color}"></span>
+                <span class="donut-legend-label">${esc(m.label)}</span>
+                <strong>${fmtInt.format(val)}</strong>
+                <small>${percent.format(val / total)}</small>
+              </button></li>`;
+            }).join('')}
+          </ul>
+        </div>
+      </section>
+
+      <section class="vote-chart-card" aria-label="Activité de vote par année">
+        <h5>Scrutins par année <small class="chart-hint">Cliquer pour filtrer</small></h5>
+        <div class="year-chart">
+          ${sortedYears.map(yr => {
+            const yObj = byYear.get(yr);
+            const hPct = Math.max(8, Math.round((yObj.total / maxYearVal) * 100));
+            return `<button type="button" class="year-col" data-chart-year="${esc(yr)}" title="${yr} : ${yObj.total} scrutins (${yObj.Pour} Pour, ${yObj.Contre} Contre, ${yObj.Abstention} Abst.)">
+              <span class="year-count">${yObj.total}</span>
+              <span class="year-bar-track">
+                <span class="year-bar" style="height:${hPct}%">
+                  ${votePositionsMeta.map(m => {
+                    const v = yObj[m.key] || 0;
+                    return v ? `<i style="flex-grow:${v};background:${m.color}"></i>` : '';
+                  }).join('')}
+                </span>
+              </span>
+              <span class="year-label">${esc(yr)}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </section>
+    </div>
+
+    ${sortedThemes.length ? `<section class="vote-chart-card vote-themes-card" aria-label="Répartition par thème législatif">
+      <h5>Grands thèmes législatifs <small class="chart-hint">Cliquer sur un thème pour afficher les scrutins correspondants</small></h5>
+      <ul class="theme-bars-list">
+        ${sortedThemes.map(([label, tObj]) => `<li>
+          <button type="button" class="theme-bar-btn" data-chart-theme="${esc(label)}">
+            <span class="theme-bar-head"><strong>${esc(label)}</strong><span>${fmtInt.format(tObj.total)} scrutin${tObj.total > 1 ? 's' : ''}</span></span>
+            <span class="theme-stack-bar" aria-hidden="true">
+              ${votePositionsMeta.map(m => {
+                const v = tObj[m.key] || 0;
+                return v ? `<i style="flex-grow:${v};background:${m.color}" title="${m.label} : ${v}"></i>` : '';
+              }).join('')}
+            </span>
+            <span class="theme-bar-nums">
+              ${tObj.Pour ? `<em class="pos-pour-text">${tObj.Pour} Pour</em>` : ''}
+              ${tObj.Contre ? `<em class="pos-contre-text">${tObj.Contre} Contre</em>` : ''}
+              ${tObj.Abstention ? `<em class="pos-abstention-text">${tObj.Abstention} Abst.</em>` : ''}
+            </span>
+          </button>
+        </li>`).join('')}
+      </ul>
+    </section>` : ''}`;
 }
 
 function wireVotes(person, profile) {
   const root = $('#candidateVotes');
-  if (!root) return;
+  const dashboard = $('#votesDashboard');
+  if (!root || !dashboard) return;
+
   const queryInput = root.querySelector('[data-vote-query]');
   const position = root.querySelector('[data-vote-position]');
+  const yearSelect = root.querySelector('[data-vote-year]');
+  const themeSelect = root.querySelector('[data-vote-theme]');
+  const resetBtn = root.querySelector('[data-vote-reset]');
   const status = root.querySelector('[data-vote-status]');
+  const summaryCount = root.querySelector('[data-vote-summary-count]');
   const results = root.querySelector('[data-vote-records]');
   const more = root.querySelector('[data-vote-more]');
-  let rows, limit = 12;
+  let rows = null, limit = 15;
 
   function display() {
     if (!rows) return;
-    const found = rows.filter(row => (!position.value || row.position === position.value) &&
-      normalize([row.title, row.label, row.date].join(' ')).includes(normalize(queryInput.value.trim())));
-    status.textContent = found.length + (found.length === 1 ? ' scrutin' : ' scrutins');
-    results.innerHTML = found.slice(0, limit).map(row => `<li><p class="aux-meta">${fmt(row.date)} · ${esc(row.position)}</p><h5>${esc(row.title)}</h5>${profileLink(row.url, row.label)}</li>`).join('');
+    const q = normalize(queryInput.value.trim());
+    const posVal = position.value;
+    const yrVal = yearSelect.value;
+    const thVal = themeSelect.value;
+    const found = rows.filter(row =>
+      (!posVal || row.position === posVal) &&
+      (!yrVal || row.date.startsWith(yrVal)) &&
+      (!thVal || row.theme === thVal) &&
+      (!q || normalize([row.title, row.label, row.date, row.theme].join(' ')).includes(q))
+    );
+    const hasFilter = Boolean(q || posVal || yrVal || thVal);
+    resetBtn.hidden = !hasFilter;
+    status.textContent = `${found.length.toLocaleString('fr-FR')} scrutin${found.length === 1 ? '' : 's'}${hasFilter ? ` sur ${rows.length.toLocaleString('fr-FR')}` : ''}`;
+    const posCls = p => votePositionsMeta.find(m => m.key === p)?.cls ?? 'pos-nonvotant';
+    results.innerHTML = found.length
+      ? found.slice(0, limit).map(row => `<li>
+          <p class="aux-meta"><span>${fmt(row.date)}</span> · <span class="vote-badge ${posCls(row.position)}">${esc(row.position)}</span> · <span class="vote-theme-tag">${esc(row.theme)}</span></p>
+          <h5>${esc(row.title)}</h5>
+          ${profileLink(row.url, row.label)}
+        </li>`).join('')
+      : '<li class="aux-note">Aucun scrutin ne correspond aux filtres actifs.</li>';
     more.hidden = found.length <= limit;
   }
 
-  const filter = () => { limit = 12; display(); };
+  const filter = () => { limit = 15; display(); };
   queryInput.addEventListener('input', filter);
   position.addEventListener('change', filter);
-  more.addEventListener('click', () => { limit += 12; display(); });
-  root.addEventListener('toggle', async () => {
-    if (!root.open || rows) return;
-    status.textContent = 'Chargement des scrutins…';
+  yearSelect.addEventListener('change', filter);
+  themeSelect.addEventListener('change', filter);
+  resetBtn.addEventListener('click', () => {
+    queryInput.value = '';
+    position.value = '';
+    yearSelect.value = '';
+    themeSelect.value = '';
+    filter();
+  });
+  more.addEventListener('click', () => { limit += 20; display(); });
+
+  // Interactive chart clicks filter and expand details smoothly
+  dashboard.addEventListener('click', event => {
+    const posBtn = event.target.closest('[data-chart-pos]');
+    const yearBtn = event.target.closest('[data-chart-year]');
+    const themeBtn = event.target.closest('[data-chart-theme]');
+    if (!posBtn && !yearBtn && !themeBtn) return;
+
+    if (posBtn) position.value = posBtn.dataset.chartPos;
+    if (yearBtn) yearSelect.value = yearBtn.dataset.chartYear;
+    if (themeBtn) themeSelect.value = themeBtn.dataset.chartTheme;
+
+    root.open = true;
+    filter();
+    root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Load votes immediately for the dashboard charts
+  (async () => {
     try {
       const records = profile.hasAssemblyVotes ? await loadDataset('votes') : [];
+      if (activeProfile !== person.id || activeProfileTab !== 'votes') return;
       rows = records.filter(row => row[4][person.id]).map(([legislature, number, date, title, positions]) => ({
-        date, title, position: positions[person.id],
+        legislature,
+        date,
+        title,
+        position: positions[person.id],
+        theme: classifyVoteTheme(title),
         label: `Assemblée nationale · ${legislature}e législature · Scrutin n°${number}`,
         url: `https://www.assemblee-nationale.fr/dyn/${legislature}/scrutins/${number}`
-      })).concat(profilesData.otherVotes[person.id] ?? []).sort((a, b) => b.date.localeCompare(a.date));
+      })).concat((profilesData.otherVotes[person.id] ?? []).map(v => ({
+        ...v,
+        theme: classifyVoteTheme(v.title)
+      }))).sort((a, b) => b.date.localeCompare(a.date));
+
+      const years = [...new Set(rows.map(r => r.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
+      yearSelect.innerHTML = '<option value="">Toutes</option>' + years.map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join('');
+      const themes = [...new Set(rows.map(r => r.theme))].sort((a, b) => a.localeCompare(b, 'fr'));
+      themeSelect.innerHTML = '<option value="">Tous les thèmes</option>' + themes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+
+      if (summaryCount) summaryCount.textContent = `(${rows.length.toLocaleString('fr-FR')})`;
+      dashboard.innerHTML = renderVotesDashboard(rows, profile);
       display();
     } catch {
-      status.textContent = 'Les scrutins sont indisponibles. Fermez puis rouvrez la rubrique pour réessayer.';
+      if (activeProfile !== person.id || activeProfileTab !== 'votes') return;
+      dashboard.innerHTML = '<p class="aux-note">Les scrutins sont indisponibles pour le moment. Rechargez la page pour réessayer.</p>';
     }
-  });
+  })();
 }
 
 /* ===========================

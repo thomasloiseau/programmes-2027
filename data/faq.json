@@ -54,10 +54,6 @@
             {
               "source": "glucksmann",
               "page": 10
-            },
-            {
-              "source": "glucksmann",
-              "page": 10
             }
           ]
         },
@@ -95,6 +91,33 @@
           "references": [
             {
               "source": "villepinEconomy"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Porter le SMIC à 2 200 € bruts (~1 700 € nets), rétablir l’indexation des salaires sur l’inflation et abaisser la TVA sur l’énergie à 5,5 %.",
+          "references": [
+            {
+              "source": "rousselInfo26"
+            },
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "nicolas-dupont-aignan": {
+          "text": "Alléger les cotisations sur le travail, baisser drastiquement la facture d’électricité via un tarif national administré et soutenir le pouvoir d’achat des classes moyennes.",
+          "references": [
+            {
+              "source": "ndaFinancement27"
+            }
+          ]
+        },
+        "nathalie-arthaud": {
+          "text": "Porter le salaire minimum et les pensions à 2 000 € nets minimum et instaurer l’échelle mobile des salaires indexée sur les prix.",
+          "references": [
+            {
+              "source": "loCampagne2027"
             }
           ]
         }
@@ -191,6 +214,159 @@
               "source": "kazib"
             }
           ]
+        },
+        "fabien-roussel": {
+          "text": "Abroger la réforme de 2023, revenir au départ à taux plein à 60 ans et garantir qu’aucune pension ne soit inférieure au SMIC.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "nicolas-dupont-aignan": {
+          "text": "Revenir sur le recul uniforme à 64 ans et moduler selon les carrières longues et la pénibilité.",
+          "references": [
+            {
+              "source": "ndaEconomieTravail"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "marche-electricite",
+      "label": "Marché de l’électricité & prix",
+      "title": "Faut-il sortir du marché européen de l’électricité et comment faire baisser les prix de l’énergie ?",
+      "answers": {
+        "melenchon": {
+          "text": "Sortir du marché européen de l’électricité, annuler la libéralisation du secteur et rétablir des tarifs réglementés nationaux adossés à un service public de l’énergie.",
+          "references": [
+            {
+              "source": "jeco"
+            },
+            {
+              "source": "psMarcheElec"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Déconnecter le tarif français du marché européen indexé sur le gaz pour instaurer un prix français fondé sur les coûts du nucléaire et de l’hydraulique, et ramener la TVA sur l’énergie à 5,5 %.",
+          "references": [
+            {
+              "source": "rnEnergie"
+            },
+            {
+              "source": "psMarcheElec"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Sortir du marché européen de l’électricité, restaurer un pôle public de l’énergie autour d’EDF, développer le nucléaire civil et baisser la TVA sur le gaz et l’électricité à 5,5 %.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            },
+            {
+              "source": "rousselInfo26"
+            }
+          ]
+        },
+        "nicolas-dupont-aignan": {
+          "text": "Quitter le marché européen de fixation des prix de l’électricité, rétablir le monopole public d’EDF et instaurer un tarif national administré pour diviser les factures par deux.",
+          "references": [
+            {
+              "source": "ndaFinancement27"
+            }
+          ]
+        },
+        "francois-asselineau": {
+          "text": "Sortir de l’Union européenne afin d’abroger les directives de mise en concurrence, rétablir le monopole intégré d’EDF et fixer des tarifs réglementés sur les coûts réels de production.",
+          "references": [
+            {
+              "source": "uprFondamentaux"
+            }
+          ]
+        },
+        "florian-philippot": {
+          "text": "Quitter immédiatement le marché européen de l’électricité et les traités européens afin de retrouver un tarif national souverain basé sur le nucléaire français.",
+          "references": [
+            {
+              "source": "patriotesProjet"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Raccorder la facture d’électricité au coût du nucléaire pour viser une baisse de 15 %, en activant les contrats pour différence prévus par la réforme européenne plutôt qu’une sortie unilatérale.",
+          "references": [
+            {
+              "source": "villepinElec26"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Opposé à une sortie du marché européen jugée « fausse piste » au vu des interconnexions ; mise sur la relance de six réacteurs EPR2 dès le premier budget et sur l’hydroélectricité pour faire baisser durablement les coûts.",
+          "references": [
+            {
+              "source": "lrPolitiqueElec"
+            },
+            {
+              "source": "psMarcheElec"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Rester dans le cadre européen réformé tout en relançant le nucléaire et en réduisant le prix de l’électricité pour les industriels.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "attal": {
+          "text": "S’appuyer sur le cadre européen post-ARENH, multiplier par cinq la géoénergie d’ici 2035 et investir dans la recherche européenne sur la fusion nucléaire.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Réformer le marché au niveau européen sans sortie unilatérale, prolonger le parc nucléaire existant, doubler les renouvelables d’ici 2035 et verser un chèque énergie de 200 € à 500 € aux ménages.",
+          "references": [
+            {
+              "source": "glucksmann",
+              "page": 10
+            },
+            {
+              "source": "glucksmann",
+              "page": 12
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Mieux réguler le marché à l’échelle européenne et agir sur la demande via 500 000 rénovations performantes par an pour réduire durablement les factures des ménages.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 21
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Sortir des règles européennes qui indexent l’électricité sur le gaz, abroger le Pacte vert européen, stopper les subventions à l’éolien et relancer massivement le nucléaire.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "delphine-batho": {
+          "text": "Organiser la sobriété énergétique et accélérer la sortie des énergies fossiles pour réduire la vulnérabilité aux chocs de prix.",
+          "references": [
+            {
+              "source": "geProjet"
+            }
+          ]
         }
       }
     },
@@ -237,6 +413,22 @@
             {
               "source": "tondelier",
               "page": 114
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Rebâtir les services de santé publics et lutter contre les déserts médicaux comme priorité du quinquennat.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "karim-bouamrane": {
+          "text": "Réduire les inégalités territoriales d’accès aux soins en ciblant les déserts médicaux et le vieillissement.",
+          "references": [
+            {
+              "source": "bouamraneManifeste"
             }
           ]
         }
@@ -292,6 +484,33 @@
           "references": [
             {
               "source": "jlmEcole"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Faire de la reconstruction de l’école publique l’un des grands chantiers prioritaires de la campagne 2027.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Lancer un plan de soutien à l’école publique et créer un pass mobilité à 1 € par jour pour les moins de 25 ans.",
+          "references": [
+            {
+              "source": "gluckAnnonceSalaire"
+            },
+            {
+              "source": "glucksmann"
+            }
+          ]
+        },
+        "karim-bouamrane": {
+          "text": "Développer l’accès des jeunes à une formation qualifiante pour favoriser l’insertion vers un métier choisi.",
+          "references": [
+            {
+              "source": "bouamraneManifeste"
             }
           ]
         }
@@ -466,6 +685,22 @@
               "source": "jlmMigr"
             }
           ]
+        },
+        "lepen": {
+          "text": "Appliquer la priorité nationale pour certaines aides et le logement social, et durcir les conditions d’entrée et de séjour.",
+          "references": [
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Réduire drastiquement l’immigration légale, supprimer le droit du sol et le regroupement familial, et expulser les étrangers délinquants.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
         }
       }
     },
@@ -563,6 +798,348 @@
             {
               "source": "tondelier",
               "page": 197
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "budget-impots",
+      "label": "Dette & impôts",
+      "title": "Comment chaque candidat compte-t-il réduire la dette ou financer son programme ?",
+      "answers": {
+        "lisnard": {
+          "text": "Engager un plan de réduction des dépenses publiques de 200 milliards d’euros en fin de quinquennat et baisser les impôts de production et cotisations sur le travail.",
+          "references": [
+            {
+              "source": "neAmbition"
+            },
+            {
+              "source": "lisPouvoir"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Réaliser près de 200 milliards d’euros d’économies publiques dont une part est restituée aux ménages et aux entreprises, et plafonner les aides sociales.",
+          "references": [
+            {
+              "source": "retailleauEco26"
+            },
+            {
+              "source": "retailleau"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Trajectoire de 140 milliards d’euros d’économies d’ici 2032, rendant l’impôt sur les sociétés progressif tout en abaissant la TVA sur l’énergie.",
+          "references": [
+            {
+              "source": "rnContreBudget26"
+            },
+            {
+              "source": "lepen"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Garantir une stabilité fiscale de dix ans aux entreprises, réduire de 25 % les normes et financer la baisse des cotisations sur le travail.",
+          "references": [
+            {
+              "source": "attalStrategieEco"
+            },
+            {
+              "source": "gaSalaires"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Réduire les dépenses sociales et la dépense publique pour redresser les comptes et alléger la fiscalité sur le travail.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Instaurer une contribution climatique et fiscale sur les plus hauts patrimoines pour financer la baisse des cotisations salariales et le plan écologique de 200 Md€.",
+          "references": [
+            {
+              "source": "glucksmann"
+            },
+            {
+              "source": "gluckAnnonceSalaire"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Augmenter les recettes fiscales sur le capital et les plus hauts revenus pour financer les investissements publics et la hausse des salaires et services publics.",
+          "references": [
+            {
+              "source": "jargent"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Faire du redressement des comptes publics une priorité afin de restaurer les marges de manœuvre de l’État.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Transférer une partie du financement de la protection sociale des cotisations vers une CSG universelle.",
+          "references": [
+            {
+              "source": "villepinEconomy"
+            }
+          ]
+        },
+        "nicolas-dupont-aignan": {
+          "text": "Déploiement d’un plan d’économies sur la dépense publique et la contribution européenne pour financer la baisse des charges.",
+          "references": [
+            {
+              "source": "ndaFinancement27"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Baisser les impôts de production, réduire la dépense administrative et refuser tout nouvel impôt européen direct.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "antoine-mikolajczak": {
+          "text": "Contre-budget 2027 axé sur la sobriété budgétaire, la transition écologique et le rééquilibrage fiscal.",
+          "references": [
+            {
+              "source": "equinoxeContreBudget"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "securite-justice",
+      "label": "Sécurité & justice",
+      "title": "Quelles mesures pour la sécurité, la justice et la lutte contre la délinquance ?",
+      "answers": {
+        "xavier-bertrand": {
+          "text": "Recentrer l’État sur la sécurité et la justice, renforcer l’exécution effective des peines et accélérer la réponse pénale.",
+          "references": [
+            {
+              "source": "nousFranceAutorite"
+            },
+            {
+              "source": "nousFranceVision"
+            }
+          ]
+        },
+        "karim-bouamrane": {
+          "text": "Faire de la lutte contre le narcotrafic et de la sécurisation des espaces publics une priorité nationale.",
+          "references": [
+            {
+              "source": "bouamraneManifeste"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Durcir les sanctions pénales, renforcer l’exécution des peines et expulser systématiquement les étrangers délinquants ou criminels.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Rétablir l’ordre public, renforcer l’autorité de l’État et donner davantage de moyens à la justice et à la police.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "gilles-platret": {
+          "text": "Renforcer la fermeté judiciaire, les moyens de sécurité et l’autorité dans les territoires.",
+          "references": [
+            {
+              "source": "platretCommunique"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "institutions",
+      "label": "Institutions & démocratie",
+      "title": "Quelle réforme des institutions et de la démocratie chaque candidat propose-t-il ?",
+      "answers": {
+        "melenchon": {
+          "text": "Convoquer une Assemblée constituante pour fonder une VIe République et instaurer le référendum révocatoire.",
+          "references": [
+            {
+              "source": "jinst"
+            }
+          ]
+        },
+        "lisnard": {
+          "text": "Engager une décentralisation massive de l’action publique et recentrer l’État sur ses missions régaliennes.",
+          "references": [
+            {
+              "source": "lisnard"
+            }
+          ]
+        },
+        "xavier-bertrand": {
+          "text": "Transférer davantage de compétences aux territoires en matière de mobilités, d’emploi et d’environnement.",
+          "references": [
+            {
+              "source": "nousFranceVision"
+            }
+          ]
+        },
+        "francois-asselineau": {
+          "text": "Instaurer le référendum d’initiative citoyenne (RIC) et reconnaître pleinement le vote blanc dans les scrutins.",
+          "references": [
+            {
+              "source": "uprFondamentaux"
+            }
+          ]
+        },
+        "delphine-batho": {
+          "text": "Renforcer la participation citoyenne et encadrer strictement l’action des lobbies auprès des décideurs publics.",
+          "references": [
+            {
+              "source": "geProjet"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Associer les citoyens et les élus locaux dans les territoires à l’élaboration des politiques publiques.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "clara-egger": {
+          "text": "Instaurer le référendum d’initiative citoyenne constituant comme pilier central de la réforme démocratique.",
+          "references": [
+            {
+              "source": "claraProgrammeDemo"
+            }
+          ]
+        },
+        "benoit-mathieu": {
+          "text": "Renouveler les pratiques institutionnelles et la participation citoyenne directe.",
+          "references": [
+            {
+              "source": "mathieuInstitutions"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "europe",
+      "label": "Europe & souveraineté",
+      "title": "Quelle place pour la France dans l’Union européenne ?",
+      "answers": {
+        "glucksmann": {
+          "text": "Renforcer l’intégration et la défense européennes, financer la transition par un emprunt européen et soutenir l’adhésion de l’Ukraine à l’UE.",
+          "references": [
+            {
+              "source": "ukraineGlucksmann"
+            },
+            {
+              "source": "glucksmann"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Défendre une Europe écologique et solidaire et soutenir l’ouverture de négociations d’adhésion de l’Ukraine.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 196
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Renforcer la défense européenne, soutenir pleinement l’Ukraine et réformer les politiques européennes de l’intérieur.",
+          "references": [
+            {
+              "source": "ukrainePhilippe"
+            },
+            {
+              "source": "philippeDefenseActuel"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Poursuivre la coopération européenne sur la défense, la recherche (fusion nucléaire) et le soutien à l’Ukraine.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            },
+            {
+              "source": "ukraineAttal"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Rester dans l’Union européenne et le marché interconnecté tout en défendant fermement les intérêts industriels, nucléaires et migratoires de la France.",
+          "references": [
+            {
+              "source": "lrPolitiqueElec"
+            },
+            {
+              "source": "psMarcheElec"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "S’affranchir des règles européennes jugées contraires aux intérêts nationaux (marché de l’électricité, immigration) sans proposer de sortie de l’euro.",
+          "references": [
+            {
+              "source": "rnEnergie"
+            },
+            {
+              "source": "psMarcheElec"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Abroger le Pacte vert européen, refuser tout impôt européen direct et rétablir la primauté du droit français sur le droit européen.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "nicolas-dupont-aignan": {
+          "text": "Rétablir la souveraineté nationale et sortir des règles européennes contraignantes (notamment sur l’électricité et le budget).",
+          "references": [
+            {
+              "source": "ndaCandidature27"
+            }
+          ]
+        },
+        "francois-asselineau": {
+          "text": "Sortir unilatéralement de l’Union européenne, de la zone euro et de l’OTAN (Frexit) via l’article 50.",
+          "references": [
+            {
+              "source": "uprFondamentaux"
+            }
+          ]
+        },
+        "florian-philippot": {
+          "text": "Quitter l’Union européenne, l’euro et l’OTAN pour restaurer la pleine souveraineté nationale.",
+          "references": [
+            {
+              "source": "patriotesProjet"
             }
           ]
         }
