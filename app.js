@@ -109,15 +109,12 @@ function renderRosterNote() {
   const roster = data.roster;
   if (!roster) return;
   const official = roster.kind === 'official';
-  const label = official ? 'Candidatures validées' : 'Candidatures et intentions annoncées';
-  const note = official ? 'La liste a été publiée par le Conseil constitutionnel.'
-    : 'La liste officielle sera publiée par le Conseil constitutionnel après examen des parrainages.';
-  const number = data.candidates.length;
-  const sources = official ? [roster.authority] : [roster.directory, roster.authority];
-  $('#rosterStatus').innerHTML = `<strong>${number} ${label.toLowerCase()}</strong><span>Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${sources.map(source => profileLink(source.url, source.label)).join(' · ')}</span>`;
+  const label = official ? 'candidatures validées' : 'candidatures et intentions annoncées';
+  const note = official ? 'Le Conseil constitutionnel a publié la liste.'
+    : 'Le Conseil constitutionnel publiera la liste officielle après examen des parrainages.';
+  $('#rosterStatus').innerHTML = `<strong>${data.candidates.length} ${label}</strong><span>Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${profileLink(roster.authority.url, roster.authority.label)}</span>`;
   $('#proposalRosterStatus').textContent = official ? 'Liste officielle du Conseil constitutionnel' : 'Liste provisoire · Candidatures et intentions annoncées';
-  $('#rosterReference').innerHTML = sources.map(source => profileLink(source.url, source.label)).join(' · ')
-    + (roster.repository ? ' · ' + profileLink(roster.repository.url, roster.repository.label) : '');
+  $('#rosterReference').innerHTML = profileLink(roster.authority.url, roster.authority.label);
 }
 
 function candidateChoices(input) {
@@ -155,17 +152,22 @@ function setupProfiles() {
     const button = event.target.closest('[data-profile]');
     if (button && button.dataset.profile !== activeProfile) showProfile(button.dataset.profile);
   });
+  const profile = $('#candidateProfile');
+  profile.addEventListener('click', event => {
+    const button = event.target.closest('[data-profile-tab]');
+    if (button && button.dataset.profileTab !== activeProfileTab) showProfileTab(button.dataset.profileTab);
+  });
+  profile.addEventListener('keydown', handleProfileTabKey);
   renderProfileChoices();
   if (data.candidates.length) showProfile(data.candidates[0].id);
 }
 
 function renderCandidacy(candidacy) {
   if (!candidacy) return '';
-  const { status, date, source, directory } = candidacy;
+  const { status, date, source } = candidacy;
   return `<div class="profile-candidacy">
     <p><strong>${esc(candidacyLabels[status])}</strong>${date ? ` · <time datetime="${esc(date)}">${fmt(date)}</time>` : ''}</p>
-    ${profileLink(source.url, source.label)}
-    ${source.url === directory.url ? '' : `<br>${profileLink(directory.url, directory.label)}`}
+    ${source ? profileLink(source.url, source.label) : ''}
   </div>`;
 }
 
@@ -249,15 +251,26 @@ function renderCareerChart(periods = [], checked) {
   </section>`;
 }
 
+
+const profileTabs = [
+  ['parcours', 'Parcours'],
+  ['propositions', 'Propositions'],
+  ['mandats', 'Mandats'],
+  ['budget', 'Budget'],
+  ['soutiens', 'Soutiens'],
+  ['votes', 'Votes'],
+  ['actualites', 'Actualités']
+];
+let activeProfileTab = profileTabs[0][0];
+
 function showProfile(id) {
   activeProfile = id;
   const person = candidate(id);
-  const { birthDate, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo, timeline = [], currentMandates, careerPeriods, programme } = person.profile;
-  for (const button of $('#profileChooser').querySelectorAll('button')) {
+  const { birthDate, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo } = person.profile;
+  for (const button of $('#profileChooser').querySelectorAll('[data-profile]')) {
     button.setAttribute('aria-pressed', String(button.dataset.profile === id));
   }
 
-  const proposalCount = data.proposals.filter(proposal => proposal.candidate === id).length;
   const birth = birthDate ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(birthDate + 'T12:00:00')) : '';
   $('#candidateProfile').innerHTML = `
     <div class="profile-identity">
@@ -272,31 +285,144 @@ function showProfile(id) {
         ${renderCandidacy(person.candidacy)}
         ${birth ? `<div class="profile-birth">
           <strong>${ageInYears(birthDate)} ans</strong>
-          <span><time datetime="${esc(birthDate)}">${esc(birth)}</time> · ${esc(birthPlace)}</span>
-          ${profileLink(birthSource.url, 'Source biographique · ' + birthSource.label)}
+          <span><time datetime="${esc(birthDate)}">${esc(birth)}</time>${birthPlace ? ' · ' + esc(birthPlace) : ''}</span>
+          ${birthSource ? profileLink(birthSource.url, 'Source biographique · ' + birthSource.label) : ''}
         </div>` : ''}
       </div>
     </div>
-    <div class="profile-career">
-      ${currentMandates ? renderMandates(currentMandates) : ''}
-      ${careerPeriods ? renderCareerChart(careerPeriods, data.profilesChecked) : ''}
-      ${timeline.length ? `<h4>Parcours professionnel et politique</h4>
-      <ol class="profile-timeline">
-        ${timeline.map(step => `
-          <li>
-            <div class="profile-period"><strong>${esc(step.period)}</strong><span>${esc(step.category)}</span></div>
-            <h5>${esc(step.title)}</h5>
-            <p>${esc(step.detail)}</p>
-            ${profileLink(step.source.url, step.source.label)}
-          </li>`).join('')}
-      </ol>` : `<h4>Programme et propositions</h4>
-      <p>${proposalCount ? `${proposalCount} proposition${proposalCount === 1 ? ' recensée' : 's recensées'} dans le comparateur.` : 'Aucune proposition intégrée à ce stade.'}</p>
-      ${programme ? profileLink(programme.url, programme.label) : ''}`}
-    </div>
-    ${currentMandates || person.profile.budget || person.profile.supports ? renderDossier(person) : ''}`;
-  wireVotes(person);
+    <div class="profile-workspace">
+      <div class="profile-tabs" role="tablist" aria-label="Rubriques de la fiche candidat">
+        ${profileTabs.map(([tab, label]) => `<button type="button" role="tab" id="profile-tab-${tab}" aria-controls="profilePanel" aria-selected="false" tabindex="-1" data-profile-tab="${tab}">${label}</button>`).join('')}
+      </div>
+      <section id="profilePanel" class="profile-career profile-panel" role="tabpanel" tabindex="0"></section>
+    </div>`;
+  showProfileTab(activeProfileTab);
 }
 
+function showProfileTab(tab, focus = false) {
+  activeProfileTab = tab;
+  const person = candidate(activeProfile);
+  for (const button of $('#candidateProfile').querySelectorAll('[data-profile-tab]')) {
+    const selected = button.dataset.profileTab === tab;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    if (selected && focus) button.focus();
+  }
+  const panel = $('#profilePanel');
+  panel.setAttribute('aria-labelledby', 'profile-tab-' + tab);
+  panel.innerHTML = profilePanels[tab](person);
+  if (tab === 'votes') wireVotes(person);
+}
+
+function handleProfileTabKey(event) {
+  const button = event.target.closest('[data-profile-tab]');
+  if (!button || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  const index = profileTabs.findIndex(([tab]) => tab === button.dataset.profileTab);
+  let next = 0;
+  if (event.key === 'End') next = profileTabs.length - 1;
+  if (event.key === 'ArrowLeft') next = (index - 1 + profileTabs.length) % profileTabs.length;
+  if (event.key === 'ArrowRight') next = (index + 1) % profileTabs.length;
+  showProfileTab(profileTabs[next][0], true);
+}
+
+function renderProfileCareer(person) {
+  const { bio, timeline = [], careerPeriods } = person.profile;
+  return `<h4>Parcours professionnel et politique</h4>
+    ${bio ? `<div class="profile-biography"><p>${esc(bio.text)}</p>${profileLink(bio.source.url, bio.source.label)}</div>` : ''}
+    ${timeline.length ? `<ol class="profile-timeline">
+      ${timeline.map(step => `<li>
+        <div class="profile-period"><strong>${esc(step.period)}</strong><span>${esc(step.category)}</span></div>
+        <h5>${esc(step.title)}</h5>
+        ${step.detail ? `<p>${esc(step.detail)}</p>` : ''}
+        ${profileLink(step.source.url, step.source.label)}
+      </li>`).join('')}
+    </ol>` : ''}
+    ${careerPeriods ? renderCareerChart(careerPeriods, data.profilesChecked) : ''}`;
+}
+
+function renderProfileProposals(person) {
+  const proposals = data.proposals.filter(proposal => proposal.candidate === person.id);
+  const { programmeNote, positions = [] } = person.profile;
+  const sections = data.themes.map(([id, title]) => {
+    const items = proposals.filter(proposal => proposal.theme === id);
+    if (!items.length) return '';
+    return `<section class="profile-topic">
+      <h5>${esc(title)} <span>${items.length}</span></h5>
+      <ul class="record-list">${items.map(proposal => {
+        const source = data.sources[proposal.source];
+        return `<li><h6>${esc(proposal.title)}</h6>
+          ${proposal.detail ? `<p>${esc(proposal.detail)}</p>` : ''}
+          <p class="profile-record-source">${esc(source.type)} · ${profileLink(source.url + (proposal.page ? '#page=' + proposal.page : ''), source.label)}</p>
+        </li>`;
+      }).join('')}</ul>
+    </section>`;
+  }).join('');
+
+  return `<h4>Programme et propositions</h4>
+    ${programmeNote ? `<p class="profile-programme-note">${esc(programmeNote)}</p>` : ''}
+    ${sections || '<p>Aucune mesure de campagne détaillée recensée dans le comparateur.</p>'}
+    ${positions.length ? `<section class="profile-earlier">
+      <h5>Orientations et repères de programme</h5>
+      <ul class="record-list">${positions.map(position => `<li>
+        <p class="aux-meta">${esc(position.context)}</p><h6>${esc(position.title)}</h6><p>${esc(position.detail)}</p>
+        <p class="profile-record-source">${profileLink(position.source.url, position.source.label)}</p>
+      </li>`).join('')}</ul>
+    </section>` : ''}`;
+}
+
+function renderProfileMandates(person) {
+  const { currentMandates } = person.profile;
+  return currentMandates ? renderMandates(currentMandates)
+    : '<h4>Mandats et indemnités</h4><p>Aucun mandat détaillé dans cette fiche.</p>';
+}
+function renderProfileBudget(person) {
+  const budget = person.profile.budget ?? [];
+  return `<h4>Budget et mesures chiffrées</h4>
+    ${budget.length ? `<p class="aux-note">Les montants correspondent aux périodes et périmètres indiqués par les sources.</p>
+    <ul class="record-list">${budget.map(b => `<li><p class="aux-meta">${esc(b.kind)} · ${esc(b.period)}</p><h5>${esc(b.amount)}</h5><p>${esc(b.detail)}</p>${profileLink(b.source.url, b.source.label)}</li>`).join('')}</ul>` : '<p>Aucun chiffrage budgétaire documenté dans cette fiche.</p>'}`;
+}
+
+function renderProfileSupports(person) {
+  const supports = person.profile.supports ?? [];
+  return `<h4>Soutiens et entourage</h4>
+    ${supports.length ? `<ul class="record-list">${supports.map(s => `<li><h5>${esc(s.name)}</h5><p class="aux-meta">${esc(s.category)} · ${esc(s.status)}</p><p>${esc(s.summary)}</p>${profileLink(s.source.url, s.source.label)}</li>`).join('')}</ul>` : '<p>Aucun soutien documenté dans cette fiche.</p>'}`;
+}
+
+function renderProfileVotes(person) {
+  const { voteLinks = [], coherence = [], hasAssemblyVotes, voteNote } = person.profile;
+  const auxiliaryVotes = data.otherVotes[person.id] ?? [];
+  const hasScrutins = Boolean(hasAssemblyVotes || auxiliaryVotes.length);
+  return `<h4>Votes parlementaires et programme</h4>
+    ${voteNote ? `<p>${esc(voteNote)}</p>` : ''}
+    ${voteLinks.length ? `<ul class="source-links">${voteLinks.map(s => `<li>${profileLink(s.url, s.label)}</li>`).join('')}</ul>` : ''}
+    ${hasScrutins ? `<details id="candidateVotes"><summary>Consulter les scrutins nominatifs</summary><p class="aux-note">Le registre reprend les mentions nominatives des archives parlementaires.</p>
+      <div class="aux-filters"><label>Rechercher un scrutin<input type="search" data-vote-query placeholder="Ex. retraites, Ukraine"></label>
+        <label>Position<select data-vote-position><option value="">Toutes les positions</option><option>Pour</option><option>Contre</option><option>Abstention</option><option>Non-votant</option></select></label></div>
+      <p data-vote-status role="status"></p><ul class="record-list" data-vote-records></ul><button class="secondary" type="button" data-vote-more hidden>Voir plus de scrutins</button>
+    </details>` : '<p>Aucun scrutin nominatif intégré pour cette fiche.</p>'}
+    ${hasScrutins || coherence.length ? `<details class="coherence"><summary>Concordance avec le programme</summary>
+    <p class="aux-note">Le taux correspond à la part des votes concordants parmi les rapprochements documentés. Les votes comparables sont affichés ci-dessous.</p>${renderCoherence(coherence)}</details>` : ''}`;
+}
+
+function renderProfileNews(person) {
+  const articles = data.articles.filter(article => article.people.includes(person.id));
+  const checks = data.factChecks.filter(check => check.people.includes(person.id));
+  return `<h4>Articles, interviews et vérifications</h4>
+    ${articles.length ? `<div class="profile-news-grid">${articles.map(renderNewsArticle).join('')}</div>` : '<p>Aucune publication intégrée pour cette candidature.</p>'}
+    ${checks.length ? `<section class="news-block"><h5>Déclarations vérifiées</h5><div class="profile-news-grid">${checks.map(renderNewsCheck).join('')}</div></section>` : ''}
+    <button type="button" class="secondary profile-news-link" data-news-person="${esc(person.id)}">Ouvrir le filtre dans Actualités</button>`;
+}
+
+const profilePanels = {
+  parcours: renderProfileCareer,
+  propositions: renderProfileProposals,
+  mandats: renderProfileMandates,
+  budget: renderProfileBudget,
+  soutiens: renderProfileSupports,
+  votes: renderProfileVotes,
+  actualites: renderProfileNews
+};
 
 const quizScale = ['Tout à fait en désaccord', 'Plutôt en désaccord', 'Neutre ou sans opinion', 'Plutôt d’accord', 'Tout à fait d’accord'];
 let quizRun;
@@ -536,34 +662,6 @@ function renderCoherence(pairs) {
     <ul class="record-list">${pairs.map(pair => `<li><h5>${esc(pair.title)} · ${pair.aligned ? 'Concordant' : 'Écart'}</h5><p>${esc(pair.detail)}</p>
       ${profileLink(pair.program.url, pair.program.label)} · ${profileLink(pair.vote.url, pair.vote.label)}</li>`).join('')}</ul>`;
 }
-function renderDossier(person) {
-  const { supports = [], budget = [], voteLinks = [], coherence = [], hasAssemblyVotes, voteNote } = person.profile;
-  const auxiliaryVotes = data.otherVotes[person.id] ?? [];
-  return `<div class="profile-dossier">
-    <section class="dossier-section">
-      <h4>Budget et mesures chiffrées</h4>
-      <p class="aux-note">Montants annoncés dans les sources, avec leur période et leur périmètre. Les annonces peuvent se recouper.</p>
-      ${budget.length ? `<ul class="record-list">${budget.map(b => `<li><p class="aux-meta">${esc(b.kind)} · ${esc(b.period)}</p><h5>${esc(b.amount)}</h5><p>${esc(b.detail)}</p>${profileLink(b.source.url, b.source.label)}</li>`).join('')}</ul>` : '<p>Aucun chiffrage budgétaire documenté dans cette sélection.</p>'}
-    </section>
-    <section class="dossier-section">
-      <h4>Soutiens et entourage</h4>
-      ${supports.length ? `<ul class="record-list">${supports.map(s => `<li><h5>${esc(s.name)}</h5><p class="aux-meta">${esc(s.category)} · ${esc(s.status)}</p><p>${esc(s.summary)}</p>${profileLink(s.source.url, s.source.label)}</li>`).join('')}</ul>` : '<p>Aucun soutien documenté dans cette sélection.</p>'}
-      <button type="button" class="secondary" data-news-person="${person.id}">Voir les articles et interviews</button>
-    </section>
-    <section class="dossier-section">
-      <h4>Votes parlementaires et programme</h4>
-      ${voteNote ? `<p>${esc(voteNote)}</p>` : ''}
-      ${voteLinks.length ? `<ul class="source-links">${voteLinks.map(s => `<li>${profileLink(s.url, s.label)}</li>`).join('')}</ul>` : ''}
-      ${hasAssemblyVotes || auxiliaryVotes.length ? `<details id="candidateVotes"><summary>Consulter les scrutins nominatifs</summary><p class="aux-note">Seules les mentions nominatives publiées sont affichées. Le libellé « Non-votant » est celui de l’Assemblée nationale.</p>
-        <div class="aux-filters"><label>Rechercher un scrutin<input type="search" data-vote-query placeholder="Ex. retraites, Ukraine"></label>
-          <label>Position<select data-vote-position><option value="">Toutes les positions</option><option>Pour</option><option>Contre</option><option>Abstention</option><option>Non-votant</option></select></label></div>
-        <p data-vote-status role="status"></p><ul class="record-list" data-vote-records></ul><button class="secondary" type="button" data-vote-more hidden>Voir plus de scrutins</button>
-        </details>` : ''}
-      <details class="coherence"><summary>Concordance avec le programme</summary>
-        <p class="aux-note">Chaque rapprochement lie une proposition datée à un vote identifiable. Le calcul divise les votes concordants par les rapprochements documentés. Les abstentions et les textes sans proposition comparable sont écartés.</p>${renderCoherence(coherence)}</details>
-    </section>
-  </div>`;
-}
 let assemblyVotes;
 function loadAssemblyVotes() {
   const embedded = $('#voteData');
@@ -659,4 +757,4 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if
 $('#search').addEventListener('input',e=>{query=e.target.value;render();});$('#sourceType').addEventListener('change',e=>{sourceType=e.target.value;render();});$('#reset').addEventListener('click',()=>{selected.clear();theme='all';query='';sourceType='all';$('#search').value='';$('#sourceType').value='all';$('#proposalCandidateSearch').value='';renderProposalCandidates();render();});$('#export').addEventListener('click',()=>{const ps=data.proposals.filter(matches), csv=[['Candidat','Thématique','Proposition','Précisions','Type de source','Source','URL','Date de publication','Vérification'],...ps.map(p=>[candidate(p.candidate).name,topic(p.theme),p.title,p.detail,data.sources[p.source].type,data.sources[p.source].label,data.sources[p.source].url,data.sources[p.source].dateLabel||data.sources[p.source].date||'Non précisée',p.checked])].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='propositions-2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#toast').textContent=ps.length+' propositions exportées';$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2500);});
 renderNavigation();
 
-($('#programmeData') ? Promise.resolve(JSON.parse($('#programmeData').textContent)) : jsonFrom('data.json?v=candidatures')).then(d=>{data=d;$('#candidateTotal').textContent=data.candidates.length;$('#proposalTotal').textContent=data.proposals.length;$('#methodProposalTotal').textContent=data.proposals.length;$('#methodCandidateTotal').textContent=data.candidates.length;saved=new Set([...saved].filter(id=>data.proposals.some(p=>p.id===id)));$('#coverage').innerHTML=data.candidates.map(c=>'<article><h3>'+c.name+'</h3><p>'+esc(c.note ?? 'Candidature à la présidentielle 2027 recensée dans le répertoire.')+'</p><span class="pill">'+data.proposals.filter(p=>p.candidate===c.id).length+' mesures recensées</span></article>').join('');$('#sourceList').innerHTML=Object.values(data.sources).map(s=>'<article class="source-row"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a><p>'+s.type+' · Publication : '+esc(s.dateLabel||fmt(s.date))+' · Consulté le 27/11/2026</p></article>').join('');renderRosterNote();$('#workspace').addEventListener('error', hideFailedPortrait, true);$('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);renderProposalCandidates();setupFaq();setupQuiz();setupNews();render();}).catch(()=>{const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';$('#content').innerHTML=message;$('#candidateProfile').innerHTML=message;$('#quizContent').innerHTML=message;$('#articles').innerHTML=message;$('#faqAnswers').innerHTML=message;});
+($('#programmeData') ? Promise.resolve(JSON.parse($('#programmeData').textContent)) : jsonFrom('data.json?v=fiches-detaillees')).then(d=>{data=d;$('#candidateTotal').textContent=data.candidates.length;$('#proposalTotal').textContent=data.proposals.length;$('#methodProposalTotal').textContent=data.proposals.length;$('#methodCandidateTotal').textContent=data.candidates.length;saved=new Set([...saved].filter(id=>data.proposals.some(p=>p.id===id)));$('#coverage').innerHTML=data.candidates.map(c=>'<article><h3>'+c.name+'</h3><p>'+esc(c.note ?? 'Candidature à la présidentielle 2027 recensée dans le répertoire.')+'</p><span class="pill">'+data.proposals.filter(p=>p.candidate===c.id).length+' mesures recensées</span></article>').join('');$('#sourceList').innerHTML=Object.values(data.sources).map(s=>'<article class="source-row"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a><p>'+s.type+' · Publication : '+esc(s.dateLabel||fmt(s.date))+' · Consulté le 27/11/2026</p></article>').join('');renderRosterNote();$('#workspace').addEventListener('error', hideFailedPortrait, true);$('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);renderProposalCandidates();setupFaq();setupQuiz();setupNews();render();}).catch(()=>{const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';$('#content').innerHTML=message;$('#candidateProfile').innerHTML=message;$('#quizContent').innerHTML=message;$('#articles').innerHTML=message;$('#faqAnswers').innerHTML=message;});

@@ -215,18 +215,25 @@
             }
           }
         ],
-        "voteNote": "Aucun mandat de député documenté sur cette fiche."
+        "voteNote": "Aucun mandat de député documenté sur cette fiche.",
+        "positions": [
+          {
+            "title": "Réduire les impôts de production",
+            "detail": "Le mouvement associe la baisse de ces prélèvements à la réindustrialisation et au soutien à l’investissement privé.",
+            "context": "Orientations de Nouvelle Énergie",
+            "source": {
+              "label": "Nouvelle Énergie · Projet économique",
+              "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+            }
+          }
+        ]
       },
       "candidacy": {
         "status": "declared",
         "date": "2026-03-31",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/david-lisnard"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/david-lisnard"
+          "url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-est-il-candidat-a-la-presidentielle-2027/",
+          "label": "Nouvelle Énergie · Candidature"
         }
       }
     },
@@ -483,12 +490,8 @@
         "status": "declared",
         "date": "2026-05-03",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/jean-luc-melenchon"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/jean-luc-melenchon"
+          "url": "https://melenchon2027.fr/",
+          "label": "Site de campagne de Jean-Luc Mélenchon"
         }
       }
     },
@@ -680,18 +683,34 @@
             "label": "Parlement européen · Mandats de Marine Le Pen",
             "url": "https://www.europarl.europa.eu/meps/fr/28210/MARINE_LE+PEN/history/8"
           }
+        ],
+        "positions": [
+          {
+            "title": "Proposer un référendum sur l’immigration",
+            "detail": "La profession de foi associait ce vote à un renforcement des conditions d’entrée et de séjour.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi de Marine Le Pen · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-06-Marine-Le-Pen-Declaration-accessible.pdf?utm_source=chatgpt.com"
+            }
+          },
+          {
+            "title": "Réserver certaines aides aux Français",
+            "detail": "Cette priorité figurait dans la profession de foi de la campagne précédente.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi de Marine Le Pen · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-06-Marine-Le-Pen-Declaration-accessible.pdf?utm_source=chatgpt.com"
+            }
+          }
         ]
       },
       "candidacy": {
         "status": "declared",
         "date": "2026-07-07",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/marine-le-pen"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/marine-le-pen"
+          "url": "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-marine-le-pen-se-declare-candidate-et-se-pourvoit-en-cassation-07-07-2026-X2NLYCM3BRGJDEW6TLRVEX5WDI.php",
+          "label": "Le Parisien · Déclaration de candidature"
         }
       }
     },
@@ -931,18 +950,34 @@
             },
             "aligned": true
           }
+        ],
+        "positions": [
+          {
+            "title": "Garantir une stabilité fiscale de dix ans aux entreprises",
+            "detail": "Le candidat présente cette stabilité comme un levier de visibilité pour investir.",
+            "context": "Orientations annoncées en 2026",
+            "source": {
+              "label": "Gabriel Attal · Discours de politique économique",
+              "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france"
+            }
+          },
+          {
+            "title": "Réduire d’un quart les démarches administratives des entreprises",
+            "detail": "Sa campagne estime le gain à 20 milliards d’euros par an pour les entreprises à terme.",
+            "context": "Orientations annoncées en 2026",
+            "source": {
+              "label": "Gabriel Attal · Discours de politique économique",
+              "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france"
+            }
+          }
         ]
       },
       "candidacy": {
         "status": "declared",
         "date": "2026-05-22",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/gabriel-attal"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/gabriel-attal"
+          "url": "https://www.lemonde.fr/politique/article/2026/05/22/presidentielle-2027-gabriel-attal-officialise-sa-candidature-en-aveyron-en-esperant-s-eloigner-de-l-heritage-d-emmanuel-macron_6692277_823448.html",
+          "label": "Le Monde · Annonce de candidature"
         }
       }
     },
@@ -1201,12 +1236,8 @@
         "status": "declared",
         "date": "2024-09-03",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/edouard-philippe"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/edouard-philippe"
+          "url": "https://www.lepoint.fr/politique/exclusif-edouard-philippe-je-serai-candidat-a-la-prochaine-election-presidentielle-03-09-2024-2569359_20.php",
+          "label": "Le Point · Entretien de candidature"
         }
       }
     },
@@ -1322,18 +1353,15 @@
             }
           }
         ],
-        "voteNote": "Aucun mandat de député documenté sur cette fiche."
+        "voteNote": "Aucun mandat de député documenté sur cette fiche.",
+        "programmeNote": "Les propositions de Teddy Riner sont présentées à partir de ses premières déclarations de campagne et des entretiens disponibles."
       },
       "candidacy": {
         "status": "declared",
         "date": "2026-11-09",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/teddy-riner"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/teddy-riner"
+          "url": "https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920",
+          "label": "Entretien de lancement de candidature"
         }
       }
     },
@@ -1505,6 +1533,16 @@
               "label": "Livret des 100 jours · Révolution écologique",
               "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
             }
+          },
+          {
+            "kind": "Montant annoncé à redistribuer",
+            "amount": "Environ 15 Md€",
+            "period": "Annonce du 23 août 2026",
+            "detail": "Ordre de grandeur associé à la baisse des cotisations salariales et au financement proposé par un prélèvement sur les fortunes et les très gros héritages.",
+            "source": {
+              "label": "franceinfo · Premières mesures présentées par Raphaël Glucksmann",
+              "url": "https://www.franceinfo.fr/elections/presidentielle/le-cofondateur-de-place-publique-raphael-glucksmann-officialise-sa-candidature-a-l-election-presidentielle-pour-relever-la-france_8158841.html"
+            }
           }
         ],
         "voteLinks": [
@@ -1538,12 +1576,8 @@
         "status": "nominated",
         "date": "2026-10-11",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/raphael-glucksmann"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/raphael-glucksmann"
+          "url": "https://lcp.fr/actualites/primaire-socialiste-vainqueur-des-le-1er-tour-raphael-glucksmann-sera-le-candidat-de-la",
+          "label": "LCP · Résultat de la primaire"
         }
       }
     },
@@ -1737,18 +1771,25 @@
             "url": "https://www.senat.fr/scrutin-public/"
           }
         ],
-        "voteNote": "La sélection ci-dessous couvre son mandat de sénateur. Les données nominatives de son mandat de député de 1994 à 1997 ne sont pas importées."
+        "voteNote": "La sélection ci-dessous couvre son mandat de sénateur. Les données nominatives de son mandat de député de 1994 à 1997 ne sont pas importées.",
+        "positions": [
+          {
+            "title": "Relancer le nucléaire et développer l’hydroélectricité",
+            "detail": "Le parti présente ces deux filières comme des moyens de produire davantage d’électricité décarbonée.",
+            "context": "Orientations des Républicains sur l’électricité",
+            "source": {
+              "label": "Les Républicains · Nos propositions pour l’électricité",
+              "url": "https://republicains.fr/wp-content/uploads/2026/05/LR_Electricite_vFF070626.pdf"
+            }
+          }
+        ]
       },
       "candidacy": {
         "status": "nominated",
         "date": "2026-04-19",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/bruno-retailleau"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/bruno-retailleau"
+          "url": "https://republicains.fr/actualites/2026/04/20/bruno-retailleau-largement-designe-comme-candidat-des-republicains-pour-lelection-presidentielle/",
+          "label": "Les Républicains · Désignation"
         }
       }
     },
@@ -1928,12 +1969,8 @@
         "status": "nominated",
         "date": "2026-09-21",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/marine-tondelier"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/marine-tondelier"
+          "url": "https://lesecologistes.fr/posts/4DGpyusxBAU4xQPexfncsx/marine-tondelier-designee-pour-representer-les-ecologistes-a-l-election-presidentielle",
+          "label": "Désignation pour la présidentielle"
         }
       }
     },
@@ -1949,10 +1986,6 @@
         "source": {
           "label": "Lutte ouvrière · Annonce de candidature",
           "url": "https://lutte-ouvriere.org/portail/revue-de-presse/nathalie-arthaud-annonce-quatrieme-candidature-presidentielle-fete-lyonnaise-lutte-ouvriere-197440.html"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/nathalie-arthaud"
         }
       },
       "profile": {
@@ -1965,7 +1998,48 @@
           "cropped": false
         },
         "affiliationUrl": "https://www.lutte-ouvriere.org/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Enseignante en économie-gestion, Nathalie Arthaud est porte-parole de Lutte ouvrière. Elle a déjà représenté ce parti aux présidentielles de 2012, 2017 et 2022.",
+          "source": {
+            "url": "https://lutte-ouvriere.org/portail/rubrique/presidentielle-2027-la-campagne-de-nathalie-arthaud.html",
+            "label": "Lutte ouvrière · Campagne 2027"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2012, 2017 et 2022",
+            "category": "Présidentielle",
+            "title": "Représente Lutte ouvrière",
+            "detail": "Elle a été candidate lors de trois scrutins présidentiels successifs.",
+            "source": {
+              "url": "https://lutte-ouvriere.org/portail/revue-de-presse/nathalie-arthaud-annonce-quatrieme-candidature-presidentielle-fete-lyonnaise-lutte-ouvriere-197440.html",
+              "label": "Lutte ouvrière · Revue de presse"
+            }
+          },
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Publie un premier document de campagne",
+            "detail": "Le dépliant 2027 présente les revendications sociales défendues pendant la campagne.",
+            "source": {
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "label": "Lutte ouvrière · Dépliant de campagne"
+            }
+          }
+        ],
+        "programmeNote": "Son dépliant pour 2027 présente des revendications sur les salaires, les retraites, l’emploi et le contrôle des entreprises. Les positions issues de la campagne de 2022 sont indiquées avec leur date.",
+        "positions": [
+          {
+            "title": "Porter le salaire minimum à 2 000 € nets",
+            "detail": "Un niveau avancé dans son entretien de campagne de 2022.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Nathalie Arthaud · Entretien de campagne 2022",
+              "url": "https://www.lutte-ouvriere.org/journal/article/2022-04-06-nathalie-arthaud-la-lutte-de-classe-est-notre-boussole_251898.html"
+            }
+          }
+        ]
       }
     },
     {
@@ -1980,10 +2054,6 @@
         "source": {
           "label": "UPR · Lancement de la campagne",
           "url": "https://upr.fr/militantisme/19-ans-de-lupr-francois-asselineau-lance-sa-campagne-presidentielle-2027-et-nomme-marc-parigot-directeur-de-campagne"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/francois-asselineau"
         }
       },
       "profile": {
@@ -1996,7 +2066,93 @@
           "cropped": false
         },
         "affiliationUrl": "https://www.upr.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "François Asselineau préside l’Union populaire républicaine. Son mouvement place la sortie de l’Union européenne, de la zone euro et de l’OTAN au cœur de son projet.",
+          "source": {
+            "url": "https://upr.fr/nos-fondamentaux",
+            "label": "UPR · Principes du mouvement"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2007",
+            "category": "Politique",
+            "title": "Fonde l’Union populaire républicaine",
+            "detail": "Le lancement de sa campagne de 2027 a coïncidé avec les dix-neuf ans du mouvement.",
+            "source": {
+              "url": "https://upr.fr/militantisme/19-ans-de-lupr-francois-asselineau-lance-sa-campagne-presidentielle-2027-et-nomme-marc-parigot-directeur-de-campagne",
+              "label": "UPR · Anniversaire du mouvement"
+            }
+          },
+          {
+            "period": "21 mars 2026",
+            "category": "Présidentielle",
+            "title": "Lance sa campagne 2027",
+            "detail": "Il présente sa démarche lors d’une réunion publique à Paris.",
+            "source": {
+              "url": "https://upr.fr/militantisme/19-ans-de-lupr-francois-asselineau-lance-sa-campagne-presidentielle-2027-et-nomme-marc-parigot-directeur-de-campagne",
+              "label": "UPR · Lancement de la campagne"
+            }
+          }
+        ],
+        "programmeNote": "L’UPR a lancé une campagne pour 2027. Les mesures chiffrées ci-dessous sont issues de son programme de 2022.",
+        "positions": [
+          {
+            "title": "Sortir de l’Union européenne, de la zone euro et de l’OTAN",
+            "detail": "Le parti en fait les conditions du rétablissement de l’indépendance nationale qu’il défend.",
+            "context": "Principes de l’UPR",
+            "source": {
+              "label": "UPR · Principes du mouvement",
+              "url": "https://upr.fr/nos-fondamentaux"
+            }
+          },
+          {
+            "title": "Recourir au référendum et reconnaître le vote blanc",
+            "detail": "L’UPR relie ces mesures à une plus grande participation des citoyens.",
+            "context": "Principes de l’UPR",
+            "source": {
+              "label": "UPR · Principes du mouvement",
+              "url": "https://upr.fr/nos-fondamentaux"
+            }
+          },
+          {
+            "title": "Garantir un SMIC brut supérieur de 24 % en fin de quinquennat",
+            "detail": "Le document de 2022 présentait cette progression comme un objectif sur cinq ans.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "UPR · Programme présidentiel 2022",
+              "url": "https://upr.fr/actualites/programme-presidentiel-2022"
+            }
+          },
+          {
+            "title": "Rouvrir 30 000 lits dans les hôpitaux publics",
+            "detail": "La mesure faisait partie d’un renforcement du financement hospitalier.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "UPR · Programme présidentiel 2022",
+              "url": "https://upr.fr/actualites/programme-presidentiel-2022"
+            }
+          },
+          {
+            "title": "Réduire de moitié certaines cotisations patronales des PME",
+            "detail": "La mesure figurait dans le volet de soutien aux petites et moyennes entreprises en 2022.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "UPR · Programme présidentiel 2022",
+              "url": "https://upr.fr/actualites/programme-presidentiel-2022"
+            }
+          },
+          {
+            "title": "Introduire un référendum d’initiative citoyenne",
+            "detail": "Le programme prévoyait aussi le recours au référendum pour réviser la Constitution.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "UPR · Programme présidentiel 2022",
+              "url": "https://upr.fr/actualites/programme-presidentiel-2022"
+            }
+          }
+        ]
       }
     },
     {
@@ -2011,10 +2167,6 @@
         "source": {
           "label": "Je soutiens la candidature de Delphine Batho à l'élection présidentielle de 2027",
           "url": "https://www.generationecologie.fr/je-soutiens-la-candidature-de-delphine-batho-a-lelection-presidentielle-de-2027/"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/delphine-batho"
         }
       },
       "profile": {
@@ -2027,7 +2179,85 @@
           "cropped": true
         },
         "affiliationUrl": "https://www.generationecologie.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Députée des Deux-Sèvres, Delphine Batho a exercé les fonctions de ministre chargée de l’Écologie. Elle porte la candidature de Génération Écologie.",
+          "source": {
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA335999",
+            "label": "Assemblée nationale · Fiche de la députée"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2012–2013",
+            "category": "Gouvernement",
+            "title": "Ministre chargée de l’Écologie",
+            "detail": "Elle siège au gouvernement de Jean-Marc Ayrault.",
+            "source": {
+              "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/qui-sommes-nous/notre-histoire/",
+              "label": "Génération Écologie · Histoire du mouvement"
+            }
+          },
+          {
+            "period": "2025",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature avec Génération Écologie",
+            "detail": "Son mouvement organise une collecte de soutiens pour l’élection de 2027.",
+            "source": {
+              "url": "https://www.generationecologie.fr/je-soutiens-la-candidature-de-delphine-batho-a-lelection-presidentielle-de-2027/",
+              "label": "Génération Écologie · Campagne"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Députée des Deux-Sèvres",
+            "details": "Fiche de la XVIIe législature",
+            "source": {
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA335999",
+              "label": "Assemblée nationale · Mandat"
+            }
+          }
+        ],
+        "programmeNote": "Le projet de Génération Écologie est centré sur la décroissance et la souveraineté écologique.",
+        "positions": [
+          {
+            "title": "Accélérer la réduction des dépendances fossiles",
+            "detail": "Le projet associe la sobriété à une stratégie de protection du vivant et de la santé.",
+            "context": "Projet de Génération Écologie",
+            "source": {
+              "label": "Génération Écologie · Notre projet",
+              "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/notre-projet/"
+            }
+          },
+          {
+            "title": "Réduire le recours aux pesticides et protéger la ressource en eau",
+            "detail": "Le parti relie la transformation agricole à la souveraineté alimentaire et à la viabilité économique des exploitations.",
+            "context": "Projet de Génération Écologie",
+            "source": {
+              "label": "Génération Écologie · Notre projet",
+              "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/notre-projet/"
+            }
+          },
+          {
+            "title": "Renforcer la participation citoyenne et encadrer les lobbies",
+            "detail": "Génération Écologie inscrit la transformation des institutions dans son projet écologique.",
+            "context": "Projet de Génération Écologie",
+            "source": {
+              "label": "Génération Écologie · Notre projet",
+              "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/notre-projet/"
+            }
+          },
+          {
+            "title": "Faire de la décroissance une orientation économique",
+            "detail": "Le parti propose de juger les politiques publiques selon les besoins essentiels et les effets sur les ressources plutôt que selon la croissance du PIB.",
+            "context": "Orientation de Génération Écologie",
+            "source": {
+              "label": "Génération Écologie · La décroissance",
+              "url": "https://www.generationecologie.fr/la-decroissance/"
+            }
+          }
+        ]
       }
     },
     {
@@ -2042,10 +2272,6 @@
         "source": {
           "label": "« Je suis lucide, je ne suis pas le favori », Olivier Becht déclare sa candidature",
           "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/olivier-becht"
         }
       },
       "profile": {
@@ -2056,7 +2282,47 @@
           "license": "CC BY 2.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
           "cropped": true
-        }
+        },
+        "bio": {
+          "text": "Olivier Becht est député du Haut-Rhin et ancien ministre délégué chargé du Commerce extérieur. Il a présenté à Rixheim une candidature sans étiquette.",
+          "source": {
+            "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
+            "label": "France 3 Grand Est · Entretien de candidature"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2022–2024",
+            "category": "Gouvernement",
+            "title": "Ministre délégué au Commerce extérieur",
+            "detail": "Il est notamment chargé de l’attractivité et des Français de l’étranger.",
+            "source": {
+              "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
+              "label": "France 3 Grand Est · Parcours et candidature"
+            }
+          },
+          {
+            "period": "Septembre 2026",
+            "category": "Présidentielle",
+            "title": "Présente le Projet France",
+            "detail": "Il annonce vouloir revoir la protection sociale, l’organisation territoriale et la production d’énergie.",
+            "source": {
+              "url": "https://www.ici.fr/grand-est/alsace-cea/rixheim/il-faut-refonder-notre-modele-le-depute-alsacien-olivier-becht-est-candidat-a-la-presidentielle-1401407",
+              "label": "ICI Alsace · Présentation du projet"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Député du Haut-Rhin",
+            "details": "Mandat présenté dans l’entretien de candidature",
+            "source": {
+              "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
+              "label": "France 3 Grand Est · Entretien"
+            }
+          }
+        ],
+        "programmeNote": "Le Projet France réunit des orientations sur l’énergie, la protection sociale, la sécurité et l’organisation territoriale."
       }
     },
     {
@@ -2071,10 +2337,6 @@
         "source": {
           "label": "Reuters · Intention de candidature",
           "url": "https://www.latribune.fr/depeches/reuters/KBN34J04Q/france-xavier-bertrand-veut-se-presenter-a-la-presidentielle-de-2027-contre-l-extreme-droite.html"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/xavier-bertrand"
         }
       },
       "profile": {
@@ -2087,7 +2349,76 @@
           "cropped": true
         },
         "affiliationUrl": "https://www.nousfrance.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Xavier Bertrand préside la région Hauts-de-France et a exercé des fonctions ministérielles dans les domaines de la santé et du travail. Il développe son projet avec Nous France.",
+          "source": {
+            "url": "https://www.nousfrance.fr/",
+            "label": "Nous France · Présentation"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Depuis 2016",
+            "category": "Mandat local",
+            "title": "Président des Hauts-de-France",
+            "detail": "Il prend la présidence de la région issue de la fusion du Nord-Pas-de-Calais et de la Picardie.",
+            "source": {
+              "url": "https://www.nousfrance.fr/",
+              "label": "Nous France · Présentation"
+            }
+          },
+          {
+            "period": "2024–2026",
+            "category": "Présidentielle",
+            "title": "Prépare une candidature pour 2027",
+            "detail": "Il a annoncé son intention de se présenter en 2024. En août 2026, il indiquait poursuivre cette préparation.",
+            "source": {
+              "url": "https://www.lemonde.fr/politique/article/2026/08/27/xavier-bertrand-fait-un-pas-de-plus-vers-une-candidature-a-la-presidentielle_6758448_823448.html",
+              "label": "Le Monde · Déclaration sur la candidature"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Président de la région Hauts-de-France",
+            "details": "Présidence régionale depuis 2016",
+            "source": {
+              "url": "https://www.nousfrance.fr/",
+              "label": "Nous France · Présentation"
+            }
+          }
+        ],
+        "programmeNote": "Le mouvement Nous France publie une vision et des propositions sectorielles. Elles éclairent les orientations défendues dans la préparation d’une éventuelle candidature.",
+        "positions": [
+          {
+            "title": "Donner davantage de compétences aux territoires",
+            "detail": "Nous France veut rapprocher les décisions sur les mobilités, l’emploi et l’environnement de l’échelon local.",
+            "context": "Vision de Nous France",
+            "source": {
+              "label": "Nous France · La vision",
+              "url": "https://www.nousfrance.fr/vision/"
+            }
+          },
+          {
+            "title": "Recentrer l’action de l’État sur des missions prioritaires",
+            "detail": "Le mouvement place la sécurité, la justice et la politique migratoire parmi les premières missions nationales.",
+            "context": "Vision de Nous France",
+            "source": {
+              "label": "Nous France · La vision",
+              "url": "https://www.nousfrance.fr/vision/"
+            }
+          },
+          {
+            "title": "Renforcer l’exécution des peines",
+            "detail": "Le mouvement défend une réponse judiciaire plus rapide et davantage de moyens pour la sécurité.",
+            "context": "Projet de Nous France sur l’autorité",
+            "source": {
+              "label": "Nous France · Rétablir l’autorité",
+              "url": "https://www.nousfrance.fr/programme/autorite/"
+            }
+          }
+        ]
       }
     },
     {
@@ -2102,10 +2433,6 @@
         "source": {
           "label": "Karim Bouamrane, maire PS de Saint-Ouen, se déclare candidat à l'élection présidentielle",
           "url": "https://www.lemonde.fr/politique/article/2026/06/09/karim-bouamrane-maire-socialiste-de-saint-ouen-se-declare-candidat-a-l-election-presidentielle_6700113_823448.html"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/karim-bouamrane"
         }
       },
       "profile": {
@@ -2118,7 +2445,76 @@
           "cropped": true
         },
         "affiliationUrl": "https://www.lafrancehumaineetforte.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Karim Bouamrane est maire de Saint-Ouen-sur-Seine. Son mouvement La France humaine et forte porte une ligne sociale-démocrate et républicaine.",
+          "source": {
+            "url": "https://www.saint-ouen.fr/municipalite/le-maire-et-les-elus/le-maire-et-ses-adjoints/",
+            "label": "Ville de Saint-Ouen-sur-Seine · Le maire"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Depuis 2020",
+            "category": "Mandat local",
+            "title": "Maire de Saint-Ouen-sur-Seine",
+            "detail": "Sa trajectoire nationale s’appuie sur son expérience municipale.",
+            "source": {
+              "url": "https://www.oecd.org/content/dam/oecd/en/about/programmes/cfe/oecd-champion-mayors-for-inclusive-growth/mayor-profiles/Saint-Ouen-sur-Seine-Bouamrane-Karim.pdf/_jcr_content/renditions/original./Saint-Ouen-sur-Seine-Bouamrane-Karim.pdf",
+              "label": "OCDE · Parcours du maire"
+            }
+          },
+          {
+            "period": "Juin 2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature",
+            "detail": "Il expose des priorités sur le logement, l’accès aux soins, la protection des enfants et la sécurité.",
+            "source": {
+              "url": "https://www.lafrancehumaineetforte.fr/manifeste.html",
+              "label": "La France humaine et forte · Manifeste"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Maire de Saint-Ouen-sur-Seine",
+            "details": "Membre de l’exécutif municipal",
+            "source": {
+              "url": "https://www.saint-ouen.fr/municipalite/le-maire-et-les-elus/le-maire-et-ses-adjoints/",
+              "label": "Ville de Saint-Ouen-sur-Seine · Le maire"
+            }
+          }
+        ],
+        "programmeNote": "Son manifeste présente les priorités de campagne sur le logement, les soins, la sécurité et l’égalité des chances.",
+        "positions": [
+          {
+            "title": "Réduire les inégalités territoriales d’accès aux soins",
+            "detail": "Il fait des déserts médicaux et des besoins liés au vieillissement deux priorités.",
+            "context": "Priorités annoncées pour 2027",
+            "source": {
+              "label": "Karim Bouamrane · Manifeste de campagne",
+              "url": "https://www.lafrancehumaineetforte.fr/manifeste.html"
+            }
+          },
+          {
+            "title": "Renforcer la lutte contre le narcotrafic",
+            "detail": "Il place la sécurité des habitants et des enfants dans les espaces publics parmi les priorités de campagne.",
+            "context": "Priorités annoncées pour 2027",
+            "source": {
+              "label": "Karim Bouamrane · Manifeste de campagne",
+              "url": "https://www.lafrancehumaineetforte.fr/manifeste.html"
+            }
+          },
+          {
+            "title": "Développer l’accès des jeunes à une formation qualifiante",
+            "detail": "Le manifeste associe la formation à la possibilité d’exercer un métier choisi.",
+            "context": "Priorités annoncées pour 2027",
+            "source": {
+              "label": "Karim Bouamrane · Manifeste de campagne",
+              "url": "https://www.lafrancehumaineetforte.fr/manifeste.html"
+            }
+          }
+        ]
       }
     },
     {
@@ -2133,10 +2529,6 @@
         "source": {
           "label": "Juan Branco — Avocat, essayiste, candidat 2027",
           "url": "https://ruches.org/juan-branco"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/juan-branco"
         }
       },
       "profile": {
@@ -2149,7 +2541,27 @@
           "cropped": false
         },
         "affiliationUrl": "https://ruches.org/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Juan Branco est avocat de formation et essayiste. La campagne qu’il mène avec Les Ruches met l’accent sur le contrôle des élus par les citoyens.",
+          "source": {
+            "url": "https://ruches.org/juan-branco",
+            "label": "Les Ruches · Présentation de Juan Branco"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Décembre 2025",
+            "category": "Présidentielle",
+            "title": "Annonce une intention de candidature",
+            "detail": "Le mouvement Les Ruches s’organise en groupes locaux et mène une campagne de parrainages.",
+            "source": {
+              "url": "https://ruches.org/",
+              "label": "Les Ruches · Mouvement de campagne"
+            }
+          }
+        ],
+        "programmeNote": "Les Ruches proposent une réforme des institutions centrée sur la démocratie directe. Leur projet prévoit aussi des mesures sur les médias et les biens publics."
       }
     },
     {
@@ -2164,10 +2576,6 @@
         "source": {
           "label": "Présidentielle 2027 : Bernard Cazeneuve annonce sa candidature",
           "url": "https://www.europe1.fr/politique/presidentielle-2027-bernard-cazeneuve-annonce-sa-candidature-le-barrage-a-jean-luc-melenchon-se-precise-929339"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/bernard-cazeneuve"
         }
       },
       "profile": {
@@ -2180,7 +2588,85 @@
           "cropped": true
         },
         "affiliationUrl": "https://bc2027.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Bernard Cazeneuve a été ministre de l’Intérieur puis Premier ministre sous François Hollande. Il a créé La Convention après son départ du Parti socialiste.",
+          "source": {
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/bernard-cazeneuve",
+            "label": "Gouvernement · Parcours de Bernard Cazeneuve"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2014–2016",
+            "category": "Gouvernement",
+            "title": "Ministre de l’Intérieur",
+            "detail": "Il occupe cette fonction avant sa nomination à Matignon.",
+            "source": {
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/bernard-cazeneuve",
+              "label": "Gouvernement · Parcours"
+            }
+          },
+          {
+            "period": "2016–2017",
+            "category": "Gouvernement",
+            "title": "Premier ministre",
+            "detail": "Il dirige le dernier gouvernement du quinquennat de François Hollande.",
+            "source": {
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/bernard-cazeneuve",
+              "label": "Gouvernement · Parcours"
+            }
+          },
+          {
+            "period": "Avril 2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature",
+            "detail": "Sa campagne se présente sous le nom La France, ensemble.",
+            "source": {
+              "url": "https://bc2027.fr/",
+              "label": "Site de campagne · La France, ensemble"
+            }
+          }
+        ],
+        "programmeNote": "Sa Lettre aux Français présente des priorités de campagne et la méthode utilisée pour élaborer ses propositions.",
+        "positions": [
+          {
+            "title": "Redresser les comptes publics",
+            "detail": "Il présente l’amélioration des finances publiques comme un moyen de renforcer la capacité d’action de la France.",
+            "context": "Lettre de campagne 2027",
+            "source": {
+              "label": "Bernard Cazeneuve · Lettre aux Français",
+              "url": "https://bc2027.fr/"
+            }
+          },
+          {
+            "title": "Rebâtir l’école et les services de santé",
+            "detail": "Ces deux services figurent parmi les priorités énoncées au lancement de sa campagne.",
+            "context": "Lettre de campagne 2027",
+            "source": {
+              "label": "Bernard Cazeneuve · Lettre aux Français",
+              "url": "https://bc2027.fr/"
+            }
+          },
+          {
+            "title": "Soutenir les entreprises productives et l’agriculture",
+            "detail": "La campagne inscrit le soutien à la production parmi les axes de reconstruction.",
+            "context": "Lettre de campagne 2027",
+            "source": {
+              "label": "Bernard Cazeneuve · Lettre aux Français",
+              "url": "https://bc2027.fr/"
+            }
+          },
+          {
+            "title": "Associer citoyens et élus à la préparation du projet",
+            "detail": "La campagne annonce une phase de dialogue dans les territoires avant de formaliser les mesures.",
+            "context": "Lettre de campagne 2027",
+            "source": {
+              "label": "Bernard Cazeneuve · Lettre aux Français",
+              "url": "https://bc2027.fr/"
+            }
+          }
+        ]
       }
     },
     {
@@ -2195,10 +2681,6 @@
         "source": {
           "label": "Présidentielle 2027 : Dominique de Villepin officiellement candidat à l'Élysée",
           "url": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/dominique-de-villepin"
         }
       },
       "profile": {
@@ -2215,7 +2697,47 @@
         "programme": {
           "label": "La France humaniste · Projet économique 2027",
           "url": "https://lafrancehumaniste.fr/programme/economie.html"
-        }
+        },
+        "bio": {
+          "text": "Diplomate et ancien ministre des Affaires étrangères, Dominique de Villepin a dirigé le gouvernement de Jacques Chirac de 2005 à 2007. Il a fondé La France humaniste en 2025.",
+          "source": {
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/dominique-de-villepin",
+            "label": "Gouvernement · Parcours de Dominique de Villepin"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2002–2004",
+            "category": "Gouvernement",
+            "title": "Ministre des Affaires étrangères",
+            "detail": "Il représente la France au Conseil de sécurité de l’ONU pendant le débat sur l’intervention en Irak.",
+            "source": {
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/dominique-de-villepin",
+              "label": "Gouvernement · Parcours"
+            }
+          },
+          {
+            "period": "2005–2007",
+            "category": "Gouvernement",
+            "title": "Premier ministre",
+            "detail": "Il dirige le gouvernement pendant les deux dernières années du mandat de Jacques Chirac.",
+            "source": {
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/dominique-de-villepin",
+              "label": "Gouvernement · Parcours"
+            }
+          },
+          {
+            "period": "2025–2026",
+            "category": "Présidentielle",
+            "title": "Fonde La France humaniste et présente son projet",
+            "detail": "Le mouvement présente un programme pour 2027 réunissant 258 propositions.",
+            "source": {
+              "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+              "label": "La France humaniste · Réussir à nouveau"
+            }
+          }
+        ],
+        "programmeNote": "Le document Réussir à nouveau rassemble 258 propositions. Le comparateur restitue ici une sélection sourcée de ce programme."
       }
     },
     {
@@ -2228,12 +2750,8 @@
         "status": "declared",
         "date": "2026-09-19",
         "source": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/nicolas-dupont-aignan"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/nicolas-dupont-aignan"
+          "url": "https://www.debout-la-france.fr/actualite/je-suis-candidat-pour/",
+          "label": "Debout la France · Candidature"
         }
       },
       "profile": {
@@ -2246,7 +2764,99 @@
           "cropped": true
         },
         "affiliationUrl": "https://www.debout-la-france.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Nicolas Dupont-Aignan est le fondateur de Debout la France. Ancien député de l’Essonne, il s’est présenté aux présidentielles de 2012, 2017 et 2022.",
+          "source": {
+            "url": "https://www.debout-la-france.fr/nicolas-dupont-aignan/",
+            "label": "Debout la France · Parcours"
+          }
+        },
+        "timeline": [
+          {
+            "period": "1997–2024",
+            "category": "Parlement",
+            "title": "Député de l’Essonne",
+            "detail": "Il est élu député pour la première fois en 1997.",
+            "source": {
+              "url": "https://www.debout-la-france.fr/nicolas-dupont-aignan/",
+              "label": "Debout la France · Parcours"
+            }
+          },
+          {
+            "period": "2012, 2017 et 2022",
+            "category": "Présidentielle",
+            "title": "Se présente à trois élections présidentielles",
+            "detail": "Il défend la ligne souverainiste de Debout la France.",
+            "source": {
+              "url": "https://www.debout-la-france.fr/nicolas-dupont-aignan/",
+              "label": "Debout la France · Parcours"
+            }
+          },
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Présente un projet et un plan de financement",
+            "detail": "Le document détaille des mesures sur les salaires, l’énergie et la politique économique.",
+            "source": {
+              "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf",
+              "label": "Debout la France · Projet économique"
+            }
+          }
+        ],
+        "programmeNote": "Debout la France a publié un plan de financement économique, avec une projection des recettes et dépenses publiques jusqu’en 2032.",
+        "budget": [
+          {
+            "kind": "Dépenses publiques projetées",
+            "amount": "1 748 Md€",
+            "period": "2027",
+            "detail": "Total figurant dans la trajectoire publiée par Debout la France.",
+            "source": {
+              "label": "Debout la France · Projet économique et plan de financement",
+              "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=18"
+            }
+          },
+          {
+            "kind": "Recettes publiques projetées",
+            "amount": "1 570 Md€",
+            "period": "2027",
+            "detail": "Total présenté dans la même trajectoire.",
+            "source": {
+              "label": "Debout la France · Projet économique et plan de financement",
+              "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=18"
+            }
+          },
+          {
+            "kind": "Dépenses publiques projetées",
+            "amount": "1 715 Md€",
+            "period": "2032",
+            "detail": "Total de fin de quinquennat projeté dans le scénario du parti.",
+            "source": {
+              "label": "Debout la France · Projet économique et plan de financement",
+              "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=18"
+            }
+          },
+          {
+            "kind": "Recettes publiques projetées",
+            "amount": "1 648 Md€",
+            "period": "2032",
+            "detail": "Total de fin de quinquennat projeté dans le scénario du parti.",
+            "source": {
+              "label": "Debout la France · Projet économique et plan de financement",
+              "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=18"
+            }
+          },
+          {
+            "kind": "Dépenses nouvelles",
+            "amount": "8 Md€ par an",
+            "period": "À terme",
+            "detail": "Coût annoncé du volet de revalorisation des enseignants.",
+            "source": {
+              "label": "Debout la France · Projet économique et plan de financement",
+              "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=17"
+            }
+          }
+        ]
       }
     },
     {
@@ -2261,10 +2871,6 @@
         "source": {
           "label": "Sylvain Durif, le « Christ cosmique » de Bugarach, se lance dans la course à l'Élysée",
           "url": "https://www.letribunaldunet.fr/politique/sylvain-durif-grand-monarque-candidat-presidentielle-2027.html"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/sylvain-durif"
         }
       },
       "profile": {
@@ -2275,7 +2881,27 @@
           "license": "CC BY 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
           "cropped": false
-        }
+        },
+        "bio": {
+          "text": "Sylvain Durif a annoncé une candidature sans parti. Il avait déjà entrepris une démarche de candidature en 2017.",
+          "source": {
+            "url": "https://www.letribunaldunet.fr/politique/sylvain-durif-grand-monarque-candidat-presidentielle-2027.html",
+            "label": "Le Tribunal du Net · Annonce publique"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Annonce une candidature par vidéo",
+            "detail": "La vidéo et sa reprise documentent la démarche, avec peu d’éléments de politique publique.",
+            "source": {
+              "url": "https://www.letribunaldunet.fr/politique/sylvain-durif-grand-monarque-candidat-presidentielle-2027.html",
+              "label": "Le Tribunal du Net · Annonce publique"
+            }
+          }
+        ],
+        "programmeNote": "Les sources consultées documentent l’annonce de candidature. Aucun programme détaillé n’a été identifié pour établir des propositions par thème."
       }
     },
     {
@@ -2290,10 +2916,6 @@
         "source": {
           "label": "Présidentielle 2027 : Clara Egger annonce sa candidature",
           "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/clara-egger"
         }
       },
       "profile": {
@@ -2310,7 +2932,37 @@
         "programme": {
           "label": "Solution démocratique · Annonce de candidature",
           "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/"
-        }
+        },
+        "bio": {
+          "text": "Professeure de science politique, Clara Egger porte la candidature de Solution démocratique. Son projet se concentre sur le référendum d’initiative citoyenne.",
+          "source": {
+            "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/",
+            "label": "Solution démocratique · Annonce"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2022",
+            "category": "Présidentielle",
+            "title": "Engage une première démarche présidentielle",
+            "detail": "Son mouvement présente la campagne de 2027 comme la suite de cette première initiative.",
+            "source": {
+              "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/",
+              "label": "Solution démocratique · Historique de la candidature"
+            }
+          },
+          {
+            "period": "Avril 2026",
+            "category": "Présidentielle",
+            "title": "Déclare sa candidature pour 2027",
+            "detail": "Elle veut rendre possible la révision de la Constitution à l’initiative des citoyens.",
+            "source": {
+              "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/",
+              "label": "Solution démocratique · Annonce"
+            }
+          }
+        ],
+        "programmeNote": "Solution démocratique concentre sa campagne sur une voie d’introduction du référendum d’initiative citoyenne dans la Constitution."
       }
     },
     {
@@ -2325,10 +2977,6 @@
         "source": {
           "label": "Présidentielle 2027 : Anasse Kazib veut faire entendre la voix de la nouvelle classe ouvrière",
           "url": "https://www.revolutionpermanente.fr/Presidentielle-2027-Anasse-Kazib-veut-faire-entendre-la-voix-de-la-nouvelle-classe-ouvriere"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/anasse-kazib"
         }
       },
       "profile": {
@@ -2345,7 +2993,27 @@
         "programme": {
           "label": "Anasse Kazib · Premières mesures 2027",
           "url": "https://anasse2027.fr/programme"
-        }
+        },
+        "bio": {
+          "text": "Cheminot et syndicaliste à SUD-Rail, Anasse Kazib est candidat avec Révolution permanente. Il présente la campagne comme un moyen de faire entendre les revendications des travailleurs.",
+          "source": {
+            "url": "https://www.revolutionpermanente.fr/Presidentielle-2027-Anasse-Kazib-veut-faire-entendre-la-voix-de-la-nouvelle-classe-ouvriere",
+            "label": "Révolution permanente · Candidature"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Juin 2026",
+            "category": "Présidentielle",
+            "title": "Lance sa campagne avec Révolution permanente",
+            "detail": "La campagne met en avant le salaire minimum, les retraites et les services publics.",
+            "source": {
+              "url": "https://www.revolutionpermanente.fr/Presidentielle-2027-Anasse-Kazib-veut-faire-entendre-la-voix-de-la-nouvelle-classe-ouvriere",
+              "label": "Révolution permanente · Annonce"
+            }
+          }
+        ],
+        "programmeNote": "Le site de campagne publie ses premières revendications sur les salaires, les services publics, le logement et l’emploi."
       }
     },
     {
@@ -2360,15 +3028,43 @@
         "source": {
           "label": "Communiqué — Selma Labib, une candidature ouvrière et révolutionnaire",
           "url": "https://npa-revolutionnaires.org/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante/"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/selma-labib"
         }
       },
       "profile": {
         "affiliationUrl": "https://npa-revolutionnaires.org/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Selma Labib est conductrice de bus. Le NPA-Révolutionnaires l’a désignée pour représenter son mouvement à la présidentielle de 2027.",
+          "source": {
+            "url": "https://npa-revolutionnaires.org/le-npa-r-presente-selma-labib-conductrice-de-bus-aux-elections-presidentielles-2027/",
+            "label": "NPA-Révolutionnaires · Présentation"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Juin 2026",
+            "category": "Présidentielle",
+            "title": "Est désignée par le NPA-Révolutionnaires",
+            "detail": "La campagne se présente comme un relais des mobilisations des travailleurs. Gaël Quirante participe à cette campagne en soutien.",
+            "source": {
+              "url": "https://npa-revolutionnaires.org/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante/",
+              "label": "NPA-Révolutionnaires · Communiqué"
+            }
+          }
+        ],
+        "supports": [
+          {
+            "name": "Gaël Quirante",
+            "category": "Syndicaliste",
+            "status": "Soutien annoncé",
+            "summary": "Le NPA-Révolutionnaires cite le syndicaliste dans son communiqué de candidature.",
+            "source": {
+              "url": "https://npa-revolutionnaires.org/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante/",
+              "label": "NPA-Révolutionnaires · Communiqué"
+            }
+          }
+        ],
+        "programmeNote": "Le dépliant de campagne du NPA-Révolutionnaires présente des revendications économiques et sociales."
       }
     },
     {
@@ -2383,10 +3079,6 @@
         "source": {
           "label": "Francis Lalanne officiellement candidat — franceinfo",
           "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-chanteur-francis-lalanne-officiellement-candidat-premier-meeting-vendredi-a-paris_8153588.html"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/francis-lalanne"
         }
       },
       "profile": {
@@ -2397,7 +3089,27 @@
           "license": "CC BY 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
           "cropped": true
-        }
+        },
+        "bio": {
+          "text": "Chanteur et auteur-compositeur, Francis Lalanne a annoncé sa candidature avec le mouvement France Libre.",
+          "source": {
+            "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-chanteur-francis-lalanne-officiellement-candidat-premier-meeting-vendredi-a-paris_8153588.html",
+            "label": "franceinfo · Annonce de candidature"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Août 2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature et un premier meeting à Paris",
+            "detail": "Son communiqué met l’accent sur la souveraineté, la justice et la participation des citoyens.",
+            "source": {
+              "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-chanteur-francis-lalanne-officiellement-candidat-premier-meeting-vendredi-a-paris_8153588.html",
+              "label": "franceinfo · Annonce de candidature"
+            }
+          }
+        ],
+        "programmeNote": "Les premières orientations ont été présentées dans un communiqué de candidature puis rapportées par la presse."
       }
     },
     {
@@ -2412,10 +3124,6 @@
         "source": {
           "label": "Parti animaliste · Communiqué de désignation",
           "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/mira-markovic"
         }
       },
       "profile": {
@@ -2424,7 +3132,39 @@
         "programme": {
           "label": "Parti animaliste · Communiqué de désignation",
           "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle"
-        }
+        },
+        "bio": {
+          "text": "Cofondatrice du Parti animaliste, Mira Markovic a été désignée pour porter la question de la condition animale dans la campagne présidentielle.",
+          "source": {
+            "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+            "label": "Parti animaliste · Désignation"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Octobre 2026",
+            "category": "Présidentielle",
+            "title": "Est désignée par le Parti animaliste",
+            "detail": "Le parti publie ses premières priorités pour l’élection.",
+            "source": {
+              "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+              "label": "Parti animaliste · Communiqué"
+            }
+          }
+        ],
+        "supports": [
+          {
+            "name": "Parti animaliste",
+            "category": "Parti politique",
+            "status": "Désignation",
+            "summary": "Le parti a choisi sa cofondatrice pour porter ses propositions en 2027.",
+            "source": {
+              "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+              "label": "Parti animaliste · Désignation"
+            }
+          }
+        ],
+        "programmeNote": "Les premières mesures du Parti animaliste portent sur le statut des animaux, les pratiques d’élevage et leur protection."
       }
     },
     {
@@ -2439,13 +3179,30 @@
         "source": {
           "label": "Cet ingénieur sillonne la France à vélo — France 3 Nouvelle-Aquitaine",
           "url": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/correze/brive/le-defi-le-plus-fou-de-toute-ma-vie-cet-ingenieur-sillonne-la-france-a-velo-pour-devenir-president-de-la-republique-3396664.html"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/benoit-mathieu"
         }
       },
-      "profile": {}
+      "profile": {
+        "bio": {
+          "text": "Ingénieur de formation, Benoît Mathieu mène une campagne indépendante et parcourt la France à vélo pour rencontrer des élus susceptibles de le parrainer.",
+          "source": {
+            "url": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/correze/brive/le-defi-le-plus-fou-de-toute-ma-vie-cet-ingenieur-sillonne-la-france-a-velo-pour-devenir-president-de-la-republique-3396664.html",
+            "label": "France 3 Nouvelle-Aquitaine · Reportage"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Engage une tournée à vélo pour les parrainages",
+            "detail": "Il défend le recours à des citoyens tirés au sort et le référendum d’initiative citoyenne.",
+            "source": {
+              "url": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/correze/brive/le-defi-le-plus-fou-de-toute-ma-vie-cet-ingenieur-sillonne-la-france-a-velo-pour-devenir-president-de-la-republique-3396664.html",
+              "label": "France 3 Nouvelle-Aquitaine · Reportage"
+            }
+          }
+        ],
+        "programmeNote": "La candidature porte sur les institutions et la participation directe des citoyens."
+      }
     },
     {
       "id": "antoine-mikolajczak",
@@ -2459,10 +3216,6 @@
         "source": {
           "label": "Qui est Antoine Mikolajczak ? — Parti Équinoxe",
           "url": "https://parti-equinoxe.fr/qui-est-antoine-mikolajczak/"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/antoine-mikolajczak"
         }
       },
       "profile": {
@@ -2471,7 +3224,59 @@
         "programme": {
           "label": "Équinoxe · Programme 2027",
           "url": "https://parti-equinoxe.fr/programme-2027/"
-        }
+        },
+        "bio": {
+          "text": "Ingénieur et engagé au sein d’Équinoxe, Antoine Mikolajczak a été choisi par les adhérents du parti. Il défend une transition écologique qui articule production, santé et démocratie locale.",
+          "source": {
+            "url": "https://parti-equinoxe.fr/qui-est-antoine-mikolajczak/",
+            "label": "Équinoxe · Parcours du candidat"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Juin 2026",
+            "category": "Présidentielle",
+            "title": "Lance la campagne d’Équinoxe dans le Loiret",
+            "detail": "Le mouvement présente ses orientations pour les institutions, la production et la santé.",
+            "source": {
+              "url": "https://parti-equinoxe.fr/qui-est-antoine-mikolajczak/",
+              "label": "Équinoxe · Présentation du candidat"
+            }
+          }
+        ],
+        "programmeNote": "Équinoxe publie une synthèse de ses mesures pour 2027 et un contre-budget. Les mesures sont présentées comme le projet du parti.",
+        "budget": [
+          {
+            "kind": "Dépenses supplémentaires",
+            "amount": "1,1 Md€",
+            "period": "Contre-budget 2027",
+            "detail": "Revalorisation salariale des professeurs des écoles annoncée par Équinoxe.",
+            "source": {
+              "label": "Équinoxe · Contre-budget 2027",
+              "url": "https://parti-equinoxe.fr/contre-budget-2027/"
+            }
+          },
+          {
+            "kind": "Dépenses supplémentaires",
+            "amount": "1 Md€",
+            "period": "Contre-budget 2027",
+            "detail": "Protection de l’enfance, dont financement de nouvelles places d’accueil.",
+            "source": {
+              "label": "Équinoxe · Contre-budget 2027",
+              "url": "https://parti-equinoxe.fr/contre-budget-2027/"
+            }
+          },
+          {
+            "kind": "Dépenses supplémentaires",
+            "amount": "1 Md€",
+            "period": "Contre-budget 2027",
+            "detail": "Travaux de rénovation des logements et contrôle de leur qualité.",
+            "source": {
+              "label": "Équinoxe · Contre-budget 2027",
+              "url": "https://parti-equinoxe.fr/contre-budget-2027/"
+            }
+          }
+        ]
       }
     },
     {
@@ -2486,13 +3291,30 @@
         "source": {
           "label": "« Il y a un vrai problème d'écoute » : à 20 ans il est candidat à la présidentielle et cherche des parrainages en Isère",
           "url": "https://www.ici.fr/auvergne-rhone-alpes/isere-38/il-y-a-un-vrai-probleme-d-ecoute-a-20-ans-il-est-candidat-a-la-presidentielle-et-cherche-des-parrainages-en-isere-6140683"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/manolo-mlekuz"
         }
       },
-      "profile": {}
+      "profile": {
+        "bio": {
+          "text": "Étudiant lors de l’annonce de sa candidature, Manolo Mlekuz a créé la démarche Trajectoire. Il veut confier la réécriture de la Constitution à des citoyens tirés au sort.",
+          "source": {
+            "url": "https://www.ici.fr/auvergne-rhone-alpes/isere-38/il-y-a-un-vrai-probleme-d-ecoute-a-20-ans-il-est-candidat-a-la-presidentielle-et-cherche-des-parrainages-en-isere-6140683",
+            "label": "ICI Isère · Entretien"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2026",
+            "category": "Présidentielle",
+            "title": "Part à la rencontre des élus pour recueillir des parrainages",
+            "detail": "Trajectoire présente ensuite un projet détaillé sur la participation citoyenne et la révision constitutionnelle.",
+            "source": {
+              "url": "https://trajectoire2027.fr/docs/programme-detaille-trajectoire.pdf",
+              "label": "Trajectoire · Programme"
+            }
+          }
+        ],
+        "programmeNote": "Le programme de Trajectoire propose un processus pour élaborer puis adopter une nouvelle Constitution."
+      }
     },
     {
       "id": "florian-philippot",
@@ -2506,10 +3328,6 @@
         "source": {
           "label": "Présidentielle 2027 : Florian Philippot annonce sa candidature",
           "url": "https://www.ladepeche.fr/2026/05/09/presidentielle-2027-lancien-vice-president-du-fn-florian-philippot-se-lance-a-nouveau-dans-la-course-a-lelysee-13363447.php"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/florian-philippot"
         }
       },
       "profile": {
@@ -2522,7 +3340,49 @@
           "cropped": true
         },
         "affiliationUrl": "https://les-patriotes.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Florian Philippot a été député européen et vice-président du Front national. Il a ensuite fondé Les Patriotes, qui défendent la sortie de l’Union européenne.",
+          "source": {
+            "url": "https://les-patriotes.fr/l-equipe-nationale/",
+            "label": "Les Patriotes · Équipe nationale"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2017",
+            "category": "Politique",
+            "title": "Lance Les Patriotes",
+            "detail": "Le mouvement devient le support de son projet souverainiste.",
+            "source": {
+              "url": "https://les-patriotes.fr/l-equipe-nationale/",
+              "label": "Les Patriotes · Équipe nationale"
+            }
+          },
+          {
+            "period": "Mai 2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature pour 2027",
+            "detail": "Il remet le Frexit au centre de sa campagne.",
+            "source": {
+              "url": "https://www.ladepeche.fr/2026/05/09/presidentielle-2027-lancien-vice-president-du-fn-florian-philippot-se-lance-a-nouveau-dans-la-course-a-lelysee-13363447.php",
+              "label": "La Dépêche · Annonce"
+            }
+          }
+        ],
+        "supports": [
+          {
+            "name": "Les Patriotes",
+            "category": "Parti politique",
+            "status": "Soutien de campagne",
+            "summary": "Les Patriotes organisent sa campagne et sollicitent les élus pour les parrainages.",
+            "source": {
+              "url": "https://les-patriotes.fr/wp-content/uploads/2025/01/Lettre-aux-maires-M.pdf",
+              "label": "Les Patriotes · Lettre aux maires"
+            }
+          }
+        ],
+        "programmeNote": "Le livret des Patriotes développe des orientations sur la souveraineté, les institutions, l’énergie et les services publics."
       }
     },
     {
@@ -2537,10 +3397,6 @@
         "source": {
           "label": "Gilles Platret, le maire de Chalon-sur-Saône, se déclare candidat à l'élection présidentielle",
           "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/saone-et-loire/chalon-sur-saone/gilles-platret-le-maire-de-chalon-sur-saone-se-declare-candidat-a-l-election-presidentielle-je-m-engage-resolument-vers-2027-3430416.html"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/gilles-platret"
         }
       },
       "profile": {
@@ -2550,7 +3406,59 @@
           "author": "Jérémy Viger",
           "license": "CC0",
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
-        }
+        },
+        "bio": {
+          "text": "Gilles Platret est maire de Chalon-sur-Saône. Ancien vice-président des Républicains, il a annoncé une candidature en dehors de son ancienne formation.",
+          "source": {
+            "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/saone-et-loire/chalon-sur-saone/gilles-platret-le-maire-de-chalon-sur-saone-se-declare-candidat-a-l-election-presidentielle-je-m-engage-resolument-vers-2027-3430416.html",
+            "label": "France 3 Bourgogne · Annonce"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Depuis 2014",
+            "category": "Mandat local",
+            "title": "Maire de Chalon-sur-Saône",
+            "detail": "Il exerce ce mandat au moment de son entrée en campagne.",
+            "source": {
+              "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/saone-et-loire/chalon-sur-saone/gilles-platret-le-maire-de-chalon-sur-saone-se-declare-candidat-a-l-election-presidentielle-je-m-engage-resolument-vers-2027-3430416.html",
+              "label": "France 3 Bourgogne · Parcours"
+            }
+          },
+          {
+            "period": "Octobre 2026",
+            "category": "Présidentielle",
+            "title": "Présente ses premières mesures à Chalon-sur-Saône",
+            "detail": "Son discours aborde notamment le temps de travail, l’immigration, la sécurité et le scrutin législatif.",
+            "source": {
+              "url": "https://dijon-actualites.fr/2026/10/10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-sest-lance-dans-la-course-a-lelysee/",
+              "label": "Dijon Actualités · Meeting de lancement"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Maire de Chalon-sur-Saône",
+            "details": "Maire lors de l’annonce de sa candidature",
+            "source": {
+              "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/saone-et-loire/chalon-sur-saone/gilles-platret-le-maire-de-chalon-sur-saone-se-declare-candidat-a-l-election-presidentielle-je-m-engage-resolument-vers-2027-3430416.html",
+              "label": "France 3 Bourgogne · Reportage"
+            }
+          }
+        ],
+        "programmeNote": "Le communiqué de lancement présente des mesures sur les finances publiques, le travail, l’immigration et les institutions.",
+        "budget": [
+          {
+            "kind": "Objectif de dette publique",
+            "amount": "Sous 100 % du PIB",
+            "period": "Objectif de campagne",
+            "detail": "Le communiqué indique la cible, avec une trajectoire à préciser.",
+            "source": {
+              "label": "Dijon Actualités · Présentation du programme de Gilles Platret",
+              "url": "https://dijon-actualites.fr/2026/10/10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-sest-lance-dans-la-course-a-lelysee/"
+            }
+          }
+        ]
       }
     },
     {
@@ -2565,10 +3473,6 @@
         "source": {
           "label": "Présidentielle 2027 : l'essayiste Natacha Polony annonce sa candidature",
           "url": "https://www.cnews.fr/france/2026-10-14/presidentielle-2027-lessayiste-natacha-polony-annonce-sa-candidature-1934782"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/natacha-polony"
         }
       },
       "profile": {
@@ -2579,7 +3483,27 @@
           "license": "CC BY-SA 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
           "cropped": false
-        }
+        },
+        "bio": {
+          "text": "Essayiste et journaliste, Natacha Polony a dirigé la rédaction de Marianne. Elle est candidate avec le mouvement Nous sommes la France.",
+          "source": {
+            "url": "https://www.cnews.fr/france/2026-10-14/presidentielle-2027-lessayiste-natacha-polony-annonce-sa-candidature-1934782",
+            "label": "CNEWS · Annonce de candidature"
+          }
+        },
+        "timeline": [
+          {
+            "period": "Octobre 2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature",
+            "detail": "Elle met en avant la souveraineté alimentaire, le revenu agricole et les règles du commerce.",
+            "source": {
+              "url": "https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille",
+              "label": "Pleinchamp · Priorités de campagne"
+            }
+          }
+        ],
+        "programmeNote": "Les mesures publiées à son entrée en campagne portent principalement sur l’agriculture, l’approvisionnement alimentaire et le commerce."
       }
     },
     {
@@ -2594,10 +3518,6 @@
         "source": {
           "label": "PCF · Résultat de la désignation",
           "url": "https://www.pcf.fr/presidentielle2027_fabien_roussel_designe_candidat"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/fabien-roussel"
         }
       },
       "profile": {
@@ -2610,7 +3530,107 @@
           "cropped": false
         },
         "affiliationUrl": "https://www.pcf.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Fabien Roussel a été député du Nord et est maire de Saint-Amand-les-Eaux. Il représente le Parti communiste français à la présidentielle de 2027.",
+          "source": {
+            "url": "https://saint-amand-les-eaux.fr/fabien-roussel-elu-maire-de-saint-amand-les-eaux",
+            "label": "Saint-Amand-les-Eaux · Élection du maire"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2017–2024",
+            "category": "Parlement",
+            "title": "Député du Nord",
+            "detail": "Il a siégé lors des XVe et XVIe législatures.",
+            "source": {
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA720692",
+              "label": "Assemblée nationale · Fiche du député"
+            }
+          },
+          {
+            "period": "2022",
+            "category": "Présidentielle",
+            "title": "Présente La France des Jours heureux",
+            "detail": "Il représente le Parti communiste français au premier tour.",
+            "source": {
+              "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf",
+              "label": "Commission nationale · Déclaration de candidature 2022"
+            }
+          },
+          {
+            "period": "Septembre 2026",
+            "category": "Présidentielle",
+            "title": "Est désigné par les adhérents du PCF",
+            "detail": "La consultation interne le désigne avec 72 % des suffrages exprimés.",
+            "source": {
+              "url": "https://www.pcf.fr/presidentielle2027_fabien_roussel_designe_candidat",
+              "label": "PCF · Résultats de la consultation"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Maire de Saint-Amand-les-Eaux",
+            "details": "Mandat municipal",
+            "source": {
+              "url": "https://saint-amand-les-eaux.fr/fabien-roussel-elu-maire-de-saint-amand-les-eaux",
+              "label": "Ville de Saint-Amand-les-Eaux · Élection du maire"
+            }
+          }
+        ],
+        "supports": [
+          {
+            "name": "Parti communiste français",
+            "category": "Parti politique",
+            "status": "Désignation",
+            "summary": "Les adhérents du PCF ont désigné Fabien Roussel lors de leur consultation de septembre 2026.",
+            "source": {
+              "url": "https://www.pcf.fr/presidentielle2027_fabien_roussel_designe_candidat",
+              "label": "PCF · Consultation des adhérents"
+            }
+          }
+        ],
+        "programmeNote": "Cette fiche distingue les priorités portées par le PCF et les mesures de sa campagne présidentielle de 2022.",
+        "positions": [
+          {
+            "title": "Porter le SMIC à 1 500 € nets",
+            "detail": "Le programme de 2022 prévoyait des revalorisations des salaires et des pensions.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi de Fabien Roussel · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf"
+            }
+          },
+          {
+            "title": "Ouvrir le droit à une retraite à taux plein à 60 ans",
+            "detail": "L’engagement figurait dans sa campagne de 2022.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi de Fabien Roussel · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf"
+            }
+          },
+          {
+            "title": "Réduire le temps du travail à 32 heures",
+            "detail": "La proposition était présentée comme un moyen de mieux répartir le travail.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi de Fabien Roussel · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf"
+            }
+          },
+          {
+            "title": "Rembourser intégralement les soins par la Sécurité sociale",
+            "detail": "Cette mesure figurait dans le projet de renforcement des services publics.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi de Fabien Roussel · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf"
+            }
+          }
+        ]
       }
     },
     {
@@ -2625,10 +3645,6 @@
         "source": {
           "label": "LCP · Annonce de candidature",
           "url": "https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871"
-        },
-        "directory": {
-          "label": "Politchique · Fiche de candidature",
-          "url": "https://www.candidatspresidentielles2027.fr/candidats/eric-zemmour"
         }
       },
       "profile": {
@@ -2641,7 +3657,66 @@
           "cropped": false
         },
         "affiliationUrl": "https://www.parti-reconquete.fr/",
-        "affiliationLinkLabel": "Site du parti ou de la campagne"
+        "affiliationLinkLabel": "Site du parti ou de la campagne",
+        "bio": {
+          "text": "Journaliste et essayiste, Éric Zemmour a fondé Reconquête et s’est présenté à la présidentielle de 2022. Il annonce une nouvelle candidature pour 2027.",
+          "source": {
+            "url": "https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871",
+            "label": "LCP · Annonce de candidature"
+          }
+        },
+        "timeline": [
+          {
+            "period": "2022",
+            "category": "Présidentielle",
+            "title": "Se présente avec Reconquête",
+            "detail": "Il publie une profession de foi pour le premier tour.",
+            "source": {
+              "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf",
+              "label": "Commission nationale · Déclaration de candidature 2022"
+            }
+          },
+          {
+            "period": "Septembre 2026",
+            "category": "Présidentielle",
+            "title": "Annonce sa candidature pour 2027",
+            "detail": "Il confirme sa décision lors d’une interview sur BFMTV.",
+            "source": {
+              "url": "https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871",
+              "label": "LCP · Annonce de candidature"
+            }
+          }
+        ],
+        "programmeNote": "La fiche indique la date des mesures issues de sa profession de foi présidentielle de 2022.",
+        "positions": [
+          {
+            "title": "Mettre fin au droit du sol et au regroupement familial",
+            "detail": "Ce sont deux mesures proposées dans le volet immigration du programme de 2022.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi d’Éric Zemmour · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf"
+            }
+          },
+          {
+            "title": "Instaurer des peines planchers",
+            "detail": "La profession de foi de 2022 prévoyait un durcissement des sanctions et le renforcement de leur exécution.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi d’Éric Zemmour · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf"
+            }
+          },
+          {
+            "title": "Recentrer l’enseignement primaire sur les savoirs fondamentaux",
+            "detail": "Sa campagne de 2022 mettait la lecture, l’écriture et le calcul au centre de la réforme de l’école.",
+            "context": "Présidentielle 2022",
+            "source": {
+              "label": "Profession de foi d’Éric Zemmour · 2022",
+              "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf"
+            }
+          }
+        ]
       }
     }
   ],
@@ -3008,6 +4083,240 @@
       "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
       "type": "Programme du parti",
       "date": "2026-10-02"
+    },
+    "loCampagne2027": {
+      "label": "Lutte ouvrière · Dépliant de campagne 2027",
+      "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "loPositions2022": {
+      "label": "Nathalie Arthaud · Entretien de campagne 2022",
+      "url": "https://www.lutte-ouvriere.org/journal/article/2022-04-06-nathalie-arthaud-la-lutte-de-classe-est-notre-boussole_251898.html",
+      "type": "Déclaration publique",
+      "date": "2022-04-06"
+    },
+    "uprFondamentaux": {
+      "label": "UPR · Principes du mouvement",
+      "url": "https://upr.fr/nos-fondamentaux",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "uprProgramme2022": {
+      "label": "UPR · Programme présidentiel 2022",
+      "url": "https://upr.fr/actualites/programme-presidentiel-2022",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "geProjet": {
+      "label": "Génération Écologie · Notre projet",
+      "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/notre-projet/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "geDecroissance": {
+      "label": "Génération Écologie · La décroissance",
+      "url": "https://www.generationecologie.fr/la-decroissance/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "bechtAnnonce26": {
+      "label": "ICI Alsace · Présentation du Projet France",
+      "url": "https://www.ici.fr/grand-est/alsace-cea/rixheim/il-faut-refonder-notre-modele-le-depute-alsacien-olivier-becht-est-candidat-a-la-presidentielle-1401407",
+      "type": "Déclaration publique",
+      "date": "2026-09-24"
+    },
+    "bechtTerritoires": {
+      "label": "France 3 Grand Est · Entretien de candidature",
+      "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
+      "type": "Déclaration publique",
+      "date": "2026-09-24"
+    },
+    "bechtCarburants": {
+      "label": "Olivier Becht · Les carburants de synthèse",
+      "url": "https://becht2027.fr/actualites/flambee-des-prix-de-lenergie-la-france-doit-faire-le-choix-des-carburants-de-synthese/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "nousFranceVision": {
+      "label": "Nous France · La vision",
+      "url": "https://www.nousfrance.fr/vision/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "nousFranceAutorite": {
+      "label": "Nous France · Rétablir l’autorité",
+      "url": "https://www.nousfrance.fr/programme/autorite/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "nousFranceCarburant": {
+      "label": "Nous France · Proposition sur les prix du carburant",
+      "url": "https://www.nousfrance.fr/2026/04/hausse-du-carburant-la-proposition-de-xavier-bertrand/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "bouamraneManifeste": {
+      "label": "Karim Bouamrane · Manifeste de campagne",
+      "url": "https://www.lafrancehumaineetforte.fr/manifeste.html",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "ruchesProjet27": {
+      "label": "Les Ruches · Projet 2027",
+      "url": "https://ruches.org/le-projet",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "cazeneuveCampagne": {
+      "label": "Bernard Cazeneuve · Lettre aux Français",
+      "url": "https://bc2027.fr/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "ndaFinancement27": {
+      "label": "Debout la France · Projet économique et plan de financement",
+      "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "ndaCandidature27": {
+      "label": "Nicolas Dupont-Aignan · Annonce et priorités",
+      "url": "https://www.debout-la-france.fr/actualite/je-suis-candidat-pour/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "ndaEconomieTravail": {
+      "label": "Debout la France · Économie et travail",
+      "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "claraProgrammeDemo": {
+      "label": "Solution démocratique · Démarche et calendrier",
+      "url": "https://solutiondemocratique.fr/clara-egger/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "labibCampagne27": {
+      "label": "NPA-Révolutionnaires · Dépliant de campagne de Selma Labib",
+      "url": "https://npa-revolutionnaires.org/wp-content/uploads/2026/09/260919_4p-campagne-A4.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lalanneCommunique": {
+      "label": "CNEWS · Communiqué de candidature de Francis Lalanne",
+      "url": "https://www.cnews.fr/france/2026-08-19/presidentielle-2027-francis-lalanne-se-porte-officiellement-candidat-1906812",
+      "type": "Déclaration publique",
+      "date": "2026-08-19"
+    },
+    "mathieuInstitutions": {
+      "label": "France 3 · Les propositions de Benoît Mathieu",
+      "url": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/correze/brive/le-defi-le-plus-fou-de-toute-ma-vie-cet-ingenieur-sillonne-la-france-a-velo-pour-devenir-president-de-la-republique-3396664.html",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "trajectoireProgramme27": {
+      "label": "Trajectoire · Programme détaillé",
+      "url": "https://trajectoire2027.fr/docs/programme-detaille-trajectoire.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "patriotesProjet": {
+      "label": "Les Patriotes · Grandes orientations",
+      "url": "https://les-patriotes.fr/wp-content/uploads/2025/09/lespatriotes_projet.pdf",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "platretCommunique": {
+      "label": "Dijon Actualités · Présentation du programme de Gilles Platret",
+      "url": "https://dijon-actualites.fr/2026/10/10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-sest-lance-dans-la-course-a-lelysee/",
+      "type": "Déclaration publique",
+      "date": "2026-10-10"
+    },
+    "polonyAgriculture": {
+      "label": "Pleinchamp · Entretien sur l’agriculture",
+      "url": "https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "pcfPacte": {
+      "label": "PCF · Pacte national pour l’avenir de la France",
+      "url": "https://www.pcf.fr/pacte_national_pour_avenir_france",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "roussel2022Officiel": {
+      "label": "Profession de foi de Fabien Roussel · 2022",
+      "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "zemmour2022Officiel": {
+      "label": "Profession de foi d’Éric Zemmour · 2022",
+      "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "rinerPriorites26": {
+      "label": "Public Sénat · Priorités présentées par Teddy Riner",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-teddy-riner-au-defi-de-transformer-son-capital-sympathie-en-capital-electoral",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "gluckAnnonceSalaire": {
+      "label": "franceinfo · Premières mesures présentées par Raphaël Glucksmann",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/le-cofondateur-de-place-publique-raphael-glucksmann-officialise-sa-candidature-a-l-election-presidentielle-pour-relever-la-france_8158841.html",
+      "type": "Déclaration publique",
+      "date": "2026-08-23"
+    },
+    "philippeDefenseActuel": {
+      "label": "Édouard Philippe · Programme de défense",
+      "url": "https://www.edouardphilippe.fr/programme/defense",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lepen2022Officiel": {
+      "label": "Profession de foi de Marine Le Pen · 2022",
+      "url": "https://www.cnccep.fr/pdfs/Candidat-06-Marine-Le-Pen-Declaration-accessible.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "labibAnnonce27": {
+      "label": "NPA-Révolutionnaires · Communiqué de candidature",
+      "url": "https://npa-revolutionnaires.org/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "equinoxeContreBudget": {
+      "label": "Équinoxe · Contre-budget 2027",
+      "url": "https://parti-equinoxe.fr/contre-budget-2027/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "lfiMigration27": {
+      "label": "L’Avenir en commun · Politique migratoire",
+      "url": "https://www.lavenirencommun.org/programme/un-monde-ordonne/pour-une-politique-migratoire-humaniste-et-realiste/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "attalStrategieEco": {
+      "label": "Gabriel Attal · Discours de politique économique",
+      "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "neAmbition": {
+      "label": "Nouvelle Énergie · Projet économique",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "lrPolitiqueElec": {
+      "label": "Les Républicains · Nos propositions pour l’électricité",
+      "url": "https://republicains.fr/wp-content/uploads/2026/05/LR_Electricite_vFF070626.pdf",
+      "type": "Programme du parti",
+      "date": null
     }
   },
   "proposals": [
@@ -3929,6 +5238,743 @@
       "title": "Inclure les animaux dans les plans de secours ORSEC",
       "detail": "Le parti propose de prendre en compte les animaux dans les dispositifs de secours.",
       "source": "animaliste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nathalie-arthaud-loCampagne2027-1",
+      "candidate": "nathalie-arthaud",
+      "theme": "economie",
+      "title": "Indexer les salaires et les pensions sur les prix",
+      "detail": "Le dépliant défend une revalorisation automatique pour limiter les pertes de pouvoir d’achat.",
+      "source": "loCampagne2027",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nathalie-arthaud-loCampagne2027-2",
+      "candidate": "nathalie-arthaud",
+      "theme": "retraites",
+      "title": "Répartir le travail sans baisse de salaire",
+      "detail": "La campagne défend le partage du travail et l’interdiction des licenciements.",
+      "source": "loCampagne2027",
+      "checked": "2026-11-27",
+      "page": 2
+    },
+    {
+      "id": "m-nathalie-arthaud-loCampagne2027-3",
+      "candidate": "nathalie-arthaud",
+      "theme": "economie",
+      "title": "Donner aux travailleurs accès aux comptes des entreprises",
+      "detail": "La campagne demande de supprimer le secret commercial et bancaire pour que les travailleurs puissent connaître les comptes et les dividendes.",
+      "source": "loCampagne2027",
+      "checked": "2026-11-27",
+      "page": 2
+    },
+    {
+      "id": "m-olivier-becht-bechtAnnonce26-1",
+      "candidate": "olivier-becht",
+      "theme": "sante",
+      "title": "Créer un contrat de protection sociale tout au long de la vie",
+      "detail": "Le candidat propose un cadre universel pour protéger les personnes face aux différentes étapes de la vie.",
+      "source": "bechtAnnonce26",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-olivier-becht-bechtAnnonce26-2",
+      "candidate": "olivier-becht",
+      "theme": "securite",
+      "title": "Créer des centres de redressement encadrés par d’anciens militaires",
+      "detail": "Le travail effectué dans ces centres servirait, dans son projet, à rembourser le coût des délits.",
+      "source": "bechtAnnonce26",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-olivier-becht-bechtTerritoires-1",
+      "candidate": "olivier-becht",
+      "theme": "institutions",
+      "title": "Donner davantage de pouvoir de décision aux acteurs locaux",
+      "detail": "Il défend un fédéralisme français avec un transfert de décisions vers le terrain.",
+      "source": "bechtTerritoires",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-olivier-becht-bechtCarburants-1",
+      "candidate": "olivier-becht",
+      "theme": "ecologie",
+      "title": "Développer les carburants de synthèse en France",
+      "detail": "Le candidat propose de produire ces carburants à partir d’électricité décarbonée et de carbone capté pour réduire la dépendance énergétique.",
+      "source": "bechtCarburants",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-xavier-bertrand-nousFranceCarburant-1",
+      "candidate": "xavier-bertrand",
+      "theme": "economie",
+      "title": "Restituer des recettes sur le carburant aux actifs qui en ont besoin",
+      "detail": "Il propose de reverser une partie des recettes supplémentaires de l’État lorsque les prix des carburants augmentent.",
+      "source": "nousFranceCarburant",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-karim-bouamrane-bouamraneManifeste-1",
+      "candidate": "karim-bouamrane",
+      "theme": "logement",
+      "title": "Rénover en priorité le logement des familles modestes",
+      "detail": "Il inscrit cette mesure dans une transition écologique qu’il veut accessible aux ménages aux revenus les plus faibles.",
+      "source": "bouamraneManifeste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-karim-bouamrane-bouamraneManifeste-2",
+      "candidate": "karim-bouamrane",
+      "theme": "economie",
+      "title": "Appliquer aux produits agricoles importés les mêmes exigences",
+      "detail": "Le manifeste défend des règles comparables pour les agriculteurs français et les produits qui entrent sur le marché.",
+      "source": "bouamraneManifeste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-1",
+      "candidate": "juan-branco",
+      "theme": "institutions",
+      "title": "Permettre la révocation des élus en cours de mandat",
+      "detail": "Le projet combine la révocation avec la possibilité donnée aux électeurs de fixer des instructions à leurs représentants.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-2",
+      "candidate": "juan-branco",
+      "theme": "institutions",
+      "title": "Soumettre les premières réformes à référendum",
+      "detail": "Le mouvement prévoit des votes populaires sur les grandes mesures constitutionnelles et législatives dans les six premiers mois.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-3",
+      "candidate": "juan-branco",
+      "theme": "institutions",
+      "title": "Soumettre les privatisations à un vote populaire",
+      "detail": "Le projet prévoit qu’une cession de patrimoine public soit autorisée par référendum.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-4",
+      "candidate": "juan-branco",
+      "theme": "institutions",
+      "title": "Renforcer la participation des travailleurs et des abonnés dans les médias",
+      "detail": "Les Ruches proposent de transformer les médias en coopératives avec une répartition de leur capital entre citoyens, équipes et abonnés.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-5",
+      "candidate": "juan-branco",
+      "theme": "defense",
+      "title": "Soumettre la sortie de l’Union européenne et de l’euro à référendum",
+      "detail": "Cette possibilité figure parmi les orientations de politique étrangère à trancher par un vote populaire.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-dominique-de-villepin-villepinInstitutions-1",
+      "candidate": "dominique-de-villepin",
+      "theme": "institutions",
+      "title": "Créer des conseils présidentiels spécialisés",
+      "detail": "Le projet prévoit quatre conseils consacrés à la sécurité nationale, aux territoires, aux Outre-mer et à l’intelligence artificielle.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-dominique-de-villepin-villepinInstitutions-2",
+      "candidate": "dominique-de-villepin",
+      "theme": "institutions",
+      "title": "Constituer un ensemble d’environ 3 000 grandes communes",
+      "detail": "Le projet prévoit de réorganiser la carte communale autour de structures locales plus larges.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-dominique-de-villepin-villepinInstitutions-3",
+      "candidate": "dominique-de-villepin",
+      "theme": "securite",
+      "title": "Créer la fonction de procureur général de la Nation",
+      "detail": "Le programme propose une désignation au suffrage universel indirect.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-dominique-de-villepin-villepinEconomy-1",
+      "candidate": "dominique-de-villepin",
+      "theme": "ecologie",
+      "title": "Accorder aux consommateurs un prix d’électricité lié au nucléaire français",
+      "detail": "Le projet économique vise à rapprocher le prix facturé du coût de production du parc nucléaire.",
+      "source": "villepinEconomy",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-1",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "securite",
+      "title": "Créer 40 000 places de prison supplémentaires",
+      "detail": "Le plan inscrit ces places sur la durée du quinquennat.",
+      "source": "ndaFinancement27",
+      "page": 14,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-2",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "defense",
+      "title": "Porter le budget de la défense à 2,3 % du PIB",
+      "detail": "Le plan inclut les équipements, un second porte-avions et le service national.",
+      "source": "ndaFinancement27",
+      "page": 14,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-3",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "education",
+      "title": "Revaloriser les salaires des enseignants en deux temps",
+      "detail": "Le document chiffre le coût annuel de cette revalorisation à 8 milliards d’euros.",
+      "source": "ndaFinancement27",
+      "page": 17,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-4",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "sante",
+      "title": "Consacrer 2 milliards d’euros par an à des mesures de santé",
+      "detail": "Le plan vise notamment l’hôpital, la médecine de ville et l’accès aux soins.",
+      "source": "ndaFinancement27",
+      "page": 17,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-5",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "logement",
+      "title": "Créer un congé parental optionnel",
+      "detail": "Le projet intègre cette mesure dans un ensemble annoncé pour les familles.",
+      "source": "ndaFinancement27",
+      "page": 16,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaCandidature27-1",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "institutions",
+      "title": "Instaurer le référendum d’initiative citoyenne et reconnaître le vote blanc",
+      "detail": "Il propose aussi de renforcer plus largement le recours aux référendums dans sa déclaration de candidature.",
+      "source": "ndaCandidature27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaCandidature27-2",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "ecologie",
+      "title": "Sortir du marché européen de l’électricité",
+      "detail": "Le candidat présente cette mesure comme un moyen de réduire les prix facturés en France.",
+      "source": "ndaCandidature27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaEconomieTravail-1",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "economie",
+      "title": "Augmenter de 8 % le salaire net jusqu’à trois SMIC",
+      "detail": "Debout la France propose une réduction des cotisations payées par les salariés.",
+      "source": "ndaEconomieTravail",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaEconomieTravail-2",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "retraites",
+      "title": "Réindexer les pensions et les salaires des fonctionnaires sur les prix",
+      "detail": "Le parti veut éviter que ces revenus décrochent avec l’inflation.",
+      "source": "ndaEconomieTravail",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-clara-egger-claraProgrammeDemo-1",
+      "candidate": "clara-egger",
+      "theme": "institutions",
+      "title": "Soumettre deux réformes constitutionnelles à référendum",
+      "detail": "Solution démocratique propose un calendrier de mise en œuvre de la démocratie directe au cours du premier mandat.",
+      "source": "claraProgrammeDemo",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-anasse-kazib-kazib-1",
+      "candidate": "anasse-kazib",
+      "theme": "education",
+      "title": "Verser aux étudiants un revenu au niveau du SMIC",
+      "detail": "Le programme propose de faire financer ce revenu par les employeurs.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-anasse-kazib-kazib-2",
+      "candidate": "anasse-kazib",
+      "theme": "economie",
+      "title": "Mettre fin aux aides publiques aux grandes entreprises",
+      "detail": "Le candidat veut réorienter les priorités économiques vers les travailleurs.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-anasse-kazib-kazib-3",
+      "candidate": "anasse-kazib",
+      "theme": "economie",
+      "title": "Interdire les licenciements",
+      "detail": "La mesure accompagne une réduction du temps de travail sans perte de salaire.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-anasse-kazib-kazib-4",
+      "candidate": "anasse-kazib",
+      "theme": "immigration",
+      "title": "Régulariser les travailleurs sans papiers",
+      "detail": "Révolution permanente défend cette mesure dans l’annonce de candidature.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-selma-labib-labibCampagne27-1",
+      "candidate": "selma-labib",
+      "theme": "economie",
+      "title": "Augmenter et indexer les salaires sur les prix",
+      "detail": "La candidate défend une augmentation générale des salaires face à l’inflation.",
+      "source": "labibCampagne27",
+      "page": 2,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-selma-labib-labibCampagne27-2",
+      "candidate": "selma-labib",
+      "theme": "retraites",
+      "title": "Répartir l’emploi sans baisse des rémunérations",
+      "detail": "Le dépliant propose de réduire le temps de travail afin de partager l’emploi.",
+      "source": "labibCampagne27",
+      "page": 2,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-selma-labib-labibCampagne27-3",
+      "candidate": "selma-labib",
+      "theme": "economie",
+      "title": "Mettre fin aux subventions patronales",
+      "detail": "Le communiqué de candidature défend l’usage des ressources publiques pour les salaires et les services publics.",
+      "source": "labibAnnonce27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-francis-lalanne-lalanneCommunique-1",
+      "candidate": "francis-lalanne",
+      "theme": "defense",
+      "title": "Retirer la France de l’Union européenne et de l’OTAN",
+      "detail": "Il inscrit ces deux retraits dans son objectif de reprise de la souveraineté.",
+      "source": "lalanneCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-francis-lalanne-lalanneCommunique-2",
+      "candidate": "francis-lalanne",
+      "theme": "institutions",
+      "title": "Renforcer la participation directe des citoyens",
+      "detail": "Le communiqué associe cette démarche à une réforme des institutions et de la justice.",
+      "source": "lalanneCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-francis-lalanne-lalanneCommunique-3",
+      "candidate": "francis-lalanne",
+      "theme": "securite",
+      "title": "Abroger les lois Pleven, Gayssot et Avia",
+      "detail": "Le candidat invoque la liberté d’expression pour justifier cette proposition.",
+      "source": "lalanneCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-mira-markovic-animaliste-1",
+      "candidate": "mira-markovic",
+      "theme": "ecologie",
+      "title": "Interdire la corrida et la chasse",
+      "detail": "Le Parti animaliste inclut ces deux pratiques dans les activités auxquelles il souhaite mettre fin.",
+      "source": "animaliste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-benoit-mathieu-mathieuInstitutions-1",
+      "candidate": "benoit-mathieu",
+      "theme": "institutions",
+      "title": "Instaurer un référendum d’initiative citoyenne",
+      "detail": "Benoît Mathieu veut pouvoir soumettre des décisions à un vote sur initiative des citoyens.",
+      "source": "mathieuInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-benoit-mathieu-mathieuInstitutions-2",
+      "candidate": "benoit-mathieu",
+      "theme": "institutions",
+      "title": "Organiser des conventions citoyennes tirées au sort",
+      "detail": "La démarche propose d’associer des citoyens aux travaux préparatoires.",
+      "source": "mathieuInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-benoit-mathieu-mathieuInstitutions-3",
+      "candidate": "benoit-mathieu",
+      "theme": "institutions",
+      "title": "Confier la réécriture de la Constitution à une assemblée citoyenne",
+      "detail": "Cette réécriture constitue l’autre volet institutionnel présenté pendant sa tournée.",
+      "source": "mathieuInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxe-1",
+      "candidate": "antoine-mikolajczak",
+      "theme": "sante",
+      "title": "Interdire la publicité pour les produits ultratransformés",
+      "detail": "Le parti propose cette interdiction dans le volet prévention de son programme.",
+      "source": "equinoxe",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxe-2",
+      "candidate": "antoine-mikolajczak",
+      "theme": "logement",
+      "title": "Ouvrir des lieux publics à la vie associative et locale",
+      "detail": "Le projet prévoit d’utiliser notamment mairies, bibliothèques et maisons de quartier comme lieux d’accueil accessibles.",
+      "source": "equinoxe",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-manolo-mlekuz-trajectoireProgramme27-1",
+      "candidate": "manolo-mlekuz",
+      "theme": "institutions",
+      "title": "Déclencher la révision par un référendum d’initiative constituante",
+      "detail": "Le document propose un vote au début du processus pour approuver son principe et ses règles.",
+      "source": "trajectoireProgramme27",
+      "page": 5,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-manolo-mlekuz-trajectoireProgramme27-2",
+      "candidate": "manolo-mlekuz",
+      "theme": "institutions",
+      "title": "Confier la rédaction de la nouvelle Constitution à une assemblée citoyenne",
+      "detail": "La candidature propose le tirage au sort pour faire participer des citoyens à la rédaction.",
+      "source": "trajectoireProgramme27",
+      "page": 6,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-manolo-mlekuz-trajectoireProgramme27-3",
+      "candidate": "manolo-mlekuz",
+      "theme": "institutions",
+      "title": "Confier les États généraux de la démocratie à des acteurs locaux",
+      "detail": "Le projet propose de répartir l’organisation des débats entre associations, collectivités et autres acteurs de terrain.",
+      "source": "trajectoireProgramme27",
+      "page": 14,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-manolo-mlekuz-trajectoireProgramme27-4",
+      "candidate": "manolo-mlekuz",
+      "theme": "institutions",
+      "title": "Soumettre la nouvelle Constitution à un référendum final",
+      "detail": "Le calendrier présenté par Trajectoire prévoit ce dernier vote en décembre 2028.",
+      "source": "trajectoireProgramme27",
+      "page": 7,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-1",
+      "candidate": "florian-philippot",
+      "theme": "defense",
+      "title": "Quitter l’Union européenne et la zone euro",
+      "detail": "Les Patriotes lient la sortie de l’Union au rétablissement d’une monnaie nationale.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-2",
+      "candidate": "florian-philippot",
+      "theme": "institutions",
+      "title": "Inscrire le référendum d’initiative citoyenne dans la Constitution",
+      "detail": "Le projet prévoit également de soumettre les révisions constitutionnelles à un référendum.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-3",
+      "candidate": "florian-philippot",
+      "theme": "ecologie",
+      "title": "Sortir du marché européen de l’électricité",
+      "detail": "Le parti veut renforcer le rôle d’EDF et revenir à un monopole public du secteur.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-4",
+      "candidate": "florian-philippot",
+      "theme": "ecologie",
+      "title": "Développer le nucléaire et l’hydroélectricité",
+      "detail": "Les Patriotes proposent en parallèle d’arrêter le développement des éoliennes terrestres et maritimes.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-5",
+      "candidate": "florian-philippot",
+      "theme": "sante",
+      "title": "Supprimer les agences régionales de santé",
+      "detail": "Le parti rattache cette proposition à un renforcement des soins de proximité.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-6",
+      "candidate": "florian-philippot",
+      "theme": "economie",
+      "title": "Remplacer la politique agricole commune par des dispositifs nationaux",
+      "detail": "Le projet propose de privilégier les productions locales et les circuits courts.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-1",
+      "candidate": "gilles-platret",
+      "theme": "retraites",
+      "title": "Rétablir une durée hebdomadaire de 39 heures",
+      "detail": "Le candidat veut revenir sur la durée légale de 35 heures.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-2",
+      "candidate": "gilles-platret",
+      "theme": "economie",
+      "title": "Ramener la dette publique sous 100 % du PIB",
+      "detail": "L’objectif annoncé s’accompagne de premières orientations sur le travail et la dépense.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-3",
+      "candidate": "gilles-platret",
+      "theme": "institutions",
+      "title": "Adopter un scrutin législatif majoritaire à un tour",
+      "detail": "Gilles Platret invoque le fonctionnement du scrutin britannique.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-4",
+      "candidate": "gilles-platret",
+      "theme": "immigration",
+      "title": "Réduire fortement le nombre de titres de séjour délivrés",
+      "detail": "Le candidat préconise de renforcer les contrôles aux frontières.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-5",
+      "candidate": "gilles-platret",
+      "theme": "securite",
+      "title": "Interdire le voile dans l’espace public",
+      "detail": "Cette proposition est présentée dans le cadre d’une loi qu’il qualifie de loi d’assimilation.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-1",
+      "candidate": "natacha-polony",
+      "theme": "economie",
+      "title": "Soutenir le revenu des agriculteurs en appliquant la loi Egalim",
+      "detail": "La candidate veut renforcer l’application des règles censées garantir la rémunération des producteurs.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-2",
+      "candidate": "natacha-polony",
+      "theme": "ecologie",
+      "title": "Appliquer des normes environnementales équivalentes aux importations",
+      "detail": "Elle défend des clauses miroirs dans les accords et une meilleure traçabilité des produits transformés.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-3",
+      "candidate": "natacha-polony",
+      "theme": "economie",
+      "title": "Donner la priorité à la production française dans la commande publique",
+      "detail": "Elle veut utiliser l’achat public pour orienter les débouchés vers les producteurs français.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-4",
+      "candidate": "natacha-polony",
+      "theme": "ecologie",
+      "title": "Planifier publiquement la gestion de l’eau",
+      "detail": "Cette mesure est présentée comme un axe pour anticiper les besoins agricoles.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-5",
+      "candidate": "natacha-polony",
+      "theme": "economie",
+      "title": "Maintenir une politique agricole commune européenne",
+      "detail": "La candidate s’oppose à son remplacement par des politiques strictement nationales.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-6",
+      "candidate": "natacha-polony",
+      "theme": "economie",
+      "title": "Encadrer les grandes centrales d’achat",
+      "detail": "Elle relie cette mesure à la protection des revenus des producteurs.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-fabien-roussel-pcfPacte-1",
+      "candidate": "fabien-roussel",
+      "theme": "retraites",
+      "title": "Abroger la réforme des retraites de 2023",
+      "detail": "Le Pacte national du PCF en fait une priorité, avec la défense de la Sécurité sociale.",
+      "source": "pcfPacte",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-riner-rinerPriorites26-1",
+      "candidate": "riner",
+      "theme": "economie",
+      "title": "Réduire l’écart entre le salaire brut et le salaire net",
+      "detail": "Il présente cette évolution comme un moyen d’augmenter la part de la rémunération effectivement perçue.",
+      "source": "rinerPriorites26",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-glucksmann-gluckAnnonceSalaire-1",
+      "candidate": "glucksmann",
+      "theme": "economie",
+      "title": "Réduire les cotisations salariales avec une contribution sur les plus fortunés",
+      "detail": "Au lancement de sa campagne, il a estimé à environ 15 milliards d’euros le montant qui pourrait être redistribué sur les fiches de paie.",
+      "source": "gluckAnnonceSalaire",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-glucksmann-gluckAnnonceSalaire-2",
+      "candidate": "glucksmann",
+      "theme": "education",
+      "title": "Lancer un plan de soutien à l’école publique",
+      "detail": "Il a annoncé ce chantier lors de son entrée en campagne.",
+      "source": "gluckAnnonceSalaire",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-philippe-philippeDefenseActuel-1",
+      "candidate": "philippe",
+      "theme": "defense",
+      "title": "Poursuivre pleinement l’aide à l’Ukraine",
+      "detail": "Le programme de défense affirme aussi soutenir l’intégration de l’Ukraine à l’OTAN.",
+      "source": "philippeDefenseActuel",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-tondelier-tondelier-1",
+      "candidate": "tondelier",
+      "theme": "ecologie",
+      "title": "Porter le plan national d’adaptation au changement climatique à 7 milliards d’euros par an",
+      "detail": "Le projet fixe cet objectif à l’horizon 2032 pour adapter les territoires et les infrastructures.",
+      "source": "tondelier",
+      "page": 27,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-tondelier-tondelier-2",
+      "candidate": "tondelier",
+      "theme": "economie",
+      "title": "Créer un impôt minimal de 2 % sur les très grandes fortunes",
+      "detail": "Le projet collectif des Écologistes situe le seuil à 100 millions d’euros de patrimoine.",
+      "source": "tondelier",
+      "page": 66,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-tondelier-tondelier-3",
+      "candidate": "tondelier",
+      "theme": "defense",
+      "title": "Renforcer l’aide à l’Ukraine",
+      "detail": "Le projet prévoit de maintenir et de renforcer le soutien au pays et à sa reconstruction.",
+      "source": "tondelier",
+      "page": 197,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nathalie-arthaud-loCampagne2027-4",
+      "candidate": "nathalie-arthaud",
+      "theme": "economie",
+      "title": "Porter le SMIC à 2 200 € nets",
+      "detail": "Le dépliant de campagne fixe cet objectif et demande l’indexation des rémunérations et des pensions sur l’inflation.",
+      "source": "loCampagne2027",
+      "page": 2,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxeContreBudget-1",
+      "candidate": "antoine-mikolajczak",
+      "theme": "education",
+      "title": "Augmenter de 200 € nets par mois le salaire des professeurs des écoles",
+      "detail": "Le contre-budget chiffre cette mesure à 1,1 milliard d’euros pour le premier degré.",
+      "source": "equinoxeContreBudget",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxeContreBudget-2",
+      "candidate": "antoine-mikolajczak",
+      "theme": "sante",
+      "title": "Allouer 1 milliard d’euros supplémentaires à la protection de l’enfance",
+      "detail": "Le parti propose de financer des places d’accueil, des professionnels et un accompagnement des jeunes majeurs.",
+      "source": "equinoxeContreBudget",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxeContreBudget-3",
+      "candidate": "antoine-mikolajczak",
+      "theme": "logement",
+      "title": "Renforcer MaPrimeRénov’ et la rénovation du parc social",
+      "detail": "Le contre-budget inscrit un milliard d’euros pour les aides, le parc social et les contrôles de qualité.",
+      "source": "equinoxeContreBudget",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxeContreBudget-4",
+      "candidate": "antoine-mikolajczak",
+      "theme": "ecologie",
+      "title": "Investir un milliard d’euros pour le réseau ferroviaire",
+      "detail": "L’enveloppe prévoit notamment de rénover des lignes locales, de renforcer les nœuds ferroviaires et de soutenir le fret.",
+      "source": "equinoxeContreBudget",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-melenchon-lfiMigration27-1",
+      "candidate": "melenchon",
+      "theme": "immigration",
+      "title": "Régulariser certains travailleurs, étudiants et parents sans titre de séjour",
+      "detail": "Le programme prévoit une régularisation pour des personnes qui travaillent, étudient ou dont les enfants sont scolarisés.",
+      "source": "lfiMigration27",
       "checked": "2026-11-27"
     }
   ],
@@ -9702,13 +11748,10 @@
       "label": "Légifrance · Conditions de candidature",
       "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006527732"
     },
-    "directory": {
-      "label": "Politchique · Répertoire des candidatures",
-      "url": "https://www.candidatspresidentielles2027.fr"
-    },
-    "repository": {
-      "label": "Dossier content de Politchique",
-      "url": "https://github.com/maximerat/politchique/tree/ea214886531eed7a365c7e2610b249b5a657e54c/content/candidats"
+    "reference": {
+      "label": "Politchique · Données de candidature consultées",
+      "revision": "ea214886531eed7a365c7e2610b249b5a657e54c",
+      "path": "content/candidats"
     }
   }
 }
