@@ -1,12 +1,12 @@
 'use strict';
 
-const DATA_VERSION = 'votes-faq-2027';
+const DATA_VERSION = 'soutiens-medias-2027';
 const tabs = new Set(['explore', 'compare', 'faq', 'candidats', 'quiz', 'actualites', 'sources', 'saved']);
-const newsTabOrder = ['channels', 'press', 'feed'];
+const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 
 const cache = {};
 let core, profilesData, faqData, quizData, mediaData, newsData;
-let mediaById = new Map(), showById = new Map();
+let mediaById = new Map(), showById = new Map(), ownerById = new Map();
 let faqReady = false, quizReady = false, profilesReady = false, newsReady = false;
 
 let view = tabFromUrl();
@@ -301,7 +301,26 @@ function setupProfiles() {
   const profile = $('#candidateProfile');
   profile.addEventListener('click', event => {
     const button = event.target.closest('[data-profile-tab]');
-    if (button && button.dataset.profileTab !== activeProfileTab) showProfileTab(button.dataset.profileTab);
+    if (button && button.dataset.profileTab !== activeProfileTab) {
+      showProfileTab(button.dataset.profileTab);
+      return;
+    }
+    const supBtn = event.target.closest('[data-support-cat]');
+    if (supBtn) {
+      const cat = supBtn.dataset.supportCat;
+      const panel = $('#profilePanel');
+      for (const b of panel.querySelectorAll('[data-support-cat]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.supportCat === cat));
+      }
+      let shown = 0;
+      for (const li of panel.querySelectorAll('[data-support-item-cat]')) {
+        const match = cat === 'all' || li.dataset.supportItemCat === cat;
+        li.hidden = !match;
+        if (match) shown++;
+      }
+      const counter = panel.querySelector('[data-support-count]');
+      if (counter) counter.textContent = `${shown} soutien${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}`;
+    }
   });
   profile.addEventListener('keydown', handleProfileTabKey);
   renderProfileChoices();
@@ -527,10 +546,51 @@ function renderProfileBudget(person, profile) {
     <ul class="record-list">${budget.map(b => `<li><p class="aux-meta">${esc(b.kind)} · ${esc(b.period)}</p><h5>${esc(b.amount)}</h5><p>${esc(b.detail)}</p>${profileLink(b.source.url, b.source.label)}</li>`).join('')}</ul>` : '<p>Aucun chiffrage budgétaire documenté dans cette fiche.</p>'}`;
 }
 
+function supportStatusTone(status = '') {
+  const s = normalize(status);
+  if (s.includes('2022') || s.includes('precedente') || s.includes('historique') || s.includes('proximite') || s.includes('relais')) {
+    return 'prev';
+  }
+  return 'current';
+}
+
 function renderProfileSupports(person, profile) {
   const supports = profile.supports ?? [];
-  return `<h4>Soutiens et entourage</h4>
-    ${supports.length ? `<ul class="record-list">${supports.map(s => `<li><h5>${esc(s.name)}</h5><p class="aux-meta">${esc(s.category)} · ${esc(s.status)}</p><p>${esc(s.summary)}</p>${profileLink(s.source.url, s.source.label)}</li>`).join('')}</ul>` : '<p>Aucun soutien documenté dans cette fiche.</p>'}`;
+  if (!supports.length) {
+    return '<h4>Soutiens et entourage</h4><p>Aucun soutien documenté dans cette fiche pour le moment.</p>';
+  }
+  const catCounts = new Map();
+  for (const s of supports) {
+    const c = s.category || 'Autre';
+    catCounts.set(c, (catCounts.get(c) || 0) + 1);
+  }
+  const categories = [...catCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
+  const hasPrevious = supports.some(s => supportStatusTone(s.status) === 'prev');
+
+  return `<h4>Soutiens et entourage <span class="supports-total-badge">${supports.length}</span></h4>
+    ${hasPrevious ? '<p class="aux-note">Les soutiens déclarés pour 2027 sont distingués des signataires de campagnes précédentes (2022) ou des proximités publiques ponctuelles. Chaque entrée renvoie à sa source.</p>' : '<p class="aux-note">Soutiens publics, alliances et équipes de campagne sourcés.</p>'}
+    ${categories.length > 1 ? `<div class="supports-toolbar">
+      <div class="support-chips" role="group" aria-label="Filtrer les soutiens par catégorie">
+        <button type="button" class="news-chip" data-support-cat="all" aria-pressed="true">Tous (${supports.length})</button>
+        ${categories.map(([cat, count]) => `<button type="button" class="news-chip" data-support-cat="${esc(cat)}" aria-pressed="false">${esc(cat)} (${count})</button>`).join('')}
+      </div>
+      <p class="supports-count" data-support-count aria-live="polite">${supports.length} soutien${supports.length > 1 ? 's' : ''} affiché${supports.length > 1 ? 's' : ''}</p>
+    </div>` : ''}
+    <ul class="record-list supports-list">${supports.map(s => {
+      const cat = s.category || 'Autre';
+      const tone = supportStatusTone(s.status);
+      return `<li data-support-item-cat="${esc(cat)}">
+        <div class="support-head">
+          <h5>${esc(s.name)}</h5>
+          <div class="support-badges">
+            <span class="support-badge support-badge-cat">${esc(cat)}</span>
+            <span class="support-badge support-badge-${tone}">${esc(s.status)}</span>
+          </div>
+        </div>
+        <p>${esc(s.summary)}</p>
+        ${profileLink(s.source.url, s.source.label)}
+      </li>`;
+    }).join('')}</ul>`;
 }
 
 function renderProfileVotes(person, profile) {
@@ -711,6 +771,8 @@ let newsCandidate = '';
 let activeNewsTab = 'channels';
 let channelCategory = 'all';
 let pressCategory = 'all';
+let ownerFilter = 'all';
+let highlightedOwnerId = '';
 const selectedNewsFormats = new Set();
 
 function articleYouTubeUrl(article) {
@@ -722,6 +784,7 @@ function articleYouTubeUrl(article) {
 function indexMediaCatalog() {
   mediaById = new Map();
   showById = new Map();
+  ownerById = new Map((mediaData.owners || []).map(o => [o.id, o]));
   for (const ch of mediaData.channels) {
     mediaById.set(ch.id, { ...ch, group: 'channel' });
     for (const show of ch.shows) {
@@ -788,6 +851,9 @@ function setNewsTab(tab, focus = false) {
   $('#newsPanelChannels').hidden = tab !== 'channels';
   $('#newsPanelPress').hidden = tab !== 'press';
   $('#newsPanelFeed').hidden = tab !== 'feed';
+  $('#newsPanelOwners').hidden = tab !== 'owners';
+  const candBox = $('.news-candidate-box');
+  if (candBox) candBox.hidden = tab === 'owners';
   renderActiveNewsView();
 }
 
@@ -896,11 +962,76 @@ function setupNews() {
 
   $('#mediaList').innerHTML = mediaData.factCheckers.map(m => `<li>${profileLink(m.url, m.name)} <span class="aux-note">· ${esc(m.kind)}</span></li>`).join('');
 
+  // Owners tab filters
+  $('#ownerCategories').addEventListener('click', event => {
+    const btn = event.target.closest('[data-owner-filter]');
+    if (!btn) return;
+    ownerFilter = btn.dataset.ownerFilter;
+    highlightedOwnerId = '';
+    for (const b of $('#ownerCategories').querySelectorAll('[data-owner-filter]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.ownerFilter === ownerFilter));
+    }
+    renderOwnersView();
+  });
+  $('#ownerSearch').addEventListener('input', () => {
+    highlightedOwnerId = '';
+    renderOwnersView();
+  });
+  $('#resetOwners').addEventListener('click', () => {
+    ownerFilter = 'all';
+    highlightedOwnerId = '';
+    $('#ownerSearch').value = '';
+    for (const b of $('#ownerCategories').querySelectorAll('[data-owner-filter]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.ownerFilter === 'all'));
+    }
+    renderOwnersView();
+  });
+
+  // Cross-links between media cards and owners view
+  $('#actualites').addEventListener('click', event => {
+    const openOwner = event.target.closest('[data-open-owner]');
+    if (openOwner) {
+      const id = openOwner.dataset.openOwner;
+      ownerFilter = 'all';
+      highlightedOwnerId = id;
+      $('#ownerSearch').value = '';
+      for (const b of $('#ownerCategories').querySelectorAll('[data-owner-filter]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.ownerFilter === 'all'));
+      }
+      setNewsTab('owners');
+      const cardEl = document.getElementById('owner-card-' + id);
+      if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const openMedia = event.target.closest('[data-open-media-name]');
+    if (openMedia) {
+      const { openMediaKind, openMediaName } = openMedia.dataset;
+      if (openMediaKind === 'channel') {
+        channelCategory = 'all';
+        $('#channelOnlyActive').checked = false;
+        $('#channelSearch').value = openMediaName;
+        for (const b of $('#channelCategories').querySelectorAll('[data-channel-cat]')) {
+          b.setAttribute('aria-pressed', String(b.dataset.channelCat === 'all'));
+        }
+        setNewsTab('channels');
+      } else if (openMediaKind === 'newspaper') {
+        pressCategory = 'all';
+        $('#pressOnlyActive').checked = false;
+        $('#pressSearch').value = openMediaName;
+        for (const b of $('#pressCategories').querySelectorAll('[data-press-cat]')) {
+          b.setAttribute('aria-pressed', String(b.dataset.pressCat === 'all'));
+        }
+        setNewsTab('press');
+      }
+    }
+  });
+
   // Update tab badges
   const totalShows = mediaData.channels.reduce((sum, ch) => sum + ch.shows.length, 0);
   $('#channelsTabCount').textContent = `${mediaData.channels.length} · ${totalShows} ém.`;
   $('#pressTabCount').textContent = String(mediaData.newspapers.length);
   $('#feedTabCount').textContent = String(newsData.articles.length + newsData.factChecks.length);
+  $('#ownersTabCount').textContent = `${(mediaData.owners || []).length} groupes`;
 
   setNewsTab(activeNewsTab);
 }
@@ -919,7 +1050,18 @@ function renderActiveNewsView() {
   if (!newsReady) return;
   if (activeNewsTab === 'channels') renderChannelsView();
   else if (activeNewsTab === 'press') renderPressView();
+  else if (activeNewsTab === 'owners') renderOwnersView();
   else renderFeedView();
+}
+
+function renderOwnershipMiniBar(ownerId, director) {
+  const owner = ownerId ? ownerById.get(ownerId) : null;
+  if (!owner && !director) return '';
+  return `<div class="media-ownership-bar">
+    ${owner ? `<span><strong>Propriétaire :</strong> <button type="button" class="owner-jump-btn" data-open-owner="${esc(owner.id)}" title="Voir la fiche actionnariat et liens politiques">${esc(owner.name)}</button></span>` : ''}
+    ${director ? `<span><strong>Direction :</strong> ${esc(director)}</span>` : ''}
+    ${owner?.hasPoliticalLink ? `<span class="owner-flag-mini">${esc(owner.politicalBadge)}</span>` : ''}
+  </div>`;
 }
 
 function renderYouTubeAction(article, compact = false) {
@@ -955,8 +1097,10 @@ function renderChannelsView() {
       items.forEach(a => assignedIds.add(a.id));
 
       if (words.length) {
+        const owner = channel.ownerId ? ownerById.get(channel.ownerId) : null;
         const hay = normalize([
-          channel.name, channel.kind, show.name, show.schedule, show.description,
+          channel.name, channel.kind, channel.director, owner?.name, owner?.group,
+          show.name, show.schedule, show.description, show.host,
           ...items.flatMap(a => [a.title, a.summary, ...a.people.map(id => candidate(id)?.name ?? id)])
         ].join(' '));
         if (!words.every(w => hay.includes(w))) return null;
@@ -1002,6 +1146,7 @@ function renderChannelsView() {
           ${channel.youtubeUrl ? `<a class="yt-channel-link" href="${esc(channel.youtubeUrl)}" target="_blank" rel="noopener noreferrer"><span class="yt-play" aria-hidden="true">▶</span> Chaîne YouTube</a>` : ''}
         </div>
       </header>
+      ${renderOwnershipMiniBar(channel.ownerId, channel.director)}
       <ul class="show-list">
         ${showBlocks.map(({ show, items }) => renderShowRow(show, items, selectedPerson)).join('')}
         ${includeUnassigned ? `<li class="show-item show-item-active">
@@ -1046,7 +1191,7 @@ function renderShowRow(show, items, selectedPerson) {
     <div class="show-head">
       <div>
         <h4>${esc(show.name)}</h4>
-        <p class="show-meta">${esc(show.schedule)}${show.description ? ' · ' + esc(show.description) : ''}</p>
+        <p class="show-meta">${esc(show.schedule)}${show.host ? ' · Présentation : ' + esc(show.host) : ''}${show.description ? ' · ' + esc(show.description) : ''}</p>
       </div>
       ${statusBadge}
     </div>
@@ -1102,8 +1247,9 @@ function renderPressView() {
     if (onlyActive && !items.length) return '';
 
     if (words.length) {
+      const owner = paper.ownerId ? ownerById.get(paper.ownerId) : null;
       const hay = normalize([
-        paper.name, paper.kind,
+        paper.name, paper.kind, paper.director, owner?.name, owner?.group,
         ...items.flatMap(a => [a.title, a.summary, ...a.people.map(id => candidate(id)?.name ?? id)])
       ].join(' '));
       if (!words.every(w => hay.includes(w))) return '';
@@ -1129,6 +1275,7 @@ function renderPressView() {
         </div>
         ${statusBadge}
       </header>
+      ${renderOwnershipMiniBar(paper.ownerId, paper.director)}
       <div class="press-links-row">
         <a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">Rubrique politique ↗</a>
         ${paper.youtubeUrl ? `<a class="yt-channel-link" href="${esc(paper.youtubeUrl)}" target="_blank" rel="noopener noreferrer"><span class="yt-play" aria-hidden="true">▶</span> YouTube</a>` : ''}
@@ -1148,6 +1295,74 @@ function renderPressView() {
   }
 
   $('#pressList').innerHTML = html || '<div class="empty"><h3>Aucun journal ne correspond à ces filtres.</h3><p>Essayez d’élargir la recherche ou de décocher « Uniquement avec publication recensée ».</p></div>';
+}
+
+function renderOwnersView() {
+  const owners = mediaData.owners || [];
+  const search = $('#ownerSearch').value.trim();
+  const words = search ? normalize(search).split(/\s+/) : [];
+
+  const rows = owners.map(owner => {
+    const controlledChannels = mediaData.channels.filter(ch => ch.ownerId === owner.id);
+    const controlledPapers = mediaData.newspapers.filter(np => np.ownerId === owner.id);
+    return { owner, controlledChannels, controlledPapers };
+  }).filter(({ owner, controlledChannels, controlledPapers }) => {
+    if (ownerFilter === 'political' && !owner.hasPoliticalLink) return false;
+    if (['private', 'public', 'independent'].includes(ownerFilter) && owner.governance !== ownerFilter) return false;
+    if (!words.length) return true;
+    const hay = normalize([
+      owner.name, owner.group, owner.governanceLabel, owner.sector, owner.leadership,
+      owner.politicalBadge, owner.politicalNote,
+      ...controlledChannels.flatMap(c => [c.name, c.director, ...c.shows.flatMap(s => [s.name, s.host])]),
+      ...controlledPapers.flatMap(p => [p.name, p.director])
+    ].join(' '));
+    return words.every(w => hay.includes(w));
+  });
+
+  const toneByGov = { private: 'interview', public: 'article', independent: 'check' };
+  const totalControlled = rows.reduce((sum, r) => sum + r.controlledChannels.length + r.controlledPapers.length, 0);
+  const politicalCount = rows.filter(r => r.owner.hasPoliticalLink).length;
+  const hasFilter = ownerFilter !== 'all' || Boolean(search);
+
+  $('#resetOwners').hidden = !hasFilter;
+  $('#ownersSummary').textContent = `${rows.length} groupe${rows.length > 1 ? 's' : ''} / propriétaire${rows.length > 1 ? 's' : ''} affiché${rows.length > 1 ? 's' : ''} · ${totalControlled} média${totalControlled > 1 ? 's' : ''} suivi${totalControlled > 1 ? 's' : ''} · ${politicalCount} avec lien ou positionnement politique documenté`;
+
+  $('#ownersList').innerHTML = rows.length ? rows.map(({ owner, controlledChannels, controlledPapers }) => {
+    const tone = owner.hasPoliticalLink ? 'video' : (toneByGov[owner.governance] ?? 'article');
+    const isHighlighted = highlightedOwnerId === owner.id;
+    return `<article id="owner-card-${esc(owner.id)}" class="owner-card${isHighlighted ? ' owner-card-highlight' : ''}" data-tone="${tone}">
+      <header class="owner-card-head">
+        <div class="owner-badges-row">
+          <span class="news-tag">${esc(owner.governanceLabel)}</span>
+          <span class="owner-pol-badge${owner.hasPoliticalLink ? ' owner-pol-badge-flagged' : ''}">${esc(owner.politicalBadge)}</span>
+        </div>
+        <h3>${esc(owner.name)}</h3>
+        <p class="owner-group-sub">${esc(owner.group)}</p>
+      </header>
+
+      <dl class="owner-meta-dl">
+        <div><dt>Secteur / financement</dt><dd>${esc(owner.sector)}</dd></div>
+        <div><dt>Directions &amp; dirigeants clés</dt><dd>${esc(owner.leadership)}</dd></div>
+      </dl>
+
+      <div class="owner-controlled">
+        <p class="owner-sub-label">Médias contrôlés dans le comparateur (${controlledChannels.length + controlledPapers.length})</p>
+        <div class="owner-media-chips">
+          ${controlledChannels.map(ch => `<button type="button" class="owner-media-chip" data-open-media-kind="channel" data-open-media-name="${esc(ch.name)}" title="Voir les émissions de ${esc(ch.name)}">${esc(ch.name)} <small>${esc(ch.kind)}</small></button>`).join('')}
+          ${controlledPapers.map(np => `<button type="button" class="owner-media-chip owner-media-chip-press" data-open-media-kind="newspaper" data-open-media-name="${esc(np.name)}" title="Voir la fiche presse de ${esc(np.name)}">${esc(np.name)} <small>${esc(np.kind)}</small></button>`).join('')}
+        </div>
+      </div>
+
+      <div class="owner-pol-box${owner.hasPoliticalLink ? ' owner-pol-box-flagged' : ''}">
+        <p class="owner-sub-label">Positionnement &amp; liens politiques documentés</p>
+        <p>${esc(owner.politicalNote)}</p>
+      </div>
+
+      ${owner.sources?.length ? `<footer class="owner-sources">
+        ${owner.sources.map(s => profileLink(s.url, s.label)).join(' · ')}
+      </footer>` : ''}
+    </article>`;
+  }).join('') : '<div class="empty"><h3>Aucun propriétaire ou média ne correspond à ces filtres.</h3><p>Essayez d’élargir la recherche ou de sélectionner « Tous ».</p></div>';
 }
 
 function renderFeedView() {

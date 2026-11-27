@@ -13,21 +13,26 @@
           "id": "f2-evenement",
           "name": "L’Événement",
           "schedule": "Prime time politique",
-          "description": "Grande émission politique de France 2 consacrée aux enjeux présidentiels et aux entretiens longs."
+          "description": "Grande émission politique de France 2 consacrée aux enjeux présidentiels et aux entretiens longs.",
+          "host": "Caroline Roux"
         },
         {
           "id": "f2-4verites",
           "name": "Télématin · Les 4 Vérités",
           "schedule": "Lun–Ven · 7h40",
-          "description": "Interview politique quotidienne de la matinale de France 2."
+          "description": "Interview politique quotidienne de la matinale de France 2.",
+          "host": "Julien Arnaud / Matinale"
         },
         {
           "id": "f2-20h",
           "name": "Journal de 20h",
           "schedule": "Tous les jours · 20h",
-          "description": "Invité politique du journal télévisé de 20h sur France 2."
+          "description": "Invité politique du journal télévisé de 20h sur France 2.",
+          "host": "Anne-Sophie Lapix / Léa Salamé (selon soir)"
         }
-      ]
+      ],
+      "ownerId": "etat-ftv",
+      "director": "Delphine Ernotte-Cunci (PDG France TV)"
     },
     {
       "id": "france5",
@@ -41,21 +46,26 @@
           "id": "f5-cavous",
           "name": "C à vous",
           "schedule": "Lun–Ven · 19h",
-          "description": "Talk-show d’actualité recevant régulièrement les candidats et personnalités politiques."
+          "description": "Talk-show d’actualité recevant régulièrement les candidats et personnalités politiques.",
+          "host": "Anne-Élisabeth Lemoine (lun–jeu) · Mohamed Bouhafsi (ven–sam)"
         },
         {
           "id": "f5-cdanslair",
           "name": "C dans l’air",
           "schedule": "Lun–Sam · 17h45",
-          "description": "Décryptage quotidien et entretiens spéciaux sur la campagne."
+          "description": "Décryptage quotidien et entretiens spéciaux sur la campagne.",
+          "host": "Caroline Roux / Axel de Tarlé"
         },
         {
           "id": "f5-cpolitique",
           "name": "C politique",
           "schedule": "Dimanche · 20h05",
-          "description": "Émission hebdomadaire d’analyse et d’entretiens politiques."
+          "description": "Émission hebdomadaire d’analyse et d’entretiens politiques.",
+          "host": "Thomas Snégaroff"
         }
-      ]
+      ],
+      "ownerId": "etat-ftv",
+      "director": "Delphine Ernotte-Cunci (PDG France TV)"
     },
     {
       "id": "tf1",
@@ -69,15 +79,19 @@
           "id": "tf1-20h",
           "name": "Journal de 20h",
           "schedule": "Tous les jours · 20h",
-          "description": "Grand entretien politique au 20h de TF1."
+          "description": "Grand entretien politique au 20h de TF1.",
+          "host": "Gilles Bouleau / Anne-Claire Coudray"
         },
         {
           "id": "tf1-bonjour",
           "name": "Bonjour ! La Matinale",
           "schedule": "Lun–Ven · Matinale",
-          "description": "Rendez-vous politique de la matinale de TF1."
+          "description": "Rendez-vous politique de la matinale de TF1.",
+          "host": "Bruce Toussaint"
         }
-      ]
+      ],
+      "ownerId": "bouygues",
+      "director": "Thierry Thuillier (info) · Éric Monier (rédaction TF1)"
     },
     {
       "id": "lci",
@@ -91,27 +105,33 @@
           "id": "lci-debats",
           "name": "Grands débats & soirées spéciales LCI",
           "schedule": "Événements",
-          "description": "Débats thématiques et soirées présidentielles TF1 / LCI."
+          "description": "Débats thématiques et soirées présidentielles TF1 / LCI.",
+          "host": "Darius Rochebin / David Pujadas / Éric Brunet"
         },
         {
           "id": "lci-confrontation",
           "name": "La Grande Confrontation",
           "schedule": "Soirée politique",
-          "description": "Débats et face-à-face politiques en plateau."
+          "description": "Débats et face-à-face politiques en plateau.",
+          "host": "David Pujadas"
         },
         {
           "id": "lci-franchise",
           "name": "En toute franchise",
           "schedule": "Dimanche",
-          "description": "Entretien politique dominical sur LCI."
+          "description": "Entretien politique dominical sur LCI.",
+          "host": "Amélie Carrouër"
         },
         {
           "id": "lci-matin",
           "name": "LCI Matin · L’Invité politique",
           "schedule": "Lun–Ven · Matinale",
-          "description": "Interview politique de la matinale."
+          "description": "Interview politique de la matinale.",
+          "host": "Jean-Baptiste Boursier"
         }
-      ]
+      ],
+      "ownerId": "bouygues",
+      "director": "Thierry Thuillier (info) · Romain Messy (rédaction LCI)"
     },
     {
       "id": "m6",
@@ -125,15 +145,19 @@
           "id": "m6-grand-jury",
           "name": "Le Grand Jury (M6 / RTL / Le Figaro / Public Sénat)",
           "schedule": "Dimanche · 12h",
-          "description": "Rendez-vous politique dominical historique co-diffusé en TV et radio."
+          "description": "Rendez-vous politique dominical historique co-diffusé en TV et radio.",
+          "host": "Olivier Bost (RTL) · partenaires M6 / Le Figaro / Public Sénat"
         },
         {
           "id": "m6-france-yeux",
           "name": "La France dans les yeux / Soirées présidentielles",
           "schedule": "Événements",
-          "description": "Émissions spéciales de M6 consacrées aux candidats à la présidentielle."
+          "description": "Émissions spéciales de M6 consacrées aux candidats à la présidentielle.",
+          "host": "Ophélie Meunier / rédaction M6"
         }
-      ]
+      ],
+      "ownerId": "bertelsmann",
+      "director": "David Larramendy (Prés. directoire Groupe M6)"
     },
     {
       "id": "bfmtv",
@@ -147,21 +171,26 @@
           "id": "bfm-faceaface",
           "name": "Face à face (BFMTV / RMC)",
           "schedule": "Lun–Ven · 8h35",
-          "description": "Grande interview politique matinale en simultané sur BFMTV et RMC."
+          "description": "Grande interview politique matinale en simultané sur BFMTV et RMC.",
+          "host": "Apolline de Malherbe"
         },
         {
           "id": "bfm-politique",
           "name": "BFM Politique",
           "schedule": "Dimanche · 12h",
-          "description": "Entretien politique hebdomadaire du dimanche."
+          "description": "Entretien politique hebdomadaire du dimanche.",
+          "host": "Neila Latrous / rédaction BFMTV"
         },
         {
           "id": "bfm-20h",
           "name": "20h BFM / BFM Story",
           "schedule": "Lun–Ven · Soirée",
-          "description": "Interviews et débats de la tranche du soir."
+          "description": "Interviews et débats de la tranche du soir.",
+          "host": "Maxime Switek / Olivier Truchot"
         }
-      ]
+      ],
+      "ownerId": "saade",
+      "director": "Fabien Namias (DG) · Camille Langlade (Dir. rédaction)"
     },
     {
       "id": "cnews",
@@ -175,21 +204,26 @@
           "id": "cnews-grande-itw",
           "name": "La Grande Interview (CNews / Europe 1)",
           "schedule": "Lun–Ven · 8h15",
-          "description": "Interview politique matinale diffusée en simultané sur CNews et Europe 1."
+          "description": "Interview politique matinale diffusée en simultané sur CNews et Europe 1.",
+          "host": "Laurence Ferrari"
         },
         {
           "id": "cnews-grand-rdv",
           "name": "Le Grand Rendez-Vous (CNews / Europe 1 / Les Échos)",
           "schedule": "Dimanche · 10h",
-          "description": "Grand entretien politique dominical."
+          "description": "Grand entretien politique dominical.",
+          "host": "Sonia Mabrouk / Pierre de Vilno"
         },
         {
           "id": "cnews-facealinfo",
           "name": "Face à l’info / L’Heure des Pros",
           "schedule": "Lun–Ven",
-          "description": "Émissions quotidiennes recevant régulièrement des candidats et responsables politiques."
+          "description": "Émissions quotidiennes recevant régulièrement des candidats et responsables politiques.",
+          "host": "Christine Kelly · Pascal Praud"
         }
-      ]
+      ],
+      "ownerId": "bollore",
+      "director": "Serge Nedjar (DG et dir. rédactions)"
     },
     {
       "id": "info",
@@ -203,21 +237,26 @@
           "id": "info-8h30",
           "name": "Le 8h30 franceinfo",
           "schedule": "Lun–Ven · 8h30",
-          "description": "Interview politique matinale en simultané TV et radio."
+          "description": "Interview politique matinale en simultané TV et radio.",
+          "host": "Salhia Brakhlia / Jérôme Chapuis (jusqu’à 2026) · matinale franceinfo"
         },
         {
           "id": "info-grand-oral",
           "name": "Grands oraux & débats franceinfo",
           "schedule": "Événements",
-          "description": "Émissions spéciales et grands oraux de campagne."
+          "description": "Émissions spéciales et grands oraux de campagne.",
+          "host": "Rédactions franceinfo TV & radio"
         },
         {
           "id": "info-informes",
           "name": "Les Informés",
           "schedule": "Lun–Ven · 20h",
-          "description": "Débat quotidien sur l’actualité politique."
+          "description": "Débat quotidien sur l’actualité politique.",
+          "host": "Renaud Dély / Jean-François Achilli"
         }
-      ]
+      ],
+      "ownerId": "etat-ftv",
+      "director": "France Télévisions & Radio France"
     },
     {
       "id": "lcp",
@@ -231,15 +270,19 @@
           "id": "lcp-cavousregarde",
           "name": "Ça vous regarde",
           "schedule": "Lun–Ven · 19h30",
-          "description": "Débat quotidien autour des thèmes de campagne et parlementaires."
+          "description": "Débat quotidien autour des thèmes de campagne et parlementaires.",
+          "host": "Myriam Encaoua"
         },
         {
           "id": "lcp-politiques",
           "name": "Politiques / Grands entretiens LCP",
           "schedule": "Hebdomadaire",
-          "description": "Entretiens longs avec des responsables politiques et candidats."
+          "description": "Entretiens longs avec des responsables politiques et candidats.",
+          "host": "Rédaction LCP"
         }
-      ]
+      ],
+      "ownerId": "etat-parlement",
+      "director": "Emmanuel Kessler (PDG LCP)"
     },
     {
       "id": "ps",
@@ -253,21 +296,26 @@
           "id": "ps-bonjour",
           "name": "Bonjour Chez Vous !",
           "schedule": "Lun–Ven · 7h30",
-          "description": "Matinale politique avec interview de l’invité du jour."
+          "description": "Matinale politique avec interview de l’invité du jour.",
+          "host": "Oriane Mancini"
         },
         {
           "id": "ps-senspublic",
           "name": "Sens Public",
           "schedule": "Lun–Ven · 18h",
-          "description": "Décryptage et débats sur les enjeux publics."
+          "description": "Décryptage et débats sur les enjeux publics.",
+          "host": "Thomas Hugues"
         },
         {
           "id": "ps-dialogue",
           "name": "Dialogue citoyen / Émissions spéciales",
           "schedule": "Événements",
-          "description": "Rencontres et grands entretiens avec les candidats."
+          "description": "Rencontres et grands entretiens avec les candidats.",
+          "host": "Rédaction Public Sénat"
         }
-      ]
+      ],
+      "ownerId": "etat-parlement",
+      "director": "Jean-Emmanuel Casalta (PDG Public Sénat)"
     },
     {
       "id": "tmc",
@@ -281,9 +329,12 @@
           "id": "tmc-quotidien",
           "name": "Quotidien",
           "schedule": "Lun–Ven · 19h15",
-          "description": "Talk-show quotidien accueillant de nombreux candidats en plateau."
+          "description": "Talk-show quotidien accueillant de nombreux candidats en plateau.",
+          "host": "Yann Barthès"
         }
-      ]
+      ],
+      "ownerId": "bouygues",
+      "director": "Groupe TF1 · Prod. Bangumi (Yann Barthès & Laurent Bon)"
     },
     {
       "id": "arte",
@@ -297,9 +348,12 @@
           "id": "arte-28min",
           "name": "28 Minutes",
           "schedule": "Lun–Sam · 20h05",
-          "description": "Magazine quotidien de débat et d’entretiens sur la politique et l’Europe."
+          "description": "Magazine quotidien de débat et d’entretiens sur la politique et l’Europe.",
+          "host": "Élisabeth Quin (lun–jeu) · Renaud Dély (ven–sam)"
         }
-      ]
+      ],
+      "ownerId": "etat-international",
+      "director": "Bruno Patino (Arte France) · Heike Hempel (Arte GEIE)"
     },
     {
       "id": "f24",
@@ -313,9 +367,12 @@
           "id": "f24-entretien",
           "name": "L’Entretien France 24",
           "schedule": "Quotidien",
-          "description": "Grand entretien axé sur la politique française, l’Europe et l’international."
+          "description": "Grand entretien axé sur la politique française, l’Europe et l’international.",
+          "host": "Marc Perelman / rédaction France 24"
         }
-      ]
+      ],
+      "ownerId": "etat-international",
+      "director": "Vanessa Burggraf (Dir. France 24)"
     },
     {
       "id": "franceinter",
@@ -329,15 +386,19 @@
           "id": "inter-710",
           "name": "Le 7/10 · Le Grand Entretien",
           "schedule": "Lun–Ven · 8h20",
-          "description": "Interview politique majeure de la matinale de France Inter."
+          "description": "Interview politique majeure de la matinale de France Inter.",
+          "host": "Florence Paracuellos · interviews Benjamin Duhamel"
         },
         {
           "id": "inter-questions-pol",
           "name": "Questions Politiques (France Inter / France TV / Le Monde)",
           "schedule": "Dimanche (jusqu’en juin 2026)",
-          "description": "Grand entretien politique dominical en partenariat avec Le Monde et France Télévisions."
+          "description": "Grand entretien politique dominical en partenariat avec Le Monde et France Télévisions.",
+          "host": "Ali Baddou / rédaction France Inter"
         }
-      ]
+      ],
+      "ownerId": "etat-rf",
+      "director": "Céline Pigalle (Dir. France Inter, mars 2026)"
     },
     {
       "id": "rtl",
@@ -351,15 +412,19 @@
           "id": "rtl-matin",
           "name": "RTL Matin · L’Invité de 7h40",
           "schedule": "Lun–Ven · 7h40",
-          "description": "Interview politique quotidienne de la matinale de RTL."
+          "description": "Interview politique quotidienne de la matinale de RTL.",
+          "host": "Thomas Sotto · Amandine Bégot"
         },
         {
           "id": "rtl-grand-jury",
           "name": "Le Grand Jury (RTL / M6 / Le Figaro / Public Sénat)",
           "schedule": "Dimanche · 12h",
-          "description": "Grand rendez-vous politique dominical."
+          "description": "Grand rendez-vous politique dominical.",
+          "host": "Olivier Bost"
         }
-      ]
+      ],
+      "ownerId": "bertelsmann",
+      "director": "Jonathan Curiel (DG pôle radio RTL)"
     },
     {
       "id": "europe1",
@@ -373,15 +438,19 @@
           "id": "e1-grande-itw",
           "name": "La Grande Interview (Europe 1 / CNews)",
           "schedule": "Lun–Ven · 8h15",
-          "description": "Interview politique matinale diffusée en simultané radio et TV."
+          "description": "Interview politique matinale diffusée en simultané radio et TV.",
+          "host": "Laurence Ferrari"
         },
         {
           "id": "e1-grand-rdv",
           "name": "Le Grand Rendez-Vous (Europe 1 / CNews / Les Échos)",
           "schedule": "Dimanche · 10h",
-          "description": "Rendez-vous politique dominical."
+          "description": "Rendez-vous politique dominical.",
+          "host": "Sonia Mabrouk / Pierre de Vilno"
         }
-      ]
+      ],
+      "ownerId": "bollore",
+      "director": "Donat Vidal Revel (DG Europe 1)"
     },
     {
       "id": "rmc",
@@ -395,15 +464,19 @@
           "id": "rmc-faceaface",
           "name": "Apolline Matin · Face à face",
           "schedule": "Lun–Ven · 8h35",
-          "description": "Interview politique matinale en simultané RMC et BFMTV."
+          "description": "Interview politique matinale en simultané RMC et BFMTV.",
+          "host": "Apolline de Malherbe"
         },
         {
           "id": "rmc-gg",
           "name": "Les Grandes Gueules",
           "schedule": "Lun–Ven · 9h–12h",
-          "description": "Émission de débat accueillant régulièrement des candidats."
+          "description": "Émission de débat accueillant régulièrement des candidats.",
+          "host": "Alain Marschall & Olivier Truchot"
         }
-      ]
+      ],
+      "ownerId": "saade",
+      "director": "Karim Nedjari (DG RMC) · Régis Ravanas (DG RMC BFM)"
     },
     {
       "id": "franceculture",
@@ -417,9 +490,12 @@
           "id": "fc-matins",
           "name": "Les Matins de France Culture",
           "schedule": "Lun–Ven · 7h–9h",
-          "description": "Entretiens longs de fond sur les idées et les programmes."
+          "description": "Entretiens longs de fond sur les idées et les programmes.",
+          "host": "Guillaume Erner"
         }
-      ]
+      ],
+      "ownerId": "etat-rf",
+      "director": "Emelie de Jong (Dir. France Culture)"
     },
     {
       "id": "sudradio",
@@ -433,9 +509,12 @@
           "id": "sudradio-invite",
           "name": "L’Invité politique de Sud Radio",
           "schedule": "Lun–Ven · Matinale",
-          "description": "Entretien politique quotidien diffusé en radio et vidéo."
+          "description": "Entretien politique quotidien diffusé en radio et vidéo.",
+          "host": "Jean-Jacques Bourdin / Patrick Roger"
         }
-      ]
+      ],
+      "ownerId": "latouche",
+      "director": "Patrick Roger (DG Sud Radio)"
     },
     {
       "id": "hugodecrypte",
@@ -449,9 +528,12 @@
           "id": "hugo-entretiens",
           "name": "Grands entretiens Présidentielle",
           "schedule": "Format long YouTube",
-          "description": "Interviews longues des candidats destinées en particulier aux jeunes électeurs."
+          "description": "Interviews longues des candidats destinées en particulier aux jeunes électeurs.",
+          "host": "Hugo Travers"
         }
-      ]
+      ],
+      "ownerId": "createurs-indep",
+      "director": "Hugo Travers (fondateur)"
     },
     {
       "id": "backseat",
@@ -465,9 +547,12 @@
           "id": "backseat-emission",
           "name": "L’Émission Backseat",
           "schedule": "Hebdomadaire · Twitch & YouTube",
-          "description": "Talk-show politique hebdomadaire avec entretien en plateau."
+          "description": "Talk-show politique hebdomadaire avec entretien en plateau.",
+          "host": "Jean Massiet"
         }
-      ]
+      ],
+      "ownerId": "createurs-indep",
+      "director": "Jean Massiet (fondateur)"
     },
     {
       "id": "legend",
@@ -481,9 +566,12 @@
           "id": "legend-itw",
           "name": "Legend 2027 · Grands entretiens",
           "schedule": "Format long YouTube",
-          "description": "Conversations longues filmées avec des personnalités publiques et politiques."
+          "description": "Conversations longues filmées avec des personnalités publiques et politiques.",
+          "host": "Guillaume Pley"
         }
-      ]
+      ],
+      "ownerId": "legend-media",
+      "director": "Guillaume Pley (fondateur)"
     },
     {
       "id": "thinkerview",
@@ -497,9 +585,12 @@
           "id": "thinkerview-itw",
           "name": "Interviews Thinkerview",
           "schedule": "Format long (1h30–2h30)",
-          "description": "Entretiens longs sans coupure sur les enjeux stratégiques et politiques."
+          "description": "Entretiens longs sans coupure sur les enjeux stratégiques et politiques.",
+          "host": "« Sky »"
         }
-      ]
+      ],
+      "ownerId": "createurs-indep",
+      "director": "Équipe indépendante Thinkerview"
     },
     {
       "id": "mediapart_video",
@@ -513,9 +604,12 @@
           "id": "mediapart-airlibre",
           "name": "À l’air libre",
           "schedule": "Émission vidéo",
-          "description": "Entretiens politiques et débats de la rédaction de Mediapart."
+          "description": "Entretiens politiques et débats de la rédaction de Mediapart.",
+          "host": "Mathieu Magnaudeix / rédaction Mediapart"
         }
-      ]
+      ],
+      "ownerId": "mediapart-fdpi",
+      "director": "Carine Fouteau (Présidente Mediapart)"
     },
     {
       "id": "blast",
@@ -529,9 +623,12 @@
           "id": "blast-entretiens",
           "name": "Grands entretiens Blast",
           "schedule": "Format long YouTube",
-          "description": "Interviews politiques et enquêtes vidéo."
+          "description": "Interviews politiques et enquêtes vidéo.",
+          "host": "Denis Robert / Salomé Saqué / rédaction Blast"
         }
-      ]
+      ],
+      "ownerId": "cooperatives-indep",
+      "director": "Denis Robert & Soumaya Benaïssa"
     },
     {
       "id": "lemedia",
@@ -545,9 +642,12 @@
           "id": "lemedia-entretiens",
           "name": "Entretiens politiques Le Média",
           "schedule": "Émissions YouTube",
-          "description": "Interviews et débats politiques sur YouTube."
+          "description": "Interviews et débats politiques sur YouTube.",
+          "host": "Rédaction Le Média"
         }
-      ]
+      ],
+      "ownerId": "cooperatives-indep",
+      "director": "Directoire présidé par Nadia Sweeny"
     },
     {
       "id": "elucid",
@@ -561,9 +661,12 @@
           "id": "elucid-entretiens",
           "name": "Grands entretiens Élucid",
           "schedule": "Format long YouTube",
-          "description": "Entretiens économiques et politiques de fond."
+          "description": "Entretiens économiques et politiques de fond.",
+          "host": "Olivier Berruyer"
         }
-      ]
+      ],
+      "ownerId": "createurs-indep",
+      "director": "Olivier Berruyer (fondateur)"
     }
   ],
   "newspapers": [
@@ -573,7 +676,9 @@
       "category": "nationale",
       "kind": "Quotidien national",
       "url": "https://www.lemonde.fr/politique/",
-      "youtubeUrl": "https://www.youtube.com/@lemondefr"
+      "youtubeUrl": "https://www.youtube.com/@lemondefr",
+      "ownerId": "le-monde-libre",
+      "director": "Jérôme Fenoglio (Dir.) · Caroline Monnot (Dir. rédaction)"
     },
     {
       "id": "lf",
@@ -581,7 +686,9 @@
       "category": "nationale",
       "kind": "Quotidien national",
       "url": "https://www.lefigaro.fr/politique",
-      "youtubeUrl": "https://www.youtube.com/@lefigaro"
+      "youtubeUrl": "https://www.youtube.com/@lefigaro",
+      "ownerId": "dassault",
+      "director": "Alexis Brézet (Dir. des rédactions)"
     },
     {
       "id": "libe",
@@ -589,7 +696,9 @@
       "category": "nationale",
       "kind": "Quotidien national",
       "url": "https://www.liberation.fr/politique/",
-      "youtubeUrl": "https://www.youtube.com/@Liberation"
+      "youtubeUrl": "https://www.youtube.com/@Liberation",
+      "ownerId": "liberation-fdpi",
+      "director": "Dov Alfon (Dir. pub.) · Sonia Delesalle-Stolper (Dir. rédaction, mai 2026)"
     },
     {
       "id": "lp",
@@ -597,7 +706,9 @@
       "category": "nationale",
       "kind": "Quotidien national",
       "url": "https://www.leparisien.fr/politique/",
-      "youtubeUrl": "https://www.youtube.com/@LeParisien"
+      "youtubeUrl": "https://www.youtube.com/@LeParisien",
+      "ownerId": "arnault",
+      "director": "Jean-Michel Salvator (Dir. rédactions) · Marion Mourgue (Dir. déléguée)"
     },
     {
       "id": "echos",
@@ -605,7 +716,9 @@
       "category": "nationale",
       "kind": "Quotidien national",
       "url": "https://www.lesechos.fr/elections/presidentielle",
-      "youtubeUrl": "https://www.youtube.com/@LesEchos"
+      "youtubeUrl": "https://www.youtube.com/@LesEchos",
+      "ownerId": "arnault",
+      "director": "Michèle Benbunan (Dir. pub.) · Christophe Jakubyszyn (Dir. rédactions)"
     },
     {
       "id": "lacroix",
@@ -613,7 +726,9 @@
       "category": "nationale",
       "kind": "Quotidien national",
       "url": "https://www.la-croix.com/politique",
-      "youtubeUrl": null
+      "youtubeUrl": null,
+      "ownerId": "bayard",
+      "director": "Jérôme Chapuis (Dir., juil. 2026) · Séverin Husson & Thiébaud Dromard"
     },
     {
       "id": "huma",
@@ -621,7 +736,9 @@
       "category": "nationale",
       "kind": "Quotidien national",
       "url": "https://www.humanite.fr/politique",
-      "youtubeUrl": "https://www.youtube.com/@lhumanite"
+      "youtubeUrl": "https://www.youtube.com/@lhumanite",
+      "ownerId": "huma-pcf",
+      "director": "Fabien Gay (Dir. pub., sénateur PCF) · Maud Vergnol & Sébastien Crépel"
     },
     {
       "id": "lopinion",
@@ -629,7 +746,9 @@
       "category": "nationale",
       "kind": "Quotidien national",
       "url": "https://www.lopinion.fr/politique",
-      "youtubeUrl": null
+      "youtubeUrl": null,
+      "ownerId": "arnault",
+      "director": "Nicolas Beytout (Dir. pub. & rédaction) · Rémi Godeau"
     },
     {
       "id": "mediapart",
@@ -637,7 +756,9 @@
       "category": "magazine",
       "kind": "Journal en ligne",
       "url": "https://www.mediapart.fr/journal/france",
-      "youtubeUrl": "https://www.youtube.com/@mediapart"
+      "youtubeUrl": "https://www.youtube.com/@mediapart",
+      "ownerId": "mediapart-fdpi",
+      "director": "Carine Fouteau (Présidente) · Lénaïg Bredoux & Valentine Oberti"
     },
     {
       "id": "lepoint",
@@ -645,7 +766,9 @@
       "category": "magazine",
       "kind": "Hebdomadaire",
       "url": "https://www.lepoint.fr/politique/",
-      "youtubeUrl": "https://www.youtube.com/@LePoint"
+      "youtubeUrl": "https://www.youtube.com/@LePoint",
+      "ownerId": "pinault",
+      "director": "Bertrand Gié (PDG, automne 2026)"
     },
     {
       "id": "lexpress",
@@ -653,7 +776,9 @@
       "category": "magazine",
       "kind": "Hebdomadaire",
       "url": "https://www.lexpress.fr/politique/",
-      "youtubeUrl": "https://www.youtube.com/@LExpress"
+      "youtubeUrl": "https://www.youtube.com/@LExpress",
+      "ownerId": "weill",
+      "director": "Alain Weill (PDG) · Éric Chol (Dir. rédaction) · Sébastien Le Fol"
     },
     {
       "id": "nouvelobs",
@@ -661,7 +786,9 @@
       "category": "magazine",
       "kind": "Hebdomadaire",
       "url": "https://www.nouvelobs.com/politique/",
-      "youtubeUrl": "https://www.youtube.com/@lenouvelobs"
+      "youtubeUrl": "https://www.youtube.com/@lenouvelobs",
+      "ownerId": "le-monde-libre",
+      "director": "Sandro Martin (DG) · Cécile Prieur (Dir. rédaction)"
     },
     {
       "id": "marianne",
@@ -669,7 +796,9 @@
       "category": "magazine",
       "kind": "Hebdomadaire",
       "url": "https://www.marianne.net/politique",
-      "youtubeUrl": "https://www.youtube.com/@Marianne_Officiel"
+      "youtubeUrl": "https://www.youtube.com/@Marianne_Officiel",
+      "ownerId": "kretinsky",
+      "director": "Frédéric Taddeï (Dir.) · Ève Szeftel (Dir. rédaction)"
     },
     {
       "id": "va",
@@ -677,7 +806,9 @@
       "category": "magazine",
       "kind": "Hebdomadaire",
       "url": "https://www.valeursactuelles.com/politique",
-      "youtubeUrl": "https://www.youtube.com/@ValeursActuelles"
+      "youtubeUrl": "https://www.youtube.com/@ValeursActuelles",
+      "ownerId": "sterin",
+      "director": "Charles Sapin (Dir. rédaction par intérim)"
     },
     {
       "id": "latribune",
@@ -685,7 +816,9 @@
       "category": "magazine",
       "kind": "Dominical",
       "url": "https://www.latribune.fr/",
-      "youtubeUrl": null
+      "youtubeUrl": null,
+      "ownerId": "saade",
+      "director": "Tatiana de Francqueville (DG) · Bruno Jeudy (Dir. délégué rédaction)"
     },
     {
       "id": "ouestfrance",
@@ -693,7 +826,9 @@
       "category": "regionale",
       "kind": "Presse régionale",
       "url": "https://www.ouest-france.fr/elections/presidentielle/",
-      "youtubeUrl": null
+      "youtubeUrl": null,
+      "ownerId": "aspdh-ouestfrance",
+      "director": "François-Xavier Lefranc (Prés. directoire & dir. publication)"
     },
     {
       "id": "ladepeche",
@@ -701,7 +836,9 @@
       "category": "regionale",
       "kind": "Presse régionale",
       "url": "https://www.ladepeche.fr/actu/politique/",
-      "youtubeUrl": null
+      "youtubeUrl": null,
+      "ownerId": "baylet",
+      "director": "Jean-Michel Baylet (PDG) · Jean-Nicolas Baylet (DG)"
     },
     {
       "id": "sudouest",
@@ -709,7 +846,9 @@
       "category": "regionale",
       "kind": "Presse régionale",
       "url": "https://www.sudouest.fr/politique/",
-      "youtubeUrl": null
+      "youtubeUrl": null,
+      "ownerId": "rossel",
+      "director": "Olivier Cotinat (PCA Groupe Sud Ouest)"
     },
     {
       "id": "voixdunord",
@@ -717,7 +856,9 @@
       "category": "regionale",
       "kind": "Presse régionale",
       "url": "https://www.lavoixdunord.fr/politique",
-      "youtubeUrl": null
+      "youtubeUrl": null,
+      "ownerId": "rossel",
+      "director": "Groupe Rossel (Bernard Marchant)"
     },
     {
       "id": "ld",
@@ -725,7 +866,9 @@
       "category": "regionale",
       "kind": "Presse régionale",
       "url": "https://www.ledauphine.com/elections",
-      "youtubeUrl": null
+      "youtubeUrl": null,
+      "ownerId": "ebra",
+      "director": "Groupe EBRA · Crédit Mutuel Alliance Fédérale"
     }
   ],
   "factCheckers": [
@@ -758,6 +901,534 @@
       "name": "Vrai ou Faux · franceinfo",
       "kind": "Vérification",
       "url": "https://www.franceinfo.fr/vrai-ou-fake/"
+    }
+  ],
+  "owners": [
+    {
+      "id": "etat-ftv",
+      "name": "État français · France Télévisions",
+      "group": "Audiovisuel public (100 % État)",
+      "governance": "public",
+      "governanceLabel": "Service public",
+      "sector": "Service public audiovisuel financé par dotation publique",
+      "leadership": "Delphine Ernotte-Cunci (PDG de France Télévisions)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Obligation de pluralisme (Arcom)",
+      "politicalNote": "Entreprise publique sans actionnaire privé ni soutien partisan déclaré. Soumise aux obligations légales de neutralité, d’indépendance et d’équité puis d’égalité des temps de parole contrôlées par l’Arcom.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        },
+        {
+          "label": "Acrimed · Carte des médias français",
+          "url": "https://www.acrimed.org/Medias-francais-qui-possede-quoi"
+        }
+      ]
+    },
+    {
+      "id": "etat-rf",
+      "name": "État français · Radio France",
+      "group": "Audiovisuel public (100 % État)",
+      "governance": "public",
+      "governanceLabel": "Service public",
+      "sector": "Service public radiophonique",
+      "leadership": "Sibyle Veil (PDG de Radio France) · Céline Pigalle (Dir. France Inter) · Emelie de Jong (Dir. France Culture)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Obligation de pluralisme (Arcom)",
+      "politicalNote": "Société nationale de programme sans affiliation partisane déclarée. Soumise au contrôle du pluralisme politique par l’Arcom ; régulièrement l’objet de débats publics sur l’équilibre de ses antennes.",
+      "sources": [
+        {
+          "label": "Radio France · Gouvernance",
+          "url": "https://www.radiofrance.com/gouvernance"
+        },
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "etat-parlement",
+      "name": "Parlement français (Assemblée nationale & Sénat)",
+      "group": "Chaînes parlementaires publiques",
+      "governance": "public",
+      "governanceLabel": "Service public",
+      "sector": "Audiovisuel institutionnel et parlementaire",
+      "leadership": "Emmanuel Kessler (PDG LCP) · Jean-Emmanuel Casalta (PDG Public Sénat)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Pluralisme parlementaire",
+      "politicalNote": "Financées respectivement par l’Assemblée nationale et le Sénat. Aucun soutien partisan déclaré ; mission légale d’information civique et de couverture pluraliste de tous les groupes parlementaires.",
+      "sources": [
+        {
+          "label": "LCP · Assemblée nationale",
+          "url": "https://lcp.fr/"
+        },
+        {
+          "label": "Public Sénat",
+          "url": "https://www.publicsenat.fr/"
+        }
+      ]
+    },
+    {
+      "id": "etat-international",
+      "name": "État français & partenariat franco-allemand (FMM / Arte)",
+      "group": "France Médias Monde & Arte GEIE",
+      "governance": "public",
+      "governanceLabel": "Service public",
+      "sector": "Audiovisuel public international et culturel",
+      "leadership": "Bruno Patino (Président Arte France) · Heike Hempel (Arte GEIE) · Vanessa Burggraf (Dir. France 24)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Service public indépendant",
+      "politicalNote": "France 24 appartient à l’État français (France Médias Monde) ; Arte est un groupement franco-allemand (France Télévisions, Radio France, État français, ARD, ZDF). Aucun soutien partisan déclaré.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "bollore",
+      "name": "Vincent Bolloré",
+      "group": "Groupe Canal+ / Louis Hachette Group (Vivendi)",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Médias, édition (Hachette), communication & logistique",
+      "leadership": "Vincent Bolloré (actionnaire de contrôle) · Serge Nedjar (DG CNews) · Donat Vidal Revel (DG Europe 1)",
+      "hasPoliticalLink": true,
+      "politicalBadge": "Orientation conservatrice documentée",
+      "politicalNote": "Sans adhésion partisane officielle, la ligne éditoriale de ses médias (CNews, Europe 1, JDD) est largement documentée par la presse, Acrimed et des sanctions ou mises en demeure de l’Arcom comme fortement marquée à droite conservatrice et souverainiste, avec une visibilité importante accordée aux droites radicales.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        },
+        {
+          "label": "The Media Leader · Direction d’Europe 1",
+          "url": "https://fr.themedialeader.com/donat-vidal-revel-devient-directeur-general-deurope-1/"
+        }
+      ]
+    },
+    {
+      "id": "saade",
+      "name": "Rodolphe Saadé",
+      "group": "CMA CGM / CMA Média",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Transport maritime, logistique & médias",
+      "leadership": "Rodolphe Saadé (PDG CMA CGM) · Régis Ravanas (DG RMC BFM) · Fabien Namias (DG BFMTV) · Camille Langlade (Dir. réd. BFMTV)",
+      "hasPoliticalLink": true,
+      "politicalBadge": "Proximité institutionnelle relevée",
+      "politicalNote": "Aucun parti soutenu officiellement. La presse relève régulièrement sa proximité institutionnelle avec Emmanuel Macron et le bloc central, ainsi que les enjeux de conflits d’intérêts potentiels liés aux activités maritimes mondiales de CMA CGM.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        },
+        {
+          "label": "The Media Leader · Direction de BFMTV",
+          "url": "https://fr.themedialeader.com/bfmtv-apres-une-serie-de-departs-une-nouvelle-directrice-de-la-redaction/"
+        }
+      ]
+    },
+    {
+      "id": "bouygues",
+      "name": "Famille Bouygues",
+      "group": "Groupe Bouygues / Groupe TF1",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "BTP, télécommunications (Bouygues Telecom), énergie & télévision",
+      "leadership": "Rodolphe Belmer (PDG Groupe TF1) · Thierry Thuillier (Dir. info TF1/LCI) · Yann Barthès & Laurent Bon (Bangumi / Quotidien)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Groupe industriel",
+      "politicalNote": "Aucun soutien partisan officiellement déclaré par le groupe. Chaînes soumises aux règles de pluralisme de l’Arcom ; le poids des marchés publics du groupe Bouygues (BTP/télécoms) est régulièrement mentionné dans les études sur l’indépendance des médias.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "arnault",
+      "name": "Bernard Arnault",
+      "group": "LVMH · Groupe Les Échos-Le Parisien / Ufipar",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Luxe (LVMH) & presse économique/généraliste",
+      "leadership": "Bernard Arnault (PDG LVMH) · Jean-Michel Salvator (Dir. réd. Le Parisien) · Christophe Jakubyszyn (Dir. réd. Les Échos) · Nicolas Beytout (Dir. L’Opinion)",
+      "hasPoliticalLink": true,
+      "politicalBadge": "Prises de position libérales publiques",
+      "politicalNote": "Sans affiliation partisane formelle, Bernard Arnault prend régulièrement position dans le débat public en faveur d’une ligne économique libérale et pro-entreprises, et contre la hausse de la fiscalité sur le capital et les grandes fortunes.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        },
+        {
+          "label": "Acrimed · Carte des médias français",
+          "url": "https://www.acrimed.org/Medias-francais-qui-possede-quoi"
+        }
+      ]
+    },
+    {
+      "id": "le-monde-libre",
+      "name": "Xavier Niel, Matthieu Pigasse, Daniel Křetínský & Fonds d’indépendance",
+      "group": "Groupe Le Monde (Le Monde Libre)",
+      "governance": "private",
+      "governanceLabel": "Groupe privé + fonds d’indépendance",
+      "sector": "Télécoms (Iliad/Free), banque d’affaires, énergie & presse",
+      "leadership": "Louis Dreyfus (Prés. directoire) · Jérôme Fenoglio (Dir. Le Monde) · Caroline Monnot (Dir. réd. Le Monde) · Cécile Prieur (Dir. réd. Le Nouvel Obs)",
+      "hasPoliticalLink": true,
+      "politicalBadge": "Actionnaires sans mandat · Droit d’agrément",
+      "politicalNote": "Capital majoritairement détenu par le Fonds pour l’indépendance de la presse (où Xavier Niel a apporté ses parts) avec droit d’agrément des rédactions. Xavier Niel n’affiche pas d’affiliation partisane mais entretient un dialogue connu avec le bloc central ; Matthieu Pigasse se revendique proche de la gauche.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "kretinsky",
+      "name": "Daniel Křetínský",
+      "group": "CMI France (Czech Media Invest)",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Énergie, distribution (Casino/Fnac Darty), logistique & presse",
+      "leadership": "Daniel Křetínský (actionnaire) · Frédéric Taddeï (Dir. Marianne) · Ève Szeftel (Dir. réd. Marianne)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Actionnaire industriel",
+      "politicalNote": "Homme d’affaires tchèque actif dans l’énergie et la distribution. Aucun soutien partisan déclaré en France ; la rédaction de Marianne conserve une ligne éditoriale républicaine et souverainiste débattue en interne lors de tentatives de cession.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "dassault",
+      "name": "Famille Dassault",
+      "group": "Groupe Industriel Marcel Dassault / Groupe Figaro",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Aéronautique, défense (Dassault Aviation), logiciels & presse",
+      "leadership": "Marc Feuillée (DG Groupe Figaro) · Alexis Brézet (Dir. des rédactions du Figaro)",
+      "hasPoliticalLink": true,
+      "politicalBadge": "Ancrage historique à droite",
+      "politicalNote": "La famille Dassault entretient un ancrage historique dans la droite française (anciens mandats parlementaires RPR/UMP/LR de Serge et Olivier Dassault). Le Figaro assume traditionnellement une ligne éditoriale conservatrice et libérale de droite.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "pinault",
+      "name": "François Pinault",
+      "group": "Holding Artémis (Kering)",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Luxe (Kering), vignobles, art & presse",
+      "leadership": "Bertrand Gié (PDG Le Point, automne 2026)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Groupe de luxe",
+      "politicalNote": "Aucun soutien partisan déclaré pour 2027. Propriétaire du Point depuis 1997 via la holding familiale Artémis ; l’hebdomadaire défend historiquement une ligne éditoriale libérale et de centre-droit/droite.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "weill",
+      "name": "Alain Weill",
+      "group": "NextNow (ex-dirigeant Altice / NextRadioTV)",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Médias et investissements numériques",
+      "leadership": "Alain Weill (PDG et dir. publication) · Éric Chol (Dir. réd. L’Express) · Sébastien Le Fol (Dir. délégué)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré",
+      "politicalNote": "Aucun soutien partisan déclaré. Actionnaire majoritaire de L’Express, hebdomadaire à ligne éditoriale libérale, pro-européenne et centriste/droite modérée.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "sterin",
+      "name": "Pierre-Édouard Stérin, Alexis Caude & Benjamin La Combe",
+      "group": "Groupe Valmonde (rachat fin 2025)",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Investissement (Otium Capital) & presse d’opinion",
+      "leadership": "Pierre-Édouard Stérin (co-actionnaire) · Charles Sapin (dir. réd. par intérim de Valeurs Actuelles)",
+      "hasPoliticalLink": true,
+      "politicalBadge": "Projet politique déclaré (Périclès)",
+      "politicalNote": "Pierre-Édouard Stérin assume publiquement une stratégie d’influence idéologique et culturelle via son « projet Périclès », visant à favoriser l’union des droites et la victoire de la droite conservatrice et identitaire aux prochaines élections.",
+      "sources": [
+        {
+          "label": "RTS · Enquête sur Pierre-Édouard Stérin et Périclès",
+          "url": "https://www.rts.ch/info/monde/2025/article/pierre-edouard-sterin-le-milliardaire-qui-veut-faconner-la-droite-francaise-28935823.html"
+        },
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "bertelsmann",
+      "name": "Bertelsmann / RTL Group",
+      "group": "Groupe M6 (actionnaire majoritaire allemand)",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Groupe de médias international (TV, radio, édition)",
+      "leadership": "David Larramendy (Prés. directoire Groupe M6) · Jonathan Curiel (DG pôle radio RTL)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Pluralisme Arcom",
+      "politicalNote": "Groupe médias international contrôlé par la famille Mohn / Fondation Bertelsmann (Allemagne). Aucun soutien partisan déclaré en France ; antennes M6 et RTL soumises au contrôle du pluralisme de l’Arcom.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "latouche",
+      "name": "Christian Latouche",
+      "group": "Fiducial Médias",
+      "governance": "private",
+      "governanceLabel": "Groupe privé",
+      "sector": "Expertise comptable, conseil aux entreprises, sécurité & médias",
+      "leadership": "Christian Latouche (PDG Fiducial) · Patrick Roger (DG Sud Radio)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Pluralisme Arcom",
+      "politicalNote": "Entrepreneur lyonnais sans mandat ni affiliation partisane déclarée. Sud Radio est soumise aux règles de pluralisme de l’Arcom et donne une large place aux débats d’opinion et aux intervenants souverainistes ou critiques des médias parisiens.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "liberation-fdpi",
+      "name": "Fonds de dotation pour une presse indépendante (adossé Altice / Patrick Drahi)",
+      "group": "Libération (Fonds de dotation à but non lucratif)",
+      "governance": "independent",
+      "governanceLabel": "Fonds de dotation",
+      "sector": "Structure à but non lucratif financée initialement par Altice (télécoms)",
+      "leadership": "Dov Alfon (Dir. publication) · Sonia Delesalle-Stolper (Dir. réd. élue en mai 2026)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Rédaction à gauche",
+      "politicalNote": "Transféré en 2020 dans un fonds de dotation à but non lucratif (tout en restant financé par des dotations d’Altice/Patrick Drahi). La rédaction élit sa direction et revendique historiquement une ligne éditoriale de gauche, sans lien organique avec un parti.",
+      "sources": [
+        {
+          "label": "Libération · Équipe dirigeante",
+          "url": "https://libeplus.fr/liberation/l-equipe-dirigeante/"
+        },
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "bayard",
+      "name": "Congrégation des Augustins de l’Assomption",
+      "group": "Groupe Bayard Presse",
+      "governance": "independent",
+      "governanceLabel": "Propriétaire congréganiste",
+      "sector": "Presse quotidienne, jeunesse, culture & édition",
+      "leadership": "Jérôme Chapuis (Dir. La Croix, juillet 2026) · Séverin Husson & Thiébaud Dromard (Dir. réd.)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Sensibilité catholique sociale",
+      "politicalNote": "Propriété de la congrégation religieuse des Augustins de l’Assomption depuis sa fondation. Aucun soutien partisan déclaré ; ligne éditoriale d’inspiration catholique sociale, humaniste et européenne.",
+      "sources": [
+        {
+          "label": "The Media Leader · Direction de La Croix (juil. 2026)",
+          "url": "https://fr.themedialeader.com/jerome-chapuis-nomme-directeur-de-la-croix/"
+        },
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "huma-pcf",
+      "name": "SNJH, Amis de L’Humanité, salariés & PCF",
+      "group": "Société Nouvelle du Journal L’Humanité",
+      "governance": "independent",
+      "governanceLabel": "Presse engagée / associative",
+      "sector": "Presse nationale (actionnariat associatif, lecteurs, salariés et PCF)",
+      "leadership": "Fabien Gay (Dir. publication, sénateur PCF) · Maud Vergnol & Sébastien Crépel (Dir. réd.)",
+      "hasPoliticalLink": true,
+      "politicalBadge": "Lien historique & actionnarial avec le PCF",
+      "politicalNote": "Ancien organe central du Parti communiste français devenu indépendant statutairement en 1999, tout en conservant un lien historique, éditorial et actionnarial fort avec le PCF (son directeur Fabien Gay est sénateur PCF).",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "aspdh-ouestfrance",
+      "name": "Association ASPDH (Groupe SIPA Ouest-France)",
+      "group": "Association loi 1901 à but non lucratif",
+      "governance": "independent",
+      "governanceLabel": "Association sans actionnaire",
+      "sector": "Presse quotidienne régionale & médias numériques",
+      "leadership": "François-Xavier Lefranc (Prés. directoire et dir. publication)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Modèle associatif",
+      "politicalNote": "Détenu par l’Association pour le soutien des principes de la démocratie humaniste (loi 1901), sans actionnaire individuel ni dividende versé. Aucun soutien partisan déclaré ; ligne humaniste et européenne.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "baylet",
+      "name": "Famille Baylet",
+      "group": "Groupe La Dépêche du Midi",
+      "governance": "private",
+      "governanceLabel": "Groupe familial privé",
+      "sector": "Presse quotidienne régionale (Occitanie)",
+      "leadership": "Jean-Michel Baylet (PDG) · Jean-Nicolas Baylet (DG)",
+      "hasPoliticalLink": true,
+      "politicalBadge": "Ancien dirigeant politique (PRG)",
+      "politicalNote": "Groupe familial présidé par Jean-Michel Baylet, ancien ministre et président du Parti radical de gauche (PRG) de 1996 à 2016. Le journal couvre l’ensemble de la vie politique régionale et nationale.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "rossel",
+      "name": "Famille Hurbain · Groupe Rossel",
+      "group": "Groupe Rossel (Belgique / France)",
+      "governance": "private",
+      "governanceLabel": "Groupe de presse privé",
+      "sector": "Presse quotidienne régionale (Hauts-de-France, Nouvelle-Aquitaine, Belgique)",
+      "leadership": "Bernard Marchant (CEO Rossel) · Olivier Cotinat (PCA Sud Ouest)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Groupe de presse",
+      "politicalNote": "Groupe de presse indépendant belge (famille Hurbain), propriétaire de La Voix du Nord et repreneur du groupe Sud Ouest. Aucun soutien partisan déclaré en France.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "ebra",
+      "name": "Crédit Mutuel Alliance Fédérale (Groupe EBRA)",
+      "group": "Banque mutualiste coopérative",
+      "governance": "independent",
+      "governanceLabel": "Banque coopérative",
+      "sector": "Banque mutualiste & 1er groupe de presse quotidienne régionale",
+      "leadership": "Direction Groupe EBRA · Crédit Mutuel Alliance Fédérale",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Groupe mutualiste",
+      "politicalNote": "Propriété de la banque coopérative Crédit Mutuel Alliance Fédérale (détenue par ses sociétaires). Aucun soutien partisan déclaré.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "mediapart-fdpi",
+      "name": "Fonds pour une presse libre · Mediapart",
+      "group": "Capital incessible (100 % financé par abonnés)",
+      "governance": "independent",
+      "governanceLabel": "Fonds à capital incessible",
+      "sector": "Journalisme d’investigation numérique sans publicité ni subvention",
+      "leadership": "Carine Fouteau (Présidente & dir. publication) · Lénaïg Bredoux & Valentine Oberti (Dir. éditoriales)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Indépendant · Sans lien partisan",
+      "politicalNote": "Capital logé dans un fonds de dotation à but non lucratif le rendant irrachetable. Financé exclusivement par ses abonnés ; ligne d’investigation ancrée à gauche et indépendante de tout parti politique.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "cooperatives-indep",
+      "name": "Coopératives indépendantes (SCIC : Blast & Le Média)",
+      "group": "Sociétés coopératives d’intérêt collectif (salariés + sociétaires)",
+      "governance": "independent",
+      "governanceLabel": "Coopérative (SCIC)",
+      "sector": "Web-TV et médias indépendants financés par dons et abonnements",
+      "leadership": "Blast : Denis Robert & Soumaya Benaïssa · Le Média : directoire présidé par Nadia Sweeny",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Indépendants · Sensibilité gauche critique",
+      "politicalNote": "Médias indépendants organisés en coopératives (SCIC) sans actionnaire industriel. Aucun lien organique avec un parti aujourd’hui (Le Média a été fondé en 2017 par des proches de LFI avant de devenir autonome) ; lignes éditoriales assumées à gauche.",
+      "sources": [
+        {
+          "label": "Le Média · Qui sommes-nous",
+          "url": "https://www.lemediatv.fr/qui-sommes-nous"
+        },
+        {
+          "label": "Acrimed · Carte des médias français",
+          "url": "https://www.acrimed.org/Medias-francais-qui-possede-quoi"
+        }
+      ]
+    },
+    {
+      "id": "legend-media",
+      "name": "Guillaume Pley & investisseurs minoritaires (FG Bros / famille Frère)",
+      "group": "Legend Media (société privée)",
+      "governance": "private",
+      "governanceLabel": "Média web privé",
+      "sector": "Production vidéo YouTube, podcasts & divertissement",
+      "leadership": "Guillaume Pley (fondateur, actionnaire majoritaire ~55 % et animateur)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré",
+      "politicalNote": "Détenu majoritairement par Guillaume Pley, avec la participation minoritaire (~25 %) de FG Bros (family office de la famille milliardaire belge Frère) et d’Influx. Aucun soutien partisan déclaré ; entretiens longs de personnalités de tous bords.",
+      "sources": [
+        {
+          "label": "Le Monde diplomatique · Qui possède quoi",
+          "url": "https://www.monde-diplomatique.fr/cartes/PPA"
+        }
+      ]
+    },
+    {
+      "id": "createurs-indep",
+      "name": "Fondateurs & créateurs indépendants (HugoDécrypte, Backseat, Thinkerview, Élucid)",
+      "group": "Médias numériques détenus par leurs fondateurs",
+      "governance": "independent",
+      "governanceLabel": "Créateurs indépendants",
+      "sector": "Information YouTube, Twitch et médias web indépendants",
+      "leadership": "Hugo Travers (HugoDécrypte) · Jean Massiet (Backseat) · « Sky » (Thinkerview) · Olivier Berruyer (Élucid)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun parti déclaré · Pluralisme en débat (Arcom)",
+      "politicalNote": "Médias créés et contrôlés par leurs fondateurs sans groupe industriel ni parti politique au capital. Reçoivent des candidats de différents bords ; en novembre 2026, l’Arcom a annoncé vouloir étendre des règles de pluralisme aux plus grands créateurs politiques.",
+      "sources": [
+        {
+          "label": "Acrimed · Carte des médias français",
+          "url": "https://www.acrimed.org/Medias-francais-qui-possede-quoi"
+        }
+      ]
     }
   ]
 }
