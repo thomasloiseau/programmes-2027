@@ -37,7 +37,7 @@
           },
           {
             "period": "2021",
-            "category": "Mandat",
+            "category": "Association",
             "title": "Élu président de l’Association des maires de France",
             "detail": "Il prend la présidence de l’AMF après en avoir été vice-président.",
             "source": {
@@ -73,6 +73,101 @@
             "source": {
               "label": "Nouvelle Énergie",
               "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Maire de Cannes",
+            "details": "Depuis 2014 · Réélu en mars 2026",
+            "source": {
+              "label": "Ville de Cannes",
+              "url": "https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html"
+            },
+            "allowance": {
+              "amount": 4618.8,
+              "unit": "nets par mois",
+              "context": "Moyenne de janvier à mai 2021 · montant déclaré pour ces cinq mois.",
+              "source": {
+                "label": "HATVP · Déclaration de David Lisnard",
+                "url": "https://www.hatvp.fr/fiche-nominative/?declarant=lisnard-david"
+              }
+            }
+          },
+          {
+            "title": "Président de Cannes Pays de Lérins",
+            "details": "Depuis 2017 · Réélu en avril 2026",
+            "source": {
+              "label": "Ville de Cannes · Agglomération Cannes Lérins",
+              "url": "https://cannes.com/fr/index/actualites/annee-2026/avril/david-lisnard-reconduit-a-la-tete-de-l-agglomeration-cannes-lerins.html"
+            },
+            "allowance": {
+              "amount": 0,
+              "unit": "en 2020",
+              "context": "Montant annuel déclaré pour cette fonction.",
+              "source": {
+                "label": "HATVP · Déclaration de David Lisnard",
+                "url": "https://www.hatvp.fr/fiche-nominative/?declarant=lisnard-david"
+              }
+            }
+          },
+          {
+            "title": "Vice-président du conseil départemental des Alpes-Maritimes",
+            "details": "Élu départemental du canton de Cannes-2",
+            "source": {
+              "label": "Département des Alpes-Maritimes",
+              "url": "https://www.departement06.fr/annuaire-des-personnes/david-lisnard"
+            },
+            "allowance": {
+              "amount": 3238,
+              "unit": "nets par mois",
+              "context": "Moyenne de janvier à mai 2021 · montant déclaré pour ces cinq mois.",
+              "source": {
+                "label": "HATVP · Déclaration de David Lisnard",
+                "url": "https://www.hatvp.fr/fiche-nominative/?declarant=lisnard-david"
+              }
+            }
+          }
+        ],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Directeur de cabinet et attaché parlementaire",
+            "start": "1996",
+            "end": "1999",
+            "source": {
+              "label": "Conseil d’État · Notice biographique",
+              "url": "https://www.conseil-etat.fr/content/download/216558/file/DD%2039%20-%20La%20simplification%20normative.pdf"
+            }
+          },
+          {
+            "type": "work",
+            "title": "Gérant du commerce familial",
+            "start": "1999",
+            "end": "2016-12",
+            "source": {
+              "label": "Nouvelle Énergie · Biographie",
+              "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseiller municipal, puis adjoint à Cannes",
+            "start": "2001",
+            "end": "2014-03",
+            "source": {
+              "label": "Conseil d’État · Notice biographique",
+              "url": "https://www.conseil-etat.fr/content/download/216558/file/DD%2039%20-%20La%20simplification%20normative.pdf"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Maire de Cannes",
+            "start": "2014-03",
+            "end": null,
+            "source": {
+              "label": "Ville de Cannes",
+              "url": "https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html"
             }
           }
         ]
@@ -172,6 +267,89 @@
               "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
             }
           }
+        ],
+        "currentMandates": [],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Enseignant dans le Jura",
+            "start": "1975",
+            "end": "1978",
+            "source": {
+              "label": "Destination Élysée · Parcours professionnel",
+              "url": "https://destination-elysee.com/candidat/jean-luc-melenchon/"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Sénateur de l’Essonne",
+            "start": "1986-10",
+            "end": "2000-04",
+            "source": {
+              "label": "Sénat · Jean-Luc Mélenchon",
+              "url": "https://www.senat.fr/senateur/melenchon_jean_luc86039k.html"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Sénateur de l’Essonne",
+            "start": "2004-10",
+            "end": "2010-01",
+            "source": {
+              "label": "Sénat · Jean-Luc Mélenchon",
+              "url": "https://www.senat.fr/senateur/melenchon_jean_luc86039k.html"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Député européen",
+            "start": "2009-07",
+            "end": "2017-06",
+            "source": {
+              "label": "Parlement européen · Jean-Luc Mélenchon",
+              "url": "https://www.europarl.europa.eu/meps/fr/96742/JEAN-LUC_MELENCHON/history/8"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Député des Bouches-du-Rhône",
+            "start": "2017-06",
+            "end": "2022-06",
+            "source": {
+              "label": "Assemblée nationale · Jean-Luc Mélenchon",
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
+            }
+          },
+          {
+            "type": "work",
+            "title": "Directeur de cabinet du maire de Massy",
+            "start": "1978",
+            "end": "1986",
+            "source": {
+              "label": "Destination Élysée · Parcours professionnel",
+              "url": "https://destination-elysee.com/candidat/jean-luc-melenchon/"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseiller municipal de Massy",
+            "start": "1983",
+            "end": "2001",
+            "source": {
+              "label": "Polifra · Mandats locaux",
+              "url": "https://www.polifra.fr/Polfr/politiques/personne.php?id=83"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseiller général de l’Essonne",
+            "start": "1998-03",
+            "end": "2004-04",
+            "source": {
+              "label": "Polifra · Mandats locaux",
+              "url": "https://www.polifra.fr/Polfr/politiques/personne.php?id=83"
+            }
+          }
         ]
       }
     },
@@ -247,6 +425,67 @@
             "source": {
               "label": "Larousse",
               "url": "https://www.larousse.fr/encyclopedie/personnage/wd/185781"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Députée du Pas-de-Calais",
+            "details": "11ᵉ circonscription · Réélue en juin 2024",
+            "source": {
+              "label": "Assemblée nationale · Marine Le Pen",
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA720614"
+            },
+            "allowance": {
+              "amount": 7637.39,
+              "unit": "bruts par mois",
+              "context": "Barème de l’Assemblée nationale · 5 953,34 € nets par mois avant impôt sur le revenu.",
+              "source": {
+                "label": "Assemblée nationale · Barème des députés",
+                "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+              }
+            }
+          }
+        ],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Avocate au barreau de Paris",
+            "start": "1992",
+            "end": "1998",
+            "source": {
+              "label": "Larousse · Biographie",
+              "url": "https://www.larousse.fr/encyclopedie/personnage/wd/185781"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Députée européenne",
+            "start": "2004-07",
+            "end": "2017-06",
+            "source": {
+              "label": "Parlement européen · Marine Le Pen",
+              "url": "https://www.europarl.europa.eu/meps/fr/28210/MARINE_LE%2BPEN/history/8"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Députée du Pas-de-Calais",
+            "start": "2017-06",
+            "end": null,
+            "source": {
+              "label": "Assemblée nationale · Historique des mandats",
+              "url": "https://www2.assemblee-nationale.fr/sycomore/fiche/19249"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseillère régionale du Nord-Pas-de-Calais",
+            "start": "1998",
+            "end": "2004",
+            "source": {
+              "label": "Institut Montaigne · Parcours électif",
+              "url": "https://www.institutmontaigne.org/presidentielle-2022/candidats/marine-le-pen/"
             }
           }
         ]
@@ -336,6 +575,84 @@
               "url": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-gabriel-attal-candidat-renaissance-20261013"
             }
           }
+        ],
+        "currentMandates": [
+          {
+            "title": "Député des Hauts-de-Seine",
+            "details": "10ᵉ circonscription · Réélu en juillet 2024",
+            "source": {
+              "label": "Assemblée nationale · Gabriel Attal",
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190/fonctions"
+            },
+            "allowance": {
+              "amount": 7637.39,
+              "unit": "bruts par mois",
+              "context": "Barème de l’Assemblée nationale · 5 953,34 € nets par mois avant impôt sur le revenu.",
+              "source": {
+                "label": "Assemblée nationale · Barème des députés",
+                "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+              }
+            }
+          },
+          {
+            "title": "Conseiller municipal de Vanves",
+            "details": "Réélu en mars 2026",
+            "source": {
+              "label": "Ministère de l’Intérieur · Vanves, municipales 2026",
+              "url": "https://www.resultats-elections.interieur.gouv.fr/municipales2026/ensemble_geographique/11/92/92075/nouvelle_assemblee/index.html"
+            },
+            "allowance": {
+              "amount": 100.29666666666667,
+              "unit": "bruts par réunion",
+              "context": "Sur présence effective, jusqu’à 12 réunions indemnisées par an selon la délibération de mars 2026.",
+              "source": {
+                "label": "Ville de Vanves · Délibération du 31 mars 2026",
+                "url": "https://www.vanves.fr/app/uploads/1/2026/04/LISTE-DES-DELIBERATIONS-CM-DU-31-MARS-2026.pdf"
+              }
+            }
+          }
+        ],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Collaborateur au cabinet de Marisol Touraine",
+            "start": "2012",
+            "end": "2017",
+            "source": {
+              "label": "L’Étudiant · Parcours ministériel",
+              "url": "https://www.letudiant.fr/educpros/actualite/gabriel-attal-nomme-secretaire-d-etat-aupres-du-ministre-de-l-education-nationale-et-de-la-jeunesse.html"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseiller municipal de Vanves",
+            "start": "2014-03",
+            "end": null,
+            "source": {
+              "label": "Gouvernement · Parcours de Gabriel Attal",
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Député des Hauts-de-Seine",
+            "start": "2017-06",
+            "end": "2018-11",
+            "source": {
+              "label": "Assemblée nationale · Gabriel Attal",
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190/fonctions"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Député des Hauts-de-Seine",
+            "start": "2024-09",
+            "end": null,
+            "source": {
+              "label": "Assemblée nationale · Gabriel Attal",
+              "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190/fonctions"
+            }
+          }
         ]
       }
     },
@@ -423,6 +740,125 @@
               "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
             }
           }
+        ],
+        "currentMandates": [
+          {
+            "title": "Maire du Havre",
+            "details": "De 2010 à 2017 · De nouveau en fonction depuis 2020",
+            "source": {
+              "label": "Ville du Havre",
+              "url": "https://lehavre.fr/ma-ville/le-conseil-municipal/les-elus/edouard-philippe"
+            },
+            "allowance": {
+              "amount": 3994.0833333333335,
+              "unit": "nets par mois",
+              "context": "Moyenne de 2016 · indemnité annuelle déclarée divisée par 12.",
+              "source": {
+                "label": "HATVP · Déclaration d’intérêts d’Édouard Philippe",
+                "url": "https://www.hatvp.fr/livraison/dossiers/philippe-edouard-dim20665-commune-le-havre.pdf"
+              }
+            }
+          },
+          {
+            "title": "Président de la communauté urbaine Le Havre Seine Métropole",
+            "details": "Réélu en avril 2026",
+            "source": {
+              "label": "Le Havre Seine Métropole",
+              "url": "https://www.lehavreseinemetropole.fr/actualites/edouard-philippe-reelu-la-presidence-de-la-communaute-urbaine-le-havre-seine-metropole"
+            }
+          }
+        ],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Membre du Conseil d’État",
+            "start": "1997",
+            "end": "2002",
+            "source": {
+              "label": "Gouvernement · Parcours d’Édouard Philippe",
+              "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+            }
+          },
+          {
+            "type": "work",
+            "title": "Avocat chez Debevoise & Plimpton",
+            "start": "2005",
+            "end": "2007",
+            "source": {
+              "label": "Gouvernement · Parcours d’Édouard Philippe",
+              "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+            }
+          },
+          {
+            "type": "work",
+            "title": "Directeur des affaires publiques chez Areva",
+            "start": "2007-10",
+            "end": "2010-10",
+            "source": {
+              "label": "Gouvernement · Parcours d’Édouard Philippe",
+              "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+            }
+          },
+          {
+            "type": "work",
+            "title": "Avocat chez Wilhelm & Associés",
+            "start": "2011-03",
+            "end": "2012-07",
+            "source": {
+              "label": "Gouvernement · Parcours d’Édouard Philippe",
+              "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Adjoint au maire, puis maire du Havre",
+            "start": "2001",
+            "end": "2017-05",
+            "source": {
+              "label": "Gouvernement · Parcours d’Édouard Philippe",
+              "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Maire du Havre",
+            "start": "2020-07",
+            "end": null,
+            "source": {
+              "label": "Ville du Havre",
+              "url": "https://lehavre.fr/ma-ville/le-conseil-municipal/les-elus/edouard-philippe"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseiller régional de Haute-Normandie",
+            "start": "2004",
+            "end": "2008",
+            "source": {
+              "label": "Gouvernement · Biographie",
+              "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/edouard-philippe"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Député de la Seine-Maritime",
+            "start": "2012-06",
+            "end": "2017-06",
+            "source": {
+              "label": "Assemblée nationale · Édouard Philippe",
+              "url": "https://www2.assemblee-nationale.fr/sycomore/fiche?legislature=61&num_dept=18496"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseiller général de Seine-Maritime",
+            "start": "2008-03",
+            "end": "2012-04",
+            "source": {
+              "label": "Polifra · Mandats locaux",
+              "url": "https://polifra.fr/Polfr/politiques/personne.php?id=66"
+            }
+          }
         ]
       }
     },
@@ -502,6 +938,19 @@
               "url": "https://www.equipedefrance.com/athlete/teddy-riner"
             }
           }
+        ],
+        "currentMandates": [],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Carrière de judoka de haut niveau depuis son premier titre mondial senior",
+            "start": "2007-09",
+            "end": null,
+            "source": {
+              "label": "Équipe de France olympique · Palmarès de Teddy Riner",
+              "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+            }
+          }
         ]
       }
     },
@@ -577,6 +1026,67 @@
             "source": {
               "label": "Place publique",
               "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Député européen",
+            "details": "Depuis juillet 2019 · Réélu en juin 2024",
+            "source": {
+              "label": "Parlement européen · Raphaël Glucksmann",
+              "url": "https://www.europarl.europa.eu/meps/fr/197694/RAPHAEL_GLUCKSMANN/home"
+            },
+            "allowance": {
+              "amount": 11255.26,
+              "unit": "bruts par mois",
+              "context": "Barème 2025 du Parlement européen · 8 772,70 € après impôt européen et cotisations, avant imposition nationale éventuelle.",
+              "source": {
+                "label": "Parlement européen · Rémunération",
+                "url": "https://www.europarl.europa.eu/meps/fr/about/meps"
+              }
+            }
+          }
+        ],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Journaliste puis coréalisateur de documentaire",
+            "start": "2002",
+            "end": "2004",
+            "source": {
+              "label": "Place publique · Biographie",
+              "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+            }
+          },
+          {
+            "type": "work",
+            "title": "Conseiller auprès du président géorgien",
+            "start": "2008",
+            "end": "2013",
+            "source": {
+              "label": "Place publique · Biographie",
+              "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Député européen",
+            "start": "2019-07",
+            "end": null,
+            "source": {
+              "label": "Parlement européen · Raphaël Glucksmann",
+              "url": "https://www.europarl.europa.eu/meps/fr/197694/RAPHAEL_GLUCKSMANN/home"
+            }
+          },
+          {
+            "type": "work",
+            "title": "Directeur de la rédaction du Nouveau Magazine littéraire",
+            "start": "2017",
+            "end": "2018",
+            "source": {
+              "label": "Parlement européen · Curriculum vitae",
+              "url": "https://www.europarl.europa.eu/meps/fr/197694/name/cv"
             }
           }
         ]
@@ -666,6 +1176,67 @@
               "url": "https://www.sudradio.fr/la-biographie-et-le-cv-de-bruno-retailleau"
             }
           }
+        ],
+        "currentMandates": [
+          {
+            "title": "Sénateur de la Vendée",
+            "details": "Mandat repris en novembre 2025 · Réélu en septembre 2026",
+            "source": {
+              "label": "Sénat · Bruno Retailleau",
+              "url": "https://www.senat.fr/senateur/retailleau_bruno04033b.html"
+            },
+            "allowance": {
+              "amount": 7637.39,
+              "unit": "bruts par mois",
+              "context": "Barème de l’indemnité parlementaire publié par le Sénat.",
+              "source": {
+                "label": "Sénat · Indemnité parlementaire",
+                "url": "https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/lindemnite-parlementaire.html"
+              }
+            }
+          }
+        ],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Direction de Radio Alouette, puis de l’école Sciencescom",
+            "start": "1985",
+            "end": "1994",
+            "source": {
+              "label": "Sud Radio · Biographie",
+              "url": "https://www.sudradio.fr/la-biographie-et-le-cv-de-bruno-retailleau"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Sénateur de la Vendée",
+            "start": "2004-10",
+            "end": "2024-10",
+            "source": {
+              "label": "Sénat · Bruno Retailleau",
+              "url": "https://www.senat.fr/senateur/retailleau_bruno04033b.html"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Sénateur de la Vendée",
+            "start": "2025-11",
+            "end": null,
+            "source": {
+              "label": "Sénat · Bruno Retailleau",
+              "url": "https://www.senat.fr/senateur/retailleau_bruno04033b.html"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Député de la Vendée",
+            "start": "1994-11",
+            "end": "1997-04",
+            "source": {
+              "label": "Assemblée nationale · Bruno Retailleau",
+              "url": "https://www2.assemblee-nationale.fr/sycomore/fiche?num_dept=6689"
+            }
+          }
         ]
       }
     },
@@ -741,6 +1312,57 @@
             "source": {
               "label": "RTL",
               "url": "https://www.rtl.fr/actu/politique/legislatives-2024-qui-est-marine-tondelier-figure-incontournable-dans-cette-campagne-7900400213"
+            }
+          }
+        ],
+        "currentMandates": [
+          {
+            "title": "Conseillère régionale des Hauts-de-France",
+            "details": "Depuis juillet 2021",
+            "source": {
+              "label": "Polifra · Dates des mandats",
+              "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+            },
+            "allowance": {
+              "amount": 2586.45,
+              "unit": "bruts par mois",
+              "context": "Barème voté en juillet 2021 pour un conseiller régional · montant indexé depuis.",
+              "source": {
+                "label": "Région Hauts-de-France · Délibération 2021.01705",
+                "url": "https://delibinternet.hautsdefrance.fr/Docs/CommissionPermanente/2021/07/20/DELIBERATION/2021.01705_deliberation.PDF"
+              }
+            }
+          }
+        ],
+        "careerPeriods": [
+          {
+            "type": "work",
+            "title": "Collaboratrice parlementaire",
+            "start": "2011",
+            "end": "2017",
+            "source": {
+              "label": "RTL · Parcours de Marine Tondelier",
+              "url": "https://www.rtl.fr/actu/politique/legislatives-2024-qui-est-marine-tondelier-figure-incontournable-dans-cette-campagne-7900400213"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseillère municipale à Hénin-Beaumont",
+            "start": "2014-03",
+            "end": "2026-03",
+            "source": {
+              "label": "Polifra · Dates des mandats",
+              "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+            }
+          },
+          {
+            "type": "mandate",
+            "title": "Conseillère régionale des Hauts-de-France",
+            "start": "2021-07",
+            "end": null,
+            "source": {
+              "label": "Polifra · Dates des mandats",
+              "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
             }
           }
         ]
@@ -2261,5 +2883,6 @@
         }
       }
     }
-  ]
+  ],
+  "profilesChecked": "2026-11-27"
 }
