@@ -1,0 +1,407 @@
+{
+  "updated": "2026-11-27",
+  "articles": [
+    {
+      "id": "gluck-riner-ukraine",
+      "people": [
+        "glucksmann",
+        "riner"
+      ],
+      "media": "ld",
+      "date": "2026-11-26",
+      "format": "Article",
+      "title": "Raphaël Glucksmann répond à Teddy Riner sur l’Ukraine",
+      "summary": "Le candidat de Place publique défend la poursuite de l’aide à l’Ukraine et présente le conflit comme un enjeu de sécurité européenne.",
+      "url": "https://www.ledauphine.com/elections/2026/11/26/la-guerre-en-ukraine-est-notre-guerre-repond-glucksmann-a-riner"
+    },
+    {
+      "id": "riner-ukraine",
+      "people": [
+        "riner"
+      ],
+      "media": "rtl",
+      "date": "2026-11-26",
+      "format": "Interview",
+      "title": "Teddy Riner revient sur ses propos sur l’Ukraine",
+      "summary": "L’entretien revient sur le niveau de l’aide française et sur ses conséquences budgétaires.",
+      "url": "https://www.rtl.fr/actu/politique/aider-l-ukraine-au-detriment-de-quoi-apres-la-polemique-pas-de-mea-culpa-de-teddy-riner-7900701040",
+      "show": "rtl-matin"
+    },
+    {
+      "id": "gen-lfi",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lcp",
+      "date": "2026-11-23",
+      "format": "Article",
+      "title": "Génération.s officialise son soutien à Jean-Luc Mélenchon",
+      "summary": "Le mouvement annonce un accord pour la présidentielle et les législatives.",
+      "url": "https://lcp.fr/actualites/presidentielle-generations-officialise-son-soutien-a-jean-luc-melenchon-445502"
+    },
+    {
+      "id": "philippe-plan",
+      "people": [
+        "philippe"
+      ],
+      "media": "lm",
+      "date": "2026-11-18",
+      "format": "Article",
+      "title": "Édouard Philippe présente ses premières mesures",
+      "summary": "Le programme présenté aborde notamment les finances publiques, le travail et la défense.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/18/presidentielle-2027-edouard-philippe-presente-une-partie-de-son-programme-pour-retablir-l-ordre-et-remettre-la-france-sur-le-chemin-du-progres_6813122_823448.html"
+    },
+    {
+      "id": "lci-debat-precarite-yt",
+      "people": [
+        "melenchon",
+        "lepen",
+        "attal",
+        "glucksmann",
+        "retailleau"
+      ],
+      "media": "lci",
+      "show": "lci-debats",
+      "date": "2026-11-16",
+      "format": "Vidéo",
+      "title": "Débat LCI sur le coût de la vie et la précarité (vidéo intégrale)",
+      "summary": "Débat télévisé en association avec les Restos du Cœur réunissant plusieurs candidats autour du pouvoir d’achat, des salaires et de la précarité.",
+      "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=omQ6RQwV_vo"
+    },
+    {
+      "id": "debat-precarite",
+      "people": [
+        "melenchon",
+        "lepen",
+        "attal",
+        "glucksmann",
+        "retailleau"
+      ],
+      "media": "tf1",
+      "date": "2026-11-17",
+      "format": "Vérification",
+      "title": "Les chiffres avancés au débat sur la précarité",
+      "summary": "TF1 Info examine les déclarations sur les salaires, l’impôt et le financement des associations.",
+      "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-debat-sur-tf1-lci-en-association-avec-les-restos-du-coeur-salaries-au-smic-impots-aides-aux-associations-nous-avons-verifie-les-inexactitudes-des-candidats-au-sujet-de-la-precarite-2476393.html"
+    },
+    {
+      "id": "ukraine-tour",
+      "people": [
+        "lepen",
+        "melenchon",
+        "attal",
+        "philippe",
+        "glucksmann",
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": "2026-11-16",
+      "format": "Article",
+      "title": "Les positions des candidats sur l’aide à l’Ukraine",
+      "summary": "Le dossier compare l’aide financière, le soutien militaire, les avoirs russes et les garanties de sécurité.",
+      "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle"
+    },
+    {
+      "id": "lepen-ukraine",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-11-16",
+      "format": "Article",
+      "title": "Marine Le Pen et l’aide financière à l’Ukraine",
+      "summary": "La candidate du RN explicite ce qu’elle envisage pour le financement et l’aide matérielle.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/16/presidentielle-2027-marine-le-pen-assume-sa-volonte-d-abandonner-l-ukraine-en-mettant-fin-aux-aides-francaises_6811338_823448.html"
+    },
+    {
+      "id": "franceinfo-grand-oral-nov2026",
+      "people": [
+        "philippe"
+      ],
+      "media": "info",
+      "show": "info-grand-oral",
+      "date": "2026-11-12",
+      "format": "Interview",
+      "title": "Le grand oral des candidats sur franceinfo (services publics)",
+      "summary": "Huit candidats répondent sur les services publics lors du grand oral organisé par franceinfo (suivi en direct par Le Monde).",
+      "url": "https://www.lemonde.fr/politique/live/2026/11/12/en-direct-presidentielle-2027-suivez-le-grand-oral-de-huit-candidats-sur-franceinfo-edouard-philippe-maintient-sa-position-je-ne-me-soumettrai-pas-a-une-primaire-de-la-droite-et-du-centre_6809070_823448.html"
+    },
+    {
+      "id": "riner-equipe",
+      "people": [
+        "riner"
+      ],
+      "media": "lp",
+      "date": "2026-11-14",
+      "format": "Vidéo",
+      "title": "L’équipe de campagne de Teddy Riner",
+      "summary": "Le Parisien décrit les premiers membres et les départs dans l’équipe du candidat.",
+      "url": "https://www.youtube.com/watch?v=6j5jw9Q2s2k",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6j5jw9Q2s2k"
+    },
+    {
+      "id": "lisnard-soutien",
+      "people": [
+        "lisnard"
+      ],
+      "media": "lm",
+      "date": "2026-11-12",
+      "format": "Article",
+      "title": "Les influenceurs dans la campagne présidentielle",
+      "summary": "L’article documente notamment le soutien déclaré de Sardoche à David Lisnard.",
+      "url": "https://www.lemonde.fr/pixels/article/2026/11/12/presidentielle-2027-comment-les-influenceurs-attisent-les-convoitises-des-equipes-de-campagne_6809062_4408996.html"
+    },
+    {
+      "id": "gluck-budget",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "facta",
+      "date": "2026-11-12",
+      "format": "Vérification",
+      "title": "Le financement du plan écologique de Raphaël Glucksmann",
+      "summary": "L’enquête distingue les dépenses annoncées, les recettes chiffrées et les mesures européennes à négocier.",
+      "url": "https://factamundi.com/articles/glucksmann-plan-ecologique-2026-11-12/"
+    },
+    {
+      "id": "tondelier-candidature",
+      "people": [
+        "tondelier"
+      ],
+      "media": "lf",
+      "date": "2026-10-13",
+      "format": "Article",
+      "title": "La candidature de Marine Tondelier chez Les Écologistes",
+      "summary": "Le Figaro revient sur la stratégie du parti et les débats sur une candidature commune à gauche.",
+      "url": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-marine-tondelier-precipite-les-ecologistes-vers-une-candidature-autonome-et-incertaine-20261013"
+    },
+    {
+      "id": "retailleau-economies",
+      "people": [
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": "2026-10-12",
+      "format": "Article",
+      "title": "Bruno Retailleau présente un plan d’économies",
+      "summary": "Public Sénat détaille le montant annoncé et la part que le candidat prévoit de rendre aux ménages et aux entreprises.",
+      "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+    },
+    {
+      "id": "rn-taux",
+      "people": [
+        "lepen"
+      ],
+      "media": "tf1",
+      "date": "2026-10-07",
+      "format": "Vérification",
+      "title": "Les taux d’emprunt ont-ils réagi au contre-budget du RN ?",
+      "summary": "TF1 Info reconstitue la chronologie du marché obligataire avant et après la présentation du plan.",
+      "url": "https://www.tf1info.fr/economie/verif-les-taux-d-emprunt-de-l-etat-ont-ils-baisse-juste-apres-la-presentation-du-contre-budget-du-rassemblement-national-2468605.html"
+    },
+    {
+      "id": "rn-budget",
+      "people": [
+        "lepen"
+      ],
+      "media": "ps",
+      "date": "2026-10-06",
+      "format": "Article",
+      "title": "Le contre-budget et la trajectoire du Rassemblement national",
+      "summary": "Marine Le Pen, Jordan Bardella et Jean-Philippe Tanguy présentent les économies et la trajectoire jusqu’en 2032.",
+      "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+    },
+    {
+      "id": "attal-rtl",
+      "people": [
+        "attal"
+      ],
+      "media": "rtl",
+      "date": "2026-09-17",
+      "format": "Interview",
+      "title": "Gabriel Attal défend le soutien français à l’Ukraine",
+      "summary": "Gabriel Attal réagit à la proposition de Marine Le Pen de mettre fin au soutien financier.",
+      "url": "https://www.rtl.fr/actu/politique/elle-a-toujours-refuse-ou-essaye-de-bloquer-les-mesures-de-soutien-a-l-ukraine-sur-rtl-gabriel-attal-accuse-marine-le-pen-d-etre-le-proxy-du-regime-du-kremlin-7900676814",
+      "show": "rtl-matin"
+    },
+    {
+      "id": "lepen-lci",
+      "people": [
+        "lepen"
+      ],
+      "media": "lci",
+      "date": "2026-09-17",
+      "format": "Vidéo",
+      "title": "Marine Le Pen et l’aide à l’Ukraine",
+      "summary": "TF1 Info revient sur l’annonce de la fin du soutien financier envisagée par la candidate.",
+      "url": "https://www.youtube.com/watch?v=YJzsLAdtnis",
+      "youtubeUrl": "https://www.youtube.com/watch?v=YJzsLAdtnis",
+      "show": "lci-matin"
+    },
+    {
+      "id": "lfi-budget",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lcp",
+      "date": null,
+      "format": "Article",
+      "title": "Le contre-budget de La France insoumise",
+      "summary": "LCP présente les nouvelles recettes et dépenses avancées par le groupe pour le projet de loi de finances.",
+      "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+    },
+    {
+      "id": "riner-programme",
+      "people": [
+        "riner"
+      ],
+      "media": "lcp",
+      "date": null,
+      "format": "Article",
+      "title": "Les premières propositions de Teddy Riner",
+      "summary": "LCP fait le point sur les déclarations du candidat concernant les retraites, le travail et la sécurité.",
+      "url": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
+    },
+    {
+      "id": "retailleau-equipe",
+      "people": [
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": null,
+      "format": "Article",
+      "title": "Les porte-parole de Bruno Retailleau",
+      "summary": "L’article présente l’équipe de porte-parole et son coordinateur Othman Nasrou.",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-qui-sont-les-porte-parole-de-bruno-retailleau"
+    },
+    {
+      "id": "attal-equipe",
+      "people": [
+        "attal"
+      ],
+      "media": "ps",
+      "date": null,
+      "format": "Article",
+      "title": "Gabriel Attal présente son équipe de campagne",
+      "summary": "Les personnes annoncées comprennent notamment Violette Spillebout et Jean-Charles Orsucci.",
+      "url": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-la-saison-3-du-macronisme-ni-un-retour-a-lump-gabriel-attal-joue-la-carte-des-nouveaux-visages-pour-marquer-sa-dif"
+    }
+  ],
+  "factChecks": [
+    {
+      "people": [
+        "riner"
+      ],
+      "speaker": "Teddy Riner",
+      "date": "2026-11-25",
+      "title": "Présence de militaires français en Ukraine",
+      "statement": "« On envoie des troupes en Ukraine sans qu’on soit au courant. »",
+      "verdict": "Présence rapportée, rôle à préciser",
+      "check": "Des enquêtes publiées avant la déclaration ont documenté des passages de formateurs et de techniciens français en Ukraine. Ces éléments établissent des missions de soutien, dont l’entretien de matériel et l’instruction. Ils ne permettent pas de conclure à l’engagement d’unités françaises au combat.",
+      "context": "La nature de la mission compte. La formation et l’entretien de matériel pendant la guerre relèvent d’un autre cadre que les forces de réassurance envisagées pour une période suivant un cessez-le-feu.",
+      "sources": [
+        {
+          "label": "RTL · Déclaration au Congrès des maires",
+          "url": "https://www.rtl.fr/actu/politique/ce-n-est-pas-notre-guerre-teddy-riner-questionne-l-engagement-francais-en-ukraine-au-congres-des-maires-7900700611"
+        },
+        {
+          "label": "Facta Mundi · Déclarations sur l’Ukraine",
+          "url": "https://factamundi.com/articles/presidentielle-2027-riner-ukraine-2026-11-27/"
+        },
+        {
+          "label": "Le Monde · Formateurs et techniciens en Ukraine",
+          "url": "https://www.lemonde.fr/en/international/article/2026/11/16/french-troops-are-now-operating-in-ukraine_6782174_4.html"
+        }
+      ]
+    },
+    {
+      "people": [
+        "attal"
+      ],
+      "speaker": "Gabriel Attal",
+      "date": "2026-11-16",
+      "title": "Salariés rémunérés autour du salaire minimum",
+      "statement": "« Il y a plus de monde au Smic que dans les autres pays européens. »",
+      "verdict": "Classement à nuancer",
+      "check": "D’après les données de 2022 utilisées par TF1 Info, la part des salariés sous 105 % du salaire minimum est de 12,7 % en France. C’est une part élevée, mais inférieure aux 13 % relevés en Bulgarie.",
+      "context": "La comparaison porte sur la part des salariés proches du salaire minimum dans chaque pays. Le seuil de 105 % inclut des personnes payées au-dessus du minimum, et les chiffres correspondent à une année donnée.",
+      "sources": [
+        {
+          "label": "TF1 Info · Vérifications du débat sur la précarité",
+          "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-debat-sur-tf1-lci-en-association-avec-les-restos-du-coeur-salaries-au-smic-impots-aides-aux-associations-nous-avons-verifie-les-inexactitudes-des-candidats-au-sujet-de-la-precarite-2476393.html"
+        },
+        {
+          "label": "Eurostat · Statistiques sur les salaires minimaux",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Minimum_wage_statistics"
+        }
+      ]
+    },
+    {
+      "people": [
+        "lepen"
+      ],
+      "speaker": "Jean-Philippe Tanguy · Conférence de presse avec Marine Le Pen",
+      "date": "2026-10-06",
+      "title": "Taux d’emprunt après la présentation du contre-budget du RN",
+      "statement": "Jean-Philippe Tanguy a mis en avant la baisse du taux à dix ans pendant la présentation du plan par Marine Le Pen.",
+      "verdict": "Lien de causalité non établi",
+      "check": "La baisse la plus marquée avait débuté avant la prise de parole, selon les données de marché examinées par TF1 Info. Le taux est revenu près de son niveau de la veille dans l’après-midi.",
+      "context": "Une obligation assimilable du Trésor est un titre qui permet à l’État d’emprunter. Les taux évoluent avec plusieurs facteurs, dont les perspectives d’inflation, les décisions monétaires et le contexte économique.",
+      "sources": [
+        {
+          "label": "TF1 Info · Évolution du taux des OAT",
+          "url": "https://www.tf1info.fr/economie/verif-les-taux-d-emprunt-de-l-etat-ont-ils-baisse-juste-apres-la-presentation-du-contre-budget-du-rassemblement-national-2468605.html"
+        },
+        {
+          "label": "Public Sénat · Trajectoire budgétaire du RN",
+          "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+        }
+      ]
+    },
+    {
+      "people": [
+        "glucksmann"
+      ],
+      "speaker": "Raphaël Glucksmann et Yannick Jadot · Livret écologique",
+      "date": null,
+      "title": "Taxe européenne sur les profits pétroliers",
+      "statement": "Le livret affirme que la France « bloque » cette taxe européenne.",
+      "verdict": "Blocage formel non établi",
+      "check": "La France n’a pas rejoint la demande commune de six gouvernements. Les ministres des Finances européens ont chargé un groupe de travail d’étudier la question. À la date du livret, aucun texte fiscal n’avait été proposé au vote.",
+      "context": "La mesure viserait les bénéfices exceptionnels liés à la hausse des prix de l’énergie. Le choix de la base juridique détermine les conditions d’adoption dans l’Union européenne.",
+      "sources": [
+        {
+          "label": "Livret des 100 jours · Révolution écologique",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+        },
+        {
+          "label": "Facta Mundi · Financement du plan écologique",
+          "url": "https://factamundi.com/articles/glucksmann-plan-ecologique-2026-11-12/"
+        }
+      ]
+    },
+    {
+      "people": [
+        "glucksmann"
+      ],
+      "speaker": "Raphaël Glucksmann et Yannick Jadot · Livret écologique",
+      "date": null,
+      "title": "Financement des 200 Md€ annoncés pour l’écologie",
+      "statement": "Le plan annonce 200 Md€ d’investissement sur cinq ans.",
+      "verdict": "Chiffrage partiel des recettes",
+      "check": "Le livret chiffre à environ 50 Md€ le produit d’un prélèvement exceptionnel sur les grandes fortunes. Il évoque d’autres ressources et un emprunt européen dont le financement détaillé reste à établir.",
+      "context": "Un prélèvement exceptionnel fournit une recette une seule fois. Un emprunt finance une dépense à court terme puis doit être remboursé. Il faut connaître le calendrier et la part des dépenses nouvelles pour juger du financement total.",
+      "sources": [
+        {
+          "label": "Livret des 100 jours · Révolution écologique",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+        },
+        {
+          "label": "Facta Mundi · Financement du plan écologique",
+          "url": "https://factamundi.com/articles/glucksmann-plan-ecologique-2026-11-12/"
+        }
+      ]
+    }
+  ]
+}

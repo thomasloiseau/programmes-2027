@@ -1,17 +1,88 @@
 'use strict';
+
+const DATA_VERSION = 'medias-2027';
 const tabs = new Set(['explore', 'compare', 'faq', 'candidats', 'quiz', 'actualites', 'sources', 'saved']);
-let data, view=tabFromUrl(), selected=new Set(), theme='all', query='', sourceType='all', saved=new Set();
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR'):'Non précisée';
-try{saved=new Set(JSON.parse(localStorage.getItem('comparateur-favoris')||'[]'));}catch{}
-const candidate=id=>data.candidates.find(c=>c.id===id), topic=id=>data.themes.find(t=>t[0]===id)?.[1]||id;
-function matches(p){return (theme==='all'||p.theme===theme)&&matchesSelection(p);}
-function matchesSelection(p){return (!selected.size||selected.has(p.candidate))&&(sourceType==='all'||data.sources[p.source].type===sourceType)&&(!query||normalize([p.title,p.detail,candidate(p.candidate).name,topic(p.theme)].join(' ')).includes(normalize(query)))&&(view!=='saved'||saved.has(p.id));}
-function normalize(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
-function avatar(c){return '<span class="avatar" style="--candidate:'+c.color+'">'+c.initials+'</span>';}
-function sourceLink(p){const s=data.sources[p.source];return '<a href="'+esc(s.url+(p.page?'#page='+p.page:''))+'" target="_blank" rel="noopener noreferrer" title="'+esc(s.label)+'">Consulter la source</a>';}
-function card(p){const c=candidate(p.candidate),s=data.sources[p.source],isSaved=saved.has(p.id);return '<article class="card"><div class="card-top"><span class="pill">'+topic(p.theme)+'</span><button class="bookmark" data-save="'+p.id+'" aria-pressed="'+isSaved+'" aria-label="'+(isSaved?'Retirer des':'Ajouter aux')+' favoris : '+esc(p.title)+'">'+(isSaved?'★':'☆')+'</button></div><h3>'+esc(p.title)+'</h3>'+(p.detail?'<p class="detail">'+esc(p.detail)+'</p>':'')+'<div class="candidate-line">'+profilePortrait(c, true)+'<strong>'+esc(c.name)+'</strong></div><div class="kind">'+s.type+'</div><div class="card-source">'+sourceLink(p)+'<span>Vérifié le '+fmt(p.checked)+'</span></div><details class="source-details"><summary>Contexte de la source</summary><p>'+esc(s.label)+'<br>Publication : '+esc(s.dateLabel||fmt(s.date))+'<br>'+esc(s.context||'Campagne 2027')+(p.page?'<br>Page '+p.page:'')+'<br>Résumé reformulé</p></details></article>';}
+const newsTabOrder = ['channels', 'press', 'feed'];
+
+const cache = {};
+let core, profilesData, faqData, quizData, mediaData, newsData;
+let mediaById = new Map(), showById = new Map();
+let faqReady = false, quizReady = false, profilesReady = false, newsReady = false;
+
+let view = tabFromUrl();
+let selected = new Set(), theme = 'all', query = '', sourceType = 'all', saved = new Set();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR') : 'Non précisée';
+const normalize = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const isYouTubeUrl = url => typeof url === 'string' && /(?:youtube\.com\/|youtu\.be\/)/i.test(url);
+
+try { saved = new Set(JSON.parse(localStorage.getItem('comparateur-favoris') || '[]')); } catch {}
+
+function jsonFrom(url) {
+  return fetch(url).then(response => {
+    if (!response.ok) throw new Error('Chargement impossible');
+    return response.json();
+  });
+}
+
+function loadDataset(name) {
+  if (!cache[name]) {
+    const embedded = document.getElementById('data-' + name);
+    cache[name] = embedded
+      ? Promise.resolve().then(() => JSON.parse(embedded.textContent))
+      : jsonFrom(`data/${name}.json?v=${DATA_VERSION}`);
+    cache[name].catch(() => { delete cache[name]; });
+  }
+  return cache[name];
+}
+
+const candidate = id => core.candidates.find(c => c.id === id);
+const topic = id => core.themes.find(t => t[0] === id)?.[1] || id;
+
+function avatar(c) {
+  return '<span class="avatar" style="--candidate:' + esc(c.color) + '">' + esc(c.initials) + '</span>';
+}
+
+function profilePortrait(person, lazy = false) {
+  const photo = person.photo ?? profilesData?.profiles?.[person.id]?.photo;
+  return `<span class="profile-photo" style="--candidate:${esc(person.color)}" aria-hidden="true">
+    <span>${esc(person.initials)}</span>${photo ? `<img src="${esc(photo.url)}" alt="" decoding="async" referrerpolicy="no-referrer"${lazy ? ' loading="lazy"' : ''}>` : ''}
+  </span>`;
+}
+
+function hideFailedPortrait(event) {
+  if (event.target instanceof HTMLImageElement) event.target.hidden = true;
+}
+
+function profileLink(url, label) {
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+}
+
+function sourceLink(p) {
+  const s = core.sources[p.source];
+  return '<a href="' + esc(s.url + (p.page ? '#page=' + p.page : '')) + '" target="_blank" rel="noopener noreferrer" title="' + esc(s.label) + '">Consulter la source</a>';
+}
+
+function matchesSelection(p) {
+  return (!selected.size || selected.has(p.candidate)) &&
+    (sourceType === 'all' || core.sources[p.source].type === sourceType) &&
+    (!query || normalize([p.title, p.detail, candidate(p.candidate).name, topic(p.theme)].join(' ')).includes(normalize(query))) &&
+    (view !== 'saved' || saved.has(p.id));
+}
+
+function matches(p) {
+  return (theme === 'all' || p.theme === theme) && matchesSelection(p);
+}
+
+function card(p) {
+  const c = candidate(p.candidate), s = core.sources[p.source], isSaved = saved.has(p.id);
+  return '<article class="card"><div class="card-top"><span class="pill">' + esc(topic(p.theme)) + '</span><button class="bookmark" data-save="' + esc(p.id) + '" aria-pressed="' + isSaved + '" aria-label="' + (isSaved ? 'Retirer des' : 'Ajouter aux') + ' favoris : ' + esc(p.title) + '">' + (isSaved ? '★' : '☆') + '</button></div><h3>' + esc(p.title) + '</h3>' + (p.detail ? '<p class="detail">' + esc(p.detail) + '</p>' : '') + '<div class="candidate-line">' + profilePortrait(c, true) + '<strong>' + esc(c.name) + '</strong></div><div class="kind">' + esc(s.type) + '</div><div class="card-source">' + sourceLink(p) + '<span>Vérifié le ' + fmt(p.checked) + '</span></div><details class="source-details"><summary>Contexte de la source</summary><p>' + esc(s.label) + '<br>Publication : ' + esc(s.dateLabel || fmt(s.date)) + '<br>' + esc(s.context || 'Campagne 2027') + (p.page ? '<br>Page ' + p.page : '') + '<br>Résumé reformulé</p></details></article>';
+}
+
 function renderNavigation() {
-  $('.hero').hidden = ['candidats','quiz','actualites'].includes(view);
+  $('.hero').hidden = ['candidats', 'quiz', 'actualites'].includes(view);
   $('#quiz').hidden = view !== 'quiz';
   $('#actualites').hidden = view !== 'actualites';
   $('#workspace').hidden = !['explore', 'compare', 'saved'].includes(view);
@@ -23,12 +94,68 @@ function renderNavigation() {
   }
 }
 
-function render(){renderNavigation();$('#savedCount').textContent=saved.size;if(view==='candidats'){if(!$('#profileChooser').hasChildNodes()) setupProfiles();return;}if(!['explore','compare','saved'].includes(view))return;const inScope=data.proposals.filter(matchesSelection);const results=inScope.filter(p=>theme==='all'||p.theme===theme);for(const button of $('#candidateFilters').querySelectorAll('[data-candidate]'))button.setAttribute('aria-pressed',String(selected.has(button.dataset.candidate)));$('#themeFilters').innerHTML=data.themes.map(t=>'<button class="theme-button" data-theme="'+t[0]+'" aria-pressed="'+(theme===t[0])+'"><span class="theme-icon" aria-hidden="true">'+t[2]+'</span>'+t[1]+'<span class="num">'+inScope.filter(p=>t[0]==='all'||p.theme===t[0]).length+'</span></button>').join('');$('#sectionTitle').textContent=view==='compare'?'Comparer les propositions':view==='saved'?'Vos propositions favorites':'Les propositions, par thématique';$('#sectionKicker').textContent=view==='compare'?'METTRE LES IDÉES EN REGARD':view==='saved'?'VOTRE SÉLECTION PERSONNELLE':'EXPLORER LES PROGRAMMES';$('#resultCount').textContent=results.length+' proposition'+(results.length!==1?'s':'')+' dans cette sélection';if(view==='compare'){renderCompare(results);return;}$('#content').innerHTML=results.length?'<div class="cards">'+results.map(card).join('')+'</div>':'<div class="empty"><h3>'+ (view==='saved'?'Votre sélection commence ici.':'Aucune proposition dans cette sélection.')+'</h3><p>'+(view==='saved'?'Utilisez l’étoile sur une proposition pour la retrouver ici.':'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.')+'</p></div>';}
-function renderCompare(results){const cs=data.candidates.filter(c=>selected.has(c.id));let intro='<p class="compare-prompt">Sélectionnez au moins 2 personnalités ci-dessus, puis un thème. Les éléments rapprochés concernent une même thématique ; ils ne sont pas nécessairement équivalents. Les données absentes sont signalées.</p>';if(cs.length<2){$('#content').innerHTML=intro+'<div class="empty"><h3>Quelles idées souhaitez-vous comparer ?</h3><p>Sélectionnez au moins deux personnalités.</p></div>';return;}const ts=data.themes.filter(t=>t[0]!=='all'&&(theme==='all'||t[0]===theme));$('#content').innerHTML=intro+'<div class="table-wrap" tabindex="0" aria-label="Tableau de comparaison défilant"><table><caption class="sr-only">Comparaison thématique des propositions sourcées</caption><thead><tr><th scope="col">Thématique</th>'+cs.map(c=>'<th scope="col">'+c.name+'</th>').join('')+'</tr></thead><tbody>'+ts.map(t=>'<tr><th scope="row">'+t[1]+'</th>'+cs.map(c=>{const ps=results.filter(p=>p.candidate===c.id&&p.theme===t[0]);return '<td>'+(ps.length?ps.map(p=>'<div class="table-item"><strong>'+esc(p.title)+'</strong>'+(p.detail?'<p>'+esc(p.detail)+'</p>':'')+'<small>'+data.sources[p.source].type+'</small>'+sourceLink(p)+'</div>').join(''):'<span class="missing">Aucune mesure recensée dans les filtres actuels.<br>Position non documentée dans ce corpus.</span>')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';}
+function render() {
+  renderNavigation();
+  $('#savedCount').textContent = saved.size;
+  if (view === 'faq') { ensureFaqLoaded(); return; }
+  if (view === 'quiz') { ensureQuizLoaded(); return; }
+  if (view === 'candidats') { ensureProfilesLoaded(); return; }
+  if (view === 'actualites') { ensureNewsLoaded(); return; }
+  if (!['explore', 'compare', 'saved'].includes(view)) return;
+
+  const inScope = core.proposals.filter(matchesSelection);
+  const results = inScope.filter(p => theme === 'all' || p.theme === theme);
+  for (const button of $('#candidateFilters').querySelectorAll('[data-candidate]')) {
+    button.setAttribute('aria-pressed', String(selected.has(button.dataset.candidate)));
+  }
+  $('#themeFilters').innerHTML = core.themes.map(t => '<button class="theme-button" data-theme="' + esc(t[0]) + '" aria-pressed="' + (theme === t[0]) + '"><span class="theme-icon" aria-hidden="true">' + esc(t[2]) + '</span>' + esc(t[1]) + '<span class="num">' + inScope.filter(p => t[0] === 'all' || p.theme === t[0]).length + '</span></button>').join('');
+  $('#sectionTitle').textContent = view === 'compare' ? 'Comparer les propositions' : view === 'saved' ? 'Vos propositions favorites' : 'Les propositions, par thématique';
+  $('#sectionKicker').textContent = view === 'compare' ? 'METTRE LES IDÉES EN REGARD' : view === 'saved' ? 'VOTRE SÉLECTION PERSONNELLE' : 'EXPLORER LES PROGRAMMES';
+  $('#resultCount').textContent = results.length + ' proposition' + (results.length !== 1 ? 's' : '') + ' dans cette sélection';
+
+  if (view === 'compare') {
+    renderCompare(results);
+    return;
+  }
+  $('#content').innerHTML = results.length
+    ? '<div class="cards">' + results.map(card).join('') + '</div>'
+    : '<div class="empty"><h3>' + (view === 'saved' ? 'Votre sélection commence ici.' : 'Aucune proposition dans cette sélection.') + '</h3><p>' + (view === 'saved' ? 'Utilisez l’étoile sur une proposition pour la retrouver ici.' : 'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.') + '</p></div>';
+}
+
+function renderCompare(results) {
+  const cs = core.candidates.filter(c => selected.has(c.id));
+  const intro = '<p class="compare-prompt">Sélectionnez au moins 2 personnalités ci-dessus, puis un thème. Les éléments rapprochés concernent une même thématique ; ils ne sont pas nécessairement équivalents. Les données absentes sont signalées.</p>';
+  if (cs.length < 2) {
+    $('#content').innerHTML = intro + '<div class="empty"><h3>Quelles idées souhaitez-vous comparer ?</h3><p>Sélectionnez au moins deux personnalités.</p></div>';
+    return;
+  }
+  const ts = core.themes.filter(t => t[0] !== 'all' && (theme === 'all' || t[0] === theme));
+  $('#content').innerHTML = intro + '<div class="table-wrap" tabindex="0" aria-label="Tableau de comparaison défilant"><table><caption class="sr-only">Comparaison thématique des propositions sourcées</caption><thead><tr><th scope="col">Thématique</th>' + cs.map(c => '<th scope="col">' + esc(c.name) + '</th>').join('') + '</tr></thead><tbody>' + ts.map(t => '<tr><th scope="row">' + esc(t[1]) + '</th>' + cs.map(c => {
+    const ps = results.filter(p => p.candidate === c.id && p.theme === t[0]);
+    return '<td>' + (ps.length ? ps.map(p => '<div class="table-item"><strong>' + esc(p.title) + '</strong>' + (p.detail ? '<p>' + esc(p.detail) + '</p>' : '') + '<small>' + esc(core.sources[p.source].type) + '</small>' + sourceLink(p) + '</div>').join('') : '<span class="missing">Aucune mesure recensée dans les filtres actuels.<br>Position non documentée dans ce corpus.</span>') + '</td>';
+  }).join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+
+/* ===========================
+   LAZY LOAD: FAQ
+   =========================== */
+function ensureFaqLoaded() {
+  if (faqReady) return Promise.resolve();
+  $('#faqAnswers').innerHTML = '<div class="empty">Chargement des questions fréquentes…</div>';
+  return loadDataset('faq').then(d => {
+    faqData = d;
+    if (!faqReady) {
+      faqReady = true;
+      setupFaq();
+    }
+  }).catch(() => {
+    $('#faqAnswers').innerHTML = '<div class="empty">Les questions fréquentes n’ont pas pu être chargées. Rechargez la page.</div>';
+  });
+}
 
 function setupFaq() {
   const questions = $('#faqQuestions');
-  questions.innerHTML = data.faq.map(question => `
+  questions.innerHTML = faqData.faq.map(question => `
     <button type="button" data-faq-question="${esc(question.id)}" aria-pressed="false" aria-controls="faqResult">
       ${esc(question.label)}
     </button>`).join('');
@@ -38,20 +165,20 @@ function setupFaq() {
     if (button) showFaqQuestion(button.dataset.faqQuestion);
   });
   const requested = new URLSearchParams(location.search).get('question');
-  const entry = data.faq.find(question => question.id === requested) ?? data.faq[0];
+  const entry = faqData.faq.find(question => question.id === requested) ?? faqData.faq[0];
   if (entry) showFaqQuestion(entry.id);
 }
 
 function showFaqQuestion(id) {
-  const question = data.faq.find(entry => entry.id === id);
+  const question = faqData.faq.find(entry => entry.id === id);
   if (!question) return;
 
   for (const button of $('#faqQuestions').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.faqQuestion === id));
   }
   $('#faqQuestion').textContent = question.title;
-  const candidatesWithAnswers = data.candidates.filter(person => question.answers[person.id]);
-  const candidatesWithoutAnswers = data.candidates.filter(person => !question.answers[person.id]);
+  const candidatesWithAnswers = core.candidates.filter(person => question.answers[person.id]);
+  const candidatesWithoutAnswers = core.candidates.filter(person => !question.answers[person.id]);
   const orderedCandidates = [...candidatesWithAnswers, ...candidatesWithoutAnswers];
   $('#faqAnswers').innerHTML = orderedCandidates.map(person => {
     const answer = question.answers[person.id];
@@ -67,7 +194,7 @@ function showFaqQuestion(id) {
 }
 
 function renderFaqSource(reference) {
-  const source = data.sources[reference.source];
+  const source = core.sources[reference.source];
   const url = source.url + (reference.page ? '#page=' + reference.page : '');
   const page = reference.page ? ' · p. ' + reference.page : '';
   const date = source.dateLabel || (source.date ? fmt(source.date) : '');
@@ -75,29 +202,9 @@ function renderFaqSource(reference) {
     <span>${esc(source.type)}${date ? ' · ' + esc(date) : ''}</span></li>`;
 }
 
-function ageInYears(birthDate, now = new Date()) {
-  const [year, month, day] = birthDate.split('-').map(Number);
-  const currentMonth = now.getMonth() + 1;
-  const birthdayPending = currentMonth < month || (currentMonth === month && now.getDate() < day);
-  return now.getFullYear() - year - Number(birthdayPending);
-}
-
-function profilePortrait(person, lazy = false) {
-  const photo = person.profile.photo;
-  return `<span class="profile-photo" style="--candidate:${esc(person.color)}" aria-hidden="true">
-    <span>${esc(person.initials)}</span>${photo ? `<img src="${esc(photo.url)}" alt="" decoding="async" referrerpolicy="no-referrer"${lazy ? ' loading="lazy"' : ''}>` : ''}
-  </span>`;
-}
-
-function hideFailedPortrait(event) {
-  if (event.target instanceof HTMLImageElement) event.target.hidden = true;
-}
-
-function profileLink(url, label) {
-  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
-}
-
-
+/* ===========================
+   CANDIDATES & PROFILES (LAZY)
+   =========================== */
 const candidacyLabels = {
   declared: 'Candidature déclarée',
   nominated: 'Désignation par un parti',
@@ -106,20 +213,20 @@ const candidacyLabels = {
 };
 
 function renderRosterNote() {
-  const roster = data.roster;
+  const roster = core.roster;
   if (!roster) return;
   const official = roster.kind === 'official';
   const label = official ? 'candidatures validées' : 'candidatures et intentions annoncées';
   const note = official ? 'Le Conseil constitutionnel a publié la liste.'
     : 'Le Conseil constitutionnel publiera la liste officielle après examen des parrainages.';
-  $('#rosterStatus').innerHTML = `<strong>${data.candidates.length} ${label}</strong><span>Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${profileLink(roster.authority.url, roster.authority.label)}</span>`;
+  $('#rosterStatus').innerHTML = `<strong>${core.candidates.length} ${label}</strong><span>Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${profileLink(roster.authority.url, roster.authority.label)}</span>`;
   $('#proposalRosterStatus').textContent = official ? 'Liste officielle du Conseil constitutionnel' : 'Liste provisoire · Candidatures et intentions annoncées';
   $('#rosterReference').innerHTML = profileLink(roster.authority.url, roster.authority.label);
 }
 
 function candidateChoices(input) {
-  const words = normalize(input.value).match(/[a-z0-9]+/g) ?? [];
-  return data.candidates.filter(person => {
+  const words = normalize(input?.value ?? '').match(/[a-z0-9]+/g) ?? [];
+  return core.candidates.filter(person => {
     const nameAndParty = normalize(person.name + ' ' + person.party);
     return words.every(word => nameAndParty.includes(word));
   });
@@ -135,12 +242,37 @@ function renderProposalCandidates() {
 }
 
 let activeProfile;
+const profileTabs = [
+  ['parcours', 'Parcours'],
+  ['propositions', 'Propositions'],
+  ['mandats', 'Mandats'],
+  ['budget', 'Budget'],
+  ['soutiens', 'Soutiens'],
+  ['votes', 'Votes'],
+  ['actualites', 'Actualités']
+];
+let activeProfileTab = profileTabs[0][0];
+
+function ensureProfilesLoaded() {
+  if (profilesReady) return Promise.resolve();
+  $('#candidateProfile').innerHTML = '<div class="empty" style="grid-column:1/-1;margin:20px">Chargement des fiches candidats…</div>';
+  return loadDataset('profiles').then(d => {
+    profilesData = d;
+    if (!profilesReady) {
+      profilesReady = true;
+      setupProfiles();
+    }
+  }).catch(() => {
+    $('#candidateProfile').innerHTML = '<div class="empty" style="grid-column:1/-1;margin:20px">Les fiches candidats n’ont pas pu être chargées. Rechargez la page.</div>';
+  });
+}
+
 function renderProfileChoices() {
   const choices = candidateChoices($('#profileSearch'));
   $('#profileChooser').innerHTML = choices.length ? choices.map(person => `
     <button type="button" data-profile="${esc(person.id)}" aria-pressed="${person.id === activeProfile}" aria-controls="candidateProfile">
       ${profilePortrait(person, true)}
-      <span><strong>${esc(person.name)}</strong><small>${esc(person.profile.affiliationLabel ?? person.party)}</small></span>
+      <span><strong>${esc(person.name)}</strong><small>${esc(person.affiliationLabel ?? person.party)}</small></span>
     </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>';
 }
 
@@ -159,7 +291,14 @@ function setupProfiles() {
   });
   profile.addEventListener('keydown', handleProfileTabKey);
   renderProfileChoices();
-  if (data.candidates.length) showProfile(data.candidates[0].id);
+  if (core.candidates.length) showProfile(core.candidates[0].id);
+}
+
+function ageInYears(birthDate, now = new Date()) {
+  const [year, month, day] = birthDate.split('-').map(Number);
+  const currentMonth = now.getMonth() + 1;
+  const birthdayPending = currentMonth < month || (currentMonth === month && now.getDate() < day);
+  return now.getFullYear() - year - Number(birthdayPending);
 }
 
 function renderCandidacy(candidacy) {
@@ -179,7 +318,7 @@ function renderMandates(mandates = []) {
   return `<section class="profile-module" aria-label="Mandats en cours">
     <h4>Mandats en cours</h4>
     ${mandates.length ? `<ul class="mandate-list">
-      ${mandates.map(({title, details, source, allowance}) => `
+      ${mandates.map(({ title, details, source, allowance }) => `
         <li>
           <div class="mandate-office">
             <h5>${esc(title)}</h5>
@@ -251,22 +390,11 @@ function renderCareerChart(periods = [], checked) {
   </section>`;
 }
 
-
-const profileTabs = [
-  ['parcours', 'Parcours'],
-  ['propositions', 'Propositions'],
-  ['mandats', 'Mandats'],
-  ['budget', 'Budget'],
-  ['soutiens', 'Soutiens'],
-  ['votes', 'Votes'],
-  ['actualites', 'Actualités']
-];
-let activeProfileTab = profileTabs[0][0];
-
 function showProfile(id) {
   activeProfile = id;
   const person = candidate(id);
-  const { birthDate, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo } = person.profile;
+  const profile = profilesData.profiles[id] ?? {};
+  const { birthDate, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo } = profile;
   for (const button of $('#profileChooser').querySelectorAll('[data-profile]')) {
     button.setAttribute('aria-pressed', String(button.dataset.profile === id));
   }
@@ -302,16 +430,17 @@ function showProfile(id) {
 function showProfileTab(tab, focus = false) {
   activeProfileTab = tab;
   const person = candidate(activeProfile);
+  const profile = profilesData.profiles[activeProfile] ?? {};
   for (const button of $('#candidateProfile').querySelectorAll('[data-profile-tab]')) {
-    const selected = button.dataset.profileTab === tab;
-    button.setAttribute('aria-selected', String(selected));
-    button.tabIndex = selected ? 0 : -1;
-    if (selected && focus) button.focus();
+    const isSelected = button.dataset.profileTab === tab;
+    button.setAttribute('aria-selected', String(isSelected));
+    button.tabIndex = isSelected ? 0 : -1;
+    if (isSelected && focus) button.focus();
   }
   const panel = $('#profilePanel');
   panel.setAttribute('aria-labelledby', 'profile-tab-' + tab);
-  panel.innerHTML = profilePanels[tab](person);
-  if (tab === 'votes') wireVotes(person);
+  panel.innerHTML = profilePanels[tab](person, profile);
+  if (tab === 'votes') wireVotes(person, profile);
 }
 
 function handleProfileTabKey(event) {
@@ -326,8 +455,8 @@ function handleProfileTabKey(event) {
   showProfileTab(profileTabs[next][0], true);
 }
 
-function renderProfileCareer(person) {
-  const { bio, timeline = [], careerPeriods } = person.profile;
+function renderProfileCareer(person, profile) {
+  const { bio, timeline = [], careerPeriods } = profile;
   return `<h4>Parcours professionnel et politique</h4>
     ${bio ? `<div class="profile-biography"><p>${esc(bio.text)}</p>${profileLink(bio.source.url, bio.source.label)}</div>` : ''}
     ${timeline.length ? `<ol class="profile-timeline">
@@ -338,19 +467,19 @@ function renderProfileCareer(person) {
         ${profileLink(step.source.url, step.source.label)}
       </li>`).join('')}
     </ol>` : ''}
-    ${careerPeriods ? renderCareerChart(careerPeriods, data.profilesChecked) : ''}`;
+    ${careerPeriods ? renderCareerChart(careerPeriods, profilesData.profilesChecked ?? core.profilesChecked) : ''}`;
 }
 
-function renderProfileProposals(person) {
-  const proposals = data.proposals.filter(proposal => proposal.candidate === person.id);
-  const { programmeNote, positions = [] } = person.profile;
-  const sections = data.themes.map(([id, title]) => {
+function renderProfileProposals(person, profile) {
+  const proposals = core.proposals.filter(proposal => proposal.candidate === person.id);
+  const { programmeNote, positions = [] } = profile;
+  const sections = core.themes.map(([id, title]) => {
     const items = proposals.filter(proposal => proposal.theme === id);
     if (!items.length) return '';
     return `<section class="profile-topic">
       <h5>${esc(title)} <span>${items.length}</span></h5>
       <ul class="record-list">${items.map(proposal => {
-        const source = data.sources[proposal.source];
+        const source = core.sources[proposal.source];
         return `<li><h6>${esc(proposal.title)}</h6>
           ${proposal.detail ? `<p>${esc(proposal.detail)}</p>` : ''}
           <p class="profile-record-source">${esc(source.type)} · ${profileLink(source.url + (proposal.page ? '#page=' + proposal.page : ''), source.label)}</p>
@@ -371,27 +500,28 @@ function renderProfileProposals(person) {
     </section>` : ''}`;
 }
 
-function renderProfileMandates(person) {
-  const { currentMandates } = person.profile;
+function renderProfileMandates(person, profile) {
+  const { currentMandates } = profile;
   return currentMandates ? renderMandates(currentMandates)
     : '<h4>Mandats et indemnités</h4><p>Aucun mandat détaillé dans cette fiche.</p>';
 }
-function renderProfileBudget(person) {
-  const budget = person.profile.budget ?? [];
+
+function renderProfileBudget(person, profile) {
+  const budget = profile.budget ?? [];
   return `<h4>Budget et mesures chiffrées</h4>
     ${budget.length ? `<p class="aux-note">Les montants correspondent aux périodes et périmètres indiqués par les sources.</p>
     <ul class="record-list">${budget.map(b => `<li><p class="aux-meta">${esc(b.kind)} · ${esc(b.period)}</p><h5>${esc(b.amount)}</h5><p>${esc(b.detail)}</p>${profileLink(b.source.url, b.source.label)}</li>`).join('')}</ul>` : '<p>Aucun chiffrage budgétaire documenté dans cette fiche.</p>'}`;
 }
 
-function renderProfileSupports(person) {
-  const supports = person.profile.supports ?? [];
+function renderProfileSupports(person, profile) {
+  const supports = profile.supports ?? [];
   return `<h4>Soutiens et entourage</h4>
     ${supports.length ? `<ul class="record-list">${supports.map(s => `<li><h5>${esc(s.name)}</h5><p class="aux-meta">${esc(s.category)} · ${esc(s.status)}</p><p>${esc(s.summary)}</p>${profileLink(s.source.url, s.source.label)}</li>`).join('')}</ul>` : '<p>Aucun soutien documenté dans cette fiche.</p>'}`;
 }
 
-function renderProfileVotes(person) {
-  const { voteLinks = [], coherence = [], hasAssemblyVotes, voteNote } = person.profile;
-  const auxiliaryVotes = data.otherVotes[person.id] ?? [];
+function renderProfileVotes(person, profile) {
+  const { voteLinks = [], coherence = [], hasAssemblyVotes, voteNote } = profile;
+  const auxiliaryVotes = profilesData.otherVotes[person.id] ?? [];
   const hasScrutins = Boolean(hasAssemblyVotes || auxiliaryVotes.length);
   return `<h4>Votes parlementaires et programme</h4>
     ${voteNote ? `<p>${esc(voteNote)}</p>` : ''}
@@ -406,12 +536,30 @@ function renderProfileVotes(person) {
 }
 
 function renderProfileNews(person) {
-  const articles = data.articles.filter(article => article.people.includes(person.id));
-  const checks = data.factChecks.filter(check => check.people.includes(person.id));
-  return `<h4>Articles, interviews et vérifications</h4>
-    ${articles.length ? `<div class="profile-news-grid">${articles.map(renderNewsArticle).join('')}</div>` : '<p>Aucune publication intégrée pour cette candidature.</p>'}
+  if (!newsData || !mediaData) {
+    ensureNewsLoaded().then(() => {
+      if (activeProfile === person.id && activeProfileTab === 'actualites') {
+        showProfileTab('actualites');
+      }
+    });
+    return '<h4>Articles, interviews et vérifications</h4><p class="aux-note">Chargement du suivi médias…</p>';
+  }
+  const articles = newsData.articles.filter(article => article.people.includes(person.id));
+  const checks = newsData.factChecks.filter(check => check.people.includes(person.id));
+  const channelIds = new Set(mediaData.channels.map(c => c.id));
+  const paperIds = new Set(mediaData.newspapers.map(p => p.id));
+  const broadcastCount = articles.filter(a => channelIds.has(a.media)).length;
+  const pressCount = articles.filter(a => paperIds.has(a.media)).length;
+  const ytCount = articles.filter(a => articleYouTubeUrl(a)).length;
+
+  return `<h4>Interviews, passages médias et presse</h4>
+    <p class="aux-note">${broadcastCount} passage${broadcastCount === 1 ? '' : 's'} TV/Radio/YouTube · ${pressCount} publication${pressCount === 1 ? '' : 's'} presse · ${ytCount} vidéo${ytCount === 1 ? '' : 's'} YouTube</p>
+    ${articles.length ? `<div class="profile-news-grid">${articles.map(renderNewsArticle).join('')}</div>` : '<p>Aucune interview ou publication recensée pour cette candidature.</p>'}
     ${checks.length ? `<section class="news-block"><h5>Déclarations vérifiées</h5><div class="profile-news-grid">${checks.map(renderNewsCheck).join('')}</div></section>` : ''}
-    <button type="button" class="secondary profile-news-link" data-news-person="${esc(person.id)}">Ouvrir le filtre dans Actualités</button>`;
+    <div class="profile-news-actions">
+      <button type="button" class="secondary profile-news-link" data-news-person="${esc(person.id)}" data-news-open-tab="channels">Voir ses passages TV / Radio / YouTube</button>
+      <button type="button" class="secondary profile-news-link" data-news-person="${esc(person.id)}" data-news-open-tab="press">Voir sa couverture presse (Top 20)</button>
+    </div>`;
 }
 
 const profilePanels = {
@@ -424,15 +572,33 @@ const profilePanels = {
   actualites: renderProfileNews
 };
 
+/* ===========================
+   LAZY LOAD: QUIZ
+   =========================== */
 const quizScale = ['Tout à fait en désaccord', 'Plutôt en désaccord', 'Neutre ou sans opinion', 'Plutôt d’accord', 'Tout à fait d’accord'];
 let quizRun;
+
+function ensureQuizLoaded() {
+  if (quizReady) return Promise.resolve();
+  $('#quizContent').innerHTML = '<div class="empty">Chargement des questionnaires…</div>';
+  return loadDataset('quiz').then(d => {
+    quizData = d;
+    if (!quizReady) {
+      quizReady = true;
+      setupQuiz();
+    }
+  }).catch(() => {
+    $('#quizContent').innerHTML = '<div class="empty">Les questionnaires n’ont pas pu être chargés. Rechargez la page.</div>';
+  });
+}
+
 function setupQuiz() {
   renderQuiz();
   $('#quizContent').addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
     if (button.dataset.start) {
-      const questions = button.dataset.start === '20' ? data.quiz.quick : data.quiz.questions;
+      const questions = button.dataset.start === '20' ? quizData.quiz.quick : quizData.quiz.questions;
       const shuffled = [...questions];
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -450,16 +616,18 @@ function setupQuiz() {
     renderQuiz(true);
   });
 }
+
 function scoreQuiz(person, answers) {
-  const positions = (quizRun.questions.length === 20 ? data.quiz.quickPositions : data.quiz.positions)[person.id] ?? {};
+  const positions = (quizRun.questions.length === 20 ? quizData.quiz.quickPositions : quizData.quiz.positions)[person.id] ?? {};
   const comparable = [...answers].filter(([id, answer]) => Number.isInteger(answer) && Number.isInteger(positions[id]));
   const score = comparable.length
     ? comparable.reduce((sum, [id, answer]) => sum + 1 - Math.abs(answer - positions[id]) / 4, 0) * 100 / comparable.length
     : null;
   return { person, comparable, score, positions };
 }
+
 function quizResult({ person, comparable, score, positions }) {
-  const source = data.quiz.evidence[person.id];
+  const source = quizData.quiz.evidence[person.id];
   return `<article class="aux-card quiz-result">
     <h4>${avatar(person)} ${esc(person.name)}</h4>
     <strong class="quiz-score">${score === null ? 'Score indisponible' : Math.round(score) + ' %'}</strong>
@@ -467,11 +635,12 @@ function quizResult({ person, comparable, score, positions }) {
     ${score === null ? '' : `<meter max="100" value="${score}" aria-label="Proximité avec ${esc(person.name)}"></meter>`}
     ${source ? profileLink(source, 'Positions documentées · MonVote2027') : ''}
     ${comparable.length ? `<details><summary>Détail des réponses</summary><ul>${comparable.map(([id, answer]) => {
-      const question = data.quiz.questions.find(q => q.id === id) ?? data.quiz.quick.find(q => q.id === id);
+      const question = quizData.quiz.questions.find(q => q.id === id) ?? quizData.quiz.quick.find(q => q.id === id);
       return `<li><strong>${esc(question.text)}</strong><p>Vous · ${quizScale[answer + 2]}<br>Candidat · ${quizScale[positions[id] + 2]}</p></li>`;
     }).join('')}</ul></details>` : ''}
   </article>`;
 }
+
 function renderQuiz(focus = false) {
   const root = $('#quizContent');
   const credit = `<p class="aux-note quiz-credit">Questionnaires et positions de MonVote2027. Vos réponses restent dans cette page. ${profileLink('https://monvote2027.fr/donnees', 'Données ouvertes')} · ${profileLink('https://monvote2027.fr/methodologie', 'Méthode d’origine')}</p>`;
@@ -493,7 +662,7 @@ function renderQuiz(focus = false) {
         </div>${credit}`;
     } else {
       const answered = [...answers.values()].filter(Number.isInteger).length;
-      const ranking = data.candidates.map(person => scoreQuiz(person, answers))
+      const ranking = core.candidates.map(person => scoreQuiz(person, answers))
         .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || b.comparable.length - a.comparable.length);
       const scored = ranking.filter(item => item.score !== null);
       const unscored = ranking.filter(item => item.score === null);
@@ -507,77 +676,454 @@ function renderQuiz(focus = false) {
   if (focus) (root.querySelector('[data-quiz-focus]') ?? root.querySelector('button'))?.focus();
 }
 
+/* ===========================
+   LAZY LOAD: ACTUALITÉS, CHAÎNES, ÉMISSIONS & TOP 20 PRESSE
+   =========================== */
 const newsFormatStyles = { Article: 'article', Interview: 'interview', Vidéo: 'video', Vérification: 'check' };
 let newsCandidate = '';
+let activeNewsTab = 'channels';
+let channelCategory = 'all';
+let pressCategory = 'all';
 const selectedNewsFormats = new Set();
 
-function setupNews() {
-  const candidateChoices = $('#newsCandidates');
-  const formatChoices = $('#newsFormats');
-  candidateChoices.classList.toggle('candidate-strip', data.candidates.length > 9);
-  candidateChoices.addEventListener('error', hideFailedPortrait, true);
-  candidateChoices.innerHTML = `<button type="button" class="news-person" data-news-candidate="" aria-pressed="true">
+function articleYouTubeUrl(article) {
+  if (article.youtubeUrl) return article.youtubeUrl;
+  if (isYouTubeUrl(article.url)) return article.url;
+  return null;
+}
+
+function indexMediaCatalog() {
+  mediaById = new Map();
+  showById = new Map();
+  for (const ch of mediaData.channels) {
+    mediaById.set(ch.id, { ...ch, group: 'channel' });
+    for (const show of ch.shows) {
+      showById.set(show.id, { ...show, channelId: ch.id, channelName: ch.name });
+    }
+  }
+  for (const paper of mediaData.newspapers) {
+    mediaById.set(paper.id, { ...paper, group: 'newspaper' });
+  }
+  for (const fc of mediaData.factCheckers) {
+    mediaById.set(fc.id, { ...fc, group: 'factcheck' });
+  }
+}
+
+function mediaInfo(id) {
+  return mediaById.get(id) ?? { id, name: id, kind: 'Média', url: '#' };
+}
+
+function ensureNewsLoaded() {
+  if (newsReady) {
+    renderActiveNewsView();
+    return Promise.resolve();
+  }
+  $('#channelsList').innerHTML = '<div class="empty">Chargement du répertoire des chaînes, émissions et journaux…</div>';
+  return Promise.all([loadDataset('media'), loadDataset('news')]).then(([m, n]) => {
+    mediaData = m;
+    newsData = n;
+    indexMediaCatalog();
+    if (!newsReady) {
+      newsReady = true;
+      setupNews();
+    } else {
+      renderActiveNewsView();
+    }
+  }).catch(() => {
+    const msg = '<div class="empty">Les actualités et le répertoire médias n’ont pas pu être chargés. Rechargez la page.</div>';
+    $('#channelsList').innerHTML = msg;
+    $('#pressList').innerHTML = msg;
+    $('#articles').innerHTML = msg;
+  });
+}
+
+function renderNewsCandidateStrip() {
+  const container = $('#newsCandidates');
+  const choices = candidateChoices($('#newsCandidateSearch'));
+  container.classList.toggle('candidate-strip', core.candidates.length > 9);
+  const allBtn = !$('#newsCandidateSearch').value.trim() ? `<button type="button" class="news-person" data-news-candidate="" aria-pressed="${newsCandidate === ''}">
       <span class="news-all-portrait" aria-hidden="true"><i></i><i></i><i></i></span><span>Tous les candidats</span>
-    </button>` + data.candidates.map(person => `<button type="button" class="news-person" data-news-candidate="${esc(person.id)}" aria-pressed="false">
+    </button>` : '';
+  container.innerHTML = allBtn + (choices.length ? choices.map(person => `<button type="button" class="news-person" data-news-candidate="${esc(person.id)}" aria-pressed="${newsCandidate === person.id}">
       ${profilePortrait(person, true)}<span>${esc(person.name)}</span>
-    </button>`).join('');
+    </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>');
+}
 
-  const formats = [...new Set([...data.articles.map(article => article.format), 'Vérification'])].sort((a, b) => a.localeCompare(b, 'fr'));
-  formatChoices.innerHTML = '<button type="button" class="news-chip" data-news-format="" aria-pressed="true">Tous</button>' + formats.map(format =>
-    `<button type="button" class="news-chip" data-tone="${newsFormatStyles[format] ?? 'article'}" data-news-format="${esc(format)}" aria-pressed="false">${esc(format)}</button>`
-  ).join('');
+function setNewsTab(tab, focus = false) {
+  if (!newsTabOrder.includes(tab)) return;
+  activeNewsTab = tab;
+  for (const button of $('#newsSubtabs').querySelectorAll('[data-news-tab]')) {
+    const isSelected = button.dataset.newsTab === tab;
+    button.setAttribute('aria-selected', String(isSelected));
+    button.tabIndex = isSelected ? 0 : -1;
+    if (isSelected && focus) button.focus();
+  }
+  $('#newsPanelChannels').hidden = tab !== 'channels';
+  $('#newsPanelPress').hidden = tab !== 'press';
+  $('#newsPanelFeed').hidden = tab !== 'feed';
+  renderActiveNewsView();
+}
 
-  candidateChoices.addEventListener('click', event => {
+function setupNews() {
+  const candidateChoicesEl = $('#newsCandidates');
+  candidateChoicesEl.addEventListener('error', hideFailedPortrait, true);
+  renderNewsCandidateStrip();
+
+  $('#newsCandidateSearch').addEventListener('input', renderNewsCandidateStrip);
+
+  candidateChoicesEl.addEventListener('click', event => {
     const button = event.target.closest('[data-news-candidate]');
     if (!button) return;
     newsCandidate = button.dataset.newsCandidate;
-    renderNews();
+    for (const b of candidateChoicesEl.querySelectorAll('[data-news-candidate]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.newsCandidate === newsCandidate));
+    }
+    renderActiveNewsView();
   });
 
-  formatChoices.addEventListener('click', event => {
+  // Sub-tabs switching + keyboard nav
+  const subtabs = $('#newsSubtabs');
+  subtabs.addEventListener('click', event => {
+    const button = event.target.closest('[data-news-tab]');
+    if (button) setNewsTab(button.dataset.newsTab);
+  });
+  subtabs.addEventListener('keydown', event => {
+    const button = event.target.closest('[data-news-tab]');
+    if (!button || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const index = newsTabOrder.indexOf(button.dataset.newsTab);
+    let next = 0;
+    if (event.key === 'End') next = newsTabOrder.length - 1;
+    else if (event.key === 'ArrowLeft') next = (index - 1 + newsTabOrder.length) % newsTabOrder.length;
+    else if (event.key === 'ArrowRight') next = (index + 1) % newsTabOrder.length;
+    setNewsTab(newsTabOrder[next], true);
+  });
+
+  // Channels filters
+  $('#channelCategories').addEventListener('click', event => {
+    const btn = event.target.closest('[data-channel-cat]');
+    if (!btn) return;
+    channelCategory = btn.dataset.channelCat;
+    for (const b of $('#channelCategories').querySelectorAll('[data-channel-cat]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.channelCat === channelCategory));
+    }
+    renderChannelsView();
+  });
+  $('#channelSearch').addEventListener('input', renderChannelsView);
+  $('#channelOnlyActive').addEventListener('change', renderChannelsView);
+  $('#resetChannels').addEventListener('click', () => {
+    channelCategory = 'all';
+    $('#channelSearch').value = '';
+    $('#channelOnlyActive').checked = false;
+    for (const b of $('#channelCategories').querySelectorAll('[data-channel-cat]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.channelCat === 'all'));
+    }
+    renderChannelsView();
+  });
+
+  // Press (Top 20) filters
+  $('#pressCategories').addEventListener('click', event => {
+    const btn = event.target.closest('[data-press-cat]');
+    if (!btn) return;
+    pressCategory = btn.dataset.pressCat;
+    for (const b of $('#pressCategories').querySelectorAll('[data-press-cat]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.pressCat === pressCategory));
+    }
+    renderPressView();
+  });
+  $('#pressSearch').addEventListener('input', renderPressView);
+  $('#pressOnlyActive').addEventListener('change', renderPressView);
+  $('#resetPress').addEventListener('click', () => {
+    pressCategory = 'all';
+    $('#pressSearch').value = '';
+    $('#pressOnlyActive').checked = false;
+    for (const b of $('#pressCategories').querySelectorAll('[data-press-cat]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.pressCat === 'all'));
+    }
+    renderPressView();
+  });
+
+  // Feed filters
+  const formats = [...new Set([...newsData.articles.map(article => article.format), 'Vérification'])].sort((a, b) => a.localeCompare(b, 'fr'));
+  $('#newsFormats').innerHTML = '<button type="button" class="news-chip" data-news-format="" aria-pressed="true">Tous</button>' + formats.map(format =>
+    `<button type="button" class="news-chip" data-tone="${newsFormatStyles[format] ?? 'article'}" data-news-format="${esc(format)}" aria-pressed="false">${esc(format)}</button>`
+  ).join('');
+
+  $('#newsFormats').addEventListener('click', event => {
     const button = event.target.closest('[data-news-format]');
     if (!button) return;
     const format = button.dataset.newsFormat;
     if (!format) selectedNewsFormats.clear();
     else if (selectedNewsFormats.has(format)) selectedNewsFormats.delete(format);
     else selectedNewsFormats.add(format);
-    renderNews();
+    renderFeedView();
   });
 
-  $('#newsSearch').addEventListener('input', renderNews);
-  $('#newsDateFrom').addEventListener('input', renderNews);
-  $('#newsDateTo').addEventListener('input', renderNews);
+  $('#newsSearch').addEventListener('input', renderFeedView);
+  $('#newsDateFrom').addEventListener('input', renderFeedView);
+  $('#newsDateTo').addEventListener('input', renderFeedView);
   $('#resetNews').addEventListener('click', () => {
     resetNewsFilters();
-    $('#newsCandidates button').focus();
-    renderNews();
+    renderActiveNewsView();
   });
 
-  $('#mediaList').innerHTML = Object.values(data.media).map(m => `<li>${profileLink(m.url, m.name)} <span class="aux-note">· ${esc(m.kind)}</span></li>`).join('');
-  document.addEventListener('click', event => {
-    const button = event.target.closest('[data-news-person]');
-    if (!button) return;
-    resetNewsFilters();
-    newsCandidate = button.dataset.newsPerson;
-    renderNews();
-    changeView('actualites');
-    $('#actualites').scrollIntoView({ block: 'start' });
-    const current = candidateChoices.querySelector('[aria-pressed="true"]');
-    current?.focus({ preventScroll: true });
-    candidateChoices.scrollLeft = current ? current.offsetLeft - candidateChoices.offsetLeft : 0;
-  });
-  renderNews();
+  $('#mediaList').innerHTML = mediaData.factCheckers.map(m => `<li>${profileLink(m.url, m.name)} <span class="aux-note">· ${esc(m.kind)}</span></li>`).join('');
+
+  // Update tab badges
+  const totalShows = mediaData.channels.reduce((sum, ch) => sum + ch.shows.length, 0);
+  $('#channelsTabCount').textContent = `${mediaData.channels.length} · ${totalShows} ém.`;
+  $('#pressTabCount').textContent = String(mediaData.newspapers.length);
+  $('#feedTabCount').textContent = String(newsData.articles.length + newsData.factChecks.length);
+
+  setNewsTab(activeNewsTab);
 }
 
 function resetNewsFilters() {
   newsCandidate = '';
   selectedNewsFormats.clear();
+  $('#newsCandidateSearch').value = '';
   $('#newsSearch').value = '';
   $('#newsDateFrom').value = '';
   $('#newsDateTo').value = '';
+  renderNewsCandidateStrip();
 }
 
-function renderNews() {
+function renderActiveNewsView() {
+  if (!newsReady) return;
+  if (activeNewsTab === 'channels') renderChannelsView();
+  else if (activeNewsTab === 'press') renderPressView();
+  else renderFeedView();
+}
+
+function renderYouTubeAction(article, compact = false) {
+  const yt = articleYouTubeUrl(article);
+  if (yt) {
+    return `<a class="yt-btn${compact ? ' yt-btn-sm' : ''}" href="${esc(yt)}" target="_blank" rel="noopener noreferrer" title="Regarder sur YouTube"><span class="yt-play" aria-hidden="true">▶</span> YouTube</a>`;
+  }
+  return `<a class="source-btn${compact ? ' yt-btn-sm' : ''}" href="${esc(article.url)}" target="_blank" rel="noopener noreferrer">Voir l’entretien</a>`;
+}
+
+function renderChannelsView() {
+  const search = $('#channelSearch').value.trim();
+  const words = search ? normalize(search).split(/\s+/) : [];
+  const onlyActive = $('#channelOnlyActive').checked;
+  const selectedPerson = newsCandidate ? candidate(newsCandidate) : null;
+
+  const matchingArticles = newsData.articles.filter(a => !newsCandidate || a.people.includes(newsCandidate));
+
+  let visibleChannels = 0;
+  let visibleShows = 0;
+  let coveredShows = 0;
+  let totalMatches = 0;
+  let youtubeMatches = 0;
+
+  const html = mediaData.channels.map(channel => {
+    if (channelCategory !== 'all' && channel.category !== channelCategory) return '';
+
+    const channelArticles = matchingArticles.filter(a => a.media === channel.id);
+    const assignedIds = new Set();
+
+    const showBlocks = channel.shows.map(show => {
+      const items = channelArticles.filter(a => a.show === show.id);
+      items.forEach(a => assignedIds.add(a.id));
+
+      if (words.length) {
+        const hay = normalize([
+          channel.name, channel.kind, show.name, show.schedule, show.description,
+          ...items.flatMap(a => [a.title, a.summary, ...a.people.map(id => candidate(id)?.name ?? id)])
+        ].join(' '));
+        if (!words.every(w => hay.includes(w))) return null;
+      }
+
+      if (onlyActive && !items.length) return null;
+
+      visibleShows++;
+      if (items.length) coveredShows++;
+      totalMatches += items.length;
+      youtubeMatches += items.filter(a => articleYouTubeUrl(a)).length;
+
+      return { show, items };
+    }).filter(Boolean);
+
+    // Other channel articles not linked to a specific show
+    const unassigned = channelArticles.filter(a => !assignedIds.has(a.id));
+    let includeUnassigned = unassigned.length > 0;
+    if (includeUnassigned && words.length) {
+      const hay = normalize([
+        channel.name, channel.kind,
+        ...unassigned.flatMap(a => [a.title, a.summary, ...a.people.map(id => candidate(id)?.name ?? id)])
+      ].join(' '));
+      if (!words.every(w => hay.includes(w))) includeUnassigned = false;
+    }
+
+    if (!showBlocks.length && !includeUnassigned) return '';
+    visibleChannels++;
+    if (includeUnassigned) {
+      totalMatches += unassigned.length;
+      youtubeMatches += unassigned.filter(a => articleYouTubeUrl(a)).length;
+    }
+
+    const tone = channel.category === 'tv' ? 'interview' : channel.category === 'radio' ? 'article' : 'video';
+
+    return `<article class="channel-card" data-tone="${tone}">
+      <header class="channel-card-head">
+        <div>
+          <span class="news-tag">${esc(channel.kind)}</span>
+          <h3>${profileLink(channel.url, channel.name)}</h3>
+        </div>
+        <div class="channel-links">
+          ${channel.youtubeUrl ? `<a class="yt-channel-link" href="${esc(channel.youtubeUrl)}" target="_blank" rel="noopener noreferrer"><span class="yt-play" aria-hidden="true">▶</span> Chaîne YouTube</a>` : ''}
+        </div>
+      </header>
+      <ul class="show-list">
+        ${showBlocks.map(({ show, items }) => renderShowRow(show, items, selectedPerson)).join('')}
+        ${includeUnassigned ? `<li class="show-item show-item-active">
+          <div class="show-head">
+            <div>
+              <h4>Autres vidéos et articles · ${esc(channel.name)}</h4>
+              <p class="show-meta">Publications de la chaîne hors émission nommée</p>
+            </div>
+            <span class="status-pill status-yes">${unassigned.length} recensé${unassigned.length > 1 ? 's' : ''}</span>
+          </div>
+          ${renderAppearanceItems(unassigned, selectedPerson)}
+        </li>` : ''}
+      </ul>
+    </article>`;
+  }).filter(Boolean).join('');
+
+  const hasFilter = channelCategory !== 'all' || Boolean(search) || onlyActive;
+  $('#resetChannels').hidden = !hasFilter;
+  if (selectedPerson) {
+    $('#channelsSummary').innerHTML = `<strong>${esc(selectedPerson.name)}</strong> · ${coveredShows} émission${coveredShows > 1 ? 's' : ''} avec passage recensé sur ${visibleShows} affichée${visibleShows > 1 ? 's' : ''} (${visibleChannels} chaînes) · ${youtubeMatches} lien${youtubeMatches > 1 ? 's' : ''} YouTube`;
+  } else {
+    $('#channelsSummary').textContent = `${visibleChannels} chaîne${visibleChannels > 1 ? 's' : ''} · ${visibleShows} émission${visibleShows > 1 ? 's' : ''} suivie${visibleShows > 1 ? 's' : ''} · ${totalMatches} passage${totalMatches > 1 ? 's' : ''} recensé${totalMatches > 1 ? 's' : ''} (${youtubeMatches} sur YouTube)`;
+  }
+
+  $('#channelsList').innerHTML = html || '<div class="empty"><h3>Aucune chaîne ou émission ne correspond à ces filtres.</h3><p>Essayez d’élargir la recherche ou de décocher « Uniquement avec interview recensée ».</p></div>';
+}
+
+function renderShowRow(show, items, selectedPerson) {
+  const hasItems = items.length > 0;
+  let statusBadge;
+  if (selectedPerson) {
+    statusBadge = hasItems
+      ? `<span class="status-pill status-yes">✓ Interviewé (${items.length})</span>`
+      : '<span class="status-pill status-no">Non recensé</span>';
+  } else {
+    statusBadge = hasItems
+      ? `<span class="status-pill status-yes">${items.length} passage${items.length > 1 ? 's' : ''}</span>`
+      : '<span class="status-pill status-no">0 recensé</span>';
+  }
+
+  return `<li class="show-item${hasItems ? ' show-item-active' : ''}">
+    <div class="show-head">
+      <div>
+        <h4>${esc(show.name)}</h4>
+        <p class="show-meta">${esc(show.schedule)}${show.description ? ' · ' + esc(show.description) : ''}</p>
+      </div>
+      ${statusBadge}
+    </div>
+    ${hasItems ? renderAppearanceItems(items, selectedPerson) : ''}
+  </li>`;
+}
+
+function renderAppearanceItems(items, selectedPerson) {
+  return `<ul class="appearance-list">${items.map(item => {
+    const yt = articleYouTubeUrl(item);
+    const primaryUrl = yt ?? item.url;
+    const secondaryLink = yt && item.url && item.url !== yt
+      ? `<a class="appearance-alt" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Article / Replay</a>`
+      : '';
+    const peopleChips = selectedPerson ? '' : `<span class="appearance-people">${item.people.map(id => {
+      const p = candidate(id);
+      return p ? `<span class="mini-person" style="--candidate:${esc(p.color)}">${esc(p.name)}</span>` : '';
+    }).join('')}</span>`;
+
+    return `<li class="appearance-row">
+      <div class="appearance-main">
+        <div class="appearance-top">
+          <span class="appearance-format" data-tone="${newsFormatStyles[item.format] ?? 'article'}">${esc(item.format)}</span>
+          <time>${item.date ? fmt(item.date) : 'Date non précisée'}</time>
+        </div>
+        <a class="appearance-title" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
+        ${peopleChips}
+      </div>
+      <div class="appearance-actions">
+        ${renderYouTubeAction(item, true)}
+        ${secondaryLink}
+      </div>
+    </li>`;
+  }).join('')}</ul>`;
+}
+
+function renderPressView() {
+  const search = $('#pressSearch').value.trim();
+  const words = search ? normalize(search).split(/\s+/) : [];
+  const onlyActive = $('#pressOnlyActive').checked;
+  const selectedPerson = newsCandidate ? candidate(newsCandidate) : null;
+
+  const matchingArticles = newsData.articles.filter(a => !newsCandidate || a.people.includes(newsCandidate));
+
+  let visiblePapers = 0;
+  let coveredPapers = 0;
+  let totalItems = 0;
+
+  const html = mediaData.newspapers.map((paper, idx) => {
+    if (pressCategory !== 'all' && paper.category !== pressCategory) return '';
+
+    const items = matchingArticles.filter(a => a.media === paper.id);
+    if (onlyActive && !items.length) return '';
+
+    if (words.length) {
+      const hay = normalize([
+        paper.name, paper.kind,
+        ...items.flatMap(a => [a.title, a.summary, ...a.people.map(id => candidate(id)?.name ?? id)])
+      ].join(' '));
+      if (!words.every(w => hay.includes(w))) return '';
+    }
+
+    visiblePapers++;
+    if (items.length) coveredPapers++;
+    totalItems += items.length;
+
+    const tone = paper.category === 'nationale' ? 'article' : paper.category === 'magazine' ? 'interview' : 'check';
+    const statusBadge = selectedPerson
+      ? (items.length ? `<span class="status-pill status-yes">✓ ${items.length} publication${items.length > 1 ? 's' : ''}</span>` : '<span class="status-pill status-no">Non recensé</span>')
+      : (items.length ? `<span class="status-pill status-yes">${items.length} recensée${items.length > 1 ? 's' : ''}</span>` : '<span class="status-pill status-no">0 recensée</span>');
+
+    return `<article class="press-card${items.length ? ' press-card-active' : ''}" data-tone="${tone}">
+      <header class="press-card-head">
+        <div class="press-title-wrap">
+          <span class="press-rank">#${idx + 1}</span>
+          <div>
+            <span class="news-tag">${esc(paper.kind)}</span>
+            <h3>${profileLink(paper.url, paper.name)}</h3>
+          </div>
+        </div>
+        ${statusBadge}
+      </header>
+      <div class="press-links-row">
+        <a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">Rubrique politique ↗</a>
+        ${paper.youtubeUrl ? `<a class="yt-channel-link" href="${esc(paper.youtubeUrl)}" target="_blank" rel="noopener noreferrer"><span class="yt-play" aria-hidden="true">▶</span> YouTube</a>` : ''}
+      </div>
+      ${items.length
+        ? renderAppearanceItems(items, selectedPerson)
+        : '<p class="press-empty">Aucune interview ou publication recensée pour le moment.</p>'}
+    </article>`;
+  }).filter(Boolean).join('');
+
+  const hasFilter = pressCategory !== 'all' || Boolean(search) || onlyActive;
+  $('#resetPress').hidden = !hasFilter;
+  if (selectedPerson) {
+    $('#pressSummary').innerHTML = `<strong>${esc(selectedPerson.name)}</strong> · présent dans ${coveredPapers} des ${visiblePapers} journaux affichés (${totalItems} publication${totalItems > 1 ? 's' : ''})`;
+  } else {
+    $('#pressSummary').textContent = `${visiblePapers} journaux affichés (sur ${mediaData.newspapers.length} principaux) · ${coveredPapers} avec publications recensées (${totalItems} au total)`;
+  }
+
+  $('#pressList').innerHTML = html || '<div class="empty"><h3>Aucun journal ne correspond à ces filtres.</h3><p>Essayez d’élargir la recherche ou de décocher « Uniquement avec publication recensée ».</p></div>';
+}
+
+function renderFeedView() {
   const text = $('#newsSearch').value.trim();
   const dateTo = $('#newsDateTo');
   const from = $('#newsDateFrom').valueAsNumber;
@@ -585,6 +1131,7 @@ function renderNews() {
   const hasPeriod = !Number.isNaN(from) || !Number.isNaN(to);
   const invalidPeriod = from > to;
   const words = text ? normalize(text).split(/\s+/) : [];
+
   function matchesNews(item, format, ...fields) {
     if (newsCandidate && !item.people.includes(newsCandidate)) return false;
     if (selectedNewsFormats.size && !selectedNewsFormats.has(format)) return false;
@@ -595,17 +1142,18 @@ function renderNews() {
     }
     if (!words.length) return true;
 
-    const names = item.people.map(id => candidate(id).name);
+    const names = item.people.map(id => candidate(id)?.name ?? id);
     const content = normalize([item.title, format, ...names, ...fields].join(' '));
     return words.every(word => content.includes(word));
   }
 
-  const articles = data.articles.filter(a => matchesNews(a, a.format, a.summary, data.media[a.media].name));
-  const checks = data.factChecks.filter(f => matchesNews(f, 'Vérification', f.speaker, f.statement, f.verdict, f.check, f.context, ...f.sources.map(s => s.label)));
+  const articles = newsData.articles.filter(a => {
+    const m = mediaInfo(a.media);
+    const show = a.show ? showById.get(a.show) : null;
+    return matchesNews(a, a.format, a.summary, m.name, show?.name ?? '');
+  });
+  const checks = newsData.factChecks.filter(f => matchesNews(f, 'Vérification', f.speaker, f.statement, f.verdict, f.check, f.context, ...f.sources.map(s => s.label)));
 
-  for (const button of $('#newsCandidates').querySelectorAll('[data-news-candidate]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.newsCandidate === newsCandidate));
-  }
   for (const button of $('#newsFormats').querySelectorAll('[data-news-format]')) {
     const { newsFormat } = button.dataset;
     const pressed = newsFormat ? selectedNewsFormats.has(newsFormat) : !selectedNewsFormats.size;
@@ -624,19 +1172,24 @@ function renderNews() {
 }
 
 function renderNewsArticle(article) {
-  const media = data.media[article.media];
+  const media = mediaInfo(article.media);
+  const show = article.show ? showById.get(article.show) : null;
   const tone = newsFormatStyles[article.format] ?? 'article';
+  const yt = articleYouTubeUrl(article);
+  const primaryUrl = yt ?? article.url;
+
   return `<article class="news-card" data-tone="${tone}">
     <div class="news-card-top">
       <span class="news-tag">${esc(article.format)}</span>
       ${article.date ? `<time datetime="${esc(article.date)}">${fmt(article.date)}</time>` : '<span>Date non précisée</span>'}
     </div>
-    <p class="news-byline">${esc(media.name)}</p>
-    <h3>${profileLink(article.url, article.title)}</h3>
+    <p class="news-byline">${esc(media.name)}${show ? ' · ' + esc(show.name) : ''}</p>
+    <h3>${profileLink(primaryUrl, article.title)}</h3>
     <p class="news-card-copy">${esc(article.summary)}</p>
+    ${yt ? `<div class="news-card-media-cta">${renderYouTubeAction(article, true)}${article.url && article.url !== yt ? ` ${profileLink(article.url, 'Lire l’article')}` : ''}</div>` : ''}
     <ul class="news-card-people" aria-label="Candidats cités">${article.people.map(id => {
       const person = candidate(id);
-      return `<li style="--candidate:${esc(person.color)}">${esc(person.name)}</li>`;
+      return person ? `<li style="--candidate:${esc(person.color)}">${esc(person.name)}</li>` : '';
     }).join('')}</ul>
   </article>`;
 }
@@ -655,6 +1208,10 @@ function renderNewsCheck(check) {
     <ul class="source-links">${check.sources.map(source => `<li>${profileLink(source.url, source.label)}</li>`).join('')}</ul>
   </article>`;
 }
+
+/* ===========================
+   VOTES (LAZY)
+   =========================== */
 function renderCoherence(pairs) {
   if (!pairs.length) return '<p>Taux indisponible. Aucun rapprochement documenté dans ce corpus.</p>';
   const yes = pairs.filter(pair => pair.aligned).length;
@@ -662,59 +1219,50 @@ function renderCoherence(pairs) {
     <ul class="record-list">${pairs.map(pair => `<li><h5>${esc(pair.title)} · ${pair.aligned ? 'Concordant' : 'Écart'}</h5><p>${esc(pair.detail)}</p>
       ${profileLink(pair.program.url, pair.program.label)} · ${profileLink(pair.vote.url, pair.vote.label)}</li>`).join('')}</ul>`;
 }
-let assemblyVotes;
-function loadAssemblyVotes() {
-  const embedded = $('#voteData');
-  if (!assemblyVotes) {
-    assemblyVotes = embedded ? Promise.resolve().then(() => JSON.parse(embedded.textContent)) : jsonFrom('votes.json?v=dossiers');
-    assemblyVotes.catch(() => { assemblyVotes = undefined; });
-  }
-  return assemblyVotes;
-}
-function wireVotes(person) {
+
+function wireVotes(person, profile) {
   const root = $('#candidateVotes');
   if (!root) return;
-  const query = root.querySelector('[data-vote-query]');
+  const queryInput = root.querySelector('[data-vote-query]');
   const position = root.querySelector('[data-vote-position]');
   const status = root.querySelector('[data-vote-status]');
   const results = root.querySelector('[data-vote-records]');
   const more = root.querySelector('[data-vote-more]');
   let rows, limit = 12;
+
   function display() {
     if (!rows) return;
     const found = rows.filter(row => (!position.value || row.position === position.value) &&
-      normalize([row.title, row.label, row.date].join(' ')).includes(normalize(query.value.trim())));
+      normalize([row.title, row.label, row.date].join(' ')).includes(normalize(queryInput.value.trim())));
     status.textContent = found.length + (found.length === 1 ? ' scrutin' : ' scrutins');
     results.innerHTML = found.slice(0, limit).map(row => `<li><p class="aux-meta">${fmt(row.date)} · ${esc(row.position)}</p><h5>${esc(row.title)}</h5>${profileLink(row.url, row.label)}</li>`).join('');
     more.hidden = found.length <= limit;
   }
+
   const filter = () => { limit = 12; display(); };
-  query.addEventListener('input', filter);
+  queryInput.addEventListener('input', filter);
   position.addEventListener('change', filter);
   more.addEventListener('click', () => { limit += 12; display(); });
   root.addEventListener('toggle', async () => {
     if (!root.open || rows) return;
     status.textContent = 'Chargement des scrutins…';
     try {
-      const records = person.profile.hasAssemblyVotes ? await loadAssemblyVotes() : [];
+      const records = profile.hasAssemblyVotes ? await loadDataset('votes') : [];
       rows = records.filter(row => row[4][person.id]).map(([legislature, number, date, title, positions]) => ({
         date, title, position: positions[person.id],
         label: `Assemblée nationale · ${legislature}e législature · Scrutin n°${number}`,
         url: `https://www.assemblee-nationale.fr/dyn/${legislature}/scrutins/${number}`
-      })).concat(data.otherVotes[person.id] ?? []).sort((a, b) => b.date.localeCompare(a.date));
+      })).concat(profilesData.otherVotes[person.id] ?? []).sort((a, b) => b.date.localeCompare(a.date));
       display();
     } catch {
       status.textContent = 'Les scrutins sont indisponibles. Fermez puis rouvrez la rubrique pour réessayer.';
     }
   });
 }
-function jsonFrom(url) {
-  return fetch(url).then(response => {
-    if (!response.ok) throw new Error('Chargement impossible');
-    return response.json();
-  });
-}
 
+/* ===========================
+   ROUTING & BOOTSTRAP
+   =========================== */
 function tabFromUrl() {
   const url = new URL(window.location.href);
   const fragmentTab = url.hash.startsWith('#tab=') ? url.hash.slice(5) : null;
@@ -734,12 +1282,11 @@ function changeView(tab) {
     window.history.pushState(null, '', url);
   } catch (error) {
     if (error.name !== 'SecurityError') throw error;
-    // Keep the current document open when a browser restricts URL changes.
     window.location.hash = 'tab=' + tab;
   }
 
   view = tab;
-  if (data) render();
+  if (core) render();
   else renderNavigation();
 }
 
@@ -747,14 +1294,101 @@ function restoreViewFromUrl() {
   const tab = tabFromUrl();
   if (tab === view) return;
   view = tab;
-  if (data) render();
+  if (core) render();
   else renderNavigation();
 }
 
 window.addEventListener('popstate', restoreViewFromUrl);
 window.addEventListener('hashchange', restoreViewFromUrl);
-document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v)changeView(v.dataset.view);const c=e.target.closest('[data-candidate]');if(c){selected.has(c.dataset.candidate)?selected.delete(c.dataset.candidate):selected.add(c.dataset.candidate);render();}const t=e.target.closest('[data-theme]');if(t){theme=t.dataset.theme;render();}const b=e.target.closest('[data-save]');if(b){saved.has(b.dataset.save)?saved.delete(b.dataset.save):saved.add(b.dataset.save);try{localStorage.setItem('comparateur-favoris',JSON.stringify([...saved]));}catch{}render();}});
-$('#search').addEventListener('input',e=>{query=e.target.value;render();});$('#sourceType').addEventListener('change',e=>{sourceType=e.target.value;render();});$('#reset').addEventListener('click',()=>{selected.clear();theme='all';query='';sourceType='all';$('#search').value='';$('#sourceType').value='all';$('#proposalCandidateSearch').value='';renderProposalCandidates();render();});$('#export').addEventListener('click',()=>{const ps=data.proposals.filter(matches), csv=[['Candidat','Thématique','Proposition','Précisions','Type de source','Source','URL','Date de publication','Vérification'],...ps.map(p=>[candidate(p.candidate).name,topic(p.theme),p.title,p.detail,data.sources[p.source].type,data.sources[p.source].label,data.sources[p.source].url,data.sources[p.source].dateLabel||data.sources[p.source].date||'Non précisée',p.checked])].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='propositions-2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#toast').textContent=ps.length+' propositions exportées';$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2500);});
+
+document.addEventListener('click', e => {
+  const newsJump = e.target.closest('[data-news-person]');
+  if (newsJump) {
+    const targetPerson = newsJump.dataset.newsPerson;
+    const targetSubtab = newsJump.dataset.newsOpenTab || 'channels';
+    activeNewsTab = targetSubtab;
+    newsCandidate = targetPerson;
+    changeView('actualites');
+    ensureNewsLoaded().then(() => {
+      $('#newsCandidateSearch').value = '';
+      renderNewsCandidateStrip();
+      setNewsTab(targetSubtab);
+      $('#actualites').scrollIntoView({ block: 'start' });
+      const strip = $('#newsCandidates');
+      const current = strip.querySelector('[aria-pressed="true"]');
+      if (current) {
+        current.focus({ preventScroll: true });
+        strip.scrollLeft = current.offsetLeft - strip.offsetLeft;
+      }
+    });
+    return;
+  }
+
+  const v = e.target.closest('[data-view]');
+  if (v) changeView(v.dataset.view);
+  const c = e.target.closest('[data-candidate]');
+  if (c) {
+    selected.has(c.dataset.candidate) ? selected.delete(c.dataset.candidate) : selected.add(c.dataset.candidate);
+    render();
+  }
+  const t = e.target.closest('[data-theme]');
+  if (t) {
+    theme = t.dataset.theme;
+    render();
+  }
+  const b = e.target.closest('[data-save]');
+  if (b) {
+    saved.has(b.dataset.save) ? saved.delete(b.dataset.save) : saved.add(b.dataset.save);
+    try { localStorage.setItem('comparateur-favoris', JSON.stringify([...saved])); } catch {}
+    render();
+  }
+});
+
+$('#search').addEventListener('input', e => { query = e.target.value; render(); });
+$('#sourceType').addEventListener('change', e => { sourceType = e.target.value; render(); });
+$('#reset').addEventListener('click', () => {
+  selected.clear(); theme = 'all'; query = ''; sourceType = 'all';
+  $('#search').value = ''; $('#sourceType').value = 'all'; $('#proposalCandidateSearch').value = '';
+  renderProposalCandidates(); render();
+});
+$('#export').addEventListener('click', () => {
+  const ps = core.proposals.filter(matches);
+  const csv = [
+    ['Candidat', 'Thématique', 'Proposition', 'Précisions', 'Type de source', 'Source', 'URL', 'Date de publication', 'Vérification'],
+    ...ps.map(p => [candidate(p.candidate).name, topic(p.theme), p.title, p.detail, core.sources[p.source].type, core.sources[p.source].label, core.sources[p.source].url, core.sources[p.source].dateLabel || core.sources[p.source].date || 'Non précisée', p.checked])
+  ].map(row => row.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'propositions-2027.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('#toast').textContent = ps.length + ' propositions exportées';
+  $('#toast').style.display = 'block';
+  setTimeout(() => $('#toast').style.display = 'none', 2500);
+});
+
 renderNavigation();
 
-($('#programmeData') ? Promise.resolve(JSON.parse($('#programmeData').textContent)) : jsonFrom('data.json?v=fiches-detaillees')).then(d=>{data=d;$('#candidateTotal').textContent=data.candidates.length;$('#proposalTotal').textContent=data.proposals.length;$('#methodProposalTotal').textContent=data.proposals.length;$('#methodCandidateTotal').textContent=data.candidates.length;saved=new Set([...saved].filter(id=>data.proposals.some(p=>p.id===id)));$('#coverage').innerHTML=data.candidates.map(c=>'<article><h3>'+c.name+'</h3><p>'+esc(c.note ?? 'Candidature à la présidentielle 2027 recensée dans le répertoire.')+'</p><span class="pill">'+data.proposals.filter(p=>p.candidate===c.id).length+' mesures recensées</span></article>').join('');$('#sourceList').innerHTML=Object.values(data.sources).map(s=>'<article class="source-row"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a><p>'+s.type+' · Publication : '+esc(s.dateLabel||fmt(s.date))+' · Consulté le 27/11/2026</p></article>').join('');renderRosterNote();$('#workspace').addEventListener('error', hideFailedPortrait, true);$('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);renderProposalCandidates();setupFaq();setupQuiz();setupNews();render();}).catch(()=>{const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';$('#content').innerHTML=message;$('#candidateProfile').innerHTML=message;$('#quizContent').innerHTML=message;$('#articles').innerHTML=message;$('#faqAnswers').innerHTML=message;});
+loadDataset('core').then(d => {
+  core = d;
+  $('#candidateTotal').textContent = core.candidates.length;
+  $('#proposalTotal').textContent = core.proposals.length;
+  $('#methodProposalTotal').textContent = core.proposals.length;
+  $('#methodCandidateTotal').textContent = core.candidates.length;
+  saved = new Set([...saved].filter(id => core.proposals.some(p => p.id === id)));
+
+  $('#coverage').innerHTML = core.candidates.map(c => '<article><h3>' + esc(c.name) + '</h3><p>' + esc(c.note ?? 'Candidature à la présidentielle 2027 recensée dans le répertoire.') + '</p><span class="pill">' + core.proposals.filter(p => p.candidate === c.id).length + ' mesures recensées</span></article>').join('');
+  $('#sourceList').innerHTML = Object.values(core.sources).map(s => '<article class="source-row"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a><p>' + esc(s.type) + ' · Publication : ' + esc(s.dateLabel || fmt(s.date)) + ' · Consulté le 27/11/2026</p></article>').join('');
+
+  renderRosterNote();
+  $('#workspace').addEventListener('error', hideFailedPortrait, true);
+  $('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);
+  renderProposalCandidates();
+  render();
+}).catch(() => {
+  const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';
+  $('#content').innerHTML = message;
+  $('#candidateProfile').innerHTML = message;
+  $('#quizContent').innerHTML = message;
+  $('#channelsList').innerHTML = message;
+  $('#faqAnswers').innerHTML = message;
+});

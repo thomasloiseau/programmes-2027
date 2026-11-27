@@ -1,0 +1,763 @@
+{
+  "updated": "2026-11-27",
+  "channels": [
+    {
+      "id": "france2",
+      "name": "France 2",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.france.tv/france-2/",
+      "youtubeUrl": "https://www.youtube.com/@franceinfo",
+      "shows": [
+        {
+          "id": "f2-evenement",
+          "name": "L’Événement",
+          "schedule": "Prime time politique",
+          "description": "Grande émission politique de France 2 consacrée aux enjeux présidentiels et aux entretiens longs."
+        },
+        {
+          "id": "f2-4verites",
+          "name": "Télématin · Les 4 Vérités",
+          "schedule": "Lun–Ven · 7h40",
+          "description": "Interview politique quotidienne de la matinale de France 2."
+        },
+        {
+          "id": "f2-20h",
+          "name": "Journal de 20h",
+          "schedule": "Tous les jours · 20h",
+          "description": "Invité politique du journal télévisé de 20h sur France 2."
+        }
+      ]
+    },
+    {
+      "id": "france5",
+      "name": "France 5",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.france.tv/france-5/",
+      "youtubeUrl": "https://www.youtube.com/@cavousf5",
+      "shows": [
+        {
+          "id": "f5-cavous",
+          "name": "C à vous",
+          "schedule": "Lun–Ven · 19h",
+          "description": "Talk-show d’actualité recevant régulièrement les candidats et personnalités politiques."
+        },
+        {
+          "id": "f5-cdanslair",
+          "name": "C dans l’air",
+          "schedule": "Lun–Sam · 17h45",
+          "description": "Décryptage quotidien et entretiens spéciaux sur la campagne."
+        },
+        {
+          "id": "f5-cpolitique",
+          "name": "C politique",
+          "schedule": "Dimanche · 20h05",
+          "description": "Émission hebdomadaire d’analyse et d’entretiens politiques."
+        }
+      ]
+    },
+    {
+      "id": "tf1",
+      "name": "TF1",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.tf1info.fr/politique/",
+      "youtubeUrl": "https://www.youtube.com/@tf1info",
+      "shows": [
+        {
+          "id": "tf1-20h",
+          "name": "Journal de 20h",
+          "schedule": "Tous les jours · 20h",
+          "description": "Grand entretien politique au 20h de TF1."
+        },
+        {
+          "id": "tf1-bonjour",
+          "name": "Bonjour ! La Matinale",
+          "schedule": "Lun–Ven · Matinale",
+          "description": "Rendez-vous politique de la matinale de TF1."
+        }
+      ]
+    },
+    {
+      "id": "lci",
+      "name": "LCI",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.tf1info.fr/emissions/",
+      "youtubeUrl": "https://www.youtube.com/@LCI",
+      "shows": [
+        {
+          "id": "lci-debats",
+          "name": "Grands débats & soirées spéciales LCI",
+          "schedule": "Événements",
+          "description": "Débats thématiques et soirées présidentielles TF1 / LCI."
+        },
+        {
+          "id": "lci-confrontation",
+          "name": "La Grande Confrontation",
+          "schedule": "Soirée politique",
+          "description": "Débats et face-à-face politiques en plateau."
+        },
+        {
+          "id": "lci-franchise",
+          "name": "En toute franchise",
+          "schedule": "Dimanche",
+          "description": "Entretien politique dominical sur LCI."
+        },
+        {
+          "id": "lci-matin",
+          "name": "LCI Matin · L’Invité politique",
+          "schedule": "Lun–Ven · Matinale",
+          "description": "Interview politique de la matinale."
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "name": "M6",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.m6.fr/",
+      "youtubeUrl": "https://www.youtube.com/@M6info",
+      "shows": [
+        {
+          "id": "m6-grand-jury",
+          "name": "Le Grand Jury (M6 / RTL / Le Figaro / Public Sénat)",
+          "schedule": "Dimanche · 12h",
+          "description": "Rendez-vous politique dominical historique co-diffusé en TV et radio."
+        },
+        {
+          "id": "m6-france-yeux",
+          "name": "La France dans les yeux / Soirées présidentielles",
+          "schedule": "Événements",
+          "description": "Émissions spéciales de M6 consacrées aux candidats à la présidentielle."
+        }
+      ]
+    },
+    {
+      "id": "bfmtv",
+      "name": "BFMTV",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.bfmtv.com/politique/",
+      "youtubeUrl": "https://www.youtube.com/@BFMTV",
+      "shows": [
+        {
+          "id": "bfm-faceaface",
+          "name": "Face à face (BFMTV / RMC)",
+          "schedule": "Lun–Ven · 8h35",
+          "description": "Grande interview politique matinale en simultané sur BFMTV et RMC."
+        },
+        {
+          "id": "bfm-politique",
+          "name": "BFM Politique",
+          "schedule": "Dimanche · 12h",
+          "description": "Entretien politique hebdomadaire du dimanche."
+        },
+        {
+          "id": "bfm-20h",
+          "name": "20h BFM / BFM Story",
+          "schedule": "Lun–Ven · Soirée",
+          "description": "Interviews et débats de la tranche du soir."
+        }
+      ]
+    },
+    {
+      "id": "cnews",
+      "name": "CNews",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.cnews.fr/france/politique",
+      "youtubeUrl": "https://www.youtube.com/@CNEWS",
+      "shows": [
+        {
+          "id": "cnews-grande-itw",
+          "name": "La Grande Interview (CNews / Europe 1)",
+          "schedule": "Lun–Ven · 8h15",
+          "description": "Interview politique matinale diffusée en simultané sur CNews et Europe 1."
+        },
+        {
+          "id": "cnews-grand-rdv",
+          "name": "Le Grand Rendez-Vous (CNews / Europe 1 / Les Échos)",
+          "schedule": "Dimanche · 10h",
+          "description": "Grand entretien politique dominical."
+        },
+        {
+          "id": "cnews-facealinfo",
+          "name": "Face à l’info / L’Heure des Pros",
+          "schedule": "Lun–Ven",
+          "description": "Émissions quotidiennes recevant régulièrement des candidats et responsables politiques."
+        }
+      ]
+    },
+    {
+      "id": "info",
+      "name": "franceinfo",
+      "category": "tv",
+      "kind": "Télévision & Radio",
+      "url": "https://www.franceinfo.fr/politique/",
+      "youtubeUrl": "https://www.youtube.com/@franceinfo",
+      "shows": [
+        {
+          "id": "info-8h30",
+          "name": "Le 8h30 franceinfo",
+          "schedule": "Lun–Ven · 8h30",
+          "description": "Interview politique matinale en simultané TV et radio."
+        },
+        {
+          "id": "info-grand-oral",
+          "name": "Grands oraux & débats franceinfo",
+          "schedule": "Événements",
+          "description": "Émissions spéciales et grands oraux de campagne."
+        },
+        {
+          "id": "info-informes",
+          "name": "Les Informés",
+          "schedule": "Lun–Ven · 20h",
+          "description": "Débat quotidien sur l’actualité politique."
+        }
+      ]
+    },
+    {
+      "id": "lcp",
+      "name": "LCP — Assemblée nationale",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://lcp.fr/actualites",
+      "youtubeUrl": "https://www.youtube.com/@LCP",
+      "shows": [
+        {
+          "id": "lcp-cavousregarde",
+          "name": "Ça vous regarde",
+          "schedule": "Lun–Ven · 19h30",
+          "description": "Débat quotidien autour des thèmes de campagne et parlementaires."
+        },
+        {
+          "id": "lcp-politiques",
+          "name": "Politiques / Grands entretiens LCP",
+          "schedule": "Hebdomadaire",
+          "description": "Entretiens longs avec des responsables politiques et candidats."
+        }
+      ]
+    },
+    {
+      "id": "ps",
+      "name": "Public Sénat",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.publicsenat.fr/actualites",
+      "youtubeUrl": "https://www.youtube.com/@PublicSenat",
+      "shows": [
+        {
+          "id": "ps-bonjour",
+          "name": "Bonjour Chez Vous !",
+          "schedule": "Lun–Ven · 7h30",
+          "description": "Matinale politique avec interview de l’invité du jour."
+        },
+        {
+          "id": "ps-senspublic",
+          "name": "Sens Public",
+          "schedule": "Lun–Ven · 18h",
+          "description": "Décryptage et débats sur les enjeux publics."
+        },
+        {
+          "id": "ps-dialogue",
+          "name": "Dialogue citoyen / Émissions spéciales",
+          "schedule": "Événements",
+          "description": "Rencontres et grands entretiens avec les candidats."
+        }
+      ]
+    },
+    {
+      "id": "tmc",
+      "name": "TMC",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.tf1.fr/tmc/quotidien-avec-yann-barthes",
+      "youtubeUrl": "https://www.youtube.com/@Quotidien",
+      "shows": [
+        {
+          "id": "tmc-quotidien",
+          "name": "Quotidien",
+          "schedule": "Lun–Ven · 19h15",
+          "description": "Talk-show quotidien accueillant de nombreux candidats en plateau."
+        }
+      ]
+    },
+    {
+      "id": "arte",
+      "name": "Arte",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.arte.tv/fr/videos/RC-014077/28-minutes/",
+      "youtubeUrl": "https://www.youtube.com/@28minutesARTE",
+      "shows": [
+        {
+          "id": "arte-28min",
+          "name": "28 Minutes",
+          "schedule": "Lun–Sam · 20h05",
+          "description": "Magazine quotidien de débat et d’entretiens sur la politique et l’Europe."
+        }
+      ]
+    },
+    {
+      "id": "f24",
+      "name": "France 24",
+      "category": "tv",
+      "kind": "Télévision",
+      "url": "https://www.france24.com/fr/france/",
+      "youtubeUrl": "https://www.youtube.com/@France24_fr",
+      "shows": [
+        {
+          "id": "f24-entretien",
+          "name": "L’Entretien France 24",
+          "schedule": "Quotidien",
+          "description": "Grand entretien axé sur la politique française, l’Europe et l’international."
+        }
+      ]
+    },
+    {
+      "id": "franceinter",
+      "name": "France Inter",
+      "category": "radio",
+      "kind": "Radio",
+      "url": "https://www.radiofrance.fr/franceinter/politique",
+      "youtubeUrl": "https://www.youtube.com/@FranceInter",
+      "shows": [
+        {
+          "id": "inter-710",
+          "name": "Le 7/10 · Le Grand Entretien",
+          "schedule": "Lun–Ven · 8h20",
+          "description": "Interview politique majeure de la matinale de France Inter."
+        },
+        {
+          "id": "inter-questions-pol",
+          "name": "Questions Politiques (France Inter / France TV / Le Monde)",
+          "schedule": "Dimanche · 12h",
+          "description": "Grand entretien politique dominical en partenariat avec Le Monde et France Télévisions."
+        }
+      ]
+    },
+    {
+      "id": "rtl",
+      "name": "RTL",
+      "category": "radio",
+      "kind": "Radio",
+      "url": "https://www.rtl.fr/actu/politique",
+      "youtubeUrl": "https://www.youtube.com/@RTL",
+      "shows": [
+        {
+          "id": "rtl-matin",
+          "name": "RTL Matin · L’Invité de 7h40",
+          "schedule": "Lun–Ven · 7h40",
+          "description": "Interview politique quotidienne de la matinale de RTL."
+        },
+        {
+          "id": "rtl-grand-jury",
+          "name": "Le Grand Jury (RTL / M6 / Le Figaro / Public Sénat)",
+          "schedule": "Dimanche · 12h",
+          "description": "Grand rendez-vous politique dominical."
+        }
+      ]
+    },
+    {
+      "id": "europe1",
+      "name": "Europe 1",
+      "category": "radio",
+      "kind": "Radio",
+      "url": "https://www.europe1.fr/politique",
+      "youtubeUrl": "https://www.youtube.com/@Europe1",
+      "shows": [
+        {
+          "id": "e1-grande-itw",
+          "name": "La Grande Interview (Europe 1 / CNews)",
+          "schedule": "Lun–Ven · 8h15",
+          "description": "Interview politique matinale diffusée en simultané radio et TV."
+        },
+        {
+          "id": "e1-grand-rdv",
+          "name": "Le Grand Rendez-Vous (Europe 1 / CNews / Les Échos)",
+          "schedule": "Dimanche · 10h",
+          "description": "Rendez-vous politique dominical."
+        }
+      ]
+    },
+    {
+      "id": "rmc",
+      "name": "RMC",
+      "category": "radio",
+      "kind": "Radio",
+      "url": "https://rmc.bfmtv.com/actualites/politique/",
+      "youtubeUrl": "https://www.youtube.com/@RMCinfo",
+      "shows": [
+        {
+          "id": "rmc-faceaface",
+          "name": "Apolline Matin · Face à face",
+          "schedule": "Lun–Ven · 8h35",
+          "description": "Interview politique matinale en simultané RMC et BFMTV."
+        },
+        {
+          "id": "rmc-gg",
+          "name": "Les Grandes Gueules",
+          "schedule": "Lun–Ven · 9h–12h",
+          "description": "Émission de débat accueillant régulièrement des candidats."
+        }
+      ]
+    },
+    {
+      "id": "franceculture",
+      "name": "France Culture",
+      "category": "radio",
+      "kind": "Radio",
+      "url": "https://www.radiofrance.fr/franceculture/politique",
+      "youtubeUrl": "https://www.youtube.com/@FranceCulture",
+      "shows": [
+        {
+          "id": "fc-matins",
+          "name": "Les Matins de France Culture",
+          "schedule": "Lun–Ven · 7h–9h",
+          "description": "Entretiens longs de fond sur les idées et les programmes."
+        }
+      ]
+    },
+    {
+      "id": "sudradio",
+      "name": "Sud Radio",
+      "category": "radio",
+      "kind": "Radio",
+      "url": "https://www.sudradio.fr/politique",
+      "youtubeUrl": "https://www.youtube.com/@SudRadioOfficiel",
+      "shows": [
+        {
+          "id": "sudradio-invite",
+          "name": "L’Invité politique de Sud Radio",
+          "schedule": "Lun–Ven · Matinale",
+          "description": "Entretien politique quotidien diffusé en radio et vidéo."
+        }
+      ]
+    },
+    {
+      "id": "hugodecrypte",
+      "name": "HugoDécrypte",
+      "category": "youtube",
+      "kind": "YouTube / Web",
+      "url": "https://www.youtube.com/@HugoDecrypte",
+      "youtubeUrl": "https://www.youtube.com/@HugoDecrypte",
+      "shows": [
+        {
+          "id": "hugo-entretiens",
+          "name": "Grands entretiens Présidentielle",
+          "schedule": "Format long YouTube",
+          "description": "Interviews longues des candidats destinées en particulier aux jeunes électeurs."
+        }
+      ]
+    },
+    {
+      "id": "backseat",
+      "name": "Backseat",
+      "category": "youtube",
+      "kind": "YouTube / Web",
+      "url": "https://www.youtube.com/@Backseat_fr",
+      "youtubeUrl": "https://www.youtube.com/@Backseat_fr",
+      "shows": [
+        {
+          "id": "backseat-emission",
+          "name": "L’Émission Backseat",
+          "schedule": "Hebdomadaire · Twitch & YouTube",
+          "description": "Talk-show politique hebdomadaire avec entretien en plateau."
+        }
+      ]
+    },
+    {
+      "id": "legend",
+      "name": "Legend",
+      "category": "youtube",
+      "kind": "YouTube / Web",
+      "url": "https://www.youtube.com/@LEGEND_OFFICIEL",
+      "youtubeUrl": "https://www.youtube.com/@LEGEND_OFFICIEL",
+      "shows": [
+        {
+          "id": "legend-itw",
+          "name": "Entretiens Legend",
+          "schedule": "Format long YouTube",
+          "description": "Conversations longues filmées avec des personnalités publiques et politiques."
+        }
+      ]
+    },
+    {
+      "id": "thinkerview",
+      "name": "Thinkerview",
+      "category": "youtube",
+      "kind": "YouTube / Web",
+      "url": "https://www.youtube.com/@thinkerview",
+      "youtubeUrl": "https://www.youtube.com/@thinkerview",
+      "shows": [
+        {
+          "id": "thinkerview-itw",
+          "name": "Interviews Thinkerview",
+          "schedule": "Format long (1h30–2h30)",
+          "description": "Entretiens longs sans coupure sur les enjeux stratégiques et politiques."
+        }
+      ]
+    },
+    {
+      "id": "mediapart_video",
+      "name": "Mediapart (vidéo)",
+      "category": "youtube",
+      "kind": "YouTube / Web",
+      "url": "https://www.mediapart.fr/studio/videos",
+      "youtubeUrl": "https://www.youtube.com/@mediapart",
+      "shows": [
+        {
+          "id": "mediapart-airlibre",
+          "name": "À l’air libre",
+          "schedule": "Émission vidéo",
+          "description": "Entretiens politiques et débats de la rédaction de Mediapart."
+        }
+      ]
+    },
+    {
+      "id": "blast",
+      "name": "Blast",
+      "category": "youtube",
+      "kind": "YouTube / Web",
+      "url": "https://www.blast-info.fr/",
+      "youtubeUrl": "https://www.youtube.com/@blastinfo",
+      "shows": [
+        {
+          "id": "blast-entretiens",
+          "name": "Grands entretiens Blast",
+          "schedule": "Format long YouTube",
+          "description": "Interviews politiques et enquêtes vidéo."
+        }
+      ]
+    },
+    {
+      "id": "lemedia",
+      "name": "Le Média",
+      "category": "youtube",
+      "kind": "YouTube / Web",
+      "url": "https://www.lemediatv.fr/",
+      "youtubeUrl": "https://www.youtube.com/@LeMediaTV",
+      "shows": [
+        {
+          "id": "lemedia-entretiens",
+          "name": "Entretiens politiques Le Média",
+          "schedule": "Émissions YouTube",
+          "description": "Interviews et débats politiques sur YouTube."
+        }
+      ]
+    },
+    {
+      "id": "elucid",
+      "name": "Élucid",
+      "category": "youtube",
+      "kind": "YouTube / Web",
+      "url": "https://elucid.media/",
+      "youtubeUrl": "https://www.youtube.com/@ElucidMedia",
+      "shows": [
+        {
+          "id": "elucid-entretiens",
+          "name": "Grands entretiens Élucid",
+          "schedule": "Format long YouTube",
+          "description": "Entretiens économiques et politiques de fond."
+        }
+      ]
+    }
+  ],
+  "newspapers": [
+    {
+      "id": "lm",
+      "name": "Le Monde",
+      "category": "nationale",
+      "kind": "Quotidien national",
+      "url": "https://www.lemonde.fr/politique/",
+      "youtubeUrl": "https://www.youtube.com/@lemondefr"
+    },
+    {
+      "id": "lf",
+      "name": "Le Figaro",
+      "category": "nationale",
+      "kind": "Quotidien national",
+      "url": "https://www.lefigaro.fr/politique",
+      "youtubeUrl": "https://www.youtube.com/@lefigaro"
+    },
+    {
+      "id": "libe",
+      "name": "Libération",
+      "category": "nationale",
+      "kind": "Quotidien national",
+      "url": "https://www.liberation.fr/politique/",
+      "youtubeUrl": "https://www.youtube.com/@Liberation"
+    },
+    {
+      "id": "lp",
+      "name": "Le Parisien",
+      "category": "nationale",
+      "kind": "Quotidien national",
+      "url": "https://www.leparisien.fr/politique/",
+      "youtubeUrl": "https://www.youtube.com/@LeParisien"
+    },
+    {
+      "id": "echos",
+      "name": "Les Échos",
+      "category": "nationale",
+      "kind": "Quotidien national",
+      "url": "https://www.lesechos.fr/politique-societe",
+      "youtubeUrl": "https://www.youtube.com/@LesEchos"
+    },
+    {
+      "id": "lacroix",
+      "name": "La Croix",
+      "category": "nationale",
+      "kind": "Quotidien national",
+      "url": "https://www.la-croix.com/politique",
+      "youtubeUrl": null
+    },
+    {
+      "id": "huma",
+      "name": "L’Humanité",
+      "category": "nationale",
+      "kind": "Quotidien national",
+      "url": "https://www.humanite.fr/politique",
+      "youtubeUrl": "https://www.youtube.com/@lhumanite"
+    },
+    {
+      "id": "lopinion",
+      "name": "L’Opinion",
+      "category": "nationale",
+      "kind": "Quotidien national",
+      "url": "https://www.lopinion.fr/politique",
+      "youtubeUrl": null
+    },
+    {
+      "id": "mediapart",
+      "name": "Mediapart",
+      "category": "magazine",
+      "kind": "Journal en ligne",
+      "url": "https://www.mediapart.fr/journal/france",
+      "youtubeUrl": "https://www.youtube.com/@mediapart"
+    },
+    {
+      "id": "lepoint",
+      "name": "Le Point",
+      "category": "magazine",
+      "kind": "Hebdomadaire",
+      "url": "https://www.lepoint.fr/politique/",
+      "youtubeUrl": "https://www.youtube.com/@LePoint"
+    },
+    {
+      "id": "lexpress",
+      "name": "L’Express",
+      "category": "magazine",
+      "kind": "Hebdomadaire",
+      "url": "https://www.lexpress.fr/politique/",
+      "youtubeUrl": "https://www.youtube.com/@LExpress"
+    },
+    {
+      "id": "nouvelobs",
+      "name": "Le Nouvel Obs",
+      "category": "magazine",
+      "kind": "Hebdomadaire",
+      "url": "https://www.nouvelobs.com/politique/",
+      "youtubeUrl": "https://www.youtube.com/@lenouvelobs"
+    },
+    {
+      "id": "marianne",
+      "name": "Marianne",
+      "category": "magazine",
+      "kind": "Hebdomadaire",
+      "url": "https://www.marianne.net/politique",
+      "youtubeUrl": "https://www.youtube.com/@Marianne_Officiel"
+    },
+    {
+      "id": "va",
+      "name": "Valeurs Actuelles",
+      "category": "magazine",
+      "kind": "Hebdomadaire",
+      "url": "https://www.valeursactuelles.com/politique",
+      "youtubeUrl": "https://www.youtube.com/@ValeursActuelles"
+    },
+    {
+      "id": "latribune",
+      "name": "La Tribune Dimanche",
+      "category": "magazine",
+      "kind": "Dominical",
+      "url": "https://www.latribune.fr/economie/france.html",
+      "youtubeUrl": null
+    },
+    {
+      "id": "ouestfrance",
+      "name": "Ouest-France",
+      "category": "regionale",
+      "kind": "Presse régionale",
+      "url": "https://www.ouest-france.fr/elections/presidentielle/",
+      "youtubeUrl": null
+    },
+    {
+      "id": "ladepeche",
+      "name": "La Dépêche du Midi",
+      "category": "regionale",
+      "kind": "Presse régionale",
+      "url": "https://www.ladepeche.fr/actu/politique/",
+      "youtubeUrl": null
+    },
+    {
+      "id": "sudouest",
+      "name": "Sud Ouest",
+      "category": "regionale",
+      "kind": "Presse régionale",
+      "url": "https://www.sudouest.fr/politique/",
+      "youtubeUrl": null
+    },
+    {
+      "id": "voixdunord",
+      "name": "La Voix du Nord",
+      "category": "regionale",
+      "kind": "Presse régionale",
+      "url": "https://www.lavoixdunord.fr/politique",
+      "youtubeUrl": null
+    },
+    {
+      "id": "ld",
+      "name": "Le Dauphiné libéré",
+      "category": "regionale",
+      "kind": "Presse régionale",
+      "url": "https://www.ledauphine.com/elections",
+      "youtubeUrl": null
+    }
+  ],
+  "factCheckers": [
+    {
+      "id": "afp",
+      "name": "AFP Factuel",
+      "kind": "Vérification",
+      "url": "https://factuel.afp.com/"
+    },
+    {
+      "id": "facta",
+      "name": "Facta Mundi",
+      "kind": "Vérification",
+      "url": "https://factamundi.com/"
+    },
+    {
+      "id": "decodeurs",
+      "name": "Les Décodeurs · Le Monde",
+      "kind": "Vérification",
+      "url": "https://www.lemonde.fr/les-decodeurs/"
+    },
+    {
+      "id": "checknews",
+      "name": "CheckNews · Libération",
+      "kind": "Vérification",
+      "url": "https://www.liberation.fr/checknews/"
+    },
+    {
+      "id": "vraioufaux",
+      "name": "Vrai ou Faux · franceinfo",
+      "kind": "Vérification",
+      "url": "https://www.franceinfo.fr/vrai-ou-fake/"
+    }
+  ]
+}

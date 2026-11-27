@@ -1,0 +1,2903 @@
+{
+  "updated": "2026-11-27",
+  "profilesChecked": "2026-11-27",
+  "roster": {
+    "checked": "2026-11-27",
+    "kind": "provisional",
+    "authority": {
+      "label": "Légifrance · Conditions de candidature",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006527732"
+    },
+    "reference": {
+      "label": "Politchique · Données de candidature consultées",
+      "revision": "ea214886531eed7a365c7e2610b249b5a657e54c",
+      "path": "content/candidats"
+    }
+  },
+  "candidates": [
+    {
+      "id": "lisnard",
+      "name": "David Lisnard",
+      "party": "Nouvelle Énergie",
+      "initials": "DL",
+      "color": "#40617b",
+      "note": "Programme de Nouvelle Énergie : premières mesures indexées.",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-03-31",
+        "source": {
+          "url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-est-il-candidat-a-la-presidentielle-2027/",
+          "label": "Nouvelle Énergie · Candidature"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/500px-David_Lisnard_en_2026.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "melenchon",
+      "name": "Jean-Luc Mélenchon",
+      "party": "La France insoumise",
+      "initials": "JM",
+      "color": "#9d4b47",
+      "note": "L’Avenir en commun 2027 : sélection initiale de mesures.",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-05-03",
+        "source": {
+          "url": "https://melenchon2027.fr/",
+          "label": "Site de campagne de Jean-Luc Mélenchon"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg/500px-Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "lepen",
+      "name": "Marine Le Pen",
+      "party": "Rassemblement national",
+      "initials": "ML",
+      "color": "#344d78",
+      "note": "Une annonce fiscale recensée. Aucun programme complet indexé ici.",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-07-07",
+        "source": {
+          "url": "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-marine-le-pen-se-declare-candidate-et-se-pourvoit-en-cassation-07-07-2026-X2NLYCM3BRGJDEW6TLRVEX5WDI.php",
+          "label": "Le Parisien · Déclaration de candidature"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/500px-Marine_Le_Pen_2025_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "attal",
+      "name": "Gabriel Attal",
+      "party": "Renaissance",
+      "initials": "GA",
+      "color": "#8a6841",
+      "note": "Premières orientations sur l’éducation recensées dans un entretien.",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-05-22",
+        "source": {
+          "url": "https://www.lemonde.fr/politique/article/2026/05/22/presidentielle-2027-gabriel-attal-officialise-sa-candidature-en-aveyron-en-esperant-s-eloigner-de-l-heritage-d-emmanuel-macron_6692277_823448.html",
+          "label": "Le Monde · Annonce de candidature"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/500px-Gabriel_Attal_2025_%28close_crop%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "philippe",
+      "name": "Édouard Philippe",
+      "party": "Horizons",
+      "initials": "EP",
+      "color": "#397b7c",
+      "note": "Programme publié progressivement : sélection de mesures.",
+      "candidacy": {
+        "status": "declared",
+        "date": "2024-09-03",
+        "source": {
+          "url": "https://www.lepoint.fr/politique/exclusif-edouard-philippe-je-serai-candidat-a-la-prochaine-election-presidentielle-03-09-2024-2569359_20.php",
+          "label": "Le Point · Entretien de candidature"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edouard_Philippe_en_2025.png/500px-Edouard_Philippe_en_2025.png"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "riner",
+      "name": "Teddy Riner",
+      "party": "Sans étiquette",
+      "initials": "TR",
+      "color": "#725789",
+      "note": "Première orientation sur les retraites. Programme détaillé non indexé.",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-11-09",
+        "source": {
+          "url": "https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920",
+          "label": "Entretien de lancement de candidature"
+        }
+      },
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Teddy_Riner_Cannes_2016.jpg"
+      },
+      "affiliationLabel": "Sans étiquette · La France qu’on veut"
+    },
+    {
+      "id": "glucksmann",
+      "name": "Raphaël Glucksmann",
+      "party": "Place publique",
+      "initials": "RG",
+      "color": "#a44f73",
+      "note": "Première sélection du livret de campagne Révolution écologique, présenté avec Yannick Jadot le 9 novembre 2026. Programme non exhaustif.",
+      "candidacy": {
+        "status": "nominated",
+        "date": "2026-10-11",
+        "source": {
+          "url": "https://lcp.fr/actualites/primaire-socialiste-vainqueur-des-le-1er-tour-raphael-glucksmann-sera-le-candidat-de-la",
+          "label": "LCP · Résultat de la primaire"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Rapha%C3%ABl_Glucksmann-1040808_%28cropped%29.jpg/500px-Rapha%C3%ABl_Glucksmann-1040808_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "retailleau",
+      "name": "Bruno Retailleau",
+      "party": "Les Républicains",
+      "initials": "BR",
+      "color": "#365b96",
+      "note": "Sélection du livret collectif LR Le travail gagnant, préfacé par Bruno Retailleau. Socle de son parti, distinct d’un programme présidentiel personnel complet.",
+      "candidacy": {
+        "status": "nominated",
+        "date": "2026-04-19",
+        "source": {
+          "url": "https://republicains.fr/actualites/2026/04/20/bruno-retailleau-largement-designe-comme-candidat-des-republicains-pour-lelection-presidentielle/",
+          "label": "Les Républicains · Désignation"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg/500px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "tondelier",
+      "name": "Marine Tondelier",
+      "party": "Les Écologistes",
+      "initials": "MT",
+      "color": "#56803e",
+      "note": "Pour une prospérité écologique · Programme collectif des Écologistes (juillet 2026). Le parti annonce 557 mesures. Le corpus couvre plusieurs chapitres, dont l’accès aux soins et les retraites, et reste partiel.",
+      "candidacy": {
+        "status": "nominated",
+        "date": "2026-09-21",
+        "source": {
+          "url": "https://lesecologistes.fr/posts/4DGpyusxBAU4xQPexfncsx/marine-tondelier-designee-pour-representer-les-ecologistes-a-l-election-presidentielle",
+          "label": "Désignation pour la présidentielle"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Huma2023MarineTondelier_%28cropped%29.jpg/500px-Huma2023MarineTondelier_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "nathalie-arthaud",
+      "name": "Nathalie Arthaud",
+      "party": "Lutte ouvrière",
+      "initials": "NA",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2025-12-08",
+        "source": {
+          "label": "Lutte ouvrière · Annonce de candidature",
+          "url": "https://lutte-ouvriere.org/portail/revue-de-presse/nathalie-arthaud-annonce-quatrieme-candidature-presidentielle-fete-lyonnaise-lutte-ouvriere-197440.html"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Nathalie_Arthaud_%28LO%29_19-05-2024.jpg/330px-Nathalie_Arthaud_%28LO%29_19-05-2024.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "francois-asselineau",
+      "name": "François Asselineau",
+      "party": "Union populaire républicaine",
+      "initials": "FA",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-03-21",
+        "source": {
+          "label": "UPR · Lancement de la campagne",
+          "url": "https://upr.fr/militantisme/19-ans-de-lupr-francois-asselineau-lance-sa-campagne-presidentielle-2027-et-nomme-marc-parigot-directeur-de-campagne"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/330px-Fran%C3%A7ois_ASSELINEAU.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "delphine-batho",
+      "name": "Delphine Batho",
+      "party": "Génération Écologie",
+      "initials": "DB",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2025-11-25",
+        "source": {
+          "label": "Je soutiens la candidature de Delphine Batho à l'élection présidentielle de 2027",
+          "url": "https://www.generationecologie.fr/je-soutiens-la-candidature-de-delphine-batho-a-lelection-presidentielle-de-2027/"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Delphine_Batho_%28cropped%29.png/330px-Delphine_Batho_%28cropped%29.png"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "olivier-becht",
+      "name": "Olivier Becht",
+      "party": "Sans étiquette (centre)",
+      "initials": "OB",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-09-24",
+        "source": {
+          "label": "« Je suis lucide, je ne suis pas le favori », Olivier Becht déclare sa candidature",
+          "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/330px-Olivier_Becht_2023_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "xavier-bertrand",
+      "name": "Xavier Bertrand",
+      "party": "Nous France",
+      "initials": "XB",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "intention",
+        "date": "2024-02-03",
+        "source": {
+          "label": "Reuters · Intention de candidature",
+          "url": "https://www.latribune.fr/depeches/reuters/KBN34J04Q/france-xavier-bertrand-veut-se-presenter-a-la-presidentielle-de-2027-contre-l-extreme-droite.html"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/330px-Xavier_Bertrand_-_2025_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "karim-bouamrane",
+      "name": "Karim Bouamrane",
+      "party": "La France Humaine et Forte",
+      "initials": "KB",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-06-09",
+        "source": {
+          "label": "Karim Bouamrane, maire PS de Saint-Ouen, se déclare candidat à l'élection présidentielle",
+          "url": "https://www.lemonde.fr/politique/article/2026/06/09/karim-bouamrane-maire-socialiste-de-saint-ouen-se-declare-candidat-a-l-election-presidentielle_6700113_823448.html"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/330px-Karim_Bouamrane_en_2026_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "juan-branco",
+      "name": "Juan Branco",
+      "party": "Les Ruches",
+      "initials": "JB",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "intention",
+        "date": "2025-12-19",
+        "source": {
+          "label": "Juan Branco — Avocat, essayiste, candidat 2027",
+          "url": "https://ruches.org/juan-branco"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg/330px-2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "bernard-cazeneuve",
+      "name": "Bernard Cazeneuve",
+      "party": "La Convention",
+      "initials": "BC",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-04-28",
+        "source": {
+          "label": "Présidentielle 2027 : Bernard Cazeneuve annonce sa candidature",
+          "url": "https://www.europe1.fr/politique/presidentielle-2027-bernard-cazeneuve-annonce-sa-candidature-le-barrage-a-jean-luc-melenchon-se-precise-929339"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/330px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "dominique-de-villepin",
+      "name": "Dominique de Villepin",
+      "party": "La France humaniste",
+      "initials": "DV",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-11-20",
+        "source": {
+          "label": "Présidentielle 2027 : Dominique de Villepin officiellement candidat à l'Élysée",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg/330px-Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "nicolas-dupont-aignan",
+      "name": "Nicolas Dupont-Aignan",
+      "party": "Debout la France",
+      "initials": "ND",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-09-19",
+        "source": {
+          "url": "https://www.debout-la-france.fr/actualite/je-suis-candidat-pour/",
+          "label": "Debout la France · Candidature"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg/330px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "sylvain-durif",
+      "name": "Sylvain Durif",
+      "party": "Sans étiquette",
+      "initials": "SD",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-08-23",
+        "source": {
+          "label": "Sylvain Durif, le « Christ cosmique » de Bugarach, se lance dans la course à l'Élysée",
+          "url": "https://www.letribunaldunet.fr/politique/sylvain-durif-grand-monarque-candidat-presidentielle-2027.html"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png/330px-Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "clara-egger",
+      "name": "Clara Egger",
+      "party": "Solution démocratique",
+      "initials": "CE",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-04-19",
+        "source": {
+          "label": "Présidentielle 2027 : Clara Egger annonce sa candidature",
+          "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clara_Egger.jpg/330px-Clara_Egger.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "anasse-kazib",
+      "name": "Anasse Kazib",
+      "party": "Révolution permanente",
+      "initials": "AK",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-06-01",
+        "source": {
+          "label": "Présidentielle 2027 : Anasse Kazib veut faire entendre la voix de la nouvelle classe ouvrière",
+          "url": "https://www.revolutionpermanente.fr/Presidentielle-2027-Anasse-Kazib-veut-faire-entendre-la-voix-de-la-nouvelle-classe-ouvriere"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/330px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "selma-labib",
+      "name": "Selma Labib",
+      "party": "NPA-Révolutionnaires",
+      "initials": "SL",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "nominated",
+        "date": "2026-06-17",
+        "source": {
+          "label": "Communiqué — Selma Labib, une candidature ouvrière et révolutionnaire",
+          "url": "https://npa-revolutionnaires.org/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante/"
+        }
+      },
+      "photo": null,
+      "affiliationLabel": null
+    },
+    {
+      "id": "francis-lalanne",
+      "name": "Francis Lalanne",
+      "party": "France Libre",
+      "initials": "FL",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-08-19",
+        "source": {
+          "label": "Francis Lalanne officiellement candidat — franceinfo",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-chanteur-francis-lalanne-officiellement-candidat-premier-meeting-vendredi-a-paris_8153588.html"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/330px-Lalanne_2021_%28cropped%29.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "mira-markovic",
+      "name": "Mira Markovic",
+      "party": "Parti animaliste",
+      "initials": "MM",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "nominated",
+        "date": "2026-10-02",
+        "source": {
+          "label": "Parti animaliste · Communiqué de désignation",
+          "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle"
+        }
+      },
+      "photo": null,
+      "affiliationLabel": null
+    },
+    {
+      "id": "benoit-mathieu",
+      "name": "Benoît Mathieu",
+      "party": "Sans étiquette",
+      "initials": "BM",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-03-30",
+        "source": {
+          "label": "Cet ingénieur sillonne la France à vélo — France 3 Nouvelle-Aquitaine",
+          "url": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/correze/brive/le-defi-le-plus-fou-de-toute-ma-vie-cet-ingenieur-sillonne-la-france-a-velo-pour-devenir-president-de-la-republique-3396664.html"
+        }
+      },
+      "photo": null,
+      "affiliationLabel": null
+    },
+    {
+      "id": "antoine-mikolajczak",
+      "name": "Antoine Mikolajczak",
+      "party": "Équinoxe",
+      "initials": "AM",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-06-27",
+        "source": {
+          "label": "Qui est Antoine Mikolajczak ? — Parti Équinoxe",
+          "url": "https://parti-equinoxe.fr/qui-est-antoine-mikolajczak/"
+        }
+      },
+      "photo": null,
+      "affiliationLabel": null
+    },
+    {
+      "id": "manolo-mlekuz",
+      "name": "Manolo Mlekuz",
+      "party": "Trajectoire",
+      "initials": "MM",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": null,
+        "source": {
+          "label": "« Il y a un vrai problème d'écoute » : à 20 ans il est candidat à la présidentielle et cherche des parrainages en Isère",
+          "url": "https://www.ici.fr/auvergne-rhone-alpes/isere-38/il-y-a-un-vrai-probleme-d-ecoute-a-20-ans-il-est-candidat-a-la-presidentielle-et-cherche-des-parrainages-en-isere-6140683"
+        }
+      },
+      "photo": null,
+      "affiliationLabel": null
+    },
+    {
+      "id": "florian-philippot",
+      "name": "Florian Philippot",
+      "party": "Les Patriotes",
+      "initials": "FP",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-05-09",
+        "source": {
+          "label": "Présidentielle 2027 : Florian Philippot annonce sa candidature",
+          "url": "https://www.ladepeche.fr/2026/05/09/presidentielle-2027-lancien-vice-president-du-fn-florian-philippot-se-lance-a-nouveau-dans-la-course-a-lelysee-13363447.php"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Florian_Philippot_%28A%29_%28cropped%29.JPG/330px-Florian_Philippot_%28A%29_%28cropped%29.JPG"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "gilles-platret",
+      "name": "Gilles Platret",
+      "party": "Divers droite",
+      "initials": "GP",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-10-08",
+        "source": {
+          "label": "Gilles Platret, le maire de Chalon-sur-Saône, se déclare candidat à l'élection présidentielle",
+          "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/saone-et-loire/chalon-sur-saone/gilles-platret-le-maire-de-chalon-sur-saone-se-declare-candidat-a-l-election-presidentielle-je-m-engage-resolument-vers-2027-3430416.html"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GPlatret.jpg/330px-GPlatret.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "natacha-polony",
+      "name": "Natacha Polony",
+      "party": "Nous sommes la France",
+      "initials": "NP",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-10-14",
+        "source": {
+          "label": "Présidentielle 2027 : l'essayiste Natacha Polony annonce sa candidature",
+          "url": "https://www.cnews.fr/france/2026-10-14/presidentielle-2027-lessayiste-natacha-polony-annonce-sa-candidature-1934782"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/330px-Natacha_Polony_Cannes_2015.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "fabien-roussel",
+      "name": "Fabien Roussel",
+      "party": "Parti communiste français",
+      "initials": "FR",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "nominated",
+        "date": "2026-09-06",
+        "source": {
+          "label": "PCF · Résultat de la désignation",
+          "url": "https://www.pcf.fr/presidentielle2027_fabien_roussel_designe_candidat"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/330px-Roussel_Fabien_1.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "eric-zemmour",
+      "name": "Éric Zemmour",
+      "party": "Reconquête",
+      "initials": "ÉZ",
+      "color": "#46675e",
+      "candidacy": {
+        "status": "declared",
+        "date": "2026-09-17",
+        "source": {
+          "label": "LCP · Annonce de candidature",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%C3%89ric_Zemmour.jpg/330px-%C3%89ric_Zemmour.jpg"
+      },
+      "affiliationLabel": null
+    }
+  ],
+  "themes": [
+    [
+      "all",
+      "Toutes les thématiques",
+      "◈"
+    ],
+    [
+      "economie",
+      "Économie & fiscalité",
+      "€"
+    ],
+    [
+      "education",
+      "Éducation & jeunesse",
+      "▤"
+    ],
+    [
+      "sante",
+      "Santé & solidarité",
+      "✚"
+    ],
+    [
+      "ecologie",
+      "Écologie & énergie",
+      "♧"
+    ],
+    [
+      "retraites",
+      "Travail & retraites",
+      "◷"
+    ],
+    [
+      "securite",
+      "Sécurité & justice",
+      "◇"
+    ],
+    [
+      "institutions",
+      "Institutions & démocratie",
+      "▥"
+    ],
+    [
+      "immigration",
+      "Immigration",
+      "◎"
+    ],
+    [
+      "logement",
+      "Logement & famille",
+      "⌂"
+    ],
+    [
+      "defense",
+      "Europe & défense",
+      "⊕"
+    ]
+  ],
+  "sources": {
+    "lisnard": {
+      "label": "Nouvelle Énergie · Programme 2027",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lecole": {
+      "label": "Nouvelle Énergie · Éducation",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/education/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lsante": {
+      "label": "Nouvelle Énergie · Santé",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "ph": {
+      "label": "Avec Édouard · Programme",
+      "url": "https://www.edouardphilippe.fr/programme",
+      "type": "Programme officiel",
+      "date": "2026-11-26"
+    },
+    "jeco": {
+      "label": "L’Avenir en commun · Planification écologique",
+      "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jargent": {
+      "label": "L’Avenir en commun · Partager les richesses",
+      "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jsante": {
+      "label": "L’Avenir en commun · Santé",
+      "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jinst": {
+      "label": "L’Avenir en commun · Le pouvoir au peuple",
+      "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "attal": {
+      "label": "Le Monde · Entretien sur l’éducation (accès limité)",
+      "url": "https://www.lemonde.fr/en/france/article/2026/08/25/2027-presidential-candidate-gabriel-attal-my-goal-is-for-france-to-top-education-rankings-within-10-to-15-years_6756826_7.html",
+      "type": "Déclaration publique",
+      "date": "2026-08-25"
+    },
+    "lepen": {
+      "label": "Le Monde · Réforme fiscale des entreprises (accès limité)",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/26/presidentielle-2027-marine-le-pen-courtise-les-pme-avec-un-nouveau-projet-de-reforme-fiscale_6815572_823448.html",
+      "type": "Déclaration publique",
+      "date": "2026-11-26"
+    },
+    "riner": {
+      "label": "Public Sénat · Annonce de candidature",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-judoka-teddy-riner-se-lance-dans-la-course-a-lelysee-au-milieu-dune-multitude-de-candidats",
+      "type": "Déclaration publique",
+      "date": "2026-11-09"
+    },
+    "glucksmann": {
+      "label": "Raphaël Glucksmann et Yannick Jadot · Révolution écologique · Livret des 100 jours",
+      "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf",
+      "type": "Programme officiel",
+      "date": "2026-11-09",
+      "context": "Livret de campagne partiel présenté le 9 novembre 2026. Pages indiquées selon la version accessible."
+    },
+    "retailleau": {
+      "label": "Les Républicains · Le travail gagnant · Préface de Bruno Retailleau",
+      "url": "https://republicains.fr/wp-content/uploads/2026/01/LesRepublicains_NosPropositionsPourLaFrance_TravailGagnant.pdf",
+      "type": "Programme du parti",
+      "date": null,
+      "dateLabel": "Décembre 2025 (édition), diffusé en janvier 2026",
+      "context": "Texte collectif des Républicains, préfacé par Bruno Retailleau. Ce document ne constitue pas son programme présidentiel personnel complet."
+    },
+    "tondelier": {
+      "label": "Les Écologistes · Pour une prospérité écologique · Juillet 2026",
+      "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf",
+      "type": "Programme du parti",
+      "date": null,
+      "dateLabel": "Juillet 2026",
+      "context": "Programme collectif des Écologistes de juillet 2026, avec un avant-propos de Marine Tondelier. La page Projet 2027 du parti annonce 557 mesures. Les liens paginés renvoient à cette édition."
+    },
+    "tondelierSynthese": {
+      "label": "Les Écologistes · Synthèse officielle du nouveau programme",
+      "url": "https://idf.lesecologistes.fr/",
+      "type": "Programme du parti",
+      "date": null,
+      "context": "Synthèse du programme collectif des Écologistes sur le site régional officiel."
+    },
+    "lisPouvoir": {
+      "label": "Nouvelle Énergie · Pouvoir d’achat",
+      "url": "https://www.unenouvelleenergie.fr/questions/que-propose-david-lisnard-pour-le-pouvoir-d-achat/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lisRetraite": {
+      "label": "Nouvelle Énergie · Âge de départ",
+      "url": "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/",
+      "type": "Déclaration publique",
+      "date": "2026-10-16"
+    },
+    "lisImmigration": {
+      "label": "Nouvelle Énergie · Immigration",
+      "url": "https://www.unenouvelleenergie.fr/questions/que-propose-david-lisnard-sur-l-immigration/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jlmSocial": {
+      "label": "L’Avenir en commun · À chacun selon ses besoins",
+      "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "rnRetraite": {
+      "label": "Marine Le Pen · Présentation du projet de réforme des retraites",
+      "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites",
+      "type": "Programme officiel",
+      "date": "2026-11-24"
+    },
+    "rnEnergie": {
+      "label": "Marine Le Pen · Une énergie moins chère",
+      "url": "https://www.marinelepen.com/materiel-de-campagne/une-energie-moins-chere/01a21885-6629-79f3-8970-2f0504345a23",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "debatNovembre": {
+      "label": "Le Monde · Compte rendu du débat LCI et Restos du cœur",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/live/2026/11/16/en-direct-debat-de-la-presidentielle-2027-les-cinq-candidats-s-affrontent-sur-les-retraites-marine-le-pen-cible-la-ligue-des-droits-de-l-homme-un-ramassis-de-gauchistes_6811633_6205049.html",
+      "type": "Déclaration publique",
+      "date": "2026-11-16"
+    },
+    "gaSalaires": {
+      "label": "Gabriel Attal · Fiche Droit au brut",
+      "url": "https://attalpresident.fr/programme/mesures/droit-au-brut",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "gaTravail": {
+      "label": "Gabriel Attal · Travail et salaires",
+      "url": "https://attalpresident.fr/programme/travail-salaires",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "gaCampagne": {
+      "label": "Gabriel Attal · Mes chantiers capitaux",
+      "url": "https://attalpresident.fr/programme",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "gaImmigration": {
+      "label": "Gabriel Attal · Immigration à points",
+      "url": "https://attalpresident.fr/programme/mesures/immigration-systeme-a-points",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "epTravail": {
+      "label": "Édouard Philippe · Travail et salaires",
+      "url": "https://www.edouardphilippe.fr/programme/travail",
+      "type": "Programme officiel",
+      "date": "2026-11-18"
+    },
+    "rgRetraite": {
+      "label": "Place publique Vendée · Positions de Raphaël Glucksmann",
+      "url": "https://placepublique85.fr/raphael-glucksmann/propositions.html",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "brRetraite": {
+      "label": "Bruno Retailleau · Projet sur les retraites",
+      "url": "https://www.avecretailleau.fr/projet/theme/retraites",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "brFaq": {
+      "label": "Bruno Retailleau · Questions fréquentes du projet",
+      "url": "https://www.avecretailleau.fr/projet/faq",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "brLogement": {
+      "label": "Bruno Retailleau · Projet sur le logement",
+      "url": "https://www.avecretailleau.fr/projet/theme/logement",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "brImmigration": {
+      "label": "Bruno Retailleau · Limiter l’immigration de travail",
+      "url": "https://www.avecretailleau.fr/projet/mesure/limiter-strictement-l-immigration-de-travail-a-nos-besoins",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jlmEcole": {
+      "label": "L’Avenir en commun · Élever le niveau d’éducation et de savoirs",
+      "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jlmLogement": {
+      "label": "L’Avenir en commun · Plan BTP et logement",
+      "url": "https://melenchon2027.fr/programme/plans-investissement/btp-logement/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jlmMigr": {
+      "label": "L’Avenir en commun · Coopérations et migrations",
+      "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "tondelierProjet": {
+      "label": "Les Écologistes · Projet 2027 · Page de téléchargement",
+      "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "ukraineLisnard": {
+      "label": "Nouvelle Énergie · La position de David Lisnard sur l’Ukraine",
+      "url": "https://www.unenouvelleenergie.fr/questions/quelle-est-la-position-de-david-lisnard-sur-la-guerre-en-ukraine/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "ukraineLfi": {
+      "label": "L’Avenir en commun · Droit international et guerres",
+      "url": "https://www.lavenirencommun.org/programme/un-monde-ordonne/agir-pour-le-respect-du-droit-international-contre-les-guerres/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "ukrainePen": {
+      "label": "TF1 Info · Entretien de Marine Le Pen",
+      "url": "https://www.youtube.com/watch?v=YJzsLAdtnis",
+      "type": "Déclaration publique",
+      "date": "2026-09-16"
+    },
+    "ukrainePublicSenat": {
+      "label": "Public Sénat · Positions sur l’Ukraine",
+      "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+      "type": "Déclaration publique",
+      "date": "2026-11-16"
+    },
+    "ukraineAttal": {
+      "label": "RTL · Entretien de Gabriel Attal",
+      "url": "https://www.rtl.fr/actu/politique/elle-a-toujours-refuse-ou-essaye-de-bloquer-les-mesures-de-soutien-a-l-ukraine-sur-rtl-gabriel-attal-accuse-marine-le-pen-d-etre-le-proxy-du-regime-du-kremlin-7900676814",
+      "type": "Déclaration publique",
+      "date": "2026-09-17"
+    },
+    "ukraineRiner": {
+      "label": "RTL · Teddy Riner précise sa position",
+      "url": "https://www.rtl.fr/actu/politique/aider-l-ukraine-au-detriment-de-quoi-apres-la-polemique-pas-de-mea-culpa-de-teddy-riner-7900701040",
+      "type": "Déclaration publique",
+      "date": "2026-11-26"
+    },
+    "ukraineGlucksmann": {
+      "label": "Place publique · Le soutien à l’Ukraine",
+      "url": "https://place-publique.eu/posts/4dI4tTIGPNyO7Y8fvfpddJ/4-ans-plus-tard-proteger-l-ukraine-c-est-toujours-proteger-l-europe",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "ukrainePhilippe": {
+      "label": "Édouard Philippe · Programme de défense",
+      "url": "https://www.edouardphilippe.fr/programme/defense",
+      "type": "Programme officiel",
+      "date": "2026-11-18"
+    },
+    "villepinInstitutions": {
+      "label": "La France humaniste · Projet institutions 2027",
+      "url": "https://lafrancehumaniste.fr/programme/institutions.html",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "villepinEconomy": {
+      "label": "La France humaniste · Projet économique 2027",
+      "url": "https://lafrancehumaniste.fr/programme/economie.html",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "equinoxe": {
+      "label": "Équinoxe · Programme 2027",
+      "url": "https://parti-equinoxe.fr/programme-2027/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "kazib": {
+      "label": "Anasse Kazib · Premières mesures 2027",
+      "url": "https://anasse2027.fr/programme",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "egger": {
+      "label": "Solution démocratique · Annonce de candidature",
+      "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/",
+      "type": "Programme officiel",
+      "date": "2026-04-19"
+    },
+    "animaliste": {
+      "label": "Parti animaliste · Communiqué de désignation",
+      "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+      "type": "Programme du parti",
+      "date": "2026-10-02"
+    },
+    "loCampagne2027": {
+      "label": "Lutte ouvrière · Dépliant de campagne 2027",
+      "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "loPositions2022": {
+      "label": "Nathalie Arthaud · Entretien de campagne 2022",
+      "url": "https://www.lutte-ouvriere.org/journal/article/2022-04-06-nathalie-arthaud-la-lutte-de-classe-est-notre-boussole_251898.html",
+      "type": "Déclaration publique",
+      "date": "2022-04-06"
+    },
+    "uprFondamentaux": {
+      "label": "UPR · Principes du mouvement",
+      "url": "https://upr.fr/nos-fondamentaux",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "uprProgramme2022": {
+      "label": "UPR · Programme présidentiel 2022",
+      "url": "https://upr.fr/actualites/programme-presidentiel-2022",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "geProjet": {
+      "label": "Génération Écologie · Notre projet",
+      "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/notre-projet/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "geDecroissance": {
+      "label": "Génération Écologie · La décroissance",
+      "url": "https://www.generationecologie.fr/la-decroissance/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "bechtAnnonce26": {
+      "label": "ICI Alsace · Présentation du Projet France",
+      "url": "https://www.ici.fr/grand-est/alsace-cea/rixheim/il-faut-refonder-notre-modele-le-depute-alsacien-olivier-becht-est-candidat-a-la-presidentielle-1401407",
+      "type": "Déclaration publique",
+      "date": "2026-09-24"
+    },
+    "bechtTerritoires": {
+      "label": "France 3 Grand Est · Entretien de candidature",
+      "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
+      "type": "Déclaration publique",
+      "date": "2026-09-24"
+    },
+    "bechtCarburants": {
+      "label": "Olivier Becht · Les carburants de synthèse",
+      "url": "https://becht2027.fr/actualites/flambee-des-prix-de-lenergie-la-france-doit-faire-le-choix-des-carburants-de-synthese/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "nousFranceVision": {
+      "label": "Nous France · La vision",
+      "url": "https://www.nousfrance.fr/vision/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "nousFranceAutorite": {
+      "label": "Nous France · Rétablir l’autorité",
+      "url": "https://www.nousfrance.fr/programme/autorite/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "nousFranceCarburant": {
+      "label": "Nous France · Proposition sur les prix du carburant",
+      "url": "https://www.nousfrance.fr/2026/04/hausse-du-carburant-la-proposition-de-xavier-bertrand/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "bouamraneManifeste": {
+      "label": "Karim Bouamrane · Manifeste de campagne",
+      "url": "https://www.lafrancehumaineetforte.fr/manifeste.html",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "ruchesProjet27": {
+      "label": "Les Ruches · Projet 2027",
+      "url": "https://ruches.org/le-projet",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "cazeneuveCampagne": {
+      "label": "Bernard Cazeneuve · Lettre aux Français",
+      "url": "https://bc2027.fr/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "ndaFinancement27": {
+      "label": "Debout la France · Projet économique et plan de financement",
+      "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "ndaCandidature27": {
+      "label": "Nicolas Dupont-Aignan · Annonce et priorités",
+      "url": "https://www.debout-la-france.fr/actualite/je-suis-candidat-pour/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "ndaEconomieTravail": {
+      "label": "Debout la France · Économie et travail",
+      "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "claraProgrammeDemo": {
+      "label": "Solution démocratique · Démarche et calendrier",
+      "url": "https://solutiondemocratique.fr/clara-egger/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "labibCampagne27": {
+      "label": "NPA-Révolutionnaires · Dépliant de campagne de Selma Labib",
+      "url": "https://npa-revolutionnaires.org/wp-content/uploads/2026/09/260919_4p-campagne-A4.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lalanneCommunique": {
+      "label": "CNEWS · Communiqué de candidature de Francis Lalanne",
+      "url": "https://www.cnews.fr/france/2026-08-19/presidentielle-2027-francis-lalanne-se-porte-officiellement-candidat-1906812",
+      "type": "Déclaration publique",
+      "date": "2026-08-19"
+    },
+    "mathieuInstitutions": {
+      "label": "France 3 · Les propositions de Benoît Mathieu",
+      "url": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/correze/brive/le-defi-le-plus-fou-de-toute-ma-vie-cet-ingenieur-sillonne-la-france-a-velo-pour-devenir-president-de-la-republique-3396664.html",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "trajectoireProgramme27": {
+      "label": "Trajectoire · Programme détaillé",
+      "url": "https://trajectoire2027.fr/docs/programme-detaille-trajectoire.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "patriotesProjet": {
+      "label": "Les Patriotes · Grandes orientations",
+      "url": "https://les-patriotes.fr/wp-content/uploads/2025/09/lespatriotes_projet.pdf",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "platretCommunique": {
+      "label": "Dijon Actualités · Présentation du programme de Gilles Platret",
+      "url": "https://dijon-actualites.fr/2026/10/10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-sest-lance-dans-la-course-a-lelysee/",
+      "type": "Déclaration publique",
+      "date": "2026-10-10"
+    },
+    "polonyAgriculture": {
+      "label": "Pleinchamp · Entretien sur l’agriculture",
+      "url": "https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "pcfPacte": {
+      "label": "PCF · Pacte national pour l’avenir de la France",
+      "url": "https://www.pcf.fr/pacte_national_pour_avenir_france",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "roussel2022Officiel": {
+      "label": "Profession de foi de Fabien Roussel · 2022",
+      "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "zemmour2022Officiel": {
+      "label": "Profession de foi d’Éric Zemmour · 2022",
+      "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "rinerPriorites26": {
+      "label": "Public Sénat · Priorités présentées par Teddy Riner",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-teddy-riner-au-defi-de-transformer-son-capital-sympathie-en-capital-electoral",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "gluckAnnonceSalaire": {
+      "label": "franceinfo · Premières mesures présentées par Raphaël Glucksmann",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/le-cofondateur-de-place-publique-raphael-glucksmann-officialise-sa-candidature-a-l-election-presidentielle-pour-relever-la-france_8158841.html",
+      "type": "Déclaration publique",
+      "date": "2026-08-23"
+    },
+    "philippeDefenseActuel": {
+      "label": "Édouard Philippe · Programme de défense",
+      "url": "https://www.edouardphilippe.fr/programme/defense",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lepen2022Officiel": {
+      "label": "Profession de foi de Marine Le Pen · 2022",
+      "url": "https://www.cnccep.fr/pdfs/Candidat-06-Marine-Le-Pen-Declaration-accessible.pdf",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "labibAnnonce27": {
+      "label": "NPA-Révolutionnaires · Communiqué de candidature",
+      "url": "https://npa-revolutionnaires.org/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "equinoxeContreBudget": {
+      "label": "Équinoxe · Contre-budget 2027",
+      "url": "https://parti-equinoxe.fr/contre-budget-2027/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "lfiMigration27": {
+      "label": "L’Avenir en commun · Politique migratoire",
+      "url": "https://www.lavenirencommun.org/programme/un-monde-ordonne/pour-une-politique-migratoire-humaniste-et-realiste/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "attalStrategieEco": {
+      "label": "Gabriel Attal · Discours de politique économique",
+      "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "neAmbition": {
+      "label": "Nouvelle Énergie · Projet économique",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "lrPolitiqueElec": {
+      "label": "Les Républicains · Nos propositions pour l’électricité",
+      "url": "https://republicains.fr/wp-content/uploads/2026/05/LR_Electricite_vFF070626.pdf",
+      "type": "Programme du parti",
+      "date": null
+    }
+  },
+  "proposals": [
+    {
+      "id": "p1",
+      "candidate": "lisnard",
+      "theme": "education",
+      "title": "Supprimer la carte scolaire",
+      "detail": "Instaurer progressivement un chèque-éducation pour permettre le choix de l’établissement public ou privé.",
+      "source": "lecole",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p2",
+      "candidate": "lisnard",
+      "theme": "education",
+      "title": "Donner davantage d’autonomie aux établissements",
+      "detail": "Confier aux directions le recrutement des équipes, les méthodes et le budget, avec évaluation publique des résultats.",
+      "source": "lecole",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p3",
+      "candidate": "lisnard",
+      "theme": "education",
+      "title": "Revaloriser les enseignants de 20 % en cinq ans",
+      "detail": "Hausse conditionnée à une réorganisation du métier, à une présence renforcée et à la formation continue.",
+      "source": "lecole",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p4",
+      "candidate": "lisnard",
+      "theme": "sante",
+      "title": "Mieux rémunérer les actes dans les zones sous-dotées",
+      "detail": "Différencier le conventionnement pour encourager l’installation des soignants dans les déserts médicaux.",
+      "source": "lsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p5",
+      "candidate": "lisnard",
+      "theme": "sante",
+      "title": "Supprimer les agences régionales de santé",
+      "detail": "Transférer des responsabilités aux préfets et aux élus locaux.",
+      "source": "lsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p6",
+      "candidate": "lisnard",
+      "theme": "sante",
+      "title": "Doubler les étudiants en médecine d’ici 2030",
+      "detail": "Élargir les capacités de formation et les terrains de stage.",
+      "source": "lsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p7",
+      "candidate": "lisnard",
+      "theme": "retraites",
+      "title": "Développer la capitalisation pour la retraite",
+      "detail": "Permettre aux travailleurs de se constituer un capital pour leur retraite.",
+      "source": "lisnard",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p8",
+      "candidate": "lisnard",
+      "theme": "institutions",
+      "title": "Décentraliser l’action publique",
+      "detail": "Renforcer la libre administration des collectivités et la décision locale.",
+      "source": "lisnard",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p9",
+      "candidate": "melenchon",
+      "theme": "ecologie",
+      "title": "Inscrire une règle verte dans la Constitution",
+      "detail": "Limiter les prélèvements sur la nature à ce qu’elle peut reconstituer.",
+      "source": "jeco",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p10",
+      "candidate": "melenchon",
+      "theme": "ecologie",
+      "title": "Réduire les émissions de 65 % d’ici 2033",
+      "detail": "Relever l’ambition climatique française et publier un bilan annuel intégrant les émissions importées.",
+      "source": "jeco",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p11",
+      "candidate": "melenchon",
+      "theme": "economie",
+      "title": "Porter le SMIC à 1 700 € net par mois",
+      "detail": "Relever immédiatement le salaire minimum et indexer les salaires sur l’inflation.",
+      "source": "jargent",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p12",
+      "candidate": "melenchon",
+      "theme": "economie",
+      "title": "Encadrer les prix des produits essentiels",
+      "detail": "Bloquer et encadrer les prix de l’alimentation, de l’énergie et du carburant.",
+      "source": "jargent",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p13",
+      "candidate": "melenchon",
+      "theme": "economie",
+      "title": "Créer un impôt sur le revenu à 14 tranches",
+      "detail": "Renforcer la progressivité du barème.",
+      "source": "jargent",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p14",
+      "candidate": "melenchon",
+      "theme": "sante",
+      "title": "Développer un pôle public du médicament",
+      "detail": "Relocaliser la production et constituer des réserves de médicaments essentiels.",
+      "source": "jsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p15",
+      "candidate": "melenchon",
+      "theme": "sante",
+      "title": "Réguler l’installation des médecins",
+      "detail": "Renforcer aussi les centres de santé publics et les maisons de santé.",
+      "source": "jsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p16",
+      "candidate": "melenchon",
+      "theme": "institutions",
+      "title": "Convoquer une Assemblée constituante",
+      "detail": "Engager le passage à une VIe République ; soumettre le projet de Constitution à référendum.",
+      "source": "jinst",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p17",
+      "candidate": "melenchon",
+      "theme": "institutions",
+      "title": "Instaurer le référendum d’initiative citoyenne",
+      "detail": "Permettre de proposer ou abroger des lois, révoquer des élus et modifier la Constitution par initiative citoyenne.",
+      "source": "jinst",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p18",
+      "candidate": "lepen",
+      "theme": "economie",
+      "title": "Rendre l’impôt sur les sociétés progressif",
+      "detail": "Proposition de réforme fiscale des entreprises présentée dans la campagne, rapportée par Le Monde. Les paramètres détaillés ne sont pas repris ici.",
+      "source": "lepen",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p19",
+      "candidate": "attal",
+      "theme": "education",
+      "title": "Placer l’éducation en tête des priorités",
+      "detail": "Objectif annoncé : un système éducatif parmi les meilleurs en Europe pour la génération qui entre à l’école.",
+      "source": "attal",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p20",
+      "candidate": "attal",
+      "theme": "education",
+      "title": "Améliorer la rémunération des enseignants",
+      "detail": "Orientation exprimée dans l’entretien. Le chiffrage n’a pas été retenu faute d’accès au texte intégral.",
+      "source": "attal",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p21",
+      "candidate": "riner",
+      "theme": "retraites",
+      "title": "Préserver la répartition et tenir compte de la pénibilité",
+      "detail": "Première orientation : intégrer la démographie et la pénibilité dans une réforme, sans exclure une part de capitalisation. Aucun âge de départ n’est précisé dans la source.",
+      "source": "riner",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p22",
+      "candidate": "philippe",
+      "theme": "education",
+      "title": "Augmenter le salaire des professeurs de 20 %",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p23",
+      "candidate": "philippe",
+      "theme": "education",
+      "title": "Créer un statut d’école publique autonome",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p24",
+      "candidate": "philippe",
+      "theme": "sante",
+      "title": "Mobiliser chaque médecin une semaine par an",
+      "detail": "Déploiement sur le territoire pour améliorer l’accès aux soins.",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p25",
+      "candidate": "philippe",
+      "theme": "retraites",
+      "title": "Fixer le départ à 65 ans et 45 ans de cotisation",
+      "detail": "Le programme prévoit aussi des départs précoces pour un tiers des Français.",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p26",
+      "candidate": "philippe",
+      "theme": "retraites",
+      "title": "Développer une capitalisation collective pour tous",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p27",
+      "candidate": "philippe",
+      "theme": "securite",
+      "title": "Rétablir les peines planchers",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p28",
+      "candidate": "philippe",
+      "theme": "securite",
+      "title": "Créer 30 000 places de prison pour les peines courtes",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p29",
+      "candidate": "philippe",
+      "theme": "immigration",
+      "title": "Diviser par deux l’immigration légale",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p30",
+      "candidate": "philippe",
+      "theme": "logement",
+      "title": "Supprimer les frais de notaire au premier achat avant 35 ans",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p31",
+      "candidate": "philippe",
+      "theme": "logement",
+      "title": "Créer une allocation de 350 € dès le premier enfant",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p32",
+      "candidate": "philippe",
+      "theme": "ecologie",
+      "title": "Relancer le nucléaire",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p33",
+      "candidate": "philippe",
+      "theme": "defense",
+      "title": "Rétablir un service national obligatoire et universel",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p34",
+      "candidate": "philippe",
+      "theme": "economie",
+      "title": "Adopter une règle d’or budgétaire par référendum",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p35",
+      "candidate": "glucksmann",
+      "theme": "ecologie",
+      "title": "Investir 200 milliards d’euros publics sur cinq ans",
+      "detail": "Financer la transition écologique sur la durée du quinquennat.",
+      "source": "glucksmann",
+      "page": 7,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p36",
+      "candidate": "glucksmann",
+      "theme": "economie",
+      "title": "Créer une contribution climatique sur les plus hauts patrimoines",
+      "detail": "Prélèvement exceptionnel sur une année ; objectif de recettes annoncé de 50 milliards d’euros.",
+      "source": "glucksmann",
+      "page": 8,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p37",
+      "candidate": "glucksmann",
+      "theme": "ecologie",
+      "title": "Proposer un million de voitures électriques en location sociale",
+      "detail": "Sur cinq ans, à 100 € par mois sans apport ; priorité initiale aux auxiliaires de vie et soignants ruraux.",
+      "source": "glucksmann",
+      "page": 10,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p38",
+      "candidate": "glucksmann",
+      "theme": "economie",
+      "title": "Renforcer le chèque énergie",
+      "detail": "500 € pour six millions de familles et 200 € pour dix millions de familles des classes moyennes.",
+      "source": "glucksmann",
+      "page": 10,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p39",
+      "candidate": "glucksmann",
+      "theme": "logement",
+      "title": "Déployer un million de pompes à chaleur à 1 € par jour",
+      "detail": "Priorité aux logements chauffés au fioul ou au gaz, ou fortement exposés à la chaleur.",
+      "source": "glucksmann",
+      "page": 11,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p40",
+      "candidate": "glucksmann",
+      "theme": "education",
+      "title": "Créer un pass de mobilité à 1 € par jour avant 25 ans",
+      "detail": "Pass Mobilité Durable Jeunes annoncé dans le volet transports du livret.",
+      "source": "glucksmann",
+      "page": 11,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p41",
+      "candidate": "retailleau",
+      "theme": "retraites",
+      "title": "Exonérer de cotisations les heures au-delà de 1 623 heures annuelles",
+      "detail": "Seuil relevé de deux jours rémunérés ; exonération salariale et patronale hors CSG et CRDS.",
+      "source": "retailleau",
+      "page": 21,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p42",
+      "candidate": "retailleau",
+      "theme": "retraites",
+      "title": "Créer un revenu d’incitation à l’activité",
+      "detail": "Fusionner le RSA, la prime d’activité et l’allocation de solidarité spécifique (ASS) pour accompagner la reprise d’emploi.",
+      "source": "retailleau",
+      "page": 23,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p43",
+      "candidate": "retailleau",
+      "theme": "retraites",
+      "title": "Assouplir le minimum horaire du temps partiel",
+      "detail": "Supprimer l’obligation légale de 24 heures hebdomadaires, sauf accord collectif.",
+      "source": "retailleau",
+      "page": 24,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p44",
+      "candidate": "retailleau",
+      "theme": "retraites",
+      "title": "Exonérer de cotisations retraite et chômage certains seniors",
+      "detail": "Avant l’âge légal, pour les salariés ayant tous leurs trimestres et ne relevant pas d’un départ anticipé spécifique.",
+      "source": "retailleau",
+      "page": 26,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p45",
+      "candidate": "retailleau",
+      "theme": "sante",
+      "title": "Créer un compte social unique",
+      "detail": "Recenser toutes les aides dans un registre partagé entre les organismes publics et sociaux.",
+      "source": "retailleau",
+      "page": 29,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p46",
+      "candidate": "retailleau",
+      "theme": "sante",
+      "title": "Plafonner les aides sociales à 70 % du SMIC net par adulte",
+      "detail": "Après recensement des aides ; exceptions pour le handicap, la dépendance et la vieillesse.",
+      "source": "retailleau",
+      "page": 29,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p47",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Créer 2 000 centres de santé d’ici 2030",
+      "detail": "Cibler notamment les zones rurales et quartiers prioritaires, avec des équipes pluridisciplinaires.",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-1"
+    },
+    {
+      "id": "p48",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Atteindre 500 000 rénovations performantes chaque année",
+      "detail": "Mobiliser MaPrimeRénov’ et prendre en charge directement les travaux des propriétaires à faible revenu.",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-8"
+    },
+    {
+      "id": "p49",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Créer cinq jours de congé climatique par an",
+      "detail": "Protéger les travailleurs lors de températures extrêmes ou de catastrophes climatiques ; financement partagé employeurs et Sécurité sociale.",
+      "source": "tondelier",
+      "page": 57,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p50",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Passer à 32 heures dans les métiers pénibles ou de nuit",
+      "detail": "Sans perte de salaire, en conditionnant les aides aux entreprises.",
+      "source": "tondelier",
+      "page": 57,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p51",
+      "candidate": "tondelier",
+      "theme": "institutions",
+      "title": "Instaurer un référendum d’initiative citoyenne",
+      "detail": "RIC pour proposer ou abroger une loi, avec contrôle préalable de constitutionnalité.",
+      "source": "tondelier",
+      "page": 161,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p52",
+      "candidate": "tondelier",
+      "theme": "economie",
+      "title": "Porter le salaire minimum à 2 000 € brut",
+      "detail": "Mesure présentée dans la synthèse officielle du nouveau programme des Écologistes.",
+      "source": "tondelierSynthese",
+      "page": null,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "tondelier-2026-2-1",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Étendre l’encadrement des loyers et créer une garantie universelle des loyers",
+      "detail": "Inclure l’ensemble des villes universitaires dans l’encadrement.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-1"
+    },
+    {
+      "id": "tondelier-2026-2-2",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Relancer la construction et la rénovation des HLM",
+      "detail": "Supprimer la réduction de loyer de solidarité et baisser la TVA sur la construction.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-2"
+    },
+    {
+      "id": "tondelier-2026-2-3",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Viser 30 % de logements sociaux d’ici 2035 dans les communes les plus tendues",
+      "detail": "Renforcer aussi les sanctions prévues par la loi SRU.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-3"
+    },
+    {
+      "id": "tondelier-2026-2-4",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Faciliter l’achat d’un logement pour les ménages modestes",
+      "detail": "Renforcer la location-accession sociale et le bail réel solidaire.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-4"
+    },
+    {
+      "id": "tondelier-2026-2-5",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Limiter les licences de location touristique dans les zones tendues",
+      "detail": "",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-5"
+    },
+    {
+      "id": "tondelier-2026-2-6",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Réquisitionner des logements vacants",
+      "detail": "Moduler la surtaxe selon le nombre de biens et la durée de vacance.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-6"
+    },
+    {
+      "id": "tondelier-2026-2-7",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Revitaliser les quartiers et villages en réhabilitant les logements vacants ou dégradés",
+      "detail": "",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-7"
+    },
+    {
+      "id": "tondelier-2026-2-9",
+      "candidate": "tondelier",
+      "theme": "ecologie",
+      "title": "Remplacer les chauffages au fioul d’ici 2032",
+      "detail": "Viser 300 000 changements de système de chauffage par an.",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-9"
+    },
+    {
+      "id": "tondelier-2026-2-10",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Former les professionnels du bâtiment à la rénovation et à la construction écologiques",
+      "detail": "",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-10"
+    },
+    {
+      "id": "tondelier-2026-2-11",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Faciliter le déménagement volontaire des seniors vers des logements plus petits ou partagés",
+      "detail": "",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-11"
+    },
+    {
+      "id": "tondelier-2026-2-12",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Ouvrir les aides au logement à l’habitat léger permanent",
+      "detail": "Définir des normes de décence adaptées à ces logements.",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-12"
+    },
+    {
+      "id": "tondelier-2026-30-2",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Former davantage de soignants dans les régions les moins dotées",
+      "detail": "",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-2"
+    },
+    {
+      "id": "tondelier-2026-30-3",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Recruter et revaloriser les personnels des hôpitaux publics",
+      "detail": "Intégrer la coordination des soins et les transmissions dans les horaires.",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-3"
+    },
+    {
+      "id": "tondelier-2026-30-4",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Réduire la part du financement hospitalier liée à l’activité",
+      "detail": "Accroître les dotations associées à des objectifs de santé publique.",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-4"
+    },
+    {
+      "id": "tondelier-2026-30-5",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Élargir les possibilités d’investissement des hôpitaux publics",
+      "detail": "Permettre notamment des prises de participation dans certains établissements privés.",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-5"
+    },
+    {
+      "id": "tondelier-2026-30-6",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Conditionner le remboursement public en clinique privée à une permanence des soins ouverte à tous",
+      "detail": "",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-6"
+    },
+    {
+      "id": "tondelier-2026-30-7",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Organiser un service public local de santé mentale",
+      "detail": "S’appuyer sur les conseils locaux et renforcer la psychiatrie publique.",
+      "source": "tondelier",
+      "page": 115,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-7"
+    },
+    {
+      "id": "tondelier-2026-30-8",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Pourvoir les postes vacants du soin et du médico-social",
+      "detail": "Revaloriser les métiers et ajuster les places de formation selon les besoins.",
+      "source": "tondelier",
+      "page": 115,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-8"
+    },
+    {
+      "id": "tondelier-2026-30-9",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Étendre la production publique de médicaments",
+      "detail": "Cibler les médicaments majeurs en rupture et ceux sous licence obligatoire.",
+      "source": "tondelier",
+      "page": 115,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-9"
+    },
+    {
+      "id": "tondelier-2026-30-10",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Créer un pôle européen de recherche publique sur les médicaments",
+      "detail": "Cibler notamment les maladies émergentes, chroniques et négligées.",
+      "source": "tondelier",
+      "page": 115,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-10"
+    },
+    {
+      "id": "tondelier-2026-31-1",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Ramener l’âge minimum de départ à 62 ans",
+      "detail": "Viser 60 ans en priorité pour les personnes ayant commencé tôt et exercé un travail pénible.",
+      "source": "tondelier",
+      "page": 116,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-1"
+    },
+    {
+      "id": "tondelier-2026-31-2",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Réunir les partenaires sociaux autour de l’équilibre des retraites en 2050",
+      "detail": "Maintenir le système par répartition.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-2"
+    },
+    {
+      "id": "tondelier-2026-31-3",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Mieux prendre en compte la pénibilité pour les départs anticipés",
+      "detail": "Rétablir quatre critères supprimés en 2017 et ajouter les risques psychosociaux.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-3"
+    },
+    {
+      "id": "tondelier-2026-31-4",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Relever les petites pensions",
+      "detail": "Rapprocher progressivement le minimum contributif et l’ASPA du seuil de pauvreté.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-4"
+    },
+    {
+      "id": "tondelier-2026-31-5",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Élargir les cotisations retraite à l’épargne salariale et augmenter les cotisations vieillesse",
+      "detail": "",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-5"
+    },
+    {
+      "id": "tondelier-2026-31-6",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Exclure les énergies fossiles des placements des fonds de retraite",
+      "detail": "Orienter les placements vers la transition et le logement social.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-6"
+    },
+    {
+      "id": "tondelier-2026-31-7",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Harmoniser les droits familiaux et conjugaux entre les caisses de retraite",
+      "detail": "Inclure notamment les pensions de réversion et les majorations.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-7"
+    },
+    {
+      "id": "programme-2027-1",
+      "candidate": "dominique-de-villepin",
+      "theme": "institutions",
+      "title": "Créer un référendum citoyen contraignant",
+      "detail": "Ouvrir la possibilité de déclencher un référendum avec cinq millions de signatures.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-2",
+      "candidate": "dominique-de-villepin",
+      "theme": "institutions",
+      "title": "Renforcer l’autonomie fiscale des collectivités",
+      "detail": "Rendre aux collectivités une capacité propre à lever l’impôt.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-3",
+      "candidate": "dominique-de-villepin",
+      "theme": "securite",
+      "title": "Créer un parquet spécialisé sur les violences faites aux femmes et aux enfants",
+      "detail": "Faire de la lutte contre ces violences une priorité judiciaire.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-4",
+      "candidate": "dominique-de-villepin",
+      "theme": "economie",
+      "title": "Transférer des cotisations vers une CSG universelle",
+      "detail": "La campagne affirme que le transfert de plus de 200 Md€ de cotisations se traduirait par environ 200 € nets supplémentaires par mois en moyenne et 100 € au SMIC.",
+      "source": "villepinEconomy",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-5",
+      "candidate": "antoine-mikolajczak",
+      "theme": "sante",
+      "title": "Prendre en charge intégralement le bilan de prévention",
+      "detail": "Le parti propose une consultation, un examen, des rappels de vaccination et les dépistages recommandés.",
+      "source": "equinoxe",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-6",
+      "candidate": "antoine-mikolajczak",
+      "theme": "sante",
+      "title": "Créer un Défenseur de la santé",
+      "detail": "Le parti veut qu’il veille à la prise en compte des effets sur la santé lors de l’élaboration des lois.",
+      "source": "equinoxe",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-7",
+      "candidate": "antoine-mikolajczak",
+      "theme": "sante",
+      "title": "Créer une sécurité sociale de l’alimentation",
+      "detail": "Le parti propose d’améliorer l’accès à une alimentation de qualité et de renforcer les filières locales.",
+      "source": "equinoxe",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-8",
+      "candidate": "anasse-kazib",
+      "theme": "economie",
+      "title": "Porter le SMIC à 2 000 € net",
+      "detail": "Le candidat propose aussi de revaloriser les salaires et de les indexer sur l’inflation.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-9",
+      "candidate": "anasse-kazib",
+      "theme": "retraites",
+      "title": "Fixer la retraite à 60 ans et à 55 ans pour les métiers pénibles",
+      "detail": "Supprimer la condition de durée de cotisation dans ce projet.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-10",
+      "candidate": "anasse-kazib",
+      "theme": "logement",
+      "title": "Plafonner et geler les loyers",
+      "detail": "Le candidat propose également d’exproprier les logements vacants.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-11",
+      "candidate": "anasse-kazib",
+      "theme": "retraites",
+      "title": "Passer à une semaine de travail de 28 heures",
+      "detail": "Répartir le travail sans réduire les salaires.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-12",
+      "candidate": "clara-egger",
+      "theme": "institutions",
+      "title": "Instaurer le référendum d’initiative citoyenne",
+      "detail": "Clara Egger a fait de la démocratie directe le point central de sa candidature.",
+      "source": "egger",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-13",
+      "candidate": "mira-markovic",
+      "theme": "institutions",
+      "title": "Créer un ministère de la Condition animale",
+      "detail": "Le parti propose un ministère indépendant dédié à ce domaine.",
+      "source": "animaliste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-14",
+      "candidate": "mira-markovic",
+      "theme": "ecologie",
+      "title": "Sortir de l’élevage intensif",
+      "detail": "Le Parti animaliste présente cette orientation parmi les mesures qu’il porte à la présidentielle.",
+      "source": "animaliste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "programme-2027-15",
+      "candidate": "mira-markovic",
+      "theme": "securite",
+      "title": "Inclure les animaux dans les plans de secours ORSEC",
+      "detail": "Le parti propose de prendre en compte les animaux dans les dispositifs de secours.",
+      "source": "animaliste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nathalie-arthaud-loCampagne2027-1",
+      "candidate": "nathalie-arthaud",
+      "theme": "economie",
+      "title": "Indexer les salaires et les pensions sur les prix",
+      "detail": "Le dépliant défend une revalorisation automatique pour limiter les pertes de pouvoir d’achat.",
+      "source": "loCampagne2027",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nathalie-arthaud-loCampagne2027-2",
+      "candidate": "nathalie-arthaud",
+      "theme": "retraites",
+      "title": "Répartir le travail sans baisse de salaire",
+      "detail": "La campagne défend le partage du travail et l’interdiction des licenciements.",
+      "source": "loCampagne2027",
+      "checked": "2026-11-27",
+      "page": 2
+    },
+    {
+      "id": "m-nathalie-arthaud-loCampagne2027-3",
+      "candidate": "nathalie-arthaud",
+      "theme": "economie",
+      "title": "Donner aux travailleurs accès aux comptes des entreprises",
+      "detail": "La campagne demande de supprimer le secret commercial et bancaire pour que les travailleurs puissent connaître les comptes et les dividendes.",
+      "source": "loCampagne2027",
+      "checked": "2026-11-27",
+      "page": 2
+    },
+    {
+      "id": "m-olivier-becht-bechtAnnonce26-1",
+      "candidate": "olivier-becht",
+      "theme": "sante",
+      "title": "Créer un contrat de protection sociale tout au long de la vie",
+      "detail": "Le candidat propose un cadre universel pour protéger les personnes face aux différentes étapes de la vie.",
+      "source": "bechtAnnonce26",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-olivier-becht-bechtAnnonce26-2",
+      "candidate": "olivier-becht",
+      "theme": "securite",
+      "title": "Créer des centres de redressement encadrés par d’anciens militaires",
+      "detail": "Le travail effectué dans ces centres servirait, dans son projet, à rembourser le coût des délits.",
+      "source": "bechtAnnonce26",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-olivier-becht-bechtTerritoires-1",
+      "candidate": "olivier-becht",
+      "theme": "institutions",
+      "title": "Donner davantage de pouvoir de décision aux acteurs locaux",
+      "detail": "Il défend un fédéralisme français avec un transfert de décisions vers le terrain.",
+      "source": "bechtTerritoires",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-olivier-becht-bechtCarburants-1",
+      "candidate": "olivier-becht",
+      "theme": "ecologie",
+      "title": "Développer les carburants de synthèse en France",
+      "detail": "Le candidat propose de produire ces carburants à partir d’électricité décarbonée et de carbone capté pour réduire la dépendance énergétique.",
+      "source": "bechtCarburants",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-xavier-bertrand-nousFranceCarburant-1",
+      "candidate": "xavier-bertrand",
+      "theme": "economie",
+      "title": "Restituer des recettes sur le carburant aux actifs qui en ont besoin",
+      "detail": "Il propose de reverser une partie des recettes supplémentaires de l’État lorsque les prix des carburants augmentent.",
+      "source": "nousFranceCarburant",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-karim-bouamrane-bouamraneManifeste-1",
+      "candidate": "karim-bouamrane",
+      "theme": "logement",
+      "title": "Rénover en priorité le logement des familles modestes",
+      "detail": "Il inscrit cette mesure dans une transition écologique qu’il veut accessible aux ménages aux revenus les plus faibles.",
+      "source": "bouamraneManifeste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-karim-bouamrane-bouamraneManifeste-2",
+      "candidate": "karim-bouamrane",
+      "theme": "economie",
+      "title": "Appliquer aux produits agricoles importés les mêmes exigences",
+      "detail": "Le manifeste défend des règles comparables pour les agriculteurs français et les produits qui entrent sur le marché.",
+      "source": "bouamraneManifeste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-1",
+      "candidate": "juan-branco",
+      "theme": "institutions",
+      "title": "Permettre la révocation des élus en cours de mandat",
+      "detail": "Le projet combine la révocation avec la possibilité donnée aux électeurs de fixer des instructions à leurs représentants.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-2",
+      "candidate": "juan-branco",
+      "theme": "institutions",
+      "title": "Soumettre les premières réformes à référendum",
+      "detail": "Le mouvement prévoit des votes populaires sur les grandes mesures constitutionnelles et législatives dans les six premiers mois.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-3",
+      "candidate": "juan-branco",
+      "theme": "institutions",
+      "title": "Soumettre les privatisations à un vote populaire",
+      "detail": "Le projet prévoit qu’une cession de patrimoine public soit autorisée par référendum.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-4",
+      "candidate": "juan-branco",
+      "theme": "institutions",
+      "title": "Renforcer la participation des travailleurs et des abonnés dans les médias",
+      "detail": "Les Ruches proposent de transformer les médias en coopératives avec une répartition de leur capital entre citoyens, équipes et abonnés.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-juan-branco-ruchesProjet27-5",
+      "candidate": "juan-branco",
+      "theme": "defense",
+      "title": "Soumettre la sortie de l’Union européenne et de l’euro à référendum",
+      "detail": "Cette possibilité figure parmi les orientations de politique étrangère à trancher par un vote populaire.",
+      "source": "ruchesProjet27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-dominique-de-villepin-villepinInstitutions-1",
+      "candidate": "dominique-de-villepin",
+      "theme": "institutions",
+      "title": "Créer des conseils présidentiels spécialisés",
+      "detail": "Le projet prévoit quatre conseils consacrés à la sécurité nationale, aux territoires, aux Outre-mer et à l’intelligence artificielle.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-dominique-de-villepin-villepinInstitutions-2",
+      "candidate": "dominique-de-villepin",
+      "theme": "institutions",
+      "title": "Constituer un ensemble d’environ 3 000 grandes communes",
+      "detail": "Le projet prévoit de réorganiser la carte communale autour de structures locales plus larges.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-dominique-de-villepin-villepinInstitutions-3",
+      "candidate": "dominique-de-villepin",
+      "theme": "securite",
+      "title": "Créer la fonction de procureur général de la Nation",
+      "detail": "Le programme propose une désignation au suffrage universel indirect.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-dominique-de-villepin-villepinEconomy-1",
+      "candidate": "dominique-de-villepin",
+      "theme": "ecologie",
+      "title": "Accorder aux consommateurs un prix d’électricité lié au nucléaire français",
+      "detail": "Le projet économique vise à rapprocher le prix facturé du coût de production du parc nucléaire.",
+      "source": "villepinEconomy",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-1",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "securite",
+      "title": "Créer 40 000 places de prison supplémentaires",
+      "detail": "Le plan inscrit ces places sur la durée du quinquennat.",
+      "source": "ndaFinancement27",
+      "page": 14,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-2",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "defense",
+      "title": "Porter le budget de la défense à 2,3 % du PIB",
+      "detail": "Le plan inclut les équipements, un second porte-avions et le service national.",
+      "source": "ndaFinancement27",
+      "page": 14,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-3",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "education",
+      "title": "Revaloriser les salaires des enseignants en deux temps",
+      "detail": "Le document chiffre le coût annuel de cette revalorisation à 8 milliards d’euros.",
+      "source": "ndaFinancement27",
+      "page": 17,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-4",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "sante",
+      "title": "Consacrer 2 milliards d’euros par an à des mesures de santé",
+      "detail": "Le plan vise notamment l’hôpital, la médecine de ville et l’accès aux soins.",
+      "source": "ndaFinancement27",
+      "page": 17,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaFinancement27-5",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "logement",
+      "title": "Créer un congé parental optionnel",
+      "detail": "Le projet intègre cette mesure dans un ensemble annoncé pour les familles.",
+      "source": "ndaFinancement27",
+      "page": 16,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaCandidature27-1",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "institutions",
+      "title": "Instaurer le référendum d’initiative citoyenne et reconnaître le vote blanc",
+      "detail": "Il propose aussi de renforcer plus largement le recours aux référendums dans sa déclaration de candidature.",
+      "source": "ndaCandidature27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaCandidature27-2",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "ecologie",
+      "title": "Sortir du marché européen de l’électricité",
+      "detail": "Le candidat présente cette mesure comme un moyen de réduire les prix facturés en France.",
+      "source": "ndaCandidature27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaEconomieTravail-1",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "economie",
+      "title": "Augmenter de 8 % le salaire net jusqu’à trois SMIC",
+      "detail": "Debout la France propose une réduction des cotisations payées par les salariés.",
+      "source": "ndaEconomieTravail",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nicolas-dupont-aignan-ndaEconomieTravail-2",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "retraites",
+      "title": "Réindexer les pensions et les salaires des fonctionnaires sur les prix",
+      "detail": "Le parti veut éviter que ces revenus décrochent avec l’inflation.",
+      "source": "ndaEconomieTravail",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-clara-egger-claraProgrammeDemo-1",
+      "candidate": "clara-egger",
+      "theme": "institutions",
+      "title": "Soumettre deux réformes constitutionnelles à référendum",
+      "detail": "Solution démocratique propose un calendrier de mise en œuvre de la démocratie directe au cours du premier mandat.",
+      "source": "claraProgrammeDemo",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-anasse-kazib-kazib-1",
+      "candidate": "anasse-kazib",
+      "theme": "education",
+      "title": "Verser aux étudiants un revenu au niveau du SMIC",
+      "detail": "Le programme propose de faire financer ce revenu par les employeurs.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-anasse-kazib-kazib-2",
+      "candidate": "anasse-kazib",
+      "theme": "economie",
+      "title": "Mettre fin aux aides publiques aux grandes entreprises",
+      "detail": "Le candidat veut réorienter les priorités économiques vers les travailleurs.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-anasse-kazib-kazib-3",
+      "candidate": "anasse-kazib",
+      "theme": "economie",
+      "title": "Interdire les licenciements",
+      "detail": "La mesure accompagne une réduction du temps de travail sans perte de salaire.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-anasse-kazib-kazib-4",
+      "candidate": "anasse-kazib",
+      "theme": "immigration",
+      "title": "Régulariser les travailleurs sans papiers",
+      "detail": "Révolution permanente défend cette mesure dans l’annonce de candidature.",
+      "source": "kazib",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-selma-labib-labibCampagne27-1",
+      "candidate": "selma-labib",
+      "theme": "economie",
+      "title": "Augmenter et indexer les salaires sur les prix",
+      "detail": "La candidate défend une augmentation générale des salaires face à l’inflation.",
+      "source": "labibCampagne27",
+      "page": 2,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-selma-labib-labibCampagne27-2",
+      "candidate": "selma-labib",
+      "theme": "retraites",
+      "title": "Répartir l’emploi sans baisse des rémunérations",
+      "detail": "Le dépliant propose de réduire le temps de travail afin de partager l’emploi.",
+      "source": "labibCampagne27",
+      "page": 2,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-selma-labib-labibCampagne27-3",
+      "candidate": "selma-labib",
+      "theme": "economie",
+      "title": "Mettre fin aux subventions patronales",
+      "detail": "Le communiqué de candidature défend l’usage des ressources publiques pour les salaires et les services publics.",
+      "source": "labibAnnonce27",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-francis-lalanne-lalanneCommunique-1",
+      "candidate": "francis-lalanne",
+      "theme": "defense",
+      "title": "Retirer la France de l’Union européenne et de l’OTAN",
+      "detail": "Il inscrit ces deux retraits dans son objectif de reprise de la souveraineté.",
+      "source": "lalanneCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-francis-lalanne-lalanneCommunique-2",
+      "candidate": "francis-lalanne",
+      "theme": "institutions",
+      "title": "Renforcer la participation directe des citoyens",
+      "detail": "Le communiqué associe cette démarche à une réforme des institutions et de la justice.",
+      "source": "lalanneCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-francis-lalanne-lalanneCommunique-3",
+      "candidate": "francis-lalanne",
+      "theme": "securite",
+      "title": "Abroger les lois Pleven, Gayssot et Avia",
+      "detail": "Le candidat invoque la liberté d’expression pour justifier cette proposition.",
+      "source": "lalanneCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-mira-markovic-animaliste-1",
+      "candidate": "mira-markovic",
+      "theme": "ecologie",
+      "title": "Interdire la corrida et la chasse",
+      "detail": "Le Parti animaliste inclut ces deux pratiques dans les activités auxquelles il souhaite mettre fin.",
+      "source": "animaliste",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-benoit-mathieu-mathieuInstitutions-1",
+      "candidate": "benoit-mathieu",
+      "theme": "institutions",
+      "title": "Instaurer un référendum d’initiative citoyenne",
+      "detail": "Benoît Mathieu veut pouvoir soumettre des décisions à un vote sur initiative des citoyens.",
+      "source": "mathieuInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-benoit-mathieu-mathieuInstitutions-2",
+      "candidate": "benoit-mathieu",
+      "theme": "institutions",
+      "title": "Organiser des conventions citoyennes tirées au sort",
+      "detail": "La démarche propose d’associer des citoyens aux travaux préparatoires.",
+      "source": "mathieuInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-benoit-mathieu-mathieuInstitutions-3",
+      "candidate": "benoit-mathieu",
+      "theme": "institutions",
+      "title": "Confier la réécriture de la Constitution à une assemblée citoyenne",
+      "detail": "Cette réécriture constitue l’autre volet institutionnel présenté pendant sa tournée.",
+      "source": "mathieuInstitutions",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxe-1",
+      "candidate": "antoine-mikolajczak",
+      "theme": "sante",
+      "title": "Interdire la publicité pour les produits ultratransformés",
+      "detail": "Le parti propose cette interdiction dans le volet prévention de son programme.",
+      "source": "equinoxe",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxe-2",
+      "candidate": "antoine-mikolajczak",
+      "theme": "logement",
+      "title": "Ouvrir des lieux publics à la vie associative et locale",
+      "detail": "Le projet prévoit d’utiliser notamment mairies, bibliothèques et maisons de quartier comme lieux d’accueil accessibles.",
+      "source": "equinoxe",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-manolo-mlekuz-trajectoireProgramme27-1",
+      "candidate": "manolo-mlekuz",
+      "theme": "institutions",
+      "title": "Déclencher la révision par un référendum d’initiative constituante",
+      "detail": "Le document propose un vote au début du processus pour approuver son principe et ses règles.",
+      "source": "trajectoireProgramme27",
+      "page": 5,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-manolo-mlekuz-trajectoireProgramme27-2",
+      "candidate": "manolo-mlekuz",
+      "theme": "institutions",
+      "title": "Confier la rédaction de la nouvelle Constitution à une assemblée citoyenne",
+      "detail": "La candidature propose le tirage au sort pour faire participer des citoyens à la rédaction.",
+      "source": "trajectoireProgramme27",
+      "page": 6,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-manolo-mlekuz-trajectoireProgramme27-3",
+      "candidate": "manolo-mlekuz",
+      "theme": "institutions",
+      "title": "Confier les États généraux de la démocratie à des acteurs locaux",
+      "detail": "Le projet propose de répartir l’organisation des débats entre associations, collectivités et autres acteurs de terrain.",
+      "source": "trajectoireProgramme27",
+      "page": 14,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-manolo-mlekuz-trajectoireProgramme27-4",
+      "candidate": "manolo-mlekuz",
+      "theme": "institutions",
+      "title": "Soumettre la nouvelle Constitution à un référendum final",
+      "detail": "Le calendrier présenté par Trajectoire prévoit ce dernier vote en décembre 2028.",
+      "source": "trajectoireProgramme27",
+      "page": 7,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-1",
+      "candidate": "florian-philippot",
+      "theme": "defense",
+      "title": "Quitter l’Union européenne et la zone euro",
+      "detail": "Les Patriotes lient la sortie de l’Union au rétablissement d’une monnaie nationale.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-2",
+      "candidate": "florian-philippot",
+      "theme": "institutions",
+      "title": "Inscrire le référendum d’initiative citoyenne dans la Constitution",
+      "detail": "Le projet prévoit également de soumettre les révisions constitutionnelles à un référendum.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-3",
+      "candidate": "florian-philippot",
+      "theme": "ecologie",
+      "title": "Sortir du marché européen de l’électricité",
+      "detail": "Le parti veut renforcer le rôle d’EDF et revenir à un monopole public du secteur.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-4",
+      "candidate": "florian-philippot",
+      "theme": "ecologie",
+      "title": "Développer le nucléaire et l’hydroélectricité",
+      "detail": "Les Patriotes proposent en parallèle d’arrêter le développement des éoliennes terrestres et maritimes.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-5",
+      "candidate": "florian-philippot",
+      "theme": "sante",
+      "title": "Supprimer les agences régionales de santé",
+      "detail": "Le parti rattache cette proposition à un renforcement des soins de proximité.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-florian-philippot-patriotesProjet-6",
+      "candidate": "florian-philippot",
+      "theme": "economie",
+      "title": "Remplacer la politique agricole commune par des dispositifs nationaux",
+      "detail": "Le projet propose de privilégier les productions locales et les circuits courts.",
+      "source": "patriotesProjet",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-1",
+      "candidate": "gilles-platret",
+      "theme": "retraites",
+      "title": "Rétablir une durée hebdomadaire de 39 heures",
+      "detail": "Le candidat veut revenir sur la durée légale de 35 heures.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-2",
+      "candidate": "gilles-platret",
+      "theme": "economie",
+      "title": "Ramener la dette publique sous 100 % du PIB",
+      "detail": "L’objectif annoncé s’accompagne de premières orientations sur le travail et la dépense.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-3",
+      "candidate": "gilles-platret",
+      "theme": "institutions",
+      "title": "Adopter un scrutin législatif majoritaire à un tour",
+      "detail": "Gilles Platret invoque le fonctionnement du scrutin britannique.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-4",
+      "candidate": "gilles-platret",
+      "theme": "immigration",
+      "title": "Réduire fortement le nombre de titres de séjour délivrés",
+      "detail": "Le candidat préconise de renforcer les contrôles aux frontières.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-gilles-platret-platretCommunique-5",
+      "candidate": "gilles-platret",
+      "theme": "securite",
+      "title": "Interdire le voile dans l’espace public",
+      "detail": "Cette proposition est présentée dans le cadre d’une loi qu’il qualifie de loi d’assimilation.",
+      "source": "platretCommunique",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-1",
+      "candidate": "natacha-polony",
+      "theme": "economie",
+      "title": "Soutenir le revenu des agriculteurs en appliquant la loi Egalim",
+      "detail": "La candidate veut renforcer l’application des règles censées garantir la rémunération des producteurs.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-2",
+      "candidate": "natacha-polony",
+      "theme": "ecologie",
+      "title": "Appliquer des normes environnementales équivalentes aux importations",
+      "detail": "Elle défend des clauses miroirs dans les accords et une meilleure traçabilité des produits transformés.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-3",
+      "candidate": "natacha-polony",
+      "theme": "economie",
+      "title": "Donner la priorité à la production française dans la commande publique",
+      "detail": "Elle veut utiliser l’achat public pour orienter les débouchés vers les producteurs français.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-4",
+      "candidate": "natacha-polony",
+      "theme": "ecologie",
+      "title": "Planifier publiquement la gestion de l’eau",
+      "detail": "Cette mesure est présentée comme un axe pour anticiper les besoins agricoles.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-5",
+      "candidate": "natacha-polony",
+      "theme": "economie",
+      "title": "Maintenir une politique agricole commune européenne",
+      "detail": "La candidate s’oppose à son remplacement par des politiques strictement nationales.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-natacha-polony-polonyAgriculture-6",
+      "candidate": "natacha-polony",
+      "theme": "economie",
+      "title": "Encadrer les grandes centrales d’achat",
+      "detail": "Elle relie cette mesure à la protection des revenus des producteurs.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-fabien-roussel-pcfPacte-1",
+      "candidate": "fabien-roussel",
+      "theme": "retraites",
+      "title": "Abroger la réforme des retraites de 2023",
+      "detail": "Le Pacte national du PCF en fait une priorité, avec la défense de la Sécurité sociale.",
+      "source": "pcfPacte",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-riner-rinerPriorites26-1",
+      "candidate": "riner",
+      "theme": "economie",
+      "title": "Réduire l’écart entre le salaire brut et le salaire net",
+      "detail": "Il présente cette évolution comme un moyen d’augmenter la part de la rémunération effectivement perçue.",
+      "source": "rinerPriorites26",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-glucksmann-gluckAnnonceSalaire-1",
+      "candidate": "glucksmann",
+      "theme": "economie",
+      "title": "Réduire les cotisations salariales avec une contribution sur les plus fortunés",
+      "detail": "Au lancement de sa campagne, il a estimé à environ 15 milliards d’euros le montant qui pourrait être redistribué sur les fiches de paie.",
+      "source": "gluckAnnonceSalaire",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-glucksmann-gluckAnnonceSalaire-2",
+      "candidate": "glucksmann",
+      "theme": "education",
+      "title": "Lancer un plan de soutien à l’école publique",
+      "detail": "Il a annoncé ce chantier lors de son entrée en campagne.",
+      "source": "gluckAnnonceSalaire",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-philippe-philippeDefenseActuel-1",
+      "candidate": "philippe",
+      "theme": "defense",
+      "title": "Poursuivre pleinement l’aide à l’Ukraine",
+      "detail": "Le programme de défense affirme aussi soutenir l’intégration de l’Ukraine à l’OTAN.",
+      "source": "philippeDefenseActuel",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-tondelier-tondelier-1",
+      "candidate": "tondelier",
+      "theme": "ecologie",
+      "title": "Porter le plan national d’adaptation au changement climatique à 7 milliards d’euros par an",
+      "detail": "Le projet fixe cet objectif à l’horizon 2032 pour adapter les territoires et les infrastructures.",
+      "source": "tondelier",
+      "page": 27,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-tondelier-tondelier-2",
+      "candidate": "tondelier",
+      "theme": "economie",
+      "title": "Créer un impôt minimal de 2 % sur les très grandes fortunes",
+      "detail": "Le projet collectif des Écologistes situe le seuil à 100 millions d’euros de patrimoine.",
+      "source": "tondelier",
+      "page": 66,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-tondelier-tondelier-3",
+      "candidate": "tondelier",
+      "theme": "defense",
+      "title": "Renforcer l’aide à l’Ukraine",
+      "detail": "Le projet prévoit de maintenir et de renforcer le soutien au pays et à sa reconstruction.",
+      "source": "tondelier",
+      "page": 197,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-nathalie-arthaud-loCampagne2027-4",
+      "candidate": "nathalie-arthaud",
+      "theme": "economie",
+      "title": "Porter le SMIC à 2 200 € nets",
+      "detail": "Le dépliant de campagne fixe cet objectif et demande l’indexation des rémunérations et des pensions sur l’inflation.",
+      "source": "loCampagne2027",
+      "page": 2,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxeContreBudget-1",
+      "candidate": "antoine-mikolajczak",
+      "theme": "education",
+      "title": "Augmenter de 200 € nets par mois le salaire des professeurs des écoles",
+      "detail": "Le contre-budget chiffre cette mesure à 1,1 milliard d’euros pour le premier degré.",
+      "source": "equinoxeContreBudget",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxeContreBudget-2",
+      "candidate": "antoine-mikolajczak",
+      "theme": "sante",
+      "title": "Allouer 1 milliard d’euros supplémentaires à la protection de l’enfance",
+      "detail": "Le parti propose de financer des places d’accueil, des professionnels et un accompagnement des jeunes majeurs.",
+      "source": "equinoxeContreBudget",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxeContreBudget-3",
+      "candidate": "antoine-mikolajczak",
+      "theme": "logement",
+      "title": "Renforcer MaPrimeRénov’ et la rénovation du parc social",
+      "detail": "Le contre-budget inscrit un milliard d’euros pour les aides, le parc social et les contrôles de qualité.",
+      "source": "equinoxeContreBudget",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-antoine-mikolajczak-equinoxeContreBudget-4",
+      "candidate": "antoine-mikolajczak",
+      "theme": "ecologie",
+      "title": "Investir un milliard d’euros pour le réseau ferroviaire",
+      "detail": "L’enveloppe prévoit notamment de rénover des lignes locales, de renforcer les nœuds ferroviaires et de soutenir le fret.",
+      "source": "equinoxeContreBudget",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "m-melenchon-lfiMigration27-1",
+      "candidate": "melenchon",
+      "theme": "immigration",
+      "title": "Régulariser certains travailleurs, étudiants et parents sans titre de séjour",
+      "detail": "Le programme prévoit une régularisation pour des personnes qui travaillent, étudient ou dont les enfants sont scolarisés.",
+      "source": "lfiMigration27",
+      "checked": "2026-11-27"
+    }
+  ]
+}

@@ -1,0 +1,3239 @@
+{
+  "profilesChecked": "2026-11-27",
+  "profiles": {
+    "lisnard": {
+      "birthDate": "1969-02-02",
+      "birthPlace": "Limoges",
+      "birthSource": {
+        "label": "Haute Autorité pour la transparence de la vie publique",
+        "url": "https://www.hatvp.fr/livraison/dossiers/lisnard-david-dim29314-departement-06.pdf"
+      },
+      "affiliationUrl": "https://www.unenouvelleenergie.fr/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/500px-David_Lisnard_en_2026.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
+        "author": "Grégor Sauvagère",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+        "cropped": false
+      },
+      "timeline": [
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature à la présidentielle de 2027",
+          "detail": "Il se présente sous la bannière de Nouvelle Énergie.",
+          "source": {
+            "label": "Nouvelle Énergie · Candidature",
+            "url": "https://www.unenouvelleenergie.fr/questions/qui-est-david-lisnard/"
+          }
+        },
+        {
+          "period": "2021",
+          "category": "Association",
+          "title": "Élu président de l’Association des maires de France",
+          "detail": "Il prend la présidence de l’AMF après en avoir été vice-président.",
+          "source": {
+            "label": "Nouvelle Énergie",
+            "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+          }
+        },
+        {
+          "period": "2014",
+          "category": "Mandat",
+          "title": "Élu maire de Cannes",
+          "detail": "Il est réélu en 2020 puis en 2026.",
+          "source": {
+            "label": "Ville de Cannes",
+            "url": "https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html"
+          }
+        },
+        {
+          "period": "1999",
+          "category": "Travail",
+          "title": "Retour à Cannes",
+          "detail": "Il gère le commerce familial et travaille à la Fondation Sophia-Antipolis.",
+          "source": {
+            "label": "Nouvelle Énergie",
+            "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+          }
+        },
+        {
+          "period": "1996–1999",
+          "category": "Travail",
+          "title": "Directeur de cabinet et attaché parlementaire",
+          "detail": "Il travaille auprès de Jacques Pélissard, député-maire de Lons-le-Saunier.",
+          "source": {
+            "label": "Nouvelle Énergie",
+            "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Maire de Cannes",
+          "details": "Depuis 2014 · Réélu en mars 2026",
+          "source": {
+            "label": "Ville de Cannes",
+            "url": "https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html"
+          },
+          "allowance": {
+            "amount": 4618.8,
+            "unit": "nets par mois",
+            "context": "Moyenne de janvier à mai 2021 · montant déclaré pour ces cinq mois.",
+            "source": {
+              "label": "HATVP · Déclaration de David Lisnard",
+              "url": "https://www.hatvp.fr/fiche-nominative/?declarant=lisnard-david"
+            }
+          }
+        },
+        {
+          "title": "Président de Cannes Pays de Lérins",
+          "details": "Depuis 2017 · Réélu en avril 2026",
+          "source": {
+            "label": "Ville de Cannes · Agglomération Cannes Lérins",
+            "url": "https://cannes.com/fr/index/actualites/annee-2026/avril/david-lisnard-reconduit-a-la-tete-de-l-agglomeration-cannes-lerins.html"
+          },
+          "allowance": {
+            "amount": 0,
+            "unit": "en 2020",
+            "context": "Montant annuel déclaré pour cette fonction.",
+            "source": {
+              "label": "HATVP · Déclaration de David Lisnard",
+              "url": "https://www.hatvp.fr/fiche-nominative/?declarant=lisnard-david"
+            }
+          }
+        },
+        {
+          "title": "Vice-président du conseil départemental des Alpes-Maritimes",
+          "details": "Élu départemental du canton de Cannes-2",
+          "source": {
+            "label": "Département des Alpes-Maritimes",
+            "url": "https://www.departement06.fr/annuaire-des-personnes/david-lisnard"
+          },
+          "allowance": {
+            "amount": 3238,
+            "unit": "nets par mois",
+            "context": "Moyenne de janvier à mai 2021 · montant déclaré pour ces cinq mois.",
+            "source": {
+              "label": "HATVP · Déclaration de David Lisnard",
+              "url": "https://www.hatvp.fr/fiche-nominative/?declarant=lisnard-david"
+            }
+          }
+        }
+      ],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Directeur de cabinet et attaché parlementaire",
+          "start": "1996",
+          "end": "1999",
+          "source": {
+            "label": "Conseil d’État · Notice biographique",
+            "url": "https://www.conseil-etat.fr/content/download/216558/file/DD%2039%20-%20La%20simplification%20normative.pdf"
+          }
+        },
+        {
+          "type": "work",
+          "title": "Gérant du commerce familial",
+          "start": "1999",
+          "end": "2016-12",
+          "source": {
+            "label": "Nouvelle Énergie · Biographie",
+            "url": "https://www.unenouvelleenergie.fr/david-lisnard/"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseiller municipal, puis adjoint à Cannes",
+          "start": "2001",
+          "end": "2014-03",
+          "source": {
+            "label": "Conseil d’État · Notice biographique",
+            "url": "https://www.conseil-etat.fr/content/download/216558/file/DD%2039%20-%20La%20simplification%20normative.pdf"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Maire de Cannes",
+          "start": "2014-03",
+          "end": null,
+          "source": {
+            "label": "Ville de Cannes",
+            "url": "https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Alexandra Martin",
+          "category": "Politique",
+          "status": "Proche politique",
+          "summary": "Nouvelle Énergie la cite parmi les élus qui accompagnent David Lisnard.",
+          "source": {
+            "label": "Nouvelle Énergie · Soutiens de David Lisnard",
+            "url": "https://www.unenouvelleenergie.fr/questions/qui-soutient-david-lisnard/"
+          }
+        },
+        {
+          "name": "Sardoche",
+          "category": "Créateur de contenu",
+          "status": "Soutien déclaré",
+          "summary": "Le streamer a expliqué avoir choisi de soutenir la candidature de David Lisnard.",
+          "source": {
+            "label": "Le Monde · Les influenceurs dans la campagne",
+            "url": "https://www.lemonde.fr/pixels/article/2026/11/12/presidentielle-2027-comment-les-influenceurs-attisent-les-convoitises-des-equipes-de-campagne_6809062_4408996.html"
+          }
+        }
+      ],
+      "budget": [
+        {
+          "kind": "Réduction des dépenses",
+          "amount": "200 Md€",
+          "period": "En année pleine, en fin de quinquennat",
+          "detail": "Montant que David Lisnard dit avoir documenté. Il annonce un objectif plus élevé de 300 Md€.",
+          "source": {
+            "label": "Nouvelle Énergie · Le chiffrage du programme",
+            "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
+          }
+        },
+        {
+          "kind": "Baisses de cotisations",
+          "amount": "120 Md€",
+          "period": "Dans le scénario à 200 Md€ d’économies",
+          "detail": "Part des économies qu’il propose de restituer en pouvoir d’achat par la baisse des cotisations.",
+          "source": {
+            "label": "Nouvelle Énergie · Le chiffrage du programme",
+            "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
+          }
+        }
+      ],
+      "voteNote": "Aucun mandat de député documenté sur cette fiche.",
+      "positions": [
+        {
+          "title": "Réduire les impôts de production",
+          "detail": "Le mouvement associe la baisse de ces prélèvements à la réindustrialisation et au soutien à l’investissement privé.",
+          "context": "Orientations de Nouvelle Énergie",
+          "source": {
+            "label": "Nouvelle Énergie · Projet économique",
+            "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+          }
+        }
+      ]
+    },
+    "melenchon": {
+      "birthDate": "1951-08-19",
+      "birthPlace": "Tanger (Maroc)",
+      "birthSource": {
+        "label": "Assemblée nationale",
+        "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
+      },
+      "affiliationUrl": "https://lafranceinsoumise.fr/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg/500px-Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg",
+        "author": "jlm2017.fr",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+        "cropped": true
+      },
+      "timeline": [
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Engage sa quatrième campagne présidentielle",
+          "detail": "Il s’était présenté en 2012, 2017 et 2022.",
+          "source": {
+            "label": "Associated Press · Entretien",
+            "url": "https://apnews.com/article/045d056318bc6fb64a55ef25f10f1285"
+          }
+        },
+        {
+          "period": "2017–2022",
+          "category": "Mandat",
+          "title": "Député des Bouches-du-Rhône",
+          "detail": "Il représente la quatrième circonscription, à Marseille.",
+          "source": {
+            "label": "Assemblée nationale",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
+          }
+        },
+        {
+          "period": "2016",
+          "category": "Parti",
+          "title": "Fonde La France insoumise",
+          "detail": "Le mouvement est lancé en vue de l’élection présidentielle de 2017.",
+          "source": {
+            "label": "Institut La Boétie",
+            "url": "https://institutlaboetie.fr/auteurs/jean-luc-melenchon/"
+          }
+        },
+        {
+          "period": "2009–2017",
+          "category": "Mandat",
+          "title": "Député européen",
+          "detail": "Il siège au Parlement européen avant son élection à l’Assemblée nationale.",
+          "source": {
+            "label": "Parlement européen",
+            "url": "https://www.europarl.europa.eu/meps/fr/96742/JEAN-LUC_MELENCHON/history/8"
+          }
+        },
+        {
+          "period": "2000–2002",
+          "category": "Gouvernement",
+          "title": "Ministre délégué à l’Enseignement professionnel",
+          "detail": "Il exerce cette fonction dans le gouvernement de Lionel Jospin.",
+          "source": {
+            "label": "Biographie de Jean-Luc Mélenchon",
+            "url": "https://melenchon.fr/biographie/"
+          }
+        },
+        {
+          "period": "1986",
+          "category": "Mandat",
+          "title": "Élu sénateur de l’Essonne",
+          "detail": "Il exerce plusieurs mandats au Sénat.",
+          "source": {
+            "label": "Sénat",
+            "url": "https://www.senat.fr/senateur/melenchon_jean_luc86039k.html"
+          }
+        },
+        {
+          "period": "Avant ses mandats nationaux",
+          "category": "Travail",
+          "title": "Professeur",
+          "detail": "Il enseigne avant d’exercer des mandats nationaux.",
+          "source": {
+            "label": "Assemblée nationale",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
+          }
+        }
+      ],
+      "currentMandates": [],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Enseignant dans le Jura",
+          "start": "1975",
+          "end": "1978",
+          "source": {
+            "label": "Destination Élysée · Parcours professionnel",
+            "url": "https://destination-elysee.com/candidat/jean-luc-melenchon/"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Sénateur de l’Essonne",
+          "start": "1986-10",
+          "end": "2000-04",
+          "source": {
+            "label": "Sénat · Jean-Luc Mélenchon",
+            "url": "https://www.senat.fr/senateur/melenchon_jean_luc86039k.html"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Sénateur de l’Essonne",
+          "start": "2004-10",
+          "end": "2010-01",
+          "source": {
+            "label": "Sénat · Jean-Luc Mélenchon",
+            "url": "https://www.senat.fr/senateur/melenchon_jean_luc86039k.html"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Député européen",
+          "start": "2009-07",
+          "end": "2017-06",
+          "source": {
+            "label": "Parlement européen · Jean-Luc Mélenchon",
+            "url": "https://www.europarl.europa.eu/meps/fr/96742/JEAN-LUC_MELENCHON/history/8"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Député des Bouches-du-Rhône",
+          "start": "2017-06",
+          "end": "2022-06",
+          "source": {
+            "label": "Assemblée nationale · Jean-Luc Mélenchon",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2150"
+          }
+        },
+        {
+          "type": "work",
+          "title": "Directeur de cabinet du maire de Massy",
+          "start": "1978",
+          "end": "1986",
+          "source": {
+            "label": "Destination Élysée · Parcours professionnel",
+            "url": "https://destination-elysee.com/candidat/jean-luc-melenchon/"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseiller municipal de Massy",
+          "start": "1983",
+          "end": "2001",
+          "source": {
+            "label": "Polifra · Mandats locaux",
+            "url": "https://www.polifra.fr/Polfr/politiques/personne.php?id=83"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseiller général de l’Essonne",
+          "start": "1998-03",
+          "end": "2004-04",
+          "source": {
+            "label": "Polifra · Mandats locaux",
+            "url": "https://www.polifra.fr/Polfr/politiques/personne.php?id=83"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Génération.s",
+          "category": "Parti politique",
+          "status": "Soutien officiel",
+          "summary": "Le parti a annoncé son soutien à Jean-Luc Mélenchon en novembre 2026.",
+          "source": {
+            "label": "LCP · Le soutien de Génération.s",
+            "url": "https://lcp.fr/actualites/presidentielle-generations-officialise-son-soutien-a-jean-luc-melenchon-445502"
+          }
+        }
+      ],
+      "budget": [
+        {
+          "kind": "Recettes nouvelles",
+          "amount": "106,4 Md€",
+          "period": "Contre-budget 2027",
+          "detail": "Recettes supplémentaires du contre-budget présenté par LFI à l’Assemblée.",
+          "source": {
+            "label": "LCP · Présentation du contre-budget de LFI",
+            "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+          }
+        },
+        {
+          "kind": "Dépenses nouvelles",
+          "amount": "81,7 Md€",
+          "period": "Contre-budget 2027",
+          "detail": "Dépenses supplémentaires du contre-budget présenté par LFI à l’Assemblée.",
+          "source": {
+            "label": "LCP · Présentation du contre-budget de LFI",
+            "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+          }
+        },
+        {
+          "kind": "Réduction du déficit visée",
+          "amount": "24,7 Md€",
+          "period": "Contre-budget 2027",
+          "detail": "Écart entre les recettes nouvelles et les dépenses nouvelles proposées.",
+          "source": {
+            "label": "LCP · Présentation du contre-budget de LFI",
+            "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+          }
+        }
+      ],
+      "hasAssemblyVotes": true,
+      "voteLinks": [
+        {
+          "label": "Assemblée nationale · Archives de la XVe législature",
+          "url": "https://data.assemblee-nationale.fr/archives-anterieures/archives-15e/scrutins"
+        },
+        {
+          "label": "Parlement européen · Mandats de Jean-Luc Mélenchon",
+          "url": "https://www.europarl.europa.eu/meps/fr/96743/JEAN-LUC_MELENCHON/history/8"
+        }
+      ],
+      "coherence": [
+        {
+          "title": "Encadrement des prix essentiels",
+          "detail": "Le 13 janvier 2022, Jean-Luc Mélenchon a voté pour le premier article de la proposition de loi sur le blocage de certains prix. Son programme 2027 propose à nouveau d’agir sur les prix des biens essentiels. Les listes de produits peuvent différer.",
+          "program": {
+            "label": "L’Avenir en commun · Prix et pouvoir d’achat",
+            "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
+          },
+          "vote": {
+            "label": "Assemblée nationale · Scrutin n°4289",
+            "url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/4289"
+          },
+          "aligned": true
+        }
+      ]
+    },
+    "lepen": {
+      "birthDate": "1968-08-05",
+      "birthPlace": "Neuilly-sur-Seine",
+      "birthSource": {
+        "label": "Assemblée nationale",
+        "url": "https://www2.assemblee-nationale.fr/sycomore/fiche/19249"
+      },
+      "affiliationUrl": "https://rassemblementnational.fr/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/500px-Marine_Le_Pen_2025_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg",
+        "author": "Vox España",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+        "cropped": true
+      },
+      "timeline": [
+        {
+          "period": "2022",
+          "category": "Présidentielle",
+          "title": "Accède au second tour pour la deuxième fois",
+          "detail": "Elle affronte Emmanuel Macron au second tour, comme en 2017.",
+          "source": {
+            "label": "Associated Press",
+            "url": "https://apnews.com/article/afd3adefcaf2d814e94e63d4495a3697"
+          }
+        },
+        {
+          "period": "2017",
+          "category": "Mandat",
+          "title": "Élue députée du Pas-de-Calais",
+          "detail": "Elle est réélue dans la onzième circonscription en 2022 et en 2024.",
+          "source": {
+            "label": "Assemblée nationale",
+            "url": "https://www2.assemblee-nationale.fr/sycomore/fiche/19249"
+          }
+        },
+        {
+          "period": "2011–2021",
+          "category": "Parti",
+          "title": "Préside le Front national, devenu Rassemblement national",
+          "detail": "Le parti prend le nom de Rassemblement national en 2018.",
+          "source": {
+            "label": "Larousse",
+            "url": "https://www.larousse.fr/encyclopedie/personnage/wd/185781"
+          }
+        },
+        {
+          "period": "2004–2017",
+          "category": "Mandat",
+          "title": "Députée européenne",
+          "detail": "Elle siège au Parlement européen durant trois législatures.",
+          "source": {
+            "label": "Parlement européen",
+            "url": "https://www.europarl.europa.eu/meps/fr/28210/MARINE_LE%2BPEN/history/8"
+          }
+        },
+        {
+          "period": "1992–1998",
+          "category": "Travail",
+          "title": "Avocate au barreau de Paris",
+          "detail": "Elle rejoint ensuite le service juridique du Front national.",
+          "source": {
+            "label": "Larousse",
+            "url": "https://www.larousse.fr/encyclopedie/personnage/wd/185781"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Députée du Pas-de-Calais",
+          "details": "11ᵉ circonscription · Réélue en juin 2024",
+          "source": {
+            "label": "Assemblée nationale · Marine Le Pen",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA720614"
+          },
+          "allowance": {
+            "amount": 7637.39,
+            "unit": "bruts par mois",
+            "context": "Barème de l’Assemblée nationale · 5 953,34 € nets par mois avant impôt sur le revenu.",
+            "source": {
+              "label": "Assemblée nationale · Barème des députés",
+              "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+            }
+          }
+        }
+      ],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Avocate au barreau de Paris",
+          "start": "1992",
+          "end": "1998",
+          "source": {
+            "label": "Larousse · Biographie",
+            "url": "https://www.larousse.fr/encyclopedie/personnage/wd/185781"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Députée européenne",
+          "start": "2004-07",
+          "end": "2017-06",
+          "source": {
+            "label": "Parlement européen · Marine Le Pen",
+            "url": "https://www.europarl.europa.eu/meps/fr/28210/MARINE_LE%2BPEN/history/8"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Députée du Pas-de-Calais",
+          "start": "2017-06",
+          "end": null,
+          "source": {
+            "label": "Assemblée nationale · Historique des mandats",
+            "url": "https://www2.assemblee-nationale.fr/sycomore/fiche/19249"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseillère régionale du Nord-Pas-de-Calais",
+          "start": "1998",
+          "end": "2004",
+          "source": {
+            "label": "Institut Montaigne · Parcours électif",
+            "url": "https://www.institutmontaigne.org/presidentielle-2022/candidats/marine-le-pen/"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Jordan Bardella",
+          "category": "Politique",
+          "status": "Proche politique",
+          "summary": "Le président du RN a présenté le contre-budget et la trajectoire financière aux côtés de Marine Le Pen.",
+          "source": {
+            "label": "Public Sénat · Trajectoire budgétaire du RN",
+            "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+          }
+        },
+        {
+          "name": "Jean-Philippe Tanguy",
+          "category": "Politique",
+          "status": "Proche politique",
+          "summary": "Le député du RN a participé à la présentation du plan budgétaire du parti.",
+          "source": {
+            "label": "Public Sénat · Trajectoire budgétaire du RN",
+            "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+          }
+        }
+      ],
+      "budget": [
+        {
+          "kind": "Économies nettes",
+          "amount": "140 Md€",
+          "period": "Objectif à l’horizon 2032",
+          "detail": "Trajectoire financière annoncée par le Rassemblement national.",
+          "source": {
+            "label": "Public Sénat · Trajectoire budgétaire du RN",
+            "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+          }
+        }
+      ],
+      "hasAssemblyVotes": true,
+      "voteLinks": [
+        {
+          "label": "Assemblée nationale · Archives de la XVe législature",
+          "url": "https://data.assemblee-nationale.fr/archives-anterieures/archives-15e/scrutins"
+        },
+        {
+          "label": "Assemblée nationale · Archives de la XVIe législature",
+          "url": "https://data.assemblee-nationale.fr/archives-16e/votes"
+        },
+        {
+          "label": "Assemblée nationale · Scrutins publics de la XVIIe législature",
+          "url": "https://data.assemblee-nationale.fr/travaux-parlementaires/votes"
+        },
+        {
+          "label": "Parlement européen · Mandats de Marine Le Pen",
+          "url": "https://www.europarl.europa.eu/meps/fr/28210/MARINE_LE+PEN/history/8"
+        }
+      ],
+      "positions": [
+        {
+          "title": "Proposer un référendum sur l’immigration",
+          "detail": "La profession de foi associait ce vote à un renforcement des conditions d’entrée et de séjour.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi de Marine Le Pen · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-06-Marine-Le-Pen-Declaration-accessible.pdf?utm_source=chatgpt.com"
+          }
+        },
+        {
+          "title": "Réserver certaines aides aux Français",
+          "detail": "Cette priorité figurait dans la profession de foi de la campagne précédente.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi de Marine Le Pen · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-06-Marine-Le-Pen-Declaration-accessible.pdf?utm_source=chatgpt.com"
+          }
+        }
+      ]
+    },
+    "attal": {
+      "birthDate": "1989-03-16",
+      "birthPlace": "Clamart",
+      "birthSource": {
+        "label": "Gouvernement",
+        "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+      },
+      "affiliationUrl": "https://parti-renaissance.fr/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/500px-Gabriel_Attal_2025_%28close_crop%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg",
+        "author": "Ismail Aissoub",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+        "cropped": true
+      },
+      "timeline": [
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature à la présidentielle de 2027",
+          "detail": "Il se lance dans la campagne en mai.",
+          "source": {
+            "label": "Le Figaro",
+            "url": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-gabriel-attal-candidat-renaissance-20261013"
+          }
+        },
+        {
+          "period": "Décembre 2024",
+          "category": "Parti",
+          "title": "Élu secrétaire général de Renaissance",
+          "detail": "Le conseil national du parti le choisit le 8 décembre.",
+          "source": {
+            "label": "Renaissance",
+            "url": "https://parti-renaissance.fr/le-parti"
+          }
+        },
+        {
+          "period": "Janvier–septembre 2024",
+          "category": "Gouvernement",
+          "title": "Premier ministre",
+          "detail": "Il est nommé à Matignon après avoir dirigé le ministère de l’Éducation nationale.",
+          "source": {
+            "label": "Gouvernement",
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+          }
+        },
+        {
+          "period": "2020–2024",
+          "category": "Gouvernement",
+          "title": "Porte-parole, puis ministre",
+          "detail": "Il est porte-parole du gouvernement, ministre délégué aux Comptes publics, puis ministre de l’Éducation nationale.",
+          "source": {
+            "label": "Gouvernement",
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+          }
+        },
+        {
+          "period": "2017",
+          "category": "Mandat",
+          "title": "Élu député des Hauts-de-Seine",
+          "detail": "Il représente la dixième circonscription.",
+          "source": {
+            "label": "Gouvernement",
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+          }
+        },
+        {
+          "period": "2012",
+          "category": "Travail",
+          "title": "Rejoint le cabinet de Marisol Touraine",
+          "detail": "Il travaille auprès de la ministre des Affaires sociales et de la Santé.",
+          "source": {
+            "label": "Le Figaro",
+            "url": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-gabriel-attal-candidat-renaissance-20261013"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Député des Hauts-de-Seine",
+          "details": "10ᵉ circonscription · Réélu en juillet 2024",
+          "source": {
+            "label": "Assemblée nationale · Gabriel Attal",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190/fonctions"
+          },
+          "allowance": {
+            "amount": 7637.39,
+            "unit": "bruts par mois",
+            "context": "Barème de l’Assemblée nationale · 5 953,34 € nets par mois avant impôt sur le revenu.",
+            "source": {
+              "label": "Assemblée nationale · Barème des députés",
+              "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+            }
+          }
+        },
+        {
+          "title": "Conseiller municipal de Vanves",
+          "details": "Réélu en mars 2026",
+          "source": {
+            "label": "Ministère de l’Intérieur · Vanves, municipales 2026",
+            "url": "https://www.resultats-elections.interieur.gouv.fr/municipales2026/ensemble_geographique/11/92/92075/nouvelle_assemblee/index.html"
+          },
+          "allowance": {
+            "amount": 100.29666666666667,
+            "unit": "bruts par réunion",
+            "context": "Sur présence effective, jusqu’à 12 réunions indemnisées par an selon la délibération de mars 2026.",
+            "source": {
+              "label": "Ville de Vanves · Délibération du 31 mars 2026",
+              "url": "https://www.vanves.fr/app/uploads/1/2026/04/LISTE-DES-DELIBERATIONS-CM-DU-31-MARS-2026.pdf"
+            }
+          }
+        }
+      ],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Collaborateur au cabinet de Marisol Touraine",
+          "start": "2012",
+          "end": "2017",
+          "source": {
+            "label": "L’Étudiant · Parcours ministériel",
+            "url": "https://www.letudiant.fr/educpros/actualite/gabriel-attal-nomme-secretaire-d-etat-aupres-du-ministre-de-l-education-nationale-et-de-la-jeunesse.html"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseiller municipal de Vanves",
+          "start": "2014-03",
+          "end": null,
+          "source": {
+            "label": "Gouvernement · Parcours de Gabriel Attal",
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/gabriel-attal"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Député des Hauts-de-Seine",
+          "start": "2017-06",
+          "end": "2018-11",
+          "source": {
+            "label": "Assemblée nationale · Gabriel Attal",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190/fonctions"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Député des Hauts-de-Seine",
+          "start": "2024-09",
+          "end": null,
+          "source": {
+            "label": "Assemblée nationale · Gabriel Attal",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190/fonctions"
+          }
+        }
+      ],
+      "budget": [
+        {
+          "kind": "Économies annoncées",
+          "amount": "150 Md€",
+          "period": "Sur cinq ans",
+          "detail": "Objectif annoncé par Gabriel Attal dans son discours économique.",
+          "source": {
+            "label": "Gabriel Attal · Discours économique",
+            "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france"
+          }
+        },
+        {
+          "kind": "Gains administratifs pour les entreprises",
+          "amount": "20 Md€ par an",
+          "period": "À terme",
+          "detail": "Estimation de l’effet de la simplification pour les entreprises. Il s’agit d’un montant distinct des économies publiques.",
+          "source": {
+            "label": "Gabriel Attal · Discours économique",
+            "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Violette Spillebout",
+          "category": "Politique",
+          "status": "Porte-parole",
+          "summary": "La députée Renaissance fait partie des porte-parole de campagne.",
+          "source": {
+            "label": "Public Sénat · Équipe de campagne de Gabriel Attal",
+            "url": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-la-saison-3-du-macronisme-ni-un-retour-a-lump-gabriel-attal-joue-la-carte-des-nouveaux-visages-pour-marquer-sa-dif"
+          }
+        },
+        {
+          "name": "Jean-Charles Orsucci",
+          "category": "Politique",
+          "status": "Porte-parole",
+          "summary": "Le maire de Bonifacio suit notamment les questions de décentralisation pour la campagne.",
+          "source": {
+            "label": "Public Sénat · Équipe de campagne de Gabriel Attal",
+            "url": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-la-saison-3-du-macronisme-ni-un-retour-a-lump-gabriel-attal-joue-la-carte-des-nouveaux-visages-pour-marquer-sa-dif"
+          }
+        }
+      ],
+      "hasAssemblyVotes": true,
+      "voteLinks": [
+        {
+          "label": "Assemblée nationale · Archives de la XVe législature",
+          "url": "https://data.assemblee-nationale.fr/archives-anterieures/archives-15e/scrutins"
+        },
+        {
+          "label": "Assemblée nationale · Archives de la XVIe législature",
+          "url": "https://data.assemblee-nationale.fr/archives-16e/votes"
+        },
+        {
+          "label": "Assemblée nationale · Scrutins publics de la XVIIe législature",
+          "url": "https://data.assemblee-nationale.fr/travaux-parlementaires/votes"
+        }
+      ],
+      "coherence": [
+        {
+          "title": "Soutien à l’Ukraine",
+          "detail": "Le 12 mars 2025, Gabriel Attal a voté pour une résolution appelant à renforcer le soutien à l’Ukraine. En septembre 2026, il a défendu la poursuite du soutien français. Le rapprochement porte sur le principe du soutien.",
+          "program": {
+            "label": "RTL · Entretien de Gabriel Attal",
+            "url": "https://www.rtl.fr/actu/politique/elle-a-toujours-refuse-ou-essaye-de-bloquer-les-mesures-de-soutien-a-l-ukraine-sur-rtl-gabriel-attal-accuse-marine-le-pen-d-etre-le-proxy-du-regime-du-kremlin-7900676814"
+          },
+          "vote": {
+            "label": "Assemblée nationale · Scrutin n°988",
+            "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/988"
+          },
+          "aligned": true
+        }
+      ],
+      "positions": [
+        {
+          "title": "Garantir une stabilité fiscale de dix ans aux entreprises",
+          "detail": "Le candidat présente cette stabilité comme un levier de visibilité pour investir.",
+          "context": "Orientations annoncées en 2026",
+          "source": {
+            "label": "Gabriel Attal · Discours de politique économique",
+            "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france"
+          }
+        },
+        {
+          "title": "Réduire d’un quart les démarches administratives des entreprises",
+          "detail": "Sa campagne estime le gain à 20 milliards d’euros par an pour les entreprises à terme.",
+          "context": "Orientations annoncées en 2026",
+          "source": {
+            "label": "Gabriel Attal · Discours de politique économique",
+            "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france"
+          }
+        }
+      ]
+    },
+    "philippe": {
+      "birthDate": "1970-11-28",
+      "birthPlace": "Rouen",
+      "birthSource": {
+        "label": "Gouvernement",
+        "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/edouard-philippe"
+      },
+      "affiliationUrl": "https://horizonsleparti.fr/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edouard_Philippe_en_2025.png/500px-Edouard_Philippe_en_2025.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_en_2025.png",
+        "author": "Maxime Davaine",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+        "cropped": false
+      },
+      "timeline": [
+        {
+          "period": "2024",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature pour 2027",
+          "detail": "Il rend publique sa décision en septembre 2024.",
+          "source": {
+            "label": "Le Point · Entretien de candidature",
+            "url": "https://www.lepoint.fr/politique/exclusif-edouard-philippe-je-serai-candidat-a-la-prochaine-election-presidentielle-03-09-2024-2569359_20.php"
+          }
+        },
+        {
+          "period": "2021",
+          "category": "Parti",
+          "title": "Fonde Horizons",
+          "detail": "Il lance le parti au Havre.",
+          "source": {
+            "label": "Avec Édouard 2027",
+            "url": "https://www.edouardphilippe.fr/edouard-philippe"
+          }
+        },
+        {
+          "period": "2017–2020",
+          "category": "Gouvernement",
+          "title": "Premier ministre",
+          "detail": "Il dirige le gouvernement durant le premier quinquennat d’Emmanuel Macron, puis retrouve la mairie du Havre en 2020.",
+          "source": {
+            "label": "Gouvernement",
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/edouard-philippe"
+          }
+        },
+        {
+          "period": "2010",
+          "category": "Mandat",
+          "title": "Devient maire du Havre",
+          "detail": "Il succède à Antoine Rufenacht et est élu au premier tour en 2014.",
+          "source": {
+            "label": "Gouvernement",
+            "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+          }
+        },
+        {
+          "period": "2007–2010",
+          "category": "Travail",
+          "title": "Directeur des affaires publiques d’Areva",
+          "detail": "Il rejoint le groupe industriel après avoir travaillé comme avocat.",
+          "source": {
+            "label": "Gouvernement",
+            "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+          }
+        },
+        {
+          "period": "1997",
+          "category": "Travail",
+          "title": "Entre au Conseil d’État",
+          "detail": "Il débute au Conseil d’État à sa sortie de l’ENA.",
+          "source": {
+            "label": "Gouvernement",
+            "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Maire du Havre",
+          "details": "De 2010 à 2017 · De nouveau en fonction depuis 2020",
+          "source": {
+            "label": "Ville du Havre",
+            "url": "https://lehavre.fr/ma-ville/le-conseil-municipal/les-elus/edouard-philippe"
+          },
+          "allowance": {
+            "amount": 3994.0833333333335,
+            "unit": "nets par mois",
+            "context": "Moyenne de 2016 · indemnité annuelle déclarée divisée par 12.",
+            "source": {
+              "label": "HATVP · Déclaration d’intérêts d’Édouard Philippe",
+              "url": "https://www.hatvp.fr/livraison/dossiers/philippe-edouard-dim20665-commune-le-havre.pdf"
+            }
+          }
+        },
+        {
+          "title": "Président de la communauté urbaine Le Havre Seine Métropole",
+          "details": "Réélu en avril 2026",
+          "source": {
+            "label": "Le Havre Seine Métropole",
+            "url": "https://www.lehavreseinemetropole.fr/actualites/edouard-philippe-reelu-la-presidence-de-la-communaute-urbaine-le-havre-seine-metropole"
+          }
+        }
+      ],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Membre du Conseil d’État",
+          "start": "1997",
+          "end": "2002",
+          "source": {
+            "label": "Gouvernement · Parcours d’Édouard Philippe",
+            "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+          }
+        },
+        {
+          "type": "work",
+          "title": "Avocat chez Debevoise & Plimpton",
+          "start": "2005",
+          "end": "2007",
+          "source": {
+            "label": "Gouvernement · Parcours d’Édouard Philippe",
+            "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+          }
+        },
+        {
+          "type": "work",
+          "title": "Directeur des affaires publiques chez Areva",
+          "start": "2007-10",
+          "end": "2010-10",
+          "source": {
+            "label": "Gouvernement · Parcours d’Édouard Philippe",
+            "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+          }
+        },
+        {
+          "type": "work",
+          "title": "Avocat chez Wilhelm & Associés",
+          "start": "2011-03",
+          "end": "2012-07",
+          "source": {
+            "label": "Gouvernement · Parcours d’Édouard Philippe",
+            "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Adjoint au maire, puis maire du Havre",
+          "start": "2001",
+          "end": "2017-05",
+          "source": {
+            "label": "Gouvernement · Parcours d’Édouard Philippe",
+            "url": "https://www.info.gouv.fr/actualite/edouard-philippe-est-nomme-premier-ministre"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Maire du Havre",
+          "start": "2020-07",
+          "end": null,
+          "source": {
+            "label": "Ville du Havre",
+            "url": "https://lehavre.fr/ma-ville/le-conseil-municipal/les-elus/edouard-philippe"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseiller régional de Haute-Normandie",
+          "start": "2004",
+          "end": "2008",
+          "source": {
+            "label": "Gouvernement · Biographie",
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/edouard-philippe"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Député de la Seine-Maritime",
+          "start": "2012-06",
+          "end": "2017-06",
+          "source": {
+            "label": "Assemblée nationale · Édouard Philippe",
+            "url": "https://www2.assemblee-nationale.fr/sycomore/fiche?legislature=61&num_dept=18496"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseiller général de Seine-Maritime",
+          "start": "2008-03",
+          "end": "2012-04",
+          "source": {
+            "label": "Polifra · Mandats locaux",
+            "url": "https://polifra.fr/Polfr/politiques/personne.php?id=66"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Christophe Béchu",
+          "category": "Politique",
+          "status": "Soutien public",
+          "summary": "Christophe Béchu défend publiquement la candidature d’Édouard Philippe. Son comité de campagne annonce par ailleurs qu’il prendra la tête d’Horizons le 1er octobre 2026.",
+          "source": {
+            "label": "Édouard Philippe · Comité de campagne",
+            "url": "https://www.edouardphilippe.fr/actualites/le-comite-de-campagne-est-lance"
+          }
+        }
+      ],
+      "budget": [
+        {
+          "kind": "Effort budgétaire annoncé",
+          "amount": "Près de 150 Md€",
+          "period": "D’ici la fin du quinquennat",
+          "detail": "La campagne répartit l’effort entre les dépenses sociales, l’État et les collectivités, et les effets attendus de la croissance.",
+          "source": {
+            "label": "Édouard Philippe · Programme de finances publiques",
+            "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+          }
+        },
+        {
+          "kind": "Objectif de déficit",
+          "amount": "Sous 2,5 % du PIB",
+          "period": "En fin de quinquennat",
+          "detail": "Objectif figurant dans le programme de finances publiques.",
+          "source": {
+            "label": "Édouard Philippe · Programme de finances publiques",
+            "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+          }
+        }
+      ],
+      "hasAssemblyVotes": true,
+      "voteLinks": [
+        {
+          "label": "Assemblée nationale · Archives de la XIVe législature",
+          "url": "https://data.assemblee-nationale.fr/archives-anterieures/archives-14e/scrutins"
+        },
+        {
+          "label": "Assemblée nationale · Fonctions et mandats",
+          "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA345619/fonctions?archive=oui"
+        }
+      ],
+      "voteNote": "Le comparateur reprend les mentions individuelles du fichier ouvert de la XIVe législature. Les résultats collectifs ne permettent pas d’attribuer automatiquement un vote à Édouard Philippe."
+    },
+    "riner": {
+      "birthDate": "1989-04-07",
+      "birthPlace": "Pointe-à-Pitre (Guadeloupe)",
+      "birthSource": {
+        "label": "Équipe de France olympique",
+        "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+      },
+      "affiliationLabel": "Sans étiquette · La France qu’on veut",
+      "affiliationUrl": "https://www.teddyriner.com/",
+      "affiliationLinkLabel": "Site officiel de Teddy Riner",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Teddy_Riner_Cannes_2016.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg",
+        "author": "Georges Biard",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.fr",
+        "cropped": false
+      },
+      "timeline": [
+        {
+          "period": "Novembre 2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature à la présidentielle de 2027",
+          "detail": "Il présente son initiative sous le nom « La France qu’on veut ».",
+          "source": {
+            "label": "Le Parisien · Entretien de candidature",
+            "url": "https://www.leparisien.fr/elections/presidentielle/presidentielle-2027-je-suis-candidat-pour-dire-quon-peut-relever-la-france-teddy-riner-se-lance-dans-la-competition-09-11-2026-36MFSFMWDFGATLM2YGR3MDF4QI.php"
+          }
+        },
+        {
+          "period": "2024",
+          "category": "Sport",
+          "title": "Deux médailles d’or aux Jeux de Paris",
+          "detail": "Il remporte le titre individuel des plus de 100 kg et celui par équipes mixtes.",
+          "source": {
+            "label": "Équipe de France olympique",
+            "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+          }
+        },
+        {
+          "period": "2021",
+          "category": "Sport",
+          "title": "Champion olympique par équipes à Tokyo",
+          "detail": "Aux Jeux de Tokyo 2020, disputés en 2021, il décroche aussi le bronze en individuel.",
+          "source": {
+            "label": "Équipe de France olympique",
+            "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+          }
+        },
+        {
+          "period": "2012 et 2016",
+          "category": "Sport",
+          "title": "Champion olympique à Londres et à Rio",
+          "detail": "Il remporte l’or dans la catégorie des plus de 100 kg aux deux éditions.",
+          "source": {
+            "label": "Équipe de France olympique",
+            "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+          }
+        },
+        {
+          "period": "2007",
+          "category": "Sport",
+          "title": "Premier titre mondial senior",
+          "detail": "Il devient champion du monde à 18 ans dans la catégorie des plus de 100 kg.",
+          "source": {
+            "label": "Équipe de France olympique",
+            "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+          }
+        }
+      ],
+      "currentMandates": [],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Carrière de judoka de haut niveau depuis son premier titre mondial senior",
+          "start": "2007-09",
+          "end": null,
+          "source": {
+            "label": "Équipe de France olympique · Palmarès de Teddy Riner",
+            "url": "https://www.equipedefrance.com/athlete/teddy-riner"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Philippe Véran",
+          "category": "Chef d’entreprise",
+          "status": "Soutien documenté",
+          "summary": "Le 10 novembre, Le Dauphiné libéré présente l’entrepreneur et son réseau parmi les premiers soutiens de Teddy Riner.",
+          "source": {
+            "label": "Le Dauphiné libéré · Les soutiens de Teddy Riner",
+            "url": "https://www.ledauphine.com/elections/2026/11/10/il-ne-sera-pas-un-candidat-paillette-comment-teddy-riner-bouscule-la-campagne"
+          }
+        },
+        {
+          "name": "François Braun",
+          "category": "Politique",
+          "status": "A pris ses distances",
+          "summary": "L’ancien ministre de la Santé a pris ses distances quelques jours après le lancement de la candidature.",
+          "source": {
+            "label": "Le Parisien · L’équipe et les premiers soutiens de Teddy Riner",
+            "url": "https://www.youtube.com/watch?v=6j5jw9Q2s2k"
+          }
+        }
+      ],
+      "voteNote": "Aucun mandat de député documenté sur cette fiche.",
+      "programmeNote": "Les propositions de Teddy Riner sont présentées à partir de ses premières déclarations de campagne et des entretiens disponibles."
+    },
+    "glucksmann": {
+      "birthDate": "1979-10-15",
+      "birthPlace": "Boulogne-Billancourt",
+      "birthSource": {
+        "label": "Parlement européen",
+        "url": "https://www.europarl.europa.eu/meps/fr/197694/name/cv"
+      },
+      "affiliationUrl": "https://place-publique.eu/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Rapha%C3%ABl_Glucksmann-1040808_%28cropped%29.jpg/500px-Rapha%C3%ABl_Glucksmann-1040808_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040808_(cropped).jpg",
+        "author": "Harald Krichel",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+        "cropped": true
+      },
+      "timeline": [
+        {
+          "period": "2024",
+          "category": "Mandat",
+          "title": "Réélu au Parlement européen",
+          "detail": "Il conduit de nouveau la liste commune de Place publique et du Parti socialiste.",
+          "source": {
+            "label": "Place publique",
+            "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+          }
+        },
+        {
+          "period": "2019",
+          "category": "Mandat",
+          "title": "Élu député européen",
+          "detail": "Il conduit la liste d’alliance entre le Parti socialiste et Place publique.",
+          "source": {
+            "label": "Parlement européen",
+            "url": "https://www.europarl.europa.eu/meps/fr/197694/name/cv"
+          }
+        },
+        {
+          "period": "2018",
+          "category": "Parti",
+          "title": "Cofonde Place publique",
+          "detail": "Il participe au lancement du mouvement politique.",
+          "source": {
+            "label": "Place publique",
+            "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+          }
+        },
+        {
+          "period": "2008–2013",
+          "category": "Travail",
+          "title": "Conseiller auprès du président géorgien",
+          "detail": "Il travaille auprès de Mikheïl Saakachvili sur l’intégration européenne de la Géorgie.",
+          "source": {
+            "label": "Place publique",
+            "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+          }
+        },
+        {
+          "period": "2002–2004",
+          "category": "Travail",
+          "title": "Journaliste puis coréalisateur de documentaire",
+          "detail": "Il commence comme journaliste en Algérie et coréalise « Tuez-les tous ! », sur le génocide des Tutsis au Rwanda.",
+          "source": {
+            "label": "Place publique",
+            "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Député européen",
+          "details": "Depuis juillet 2019 · Réélu en juin 2024",
+          "source": {
+            "label": "Parlement européen · Raphaël Glucksmann",
+            "url": "https://www.europarl.europa.eu/meps/fr/197694/RAPHAEL_GLUCKSMANN/home"
+          },
+          "allowance": {
+            "amount": 11255.26,
+            "unit": "bruts par mois",
+            "context": "Barème 2025 du Parlement européen · 8 772,70 € après impôt européen et cotisations, avant imposition nationale éventuelle.",
+            "source": {
+              "label": "Parlement européen · Rémunération",
+              "url": "https://www.europarl.europa.eu/meps/fr/about/meps"
+            }
+          }
+        }
+      ],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Journaliste puis coréalisateur de documentaire",
+          "start": "2002",
+          "end": "2004",
+          "source": {
+            "label": "Place publique · Biographie",
+            "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+          }
+        },
+        {
+          "type": "work",
+          "title": "Conseiller auprès du président géorgien",
+          "start": "2008",
+          "end": "2013",
+          "source": {
+            "label": "Place publique · Biographie",
+            "url": "https://place-publique.eu/trombinoscope/d7gAAtkKcvueTJRMqeYBC/raphael-glucksmann"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Député européen",
+          "start": "2019-07",
+          "end": null,
+          "source": {
+            "label": "Parlement européen · Raphaël Glucksmann",
+            "url": "https://www.europarl.europa.eu/meps/fr/197694/RAPHAEL_GLUCKSMANN/home"
+          }
+        },
+        {
+          "type": "work",
+          "title": "Directeur de la rédaction du Nouveau Magazine littéraire",
+          "start": "2017",
+          "end": "2018",
+          "source": {
+            "label": "Parlement européen · Curriculum vitae",
+            "url": "https://www.europarl.europa.eu/meps/fr/197694/name/cv"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Yannick Jadot",
+          "category": "Politique",
+          "status": "Appui au projet",
+          "summary": "Le sénateur porte avec Raphaël Glucksmann le livret de mesures écologiques des 100 premiers jours.",
+          "source": {
+            "label": "Livret des 100 jours · Révolution écologique",
+            "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+          }
+        }
+      ],
+      "budget": [
+        {
+          "kind": "Investissements annoncés",
+          "amount": "200 Md€",
+          "period": "Sur cinq ans",
+          "detail": "Enveloppe annoncée pour le plan de transition écologique.",
+          "source": {
+            "label": "Livret des 100 jours · Révolution écologique",
+            "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+          }
+        },
+        {
+          "kind": "Recette annoncée",
+          "amount": "Environ 50 Md€",
+          "period": "Prélèvement unique",
+          "detail": "Prélèvement de 5 % sur les patrimoines supérieurs à 100 millions d’euros, avec produit estimé par les auteurs du livret.",
+          "source": {
+            "label": "Livret des 100 jours · Révolution écologique",
+            "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+          }
+        },
+        {
+          "kind": "Montant annoncé à redistribuer",
+          "amount": "Environ 15 Md€",
+          "period": "Annonce du 23 août 2026",
+          "detail": "Ordre de grandeur associé à la baisse des cotisations salariales et au financement proposé par un prélèvement sur les fortunes et les très gros héritages.",
+          "source": {
+            "label": "franceinfo · Premières mesures présentées par Raphaël Glucksmann",
+            "url": "https://www.franceinfo.fr/elections/presidentielle/le-cofondateur-de-place-publique-raphael-glucksmann-officialise-sa-candidature-a-l-election-presidentielle-pour-relever-la-france_8158841.html"
+          }
+        }
+      ],
+      "voteLinks": [
+        {
+          "label": "Parlement européen · Profil et activités",
+          "url": "https://www.europarl.europa.eu/meps/fr/197694/RAPHAEL_GLUCKSMANN/home"
+        },
+        {
+          "label": "Parlement européen · Résolution 2025/2528",
+          "url": "https://www.europarl.europa.eu/doceo/document/TA-10-2025-0033_FR.html"
+        }
+      ],
+      "voteNote": "Sélection de votes au Parlement européen.",
+      "coherence": [
+        {
+          "title": "Soutien à l’Ukraine",
+          "detail": "Le 12 mars 2025, Raphaël Glucksmann a voté pour la résolution sur la poursuite du soutien européen. Sa position de campagne défend également une aide accrue. Le rapprochement porte sur le principe du soutien.",
+          "program": {
+            "label": "Place publique · Le soutien à l’Ukraine",
+            "url": "https://place-publique.eu/posts/4dI4tTIGPNyO7Y8fvfpddJ/4-ans-plus-tard-proteger-l-ukraine-c-est-toujours-proteger-l-europe"
+          },
+          "vote": {
+            "label": "Parlement européen · Vote nominatif du 12 mars 2025",
+            "url": "https://data.europarl.europa.eu/distribution/reds_iPlPv_Rcv/PV-10-2025-03-12-RCV/PV-10-2025-03-12-RCV-FNL_en.xml"
+          },
+          "aligned": true
+        }
+      ]
+    },
+    "retailleau": {
+      "birthDate": "1960-11-20",
+      "birthPlace": "Cholet",
+      "birthSource": {
+        "label": "Ministère de l’Intérieur",
+        "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"
+      },
+      "affiliationUrl": "https://republicains.fr/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg/500px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l'Int%C3%A9rieur_fran%C3%A7ais_(3x4_cropped).jpg",
+        "author": "Anthony Montardy",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+        "cropped": true
+      },
+      "timeline": [
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Désigné candidat des Républicains pour 2027",
+          "detail": "La désignation est annoncée à l’issue d’une consultation des adhérents en avril.",
+          "source": {
+            "label": "Les Républicains",
+            "url": "https://republicains.fr/actualites/2026/04/20/bruno-retailleau-largement-designe-comme-candidat-des-republicains-pour-lelection-presidentielle/"
+          }
+        },
+        {
+          "period": "2025",
+          "category": "Parti",
+          "title": "Élu président des Républicains",
+          "detail": "Il prend la tête du parti en mai.",
+          "source": {
+            "label": "Les Républicains",
+            "url": "https://republicains.fr/actualites/2025/07/18/bruno-retailleau-en-2027-je-ferai-tout-pour-faire-gagner-la-droite/"
+          }
+        },
+        {
+          "period": "2024–2025",
+          "category": "Gouvernement",
+          "title": "Ministre de l’Intérieur",
+          "detail": "Il occupe la fonction dans les gouvernements de Michel Barnier, de François Bayrou et dans le premier gouvernement de Sébastien Lecornu.",
+          "source": {
+            "label": "Ministère de l’Intérieur",
+            "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"
+          }
+        },
+        {
+          "period": "2016–2017",
+          "category": "Mandat",
+          "title": "Président de la région Pays de la Loire",
+          "detail": "Il préside le conseil régional avant de se recentrer sur son mandat national.",
+          "source": {
+            "label": "Ministère de l’Intérieur",
+            "url": "https://www.interieur.gouv.fr/ministres/bruno-retailleau"
+          }
+        },
+        {
+          "period": "2004",
+          "category": "Mandat",
+          "title": "Élu sénateur de la Vendée",
+          "detail": "Il préside le groupe UMP puis Les Républicains au Sénat de 2014 à 2024.",
+          "source": {
+            "label": "Sénat",
+            "url": "https://www.senat.fr/senateur/retailleau_bruno04033b.html"
+          }
+        },
+        {
+          "period": "1985–1994",
+          "category": "Travail",
+          "title": "Travaille dans la radio et la formation",
+          "detail": "Il est directeur général adjoint d’Alouette, puis dirige l’école de communication Sciencescom.",
+          "source": {
+            "label": "Sud Radio",
+            "url": "https://www.sudradio.fr/la-biographie-et-le-cv-de-bruno-retailleau"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Sénateur de la Vendée",
+          "details": "Mandat repris en novembre 2025 · Réélu en septembre 2026",
+          "source": {
+            "label": "Sénat · Bruno Retailleau",
+            "url": "https://www.senat.fr/senateur/retailleau_bruno04033b.html"
+          },
+          "allowance": {
+            "amount": 7637.39,
+            "unit": "bruts par mois",
+            "context": "Barème de l’indemnité parlementaire publié par le Sénat.",
+            "source": {
+              "label": "Sénat · Indemnité parlementaire",
+              "url": "https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/lindemnite-parlementaire.html"
+            }
+          }
+        }
+      ],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Direction de Radio Alouette, puis de l’école Sciencescom",
+          "start": "1985",
+          "end": "1994",
+          "source": {
+            "label": "Sud Radio · Biographie",
+            "url": "https://www.sudradio.fr/la-biographie-et-le-cv-de-bruno-retailleau"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Sénateur de la Vendée",
+          "start": "2004-10",
+          "end": "2024-10",
+          "source": {
+            "label": "Sénat · Bruno Retailleau",
+            "url": "https://www.senat.fr/senateur/retailleau_bruno04033b.html"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Sénateur de la Vendée",
+          "start": "2025-11",
+          "end": null,
+          "source": {
+            "label": "Sénat · Bruno Retailleau",
+            "url": "https://www.senat.fr/senateur/retailleau_bruno04033b.html"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Député de la Vendée",
+          "start": "1994-11",
+          "end": "1997-04",
+          "source": {
+            "label": "Assemblée nationale · Bruno Retailleau",
+            "url": "https://www2.assemblee-nationale.fr/sycomore/fiche?num_dept=6689"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Othman Nasrou",
+          "category": "Politique",
+          "status": "Équipe de campagne",
+          "summary": "Le secrétaire général des Républicains coordonne l’équipe de porte-parole de Bruno Retailleau.",
+          "source": {
+            "label": "Public Sénat · Porte-parole de Bruno Retailleau",
+            "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-qui-sont-les-porte-parole-de-bruno-retailleau"
+          }
+        }
+      ],
+      "budget": [
+        {
+          "kind": "Économies annoncées",
+          "amount": "197 Md€",
+          "period": "À l’horizon du quinquennat",
+          "detail": "Montant présenté par Bruno Retailleau en octobre 2026.",
+          "source": {
+            "label": "Public Sénat · Le plan d’économies de Bruno Retailleau",
+            "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+          }
+        },
+        {
+          "kind": "Baisses d’impôts",
+          "amount": "56 Md€",
+          "period": "Plan présenté en octobre 2026",
+          "detail": "Part annoncée pour des baisses de fiscalité visant les ménages et les entreprises.",
+          "source": {
+            "label": "Public Sénat · Le plan d’économies de Bruno Retailleau",
+            "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+          }
+        }
+      ],
+      "voteLinks": [
+        {
+          "label": "Assemblée nationale · Mandats de Bruno Retailleau",
+          "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2538/fonctions?archive=oui"
+        },
+        {
+          "label": "Sénat · Les scrutins publics",
+          "url": "https://www.senat.fr/scrutin-public/"
+        }
+      ],
+      "voteNote": "La sélection ci-dessous couvre son mandat de sénateur. Les données nominatives de son mandat de député de 1994 à 1997 ne sont pas importées.",
+      "positions": [
+        {
+          "title": "Relancer le nucléaire et développer l’hydroélectricité",
+          "detail": "Le parti présente ces deux filières comme des moyens de produire davantage d’électricité décarbonée.",
+          "context": "Orientations des Républicains sur l’électricité",
+          "source": {
+            "label": "Les Républicains · Nos propositions pour l’électricité",
+            "url": "https://republicains.fr/wp-content/uploads/2026/05/LR_Electricite_vFF070626.pdf"
+          }
+        }
+      ]
+    },
+    "tondelier": {
+      "birthDate": "1986-08-23",
+      "birthPlace": "Bois-Bernard",
+      "birthSource": {
+        "label": "Polifra · Répertoire des personnalités politiques",
+        "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+      },
+      "affiliationUrl": "https://lesecologistes.fr/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Huma2023MarineTondelier_%28cropped%29.jpg/500px-Huma2023MarineTondelier_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg",
+        "author": "Selbymay",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+        "cropped": true
+      },
+      "timeline": [
+        {
+          "period": "Décembre 2025",
+          "category": "Présidentielle",
+          "title": "Désignée pour représenter Les Écologistes",
+          "detail": "Le vote interne la désigne comme représentante du parti pour la primaire de la gauche et des écologistes.",
+          "source": {
+            "label": "Les Écologistes",
+            "url": "https://lesecologistes.fr/posts/4DGpyusxBAU4xQPexfncsx/marine-tondelier-designee-pour-representer-les-ecologistes-a-l-election-presidentielle"
+          }
+        },
+        {
+          "period": "2022",
+          "category": "Parti",
+          "title": "Élue secrétaire nationale des écologistes",
+          "detail": "Elle succède à Julien Bayou et est réélue à la tête du parti en 2025.",
+          "source": {
+            "label": "Les Écologistes Pays de la Loire",
+            "url": "https://pays-de-la-loire.lesecologistes.fr/posts/5aXIhuLIawWxNmLO6qMVDN/a-la-suite-du-congres-national-les-ligerien-ne-s-se-renforcent-dans-les-instances-nationales"
+          }
+        },
+        {
+          "period": "2021",
+          "category": "Mandat",
+          "title": "Élue conseillère régionale des Hauts-de-France",
+          "detail": "Elle rejoint le conseil régional à la suite des élections de 2021.",
+          "source": {
+            "label": "Région Hauts-de-France",
+            "url": "https://cartes.hautsdefrance.fr/system/files/7252-02_repartition_geographique_conseillers_regionaux_1er_juin_2025_et%20_elus_parlementaires.pdf"
+          }
+        },
+        {
+          "period": "2014–2026",
+          "category": "Mandat",
+          "title": "Conseillère municipale à Hénin-Beaumont",
+          "detail": "Elle siège dans l’opposition au conseil municipal.",
+          "source": {
+            "label": "Polifra · Répertoire des personnalités politiques",
+            "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+          }
+        },
+        {
+          "period": "2011–2017",
+          "category": "Travail",
+          "title": "Collaboratrice parlementaire",
+          "detail": "Elle travaille auprès de la sénatrice Aline Archimbaud, puis de la députée Cécile Duflot.",
+          "source": {
+            "label": "RTL",
+            "url": "https://www.rtl.fr/actu/politique/legislatives-2024-qui-est-marine-tondelier-figure-incontournable-dans-cette-campagne-7900400213"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Conseillère régionale des Hauts-de-France",
+          "details": "Depuis juillet 2021",
+          "source": {
+            "label": "Polifra · Dates des mandats",
+            "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+          },
+          "allowance": {
+            "amount": 2586.45,
+            "unit": "bruts par mois",
+            "context": "Barème voté en juillet 2021 pour un conseiller régional · montant indexé depuis.",
+            "source": {
+              "label": "Région Hauts-de-France · Délibération 2021.01705",
+              "url": "https://delibinternet.hautsdefrance.fr/Docs/CommissionPermanente/2021/07/20/DELIBERATION/2021.01705_deliberation.PDF"
+            }
+          }
+        }
+      ],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "title": "Collaboratrice parlementaire",
+          "start": "2011",
+          "end": "2017",
+          "source": {
+            "label": "RTL · Parcours de Marine Tondelier",
+            "url": "https://www.rtl.fr/actu/politique/legislatives-2024-qui-est-marine-tondelier-figure-incontournable-dans-cette-campagne-7900400213"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseillère municipale à Hénin-Beaumont",
+          "start": "2014-03",
+          "end": "2026-03",
+          "source": {
+            "label": "Polifra · Dates des mandats",
+            "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Conseillère régionale des Hauts-de-France",
+          "start": "2021-07",
+          "end": null,
+          "source": {
+            "label": "Polifra · Dates des mandats",
+            "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Les Écologistes",
+          "category": "Parti politique",
+          "status": "Désignation interne",
+          "summary": "La stratégie correspond à une candidature portée par le parti, dans le contexte des discussions sur l’union à gauche.",
+          "source": {
+            "label": "Le Figaro · Les Écologistes et leur candidature",
+            "url": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-marine-tondelier-precipite-les-ecologistes-vers-une-candidature-autonome-et-incertaine-20261013"
+          }
+        }
+      ],
+      "budget": [
+        {
+          "kind": "Dépenses proposées",
+          "amount": "7 Md€ par an",
+          "period": "D’ici 2032",
+          "detail": "Dotation proposée pour le plan national d’adaptation au changement climatique.",
+          "source": {
+            "label": "Les Écologistes · Programme 2027",
+            "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=27"
+          }
+        },
+        {
+          "kind": "Dépenses proposées",
+          "amount": "3 Md€",
+          "period": "Loi sur les violences sexistes et sexuelles",
+          "detail": "Montant prévu pour doter une loi intégrale de lutte contre les violences sexistes et sexuelles. Périodicité non indiquée dans la mesure.",
+          "source": {
+            "label": "Les Écologistes · Programme 2027",
+            "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=133"
+          }
+        },
+        {
+          "kind": "Taux d’imposition proposé",
+          "amount": "2 %",
+          "period": "Au-delà de 100 M€ de patrimoine",
+          "detail": "Taux proposé pour la taxe Zucman. Le programme présente aussi un ISF à composante climatique.",
+          "source": {
+            "label": "Les Écologistes · Programme 2027",
+            "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=66"
+          }
+        }
+      ],
+      "voteNote": "Aucun mandat de député documenté sur cette fiche."
+    },
+    "nathalie-arthaud": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Nathalie_Arthaud_%28LO%29_19-05-2024.jpg/330px-Nathalie_Arthaud_%28LO%29_19-05-2024.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg",
+        "author": "Kokluts",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": false
+      },
+      "affiliationUrl": "https://www.lutte-ouvriere.org/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Enseignante en économie-gestion, Nathalie Arthaud est porte-parole de Lutte ouvrière. Elle a déjà représenté ce parti aux présidentielles de 2012, 2017 et 2022.",
+        "source": {
+          "url": "https://lutte-ouvriere.org/portail/rubrique/presidentielle-2027-la-campagne-de-nathalie-arthaud.html",
+          "label": "Lutte ouvrière · Campagne 2027"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2012, 2017 et 2022",
+          "category": "Présidentielle",
+          "title": "Représente Lutte ouvrière",
+          "detail": "Elle a été candidate lors de trois scrutins présidentiels successifs.",
+          "source": {
+            "url": "https://lutte-ouvriere.org/portail/revue-de-presse/nathalie-arthaud-annonce-quatrieme-candidature-presidentielle-fete-lyonnaise-lutte-ouvriere-197440.html",
+            "label": "Lutte ouvrière · Revue de presse"
+          }
+        },
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Publie un premier document de campagne",
+          "detail": "Le dépliant 2027 présente les revendications sociales défendues pendant la campagne.",
+          "source": {
+            "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+            "label": "Lutte ouvrière · Dépliant de campagne"
+          }
+        }
+      ],
+      "programmeNote": "Son dépliant pour 2027 présente des revendications sur les salaires, les retraites, l’emploi et le contrôle des entreprises. Les positions issues de la campagne de 2022 sont indiquées avec leur date.",
+      "positions": [
+        {
+          "title": "Porter le salaire minimum à 2 000 € nets",
+          "detail": "Un niveau avancé dans son entretien de campagne de 2022.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Nathalie Arthaud · Entretien de campagne 2022",
+            "url": "https://www.lutte-ouvriere.org/journal/article/2022-04-06-nathalie-arthaud-la-lutte-de-classe-est-notre-boussole_251898.html"
+          }
+        }
+      ]
+    },
+    "francois-asselineau": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/330px-Fran%C3%A7ois_ASSELINEAU.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg",
+        "author": "Union Populaire Républicaine",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": false
+      },
+      "affiliationUrl": "https://www.upr.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "François Asselineau préside l’Union populaire républicaine. Son mouvement place la sortie de l’Union européenne, de la zone euro et de l’OTAN au cœur de son projet.",
+        "source": {
+          "url": "https://upr.fr/nos-fondamentaux",
+          "label": "UPR · Principes du mouvement"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2007",
+          "category": "Politique",
+          "title": "Fonde l’Union populaire républicaine",
+          "detail": "Le lancement de sa campagne de 2027 a coïncidé avec les dix-neuf ans du mouvement.",
+          "source": {
+            "url": "https://upr.fr/militantisme/19-ans-de-lupr-francois-asselineau-lance-sa-campagne-presidentielle-2027-et-nomme-marc-parigot-directeur-de-campagne",
+            "label": "UPR · Anniversaire du mouvement"
+          }
+        },
+        {
+          "period": "21 mars 2026",
+          "category": "Présidentielle",
+          "title": "Lance sa campagne 2027",
+          "detail": "Il présente sa démarche lors d’une réunion publique à Paris.",
+          "source": {
+            "url": "https://upr.fr/militantisme/19-ans-de-lupr-francois-asselineau-lance-sa-campagne-presidentielle-2027-et-nomme-marc-parigot-directeur-de-campagne",
+            "label": "UPR · Lancement de la campagne"
+          }
+        }
+      ],
+      "programmeNote": "L’UPR a lancé une campagne pour 2027. Les mesures chiffrées ci-dessous sont issues de son programme de 2022.",
+      "positions": [
+        {
+          "title": "Sortir de l’Union européenne, de la zone euro et de l’OTAN",
+          "detail": "Le parti en fait les conditions du rétablissement de l’indépendance nationale qu’il défend.",
+          "context": "Principes de l’UPR",
+          "source": {
+            "label": "UPR · Principes du mouvement",
+            "url": "https://upr.fr/nos-fondamentaux"
+          }
+        },
+        {
+          "title": "Recourir au référendum et reconnaître le vote blanc",
+          "detail": "L’UPR relie ces mesures à une plus grande participation des citoyens.",
+          "context": "Principes de l’UPR",
+          "source": {
+            "label": "UPR · Principes du mouvement",
+            "url": "https://upr.fr/nos-fondamentaux"
+          }
+        },
+        {
+          "title": "Garantir un SMIC brut supérieur de 24 % en fin de quinquennat",
+          "detail": "Le document de 2022 présentait cette progression comme un objectif sur cinq ans.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "UPR · Programme présidentiel 2022",
+            "url": "https://upr.fr/actualites/programme-presidentiel-2022"
+          }
+        },
+        {
+          "title": "Rouvrir 30 000 lits dans les hôpitaux publics",
+          "detail": "La mesure faisait partie d’un renforcement du financement hospitalier.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "UPR · Programme présidentiel 2022",
+            "url": "https://upr.fr/actualites/programme-presidentiel-2022"
+          }
+        },
+        {
+          "title": "Réduire de moitié certaines cotisations patronales des PME",
+          "detail": "La mesure figurait dans le volet de soutien aux petites et moyennes entreprises en 2022.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "UPR · Programme présidentiel 2022",
+            "url": "https://upr.fr/actualites/programme-presidentiel-2022"
+          }
+        },
+        {
+          "title": "Introduire un référendum d’initiative citoyenne",
+          "detail": "Le programme prévoyait aussi le recours au référendum pour réviser la Constitution.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "UPR · Programme présidentiel 2022",
+            "url": "https://upr.fr/actualites/programme-presidentiel-2022"
+          }
+        }
+      ]
+    },
+    "delphine-batho": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Delphine_Batho_%28cropped%29.png/330px-Delphine_Batho_%28cropped%29.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Delphine_Batho_(cropped).png",
+        "author": "DeuxSevres79",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": true
+      },
+      "affiliationUrl": "https://www.generationecologie.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Députée des Deux-Sèvres, Delphine Batho a exercé les fonctions de ministre chargée de l’Écologie. Elle porte la candidature de Génération Écologie.",
+        "source": {
+          "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA335999",
+          "label": "Assemblée nationale · Fiche de la députée"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2012–2013",
+          "category": "Gouvernement",
+          "title": "Ministre chargée de l’Écologie",
+          "detail": "Elle siège au gouvernement de Jean-Marc Ayrault.",
+          "source": {
+            "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/qui-sommes-nous/notre-histoire/",
+            "label": "Génération Écologie · Histoire du mouvement"
+          }
+        },
+        {
+          "period": "2025",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature avec Génération Écologie",
+          "detail": "Son mouvement organise une collecte de soutiens pour l’élection de 2027.",
+          "source": {
+            "url": "https://www.generationecologie.fr/je-soutiens-la-candidature-de-delphine-batho-a-lelection-presidentielle-de-2027/",
+            "label": "Génération Écologie · Campagne"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Députée des Deux-Sèvres",
+          "details": "Fiche de la XVIIe législature",
+          "source": {
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA335999",
+            "label": "Assemblée nationale · Mandat"
+          }
+        }
+      ],
+      "programmeNote": "Le projet de Génération Écologie est centré sur la décroissance et la souveraineté écologique.",
+      "positions": [
+        {
+          "title": "Accélérer la réduction des dépendances fossiles",
+          "detail": "Le projet associe la sobriété à une stratégie de protection du vivant et de la santé.",
+          "context": "Projet de Génération Écologie",
+          "source": {
+            "label": "Génération Écologie · Notre projet",
+            "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/notre-projet/"
+          }
+        },
+        {
+          "title": "Réduire le recours aux pesticides et protéger la ressource en eau",
+          "detail": "Le parti relie la transformation agricole à la souveraineté alimentaire et à la viabilité économique des exploitations.",
+          "context": "Projet de Génération Écologie",
+          "source": {
+            "label": "Génération Écologie · Notre projet",
+            "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/notre-projet/"
+          }
+        },
+        {
+          "title": "Renforcer la participation citoyenne et encadrer les lobbies",
+          "detail": "Génération Écologie inscrit la transformation des institutions dans son projet écologique.",
+          "context": "Projet de Génération Écologie",
+          "source": {
+            "label": "Génération Écologie · Notre projet",
+            "url": "https://www.generationecologie.fr/a-propos/generation-ecologie/notre-projet/"
+          }
+        },
+        {
+          "title": "Faire de la décroissance une orientation économique",
+          "detail": "Le parti propose de juger les politiques publiques selon les besoins essentiels et les effets sur les ressources plutôt que selon la croissance du PIB.",
+          "context": "Orientation de Génération Écologie",
+          "source": {
+            "label": "Génération Écologie · La décroissance",
+            "url": "https://www.generationecologie.fr/la-decroissance/"
+          }
+        }
+      ]
+    },
+    "olivier-becht": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/330px-Olivier_Becht_2023_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Olivier_Becht_2023_(cropped).jpg",
+        "author": "Palácio do Planalto from Brasilia, Brasil",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "cropped": true
+      },
+      "bio": {
+        "text": "Olivier Becht est député du Haut-Rhin et ancien ministre délégué chargé du Commerce extérieur. Il a présenté à Rixheim une candidature sans étiquette.",
+        "source": {
+          "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
+          "label": "France 3 Grand Est · Entretien de candidature"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2022–2024",
+          "category": "Gouvernement",
+          "title": "Ministre délégué au Commerce extérieur",
+          "detail": "Il est notamment chargé de l’attractivité et des Français de l’étranger.",
+          "source": {
+            "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
+            "label": "France 3 Grand Est · Parcours et candidature"
+          }
+        },
+        {
+          "period": "Septembre 2026",
+          "category": "Présidentielle",
+          "title": "Présente le Projet France",
+          "detail": "Il annonce vouloir revoir la protection sociale, l’organisation territoriale et la production d’énergie.",
+          "source": {
+            "url": "https://www.ici.fr/grand-est/alsace-cea/rixheim/il-faut-refonder-notre-modele-le-depute-alsacien-olivier-becht-est-candidat-a-la-presidentielle-1401407",
+            "label": "ICI Alsace · Présentation du projet"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Député du Haut-Rhin",
+          "details": "Mandat présenté dans l’entretien de candidature",
+          "source": {
+            "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
+            "label": "France 3 Grand Est · Entretien"
+          }
+        }
+      ],
+      "programmeNote": "Le Projet France réunit des orientations sur l’énergie, la protection sociale, la sécurité et l’organisation territoriale."
+    },
+    "xavier-bertrand": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/330px-Xavier_Bertrand_-_2025_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg",
+        "author": "Claudio Centonze / European Union, 2025 / EC - Audiovisual Service",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "cropped": true
+      },
+      "affiliationUrl": "https://www.nousfrance.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Xavier Bertrand préside la région Hauts-de-France et a exercé des fonctions ministérielles dans les domaines de la santé et du travail. Il développe son projet avec Nous France.",
+        "source": {
+          "url": "https://www.nousfrance.fr/",
+          "label": "Nous France · Présentation"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Depuis 2016",
+          "category": "Mandat local",
+          "title": "Président des Hauts-de-France",
+          "detail": "Il prend la présidence de la région issue de la fusion du Nord-Pas-de-Calais et de la Picardie.",
+          "source": {
+            "url": "https://www.nousfrance.fr/",
+            "label": "Nous France · Présentation"
+          }
+        },
+        {
+          "period": "2024–2026",
+          "category": "Présidentielle",
+          "title": "Prépare une candidature pour 2027",
+          "detail": "Il a annoncé son intention de se présenter en 2024. En août 2026, il indiquait poursuivre cette préparation.",
+          "source": {
+            "url": "https://www.lemonde.fr/politique/article/2026/08/27/xavier-bertrand-fait-un-pas-de-plus-vers-une-candidature-a-la-presidentielle_6758448_823448.html",
+            "label": "Le Monde · Déclaration sur la candidature"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Président de la région Hauts-de-France",
+          "details": "Présidence régionale depuis 2016",
+          "source": {
+            "url": "https://www.nousfrance.fr/",
+            "label": "Nous France · Présentation"
+          }
+        }
+      ],
+      "programmeNote": "Le mouvement Nous France publie une vision et des propositions sectorielles. Elles éclairent les orientations défendues dans la préparation d’une éventuelle candidature.",
+      "positions": [
+        {
+          "title": "Donner davantage de compétences aux territoires",
+          "detail": "Nous France veut rapprocher les décisions sur les mobilités, l’emploi et l’environnement de l’échelon local.",
+          "context": "Vision de Nous France",
+          "source": {
+            "label": "Nous France · La vision",
+            "url": "https://www.nousfrance.fr/vision/"
+          }
+        },
+        {
+          "title": "Recentrer l’action de l’État sur des missions prioritaires",
+          "detail": "Le mouvement place la sécurité, la justice et la politique migratoire parmi les premières missions nationales.",
+          "context": "Vision de Nous France",
+          "source": {
+            "label": "Nous France · La vision",
+            "url": "https://www.nousfrance.fr/vision/"
+          }
+        },
+        {
+          "title": "Renforcer l’exécution des peines",
+          "detail": "Le mouvement défend une réponse judiciaire plus rapide et davantage de moyens pour la sécurité.",
+          "context": "Projet de Nous France sur l’autorité",
+          "source": {
+            "label": "Nous France · Rétablir l’autorité",
+            "url": "https://www.nousfrance.fr/programme/autorite/"
+          }
+        }
+      ]
+    },
+    "karim-bouamrane": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/330px-Karim_Bouamrane_en_2026_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Karim_Bouamrane_en_2026_(cropped).jpg",
+        "author": "Oumma",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "cropped": true
+      },
+      "affiliationUrl": "https://www.lafrancehumaineetforte.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Karim Bouamrane est maire de Saint-Ouen-sur-Seine. Son mouvement La France humaine et forte porte une ligne sociale-démocrate et républicaine.",
+        "source": {
+          "url": "https://www.saint-ouen.fr/municipalite/le-maire-et-les-elus/le-maire-et-ses-adjoints/",
+          "label": "Ville de Saint-Ouen-sur-Seine · Le maire"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Depuis 2020",
+          "category": "Mandat local",
+          "title": "Maire de Saint-Ouen-sur-Seine",
+          "detail": "Sa trajectoire nationale s’appuie sur son expérience municipale.",
+          "source": {
+            "url": "https://www.oecd.org/content/dam/oecd/en/about/programmes/cfe/oecd-champion-mayors-for-inclusive-growth/mayor-profiles/Saint-Ouen-sur-Seine-Bouamrane-Karim.pdf/_jcr_content/renditions/original./Saint-Ouen-sur-Seine-Bouamrane-Karim.pdf",
+            "label": "OCDE · Parcours du maire"
+          }
+        },
+        {
+          "period": "Juin 2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature",
+          "detail": "Il expose des priorités sur le logement, l’accès aux soins, la protection des enfants et la sécurité.",
+          "source": {
+            "url": "https://www.lafrancehumaineetforte.fr/manifeste.html",
+            "label": "La France humaine et forte · Manifeste"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Maire de Saint-Ouen-sur-Seine",
+          "details": "Membre de l’exécutif municipal",
+          "source": {
+            "url": "https://www.saint-ouen.fr/municipalite/le-maire-et-les-elus/le-maire-et-ses-adjoints/",
+            "label": "Ville de Saint-Ouen-sur-Seine · Le maire"
+          }
+        }
+      ],
+      "programmeNote": "Son manifeste présente les priorités de campagne sur le logement, les soins, la sécurité et l’égalité des chances.",
+      "positions": [
+        {
+          "title": "Réduire les inégalités territoriales d’accès aux soins",
+          "detail": "Il fait des déserts médicaux et des besoins liés au vieillissement deux priorités.",
+          "context": "Priorités annoncées pour 2027",
+          "source": {
+            "label": "Karim Bouamrane · Manifeste de campagne",
+            "url": "https://www.lafrancehumaineetforte.fr/manifeste.html"
+          }
+        },
+        {
+          "title": "Renforcer la lutte contre le narcotrafic",
+          "detail": "Il place la sécurité des habitants et des enfants dans les espaces publics parmi les priorités de campagne.",
+          "context": "Priorités annoncées pour 2027",
+          "source": {
+            "label": "Karim Bouamrane · Manifeste de campagne",
+            "url": "https://www.lafrancehumaineetforte.fr/manifeste.html"
+          }
+        },
+        {
+          "title": "Développer l’accès des jeunes à une formation qualifiante",
+          "detail": "Le manifeste associe la formation à la possibilité d’exercer un métier choisi.",
+          "context": "Priorités annoncées pour 2027",
+          "source": {
+            "label": "Karim Bouamrane · Manifeste de campagne",
+            "url": "https://www.lafrancehumaineetforte.fr/manifeste.html"
+          }
+        }
+      ]
+    },
+    "juan-branco": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg/330px-2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg",
+        "author": "Web Summit",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "cropped": false
+      },
+      "affiliationUrl": "https://ruches.org/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Juan Branco est avocat de formation et essayiste. La campagne qu’il mène avec Les Ruches met l’accent sur le contrôle des élus par les citoyens.",
+        "source": {
+          "url": "https://ruches.org/juan-branco",
+          "label": "Les Ruches · Présentation de Juan Branco"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Décembre 2025",
+          "category": "Présidentielle",
+          "title": "Annonce une intention de candidature",
+          "detail": "Le mouvement Les Ruches s’organise en groupes locaux et mène une campagne de parrainages.",
+          "source": {
+            "url": "https://ruches.org/",
+            "label": "Les Ruches · Mouvement de campagne"
+          }
+        }
+      ],
+      "programmeNote": "Les Ruches proposent une réforme des institutions centrée sur la démocratie directe. Leur projet prévoit aussi des mesures sur les médias et les biens publics."
+    },
+    "bernard-cazeneuve": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/330px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bernard_Cazeneuve,_(42399145362)_(cropped).jpg",
+        "author": "Jérémy Barande",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "cropped": true
+      },
+      "affiliationUrl": "https://bc2027.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Bernard Cazeneuve a été ministre de l’Intérieur puis Premier ministre sous François Hollande. Il a créé La Convention après son départ du Parti socialiste.",
+        "source": {
+          "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/bernard-cazeneuve",
+          "label": "Gouvernement · Parcours de Bernard Cazeneuve"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2014–2016",
+          "category": "Gouvernement",
+          "title": "Ministre de l’Intérieur",
+          "detail": "Il occupe cette fonction avant sa nomination à Matignon.",
+          "source": {
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/bernard-cazeneuve",
+            "label": "Gouvernement · Parcours"
+          }
+        },
+        {
+          "period": "2016–2017",
+          "category": "Gouvernement",
+          "title": "Premier ministre",
+          "detail": "Il dirige le dernier gouvernement du quinquennat de François Hollande.",
+          "source": {
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/bernard-cazeneuve",
+            "label": "Gouvernement · Parcours"
+          }
+        },
+        {
+          "period": "Avril 2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature",
+          "detail": "Sa campagne se présente sous le nom La France, ensemble.",
+          "source": {
+            "url": "https://bc2027.fr/",
+            "label": "Site de campagne · La France, ensemble"
+          }
+        }
+      ],
+      "programmeNote": "Sa Lettre aux Français présente des priorités de campagne et la méthode utilisée pour élaborer ses propositions.",
+      "positions": [
+        {
+          "title": "Redresser les comptes publics",
+          "detail": "Il présente l’amélioration des finances publiques comme un moyen de renforcer la capacité d’action de la France.",
+          "context": "Lettre de campagne 2027",
+          "source": {
+            "label": "Bernard Cazeneuve · Lettre aux Français",
+            "url": "https://bc2027.fr/"
+          }
+        },
+        {
+          "title": "Rebâtir l’école et les services de santé",
+          "detail": "Ces deux services figurent parmi les priorités énoncées au lancement de sa campagne.",
+          "context": "Lettre de campagne 2027",
+          "source": {
+            "label": "Bernard Cazeneuve · Lettre aux Français",
+            "url": "https://bc2027.fr/"
+          }
+        },
+        {
+          "title": "Soutenir les entreprises productives et l’agriculture",
+          "detail": "La campagne inscrit le soutien à la production parmi les axes de reconstruction.",
+          "context": "Lettre de campagne 2027",
+          "source": {
+            "label": "Bernard Cazeneuve · Lettre aux Français",
+            "url": "https://bc2027.fr/"
+          }
+        },
+        {
+          "title": "Associer citoyens et élus à la préparation du projet",
+          "detail": "La campagne annonce une phase de dialogue dans les territoires avant de formaliser les mesures.",
+          "context": "Lettre de campagne 2027",
+          "source": {
+            "label": "Bernard Cazeneuve · Lettre aux Français",
+            "url": "https://bc2027.fr/"
+          }
+        }
+      ]
+    },
+    "dominique-de-villepin": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg/330px-Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
+        "author": "Georges Seguin (Okki)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "cropped": true
+      },
+      "affiliationUrl": "https://lafrancehumaniste.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "programme": {
+        "label": "La France humaniste · Projet économique 2027",
+        "url": "https://lafrancehumaniste.fr/programme/economie.html"
+      },
+      "bio": {
+        "text": "Diplomate et ancien ministre des Affaires étrangères, Dominique de Villepin a dirigé le gouvernement de Jacques Chirac de 2005 à 2007. Il a fondé La France humaniste en 2025.",
+        "source": {
+          "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/dominique-de-villepin",
+          "label": "Gouvernement · Parcours de Dominique de Villepin"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2002–2004",
+          "category": "Gouvernement",
+          "title": "Ministre des Affaires étrangères",
+          "detail": "Il représente la France au Conseil de sécurité de l’ONU pendant le débat sur l’intervention en Irak.",
+          "source": {
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/dominique-de-villepin",
+            "label": "Gouvernement · Parcours"
+          }
+        },
+        {
+          "period": "2005–2007",
+          "category": "Gouvernement",
+          "title": "Premier ministre",
+          "detail": "Il dirige le gouvernement pendant les deux dernières années du mandat de Jacques Chirac.",
+          "source": {
+            "url": "https://www.info.gouv.fr/les-anciens-premiers-et-premieres-ministres-de-la-ve-republique/dominique-de-villepin",
+            "label": "Gouvernement · Parcours"
+          }
+        },
+        {
+          "period": "2025–2026",
+          "category": "Présidentielle",
+          "title": "Fonde La France humaniste et présente son projet",
+          "detail": "Le mouvement présente un programme pour 2027 réunissant 258 propositions.",
+          "source": {
+            "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+            "label": "La France humaniste · Réussir à nouveau"
+          }
+        }
+      ],
+      "programmeNote": "Le document Réussir à nouveau rassemble 258 propositions. Le comparateur restitue ici une sélection sourcée de ce programme."
+    },
+    "nicolas-dupont-aignan": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg/330px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais_(cropped).jpg",
+        "author": "Debout la France",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": true
+      },
+      "affiliationUrl": "https://www.debout-la-france.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Nicolas Dupont-Aignan est le fondateur de Debout la France. Ancien député de l’Essonne, il s’est présenté aux présidentielles de 2012, 2017 et 2022.",
+        "source": {
+          "url": "https://www.debout-la-france.fr/nicolas-dupont-aignan/",
+          "label": "Debout la France · Parcours"
+        }
+      },
+      "timeline": [
+        {
+          "period": "1997–2024",
+          "category": "Parlement",
+          "title": "Député de l’Essonne",
+          "detail": "Il est élu député pour la première fois en 1997.",
+          "source": {
+            "url": "https://www.debout-la-france.fr/nicolas-dupont-aignan/",
+            "label": "Debout la France · Parcours"
+          }
+        },
+        {
+          "period": "2012, 2017 et 2022",
+          "category": "Présidentielle",
+          "title": "Se présente à trois élections présidentielles",
+          "detail": "Il défend la ligne souverainiste de Debout la France.",
+          "source": {
+            "url": "https://www.debout-la-france.fr/nicolas-dupont-aignan/",
+            "label": "Debout la France · Parcours"
+          }
+        },
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Présente un projet et un plan de financement",
+          "detail": "Le document détaille des mesures sur les salaires, l’énergie et la politique économique.",
+          "source": {
+            "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf",
+            "label": "Debout la France · Projet économique"
+          }
+        }
+      ],
+      "programmeNote": "Debout la France a publié un plan de financement économique, avec une projection des recettes et dépenses publiques jusqu’en 2032.",
+      "budget": [
+        {
+          "kind": "Dépenses publiques projetées",
+          "amount": "1 748 Md€",
+          "period": "2027",
+          "detail": "Total figurant dans la trajectoire publiée par Debout la France.",
+          "source": {
+            "label": "Debout la France · Projet économique et plan de financement",
+            "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=18"
+          }
+        },
+        {
+          "kind": "Recettes publiques projetées",
+          "amount": "1 570 Md€",
+          "period": "2027",
+          "detail": "Total présenté dans la même trajectoire.",
+          "source": {
+            "label": "Debout la France · Projet économique et plan de financement",
+            "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=18"
+          }
+        },
+        {
+          "kind": "Dépenses publiques projetées",
+          "amount": "1 715 Md€",
+          "period": "2032",
+          "detail": "Total de fin de quinquennat projeté dans le scénario du parti.",
+          "source": {
+            "label": "Debout la France · Projet économique et plan de financement",
+            "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=18"
+          }
+        },
+        {
+          "kind": "Recettes publiques projetées",
+          "amount": "1 648 Md€",
+          "period": "2032",
+          "detail": "Total de fin de quinquennat projeté dans le scénario du parti.",
+          "source": {
+            "label": "Debout la France · Projet économique et plan de financement",
+            "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=18"
+          }
+        },
+        {
+          "kind": "Dépenses nouvelles",
+          "amount": "8 Md€ par an",
+          "period": "À terme",
+          "detail": "Coût annoncé du volet de revalorisation des enseignants.",
+          "source": {
+            "label": "Debout la France · Projet économique et plan de financement",
+            "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf#page=17"
+          }
+        }
+      ]
+    },
+    "sylvain-durif": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png/330px-Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Sylvain_Durif,_sur_une_aire_d%27autoroute,_en_2013.png",
+        "author": "chatzefratz",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "cropped": false
+      },
+      "bio": {
+        "text": "Sylvain Durif a annoncé une candidature sans parti. Il avait déjà entrepris une démarche de candidature en 2017.",
+        "source": {
+          "url": "https://www.letribunaldunet.fr/politique/sylvain-durif-grand-monarque-candidat-presidentielle-2027.html",
+          "label": "Le Tribunal du Net · Annonce publique"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Annonce une candidature par vidéo",
+          "detail": "La vidéo et sa reprise documentent la démarche, avec peu d’éléments de politique publique.",
+          "source": {
+            "url": "https://www.letribunaldunet.fr/politique/sylvain-durif-grand-monarque-candidat-presidentielle-2027.html",
+            "label": "Le Tribunal du Net · Annonce publique"
+          }
+        }
+      ],
+      "programmeNote": "Les sources consultées documentent l’annonce de candidature. Aucun programme détaillé n’a été identifié pour établir des propositions par thème."
+    },
+    "clara-egger": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clara_Egger.jpg/330px-Clara_Egger.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Clara_Egger.jpg",
+        "author": "Thomas Binet",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": false
+      },
+      "affiliationUrl": "https://solutiondemocratique.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "programme": {
+        "label": "Solution démocratique · Annonce de candidature",
+        "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/"
+      },
+      "bio": {
+        "text": "Professeure de science politique, Clara Egger porte la candidature de Solution démocratique. Son projet se concentre sur le référendum d’initiative citoyenne.",
+        "source": {
+          "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/",
+          "label": "Solution démocratique · Annonce"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2022",
+          "category": "Présidentielle",
+          "title": "Engage une première démarche présidentielle",
+          "detail": "Son mouvement présente la campagne de 2027 comme la suite de cette première initiative.",
+          "source": {
+            "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/",
+            "label": "Solution démocratique · Historique de la candidature"
+          }
+        },
+        {
+          "period": "Avril 2026",
+          "category": "Présidentielle",
+          "title": "Déclare sa candidature pour 2027",
+          "detail": "Elle veut rendre possible la révision de la Constitution à l’initiative des citoyens.",
+          "source": {
+            "url": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/",
+            "label": "Solution démocratique · Annonce"
+          }
+        }
+      ],
+      "programmeNote": "Solution démocratique concentre sa campagne sur une voie d’introduction du référendum d’initiative citoyenne dans la Constitution."
+    },
+    "anasse-kazib": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/330px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Anasse_Kazib,_d%C3%A9cembre_2021.jpg",
+        "author": "PabloMorao27",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": false
+      },
+      "affiliationUrl": "https://anasse2027.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "programme": {
+        "label": "Anasse Kazib · Premières mesures 2027",
+        "url": "https://anasse2027.fr/programme"
+      },
+      "bio": {
+        "text": "Cheminot et syndicaliste à SUD-Rail, Anasse Kazib est candidat avec Révolution permanente. Il présente la campagne comme un moyen de faire entendre les revendications des travailleurs.",
+        "source": {
+          "url": "https://www.revolutionpermanente.fr/Presidentielle-2027-Anasse-Kazib-veut-faire-entendre-la-voix-de-la-nouvelle-classe-ouvriere",
+          "label": "Révolution permanente · Candidature"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Juin 2026",
+          "category": "Présidentielle",
+          "title": "Lance sa campagne avec Révolution permanente",
+          "detail": "La campagne met en avant le salaire minimum, les retraites et les services publics.",
+          "source": {
+            "url": "https://www.revolutionpermanente.fr/Presidentielle-2027-Anasse-Kazib-veut-faire-entendre-la-voix-de-la-nouvelle-classe-ouvriere",
+            "label": "Révolution permanente · Annonce"
+          }
+        }
+      ],
+      "programmeNote": "Le site de campagne publie ses premières revendications sur les salaires, les services publics, le logement et l’emploi."
+    },
+    "selma-labib": {
+      "affiliationUrl": "https://npa-revolutionnaires.org/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Selma Labib est conductrice de bus. Le NPA-Révolutionnaires l’a désignée pour représenter son mouvement à la présidentielle de 2027.",
+        "source": {
+          "url": "https://npa-revolutionnaires.org/le-npa-r-presente-selma-labib-conductrice-de-bus-aux-elections-presidentielles-2027/",
+          "label": "NPA-Révolutionnaires · Présentation"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Juin 2026",
+          "category": "Présidentielle",
+          "title": "Est désignée par le NPA-Révolutionnaires",
+          "detail": "La campagne se présente comme un relais des mobilisations des travailleurs. Gaël Quirante participe à cette campagne en soutien.",
+          "source": {
+            "url": "https://npa-revolutionnaires.org/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante/",
+            "label": "NPA-Révolutionnaires · Communiqué"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Gaël Quirante",
+          "category": "Syndicaliste",
+          "status": "Soutien annoncé",
+          "summary": "Le NPA-Révolutionnaires cite le syndicaliste dans son communiqué de candidature.",
+          "source": {
+            "url": "https://npa-revolutionnaires.org/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante/",
+            "label": "NPA-Révolutionnaires · Communiqué"
+          }
+        }
+      ],
+      "programmeNote": "Le dépliant de campagne du NPA-Révolutionnaires présente des revendications économiques et sociales."
+    },
+    "francis-lalanne": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/330px-Lalanne_2021_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lalanne_2021_(cropped).jpg",
+        "author": "Thomas Bresson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "cropped": true
+      },
+      "bio": {
+        "text": "Chanteur et auteur-compositeur, Francis Lalanne a annoncé sa candidature avec le mouvement France Libre.",
+        "source": {
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-chanteur-francis-lalanne-officiellement-candidat-premier-meeting-vendredi-a-paris_8153588.html",
+          "label": "franceinfo · Annonce de candidature"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Août 2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature et un premier meeting à Paris",
+          "detail": "Son communiqué met l’accent sur la souveraineté, la justice et la participation des citoyens.",
+          "source": {
+            "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-chanteur-francis-lalanne-officiellement-candidat-premier-meeting-vendredi-a-paris_8153588.html",
+            "label": "franceinfo · Annonce de candidature"
+          }
+        }
+      ],
+      "programmeNote": "Les premières orientations ont été présentées dans un communiqué de candidature puis rapportées par la presse."
+    },
+    "mira-markovic": {
+      "affiliationUrl": "https://parti-animaliste.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "programme": {
+        "label": "Parti animaliste · Communiqué de désignation",
+        "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle"
+      },
+      "bio": {
+        "text": "Cofondatrice du Parti animaliste, Mira Markovic a été désignée pour porter la question de la condition animale dans la campagne présidentielle.",
+        "source": {
+          "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+          "label": "Parti animaliste · Désignation"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Octobre 2026",
+          "category": "Présidentielle",
+          "title": "Est désignée par le Parti animaliste",
+          "detail": "Le parti publie ses premières priorités pour l’élection.",
+          "source": {
+            "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+            "label": "Parti animaliste · Communiqué"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Parti animaliste",
+          "category": "Parti politique",
+          "status": "Désignation",
+          "summary": "Le parti a choisi sa cofondatrice pour porter ses propositions en 2027.",
+          "source": {
+            "url": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+            "label": "Parti animaliste · Désignation"
+          }
+        }
+      ],
+      "programmeNote": "Les premières mesures du Parti animaliste portent sur le statut des animaux, les pratiques d’élevage et leur protection."
+    },
+    "benoit-mathieu": {
+      "bio": {
+        "text": "Ingénieur de formation, Benoît Mathieu mène une campagne indépendante et parcourt la France à vélo pour rencontrer des élus susceptibles de le parrainer.",
+        "source": {
+          "url": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/correze/brive/le-defi-le-plus-fou-de-toute-ma-vie-cet-ingenieur-sillonne-la-france-a-velo-pour-devenir-president-de-la-republique-3396664.html",
+          "label": "France 3 Nouvelle-Aquitaine · Reportage"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Engage une tournée à vélo pour les parrainages",
+          "detail": "Il défend le recours à des citoyens tirés au sort et le référendum d’initiative citoyenne.",
+          "source": {
+            "url": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/correze/brive/le-defi-le-plus-fou-de-toute-ma-vie-cet-ingenieur-sillonne-la-france-a-velo-pour-devenir-president-de-la-republique-3396664.html",
+            "label": "France 3 Nouvelle-Aquitaine · Reportage"
+          }
+        }
+      ],
+      "programmeNote": "La candidature porte sur les institutions et la participation directe des citoyens."
+    },
+    "antoine-mikolajczak": {
+      "affiliationUrl": "https://parti-equinoxe.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "programme": {
+        "label": "Équinoxe · Programme 2027",
+        "url": "https://parti-equinoxe.fr/programme-2027/"
+      },
+      "bio": {
+        "text": "Ingénieur et engagé au sein d’Équinoxe, Antoine Mikolajczak a été choisi par les adhérents du parti. Il défend une transition écologique qui articule production, santé et démocratie locale.",
+        "source": {
+          "url": "https://parti-equinoxe.fr/qui-est-antoine-mikolajczak/",
+          "label": "Équinoxe · Parcours du candidat"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Juin 2026",
+          "category": "Présidentielle",
+          "title": "Lance la campagne d’Équinoxe dans le Loiret",
+          "detail": "Le mouvement présente ses orientations pour les institutions, la production et la santé.",
+          "source": {
+            "url": "https://parti-equinoxe.fr/qui-est-antoine-mikolajczak/",
+            "label": "Équinoxe · Présentation du candidat"
+          }
+        }
+      ],
+      "programmeNote": "Équinoxe publie une synthèse de ses mesures pour 2027 et un contre-budget. Les mesures sont présentées comme le projet du parti.",
+      "budget": [
+        {
+          "kind": "Dépenses supplémentaires",
+          "amount": "1,1 Md€",
+          "period": "Contre-budget 2027",
+          "detail": "Revalorisation salariale des professeurs des écoles annoncée par Équinoxe.",
+          "source": {
+            "label": "Équinoxe · Contre-budget 2027",
+            "url": "https://parti-equinoxe.fr/contre-budget-2027/"
+          }
+        },
+        {
+          "kind": "Dépenses supplémentaires",
+          "amount": "1 Md€",
+          "period": "Contre-budget 2027",
+          "detail": "Protection de l’enfance, dont financement de nouvelles places d’accueil.",
+          "source": {
+            "label": "Équinoxe · Contre-budget 2027",
+            "url": "https://parti-equinoxe.fr/contre-budget-2027/"
+          }
+        },
+        {
+          "kind": "Dépenses supplémentaires",
+          "amount": "1 Md€",
+          "period": "Contre-budget 2027",
+          "detail": "Travaux de rénovation des logements et contrôle de leur qualité.",
+          "source": {
+            "label": "Équinoxe · Contre-budget 2027",
+            "url": "https://parti-equinoxe.fr/contre-budget-2027/"
+          }
+        }
+      ]
+    },
+    "manolo-mlekuz": {
+      "bio": {
+        "text": "Étudiant lors de l’annonce de sa candidature, Manolo Mlekuz a créé la démarche Trajectoire. Il veut confier la réécriture de la Constitution à des citoyens tirés au sort.",
+        "source": {
+          "url": "https://www.ici.fr/auvergne-rhone-alpes/isere-38/il-y-a-un-vrai-probleme-d-ecoute-a-20-ans-il-est-candidat-a-la-presidentielle-et-cherche-des-parrainages-en-isere-6140683",
+          "label": "ICI Isère · Entretien"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2026",
+          "category": "Présidentielle",
+          "title": "Part à la rencontre des élus pour recueillir des parrainages",
+          "detail": "Trajectoire présente ensuite un projet détaillé sur la participation citoyenne et la révision constitutionnelle.",
+          "source": {
+            "url": "https://trajectoire2027.fr/docs/programme-detaille-trajectoire.pdf",
+            "label": "Trajectoire · Programme"
+          }
+        }
+      ],
+      "programmeNote": "Le programme de Trajectoire propose un processus pour élaborer puis adopter une nouvelle Constitution."
+    },
+    "florian-philippot": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Florian_Philippot_%28A%29_%28cropped%29.JPG/330px-Florian_Philippot_%28A%29_%28cropped%29.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Florian_Philippot_(A)_(cropped).JPG",
+        "author": "Jérémy-Günther-Heinz Jähnick",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "cropped": true
+      },
+      "affiliationUrl": "https://les-patriotes.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Florian Philippot a été député européen et vice-président du Front national. Il a ensuite fondé Les Patriotes, qui défendent la sortie de l’Union européenne.",
+        "source": {
+          "url": "https://les-patriotes.fr/l-equipe-nationale/",
+          "label": "Les Patriotes · Équipe nationale"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2017",
+          "category": "Politique",
+          "title": "Lance Les Patriotes",
+          "detail": "Le mouvement devient le support de son projet souverainiste.",
+          "source": {
+            "url": "https://les-patriotes.fr/l-equipe-nationale/",
+            "label": "Les Patriotes · Équipe nationale"
+          }
+        },
+        {
+          "period": "Mai 2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature pour 2027",
+          "detail": "Il remet le Frexit au centre de sa campagne.",
+          "source": {
+            "url": "https://www.ladepeche.fr/2026/05/09/presidentielle-2027-lancien-vice-president-du-fn-florian-philippot-se-lance-a-nouveau-dans-la-course-a-lelysee-13363447.php",
+            "label": "La Dépêche · Annonce"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Les Patriotes",
+          "category": "Parti politique",
+          "status": "Soutien de campagne",
+          "summary": "Les Patriotes organisent sa campagne et sollicitent les élus pour les parrainages.",
+          "source": {
+            "url": "https://les-patriotes.fr/wp-content/uploads/2025/01/Lettre-aux-maires-M.pdf",
+            "label": "Les Patriotes · Lettre aux maires"
+          }
+        }
+      ],
+      "programmeNote": "Le livret des Patriotes développe des orientations sur la souveraineté, les institutions, l’énergie et les services publics."
+    },
+    "gilles-platret": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GPlatret.jpg/330px-GPlatret.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:GPlatret.jpg",
+        "author": "Jérémy Viger",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "bio": {
+        "text": "Gilles Platret est maire de Chalon-sur-Saône. Ancien vice-président des Républicains, il a annoncé une candidature en dehors de son ancienne formation.",
+        "source": {
+          "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/saone-et-loire/chalon-sur-saone/gilles-platret-le-maire-de-chalon-sur-saone-se-declare-candidat-a-l-election-presidentielle-je-m-engage-resolument-vers-2027-3430416.html",
+          "label": "France 3 Bourgogne · Annonce"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Depuis 2014",
+          "category": "Mandat local",
+          "title": "Maire de Chalon-sur-Saône",
+          "detail": "Il exerce ce mandat au moment de son entrée en campagne.",
+          "source": {
+            "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/saone-et-loire/chalon-sur-saone/gilles-platret-le-maire-de-chalon-sur-saone-se-declare-candidat-a-l-election-presidentielle-je-m-engage-resolument-vers-2027-3430416.html",
+            "label": "France 3 Bourgogne · Parcours"
+          }
+        },
+        {
+          "period": "Octobre 2026",
+          "category": "Présidentielle",
+          "title": "Présente ses premières mesures à Chalon-sur-Saône",
+          "detail": "Son discours aborde notamment le temps de travail, l’immigration, la sécurité et le scrutin législatif.",
+          "source": {
+            "url": "https://dijon-actualites.fr/2026/10/10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-sest-lance-dans-la-course-a-lelysee/",
+            "label": "Dijon Actualités · Meeting de lancement"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Maire de Chalon-sur-Saône",
+          "details": "Maire lors de l’annonce de sa candidature",
+          "source": {
+            "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/saone-et-loire/chalon-sur-saone/gilles-platret-le-maire-de-chalon-sur-saone-se-declare-candidat-a-l-election-presidentielle-je-m-engage-resolument-vers-2027-3430416.html",
+            "label": "France 3 Bourgogne · Reportage"
+          }
+        }
+      ],
+      "programmeNote": "Le communiqué de lancement présente des mesures sur les finances publiques, le travail, l’immigration et les institutions.",
+      "budget": [
+        {
+          "kind": "Objectif de dette publique",
+          "amount": "Sous 100 % du PIB",
+          "period": "Objectif de campagne",
+          "detail": "Le communiqué indique la cible, avec une trajectoire à préciser.",
+          "source": {
+            "label": "Dijon Actualités · Présentation du programme de Gilles Platret",
+            "url": "https://dijon-actualites.fr/2026/10/10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-sest-lance-dans-la-course-a-lelysee/"
+          }
+        }
+      ]
+    },
+    "natacha-polony": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/330px-Natacha_Polony_Cannes_2015.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg",
+        "author": "Georges Biard",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "cropped": false
+      },
+      "bio": {
+        "text": "Essayiste et journaliste, Natacha Polony a dirigé la rédaction de Marianne. Elle est candidate avec le mouvement Nous sommes la France.",
+        "source": {
+          "url": "https://www.cnews.fr/france/2026-10-14/presidentielle-2027-lessayiste-natacha-polony-annonce-sa-candidature-1934782",
+          "label": "CNEWS · Annonce de candidature"
+        }
+      },
+      "timeline": [
+        {
+          "period": "Octobre 2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature",
+          "detail": "Elle met en avant la souveraineté alimentaire, le revenu agricole et les règles du commerce.",
+          "source": {
+            "url": "https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille",
+            "label": "Pleinchamp · Priorités de campagne"
+          }
+        }
+      ],
+      "programmeNote": "Les mesures publiées à son entrée en campagne portent principalement sur l’agriculture, l’approvisionnement alimentaire et le commerce."
+    },
+    "fabien-roussel": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/330px-Roussel_Fabien_1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg",
+        "author": "Zouhair NAKARA",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": false
+      },
+      "affiliationUrl": "https://www.pcf.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Fabien Roussel a été député du Nord et est maire de Saint-Amand-les-Eaux. Il représente le Parti communiste français à la présidentielle de 2027.",
+        "source": {
+          "url": "https://saint-amand-les-eaux.fr/fabien-roussel-elu-maire-de-saint-amand-les-eaux",
+          "label": "Saint-Amand-les-Eaux · Élection du maire"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2017–2024",
+          "category": "Parlement",
+          "title": "Député du Nord",
+          "detail": "Il a siégé lors des XVe et XVIe législatures.",
+          "source": {
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA720692",
+            "label": "Assemblée nationale · Fiche du député"
+          }
+        },
+        {
+          "period": "2022",
+          "category": "Présidentielle",
+          "title": "Présente La France des Jours heureux",
+          "detail": "Il représente le Parti communiste français au premier tour.",
+          "source": {
+            "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf",
+            "label": "Commission nationale · Déclaration de candidature 2022"
+          }
+        },
+        {
+          "period": "Septembre 2026",
+          "category": "Présidentielle",
+          "title": "Est désigné par les adhérents du PCF",
+          "detail": "La consultation interne le désigne avec 72 % des suffrages exprimés.",
+          "source": {
+            "url": "https://www.pcf.fr/presidentielle2027_fabien_roussel_designe_candidat",
+            "label": "PCF · Résultats de la consultation"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Maire de Saint-Amand-les-Eaux",
+          "details": "Mandat municipal",
+          "source": {
+            "url": "https://saint-amand-les-eaux.fr/fabien-roussel-elu-maire-de-saint-amand-les-eaux",
+            "label": "Ville de Saint-Amand-les-Eaux · Élection du maire"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Parti communiste français",
+          "category": "Parti politique",
+          "status": "Désignation",
+          "summary": "Les adhérents du PCF ont désigné Fabien Roussel lors de leur consultation de septembre 2026.",
+          "source": {
+            "url": "https://www.pcf.fr/presidentielle2027_fabien_roussel_designe_candidat",
+            "label": "PCF · Consultation des adhérents"
+          }
+        }
+      ],
+      "programmeNote": "Cette fiche distingue les priorités portées par le PCF et les mesures de sa campagne présidentielle de 2022.",
+      "positions": [
+        {
+          "title": "Porter le SMIC à 1 500 € nets",
+          "detail": "Le programme de 2022 prévoyait des revalorisations des salaires et des pensions.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi de Fabien Roussel · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf"
+          }
+        },
+        {
+          "title": "Ouvrir le droit à une retraite à taux plein à 60 ans",
+          "detail": "L’engagement figurait dans sa campagne de 2022.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi de Fabien Roussel · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf"
+          }
+        },
+        {
+          "title": "Réduire le temps du travail à 32 heures",
+          "detail": "La proposition était présentée comme un moyen de mieux répartir le travail.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi de Fabien Roussel · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf"
+          }
+        },
+        {
+          "title": "Rembourser intégralement les soins par la Sécurité sociale",
+          "detail": "Cette mesure figurait dans le projet de renforcement des services publics.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi de Fabien Roussel · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-11-Fabien-Roussel-Declaration-accessible.pdf"
+          }
+        }
+      ]
+    },
+    "eric-zemmour": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%C3%89ric_Zemmour.jpg/330px-%C3%89ric_Zemmour.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%C3%89ric_Zemmour.jpg",
+        "author": "Dinkley",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "cropped": false
+      },
+      "affiliationUrl": "https://www.parti-reconquete.fr/",
+      "affiliationLinkLabel": "Site du parti ou de la campagne",
+      "bio": {
+        "text": "Journaliste et essayiste, Éric Zemmour a fondé Reconquête et s’est présenté à la présidentielle de 2022. Il annonce une nouvelle candidature pour 2027.",
+        "source": {
+          "url": "https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871",
+          "label": "LCP · Annonce de candidature"
+        }
+      },
+      "timeline": [
+        {
+          "period": "2022",
+          "category": "Présidentielle",
+          "title": "Se présente avec Reconquête",
+          "detail": "Il publie une profession de foi pour le premier tour.",
+          "source": {
+            "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf",
+            "label": "Commission nationale · Déclaration de candidature 2022"
+          }
+        },
+        {
+          "period": "Septembre 2026",
+          "category": "Présidentielle",
+          "title": "Annonce sa candidature pour 2027",
+          "detail": "Il confirme sa décision lors d’une interview sur BFMTV.",
+          "source": {
+            "url": "https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871",
+            "label": "LCP · Annonce de candidature"
+          }
+        }
+      ],
+      "programmeNote": "La fiche indique la date des mesures issues de sa profession de foi présidentielle de 2022.",
+      "positions": [
+        {
+          "title": "Mettre fin au droit du sol et au regroupement familial",
+          "detail": "Ce sont deux mesures proposées dans le volet immigration du programme de 2022.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi d’Éric Zemmour · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf"
+          }
+        },
+        {
+          "title": "Instaurer des peines planchers",
+          "detail": "La profession de foi de 2022 prévoyait un durcissement des sanctions et le renforcement de leur exécution.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi d’Éric Zemmour · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf"
+          }
+        },
+        {
+          "title": "Recentrer l’enseignement primaire sur les savoirs fondamentaux",
+          "detail": "Sa campagne de 2022 mettait la lecture, l’écriture et le calcul au centre de la réforme de l’école.",
+          "context": "Présidentielle 2022",
+          "source": {
+            "label": "Profession de foi d’Éric Zemmour · 2022",
+            "url": "https://www.cnccep.fr/pdfs/Candidat-12-Eric-Zemmour-Declaration.pdf"
+          }
+        }
+      ]
+    }
+  },
+  "otherVotes": {
+    "retailleau": [
+      {
+        "date": "2023-05-09",
+        "title": "Projet de loi relatif à l’accélération de la construction de nouvelles installations nucléaires · texte de la commission mixte paritaire",
+        "position": "Pour",
+        "label": "Sénat · Scrutin n°281",
+        "url": "https://www.senat.fr/scrutin-public/2022/scr2022-281.html"
+      }
+    ],
+    "glucksmann": [
+      {
+        "date": "2025-03-12",
+        "title": "Résolution sur la poursuite du soutien de l’Union européenne à l’Ukraine",
+        "position": "Pour",
+        "label": "Parlement européen · Vote nominatif du 12 mars 2025",
+        "url": "https://data.europarl.europa.eu/distribution/reds_iPlPv_Rcv/PV-10-2025-03-12-RCV/PV-10-2025-03-12-RCV-FNL_en.xml"
+      }
+    ]
+  }
+}

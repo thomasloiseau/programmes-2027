@@ -1,0 +1,572 @@
+{
+  "faq": [
+    {
+      "id": "pouvoir-achat",
+      "label": "Pouvoir d’achat",
+      "title": "Que propose chaque candidat pour améliorer le pouvoir d’achat ?",
+      "answers": {
+        "lisnard": {
+          "text": "Augmenter le salaire net en baissant les cotisations sur le travail. Nouvelle Énergie propose d’y consacrer une partie des économies prévues sur la dépense publique.",
+          "references": [
+            {
+              "source": "lisPouvoir"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Porter le SMIC à 1 700 € net par mois et encadrer les prix des produits essentiels, dont l’alimentation, l’énergie et le carburant.",
+          "references": [
+            {
+              "source": "jargent"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Ramener la TVA sur l’énergie à 5,5 %. Au débat du 16 novembre, elle a aussi proposé une TVA à 0 % sur un panier de produits de première nécessité.",
+          "references": [
+            {
+              "source": "rnEnergie"
+            },
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Réduire les cotisations sur le travail. Sa fiche chiffre le gain visé à 250 € nets par mois pour un salarié payé au niveau médian de 2 200 € nets.",
+          "references": [
+            {
+              "source": "gaSalaires"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Redistribuer aux salariés une partie des économies sur les dépenses sociales et exonérer d’impôt et de cotisations salariales les heures travaillées au-delà de 35 heures, en cas d’accord d’entreprise.",
+          "references": [
+            {
+              "source": "epTravail"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Verser un chèque énergie de 500 € à six millions de familles et de 200 € à dix millions de familles des classes moyennes. Développer aussi la location sociale de voitures électriques.",
+          "references": [
+            {
+              "source": "glucksmann",
+              "page": 10
+            },
+            {
+              "source": "glucksmann",
+              "page": 10
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Le livret des Républicains propose d’exonérer de cotisations salariales et patronales les heures au-delà de 1 623 heures annuelles, hors CSG et CRDS.",
+          "references": [
+            {
+              "source": "retailleau",
+              "page": 21
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes prévoit un salaire minimum de 2 000 € brut et des aides à la rénovation pour réduire les dépenses d’énergie.",
+          "references": [
+            {
+              "source": "tondelierSynthese"
+            },
+            {
+              "source": "tondelier",
+              "page": 21
+            }
+          ]
+        },
+        "anasse-kazib": {
+          "text": "Porter le SMIC à 2 000 € net, augmenter les salaires et les indexer sur l’inflation. Il propose aussi de revaloriser les allocations.",
+          "references": [
+            {
+              "source": "kazib"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Transférer une partie du financement social des cotisations vers une CSG universelle. Sa campagne chiffre le gain à environ 200 € nets par mois en moyenne et 100 € au SMIC.",
+          "references": [
+            {
+              "source": "villepinEconomy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "retraites",
+      "label": "Retraites",
+      "title": "Que propose chaque candidat pour l’âge de départ à la retraite ?",
+      "answers": {
+        "lisnard": {
+          "text": "Nouvelle Énergie indique qu’il refuse d’abroger la réforme de 2023 et défend une capitalisation collective obligatoire. La page consultée ne fixe pas de nouvel âge de départ.",
+          "references": [
+            {
+              "source": "lisRetraite"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Abroger la réforme de 2023, puis rétablir le départ à 60 ans à taux plein après 40 annuités de cotisations.",
+          "references": [
+            {
+              "source": "jlmSocial"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Abroger la réforme de 2023 au 1er janvier 2028 et moduler le départ selon l’âge du premier emploi stable. Elle a évoqué un départ à 60 ans après 40 annuités pour ceux ayant commencé avant 20 ans. Le taux plein automatique resterait à 67 ans.",
+          "references": [
+            {
+              "source": "rnRetraite"
+            },
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Supprimer l’âge légal de départ et prendre la durée de cotisation comme critère. Il défend aussi un pilier de capitalisation.",
+          "references": [
+            {
+              "source": "gaTravail"
+            },
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Fixer l’âge de départ à 65 ans et la durée de cotisation à 45 ans. Son projet prévoit des départs plus précoces pour environ un tiers des Français.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "riner": {
+          "text": "Conserver la retraite par répartition et tenir compte de la démographie et de la pénibilité, avec une éventuelle part de capitalisation. Aucun âge de départ n’est donné dans l’entretien de lancement.",
+          "references": [
+            {
+              "source": "riner"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Revenir à un âge de référence de 62 ans, avec des départs plus tôt pour les métiers pénibles. Il souhaite préciser les critères avec les partenaires sociaux.",
+          "references": [
+            {
+              "source": "rgRetraite"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Permettre de partir à partir de 63 ans et garantir le taux plein à 65 ans. Son projet prévoit une prise en compte de la pénibilité par métier.",
+          "references": [
+            {
+              "source": "brRetraite"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes propose de revenir à 62 ans et de viser un départ à 60 ans en priorité pour les personnes ayant commencé tôt et exercé un travail pénible.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 116
+            }
+          ]
+        },
+        "anasse-kazib": {
+          "text": "Fixer le départ à 60 ans et à 55 ans pour les métiers pénibles, sans condition de durée de cotisation.",
+          "references": [
+            {
+              "source": "kazib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sante",
+      "label": "Santé",
+      "title": "Que propose chaque candidat pour faciliter l’accès aux soins ?",
+      "answers": {
+        "lisnard": {
+          "text": "Mieux rémunérer les actes dans les zones qui manquent de soignants et développer les maisons de santé pluridisciplinaires à l’échelle des cantons.",
+          "references": [
+            {
+              "source": "lsante"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Réguler l’installation des médecins, recruter des médecins publics et renforcer le réseau de centres de santé et de maisons de santé.",
+          "references": [
+            {
+              "source": "jsante"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Mobiliser chaque médecin une semaine par an pour améliorer l’accès aux soins sur le territoire.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Réguler l’installation là où l’offre de soins manque, soutenir les maisons de santé pluridisciplinaires et revaloriser les carrières hospitalières.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes vise 2 000 nouveaux centres de santé d’ici 2030, notamment en zone rurale et dans les quartiers prioritaires.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 114
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ecole",
+      "label": "École",
+      "title": "Que propose chaque candidat pour l’école ?",
+      "answers": {
+        "lisnard": {
+          "text": "Supprimer la carte scolaire, introduire progressivement un financement par élève utilisable dans le public ou le privé et donner davantage d’autonomie aux établissements.",
+          "references": [
+            {
+              "source": "lecole"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Au débat du 16 novembre, elle a proposé de revaloriser la rémunération des apprentis en fonction de leur âge.",
+          "references": [
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Revaloriser les enseignants, rétablir un certificat d’études en fin de CM2 et viser moins de 20 élèves par classe en moyenne en primaire d’ici cinq ans.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Augmenter le salaire des professeurs de 20 %, créer un statut d’école publique autonome et réduire la taille des classes en maternelle.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Consacrer la moitié du temps du primaire au français et aux mathématiques, généraliser l’uniforme au collège et développer les formations professionnelles en lien avec les entreprises.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Assurer la gratuité de la cantine, des transports et des fournitures scolaires, réduire les effectifs des classes et renforcer les remplacements.",
+          "references": [
+            {
+              "source": "jlmEcole"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "logement",
+      "label": "Logement",
+      "title": "Que propose chaque candidat pour faciliter l’accès au logement ?",
+      "answers": {
+        "melenchon": {
+          "text": "Le plan vise 400 000 nouveaux logements abordables par an, dont 200 000 logements publics, avec une partie créée en mobilisant le parc existant.",
+          "references": [
+            {
+              "source": "jlmLogement"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Transformer des bureaux vacants en logements étudiants et appliquer une priorité nationale pour l’accès au logement social, selon ses interventions au débat du 16 novembre.",
+          "references": [
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Étendre à l’ensemble des locataires la garantie Visale, qui peut servir de garant auprès du bailleur.",
+          "references": [
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Supprimer les frais de notaire à l’occasion du premier achat des moins de 35 ans et créer un prêt à taux zéro après une naissance.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Créer un statut du bailleur privé avec un avantage fiscal plus marqué pour les loyers modérés et cibler davantage le logement social sur les actifs et les familles avec enfants.",
+          "references": [
+            {
+              "source": "brLogement"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes propose d’atteindre 500 000 rénovations performantes par an et de prendre directement en charge les travaux des propriétaires à faible revenu.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 21
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "energie",
+      "label": "Énergie et climat",
+      "title": "Que propose chaque candidat pour l’énergie et le climat ?",
+      "answers": {
+        "melenchon": {
+          "text": "Inscrire une limite aux prélèvements sur la nature dans la Constitution et viser une baisse de 65 % des émissions de gaz à effet de serre d’ici 2033.",
+          "references": [
+            {
+              "source": "jeco"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Baisser la TVA sur l’énergie à 5,5 %, fixer le prix français de l’électricité à partir des productions nucléaire et hydraulique, et créer un prêt à taux zéro pour la rénovation.",
+          "references": [
+            {
+              "source": "rnEnergie"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Multiplier par cinq les capacités de production en géoénergie d’ici 2035 et développer la recherche européenne sur la fusion nucléaire.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Relancer le nucléaire, soutenir le véhicule électrique d’occasion et réduire le prix de l’électricité pour les industriels.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Viser au moins un doublement des capacités renouvelables d’ici 2035, prolonger les réacteurs nucléaires existants et consacrer 200 milliards d’euros publics à la transition sur cinq ans.",
+          "references": [
+            {
+              "source": "glucksmann",
+              "page": 12
+            },
+            {
+              "source": "glucksmann",
+              "page": 7
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Engager la relance des six réacteurs nucléaires EPR2 dès le premier budget.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes vise 500 000 rénovations performantes par an pour réduire la précarité énergétique.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 21
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration",
+      "title": "Quelle politique d’immigration chaque candidat propose-t-il ?",
+      "answers": {
+        "lisnard": {
+          "text": "Réduire l’immigration légale. Il présente aussi le contrôle des séjours après expiration d’un titre comme un enjeu de la lutte contre l’immigration irrégulière.",
+          "references": [
+            {
+              "source": "lisImmigration"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Instaurer un système à points donnant la priorité à l’immigration de travail, avec des quotas votés tous les deux ans par le Parlement.",
+          "references": [
+            {
+              "source": "gaImmigration"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Diviser par deux l’immigration légale, instaurer un moratoire sur le regroupement familial et dénoncer l’accord franco-algérien de 1968.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Restreindre l’immigration de travail aux talents et aux saisonniers, instaurer un système à points et fermer les régularisations par le travail.",
+          "references": [
+            {
+              "source": "brImmigration"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Créer un statut de protection pour les personnes déplacées par une catastrophe environnementale et garantir l’accès à l’aide médicale d’État.",
+          "references": [
+            {
+              "source": "jlmMigr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ukraine",
+      "label": "Ukraine",
+      "title": "Quelle politique chaque candidat défend-il face à la guerre en Ukraine ?",
+      "answers": {
+        "lisnard": {
+          "text": "David Lisnard qualifie la guerre d’invasion russe et défend le soutien militaire à l’Ukraine. Il plaide pour produire et livrer des armements, notamment des munitions, et pour préserver le droit des Ukrainiens à décider de leur avenir.",
+          "references": [
+            {
+              "source": "ukraineLisnard"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Son programme propose une initiative diplomatique pour obtenir un cessez-le-feu, le retrait des troupes russes et des négociations de paix. La France insoumise défend la poursuite du soutien pendant l’agression russe, avec des limites concernant les missiles de longue portée et l’envoi de troupes au sol.",
+          "references": [
+            {
+              "source": "ukraineLfi"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Mettre fin dans les six mois à l’aide financière française. Elle envisage de poursuivre des formes de soutien matériel et la formation de soldats ukrainiens.",
+          "references": [
+            {
+              "source": "ukrainePen"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Poursuivre l’aide française à l’Ukraine. Il propose aussi de saisir les avoirs russes gelés pour soutenir l’effort ukrainien.",
+          "references": [
+            {
+              "source": "ukraineAttal"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Poursuivre pleinement le soutien à l’Ukraine et utiliser les avoirs russes gelés. Après la paix, il soutient le déploiement de forces européennes comme garantie de sécurité. Il est également favorable à une adhésion de l’Ukraine à l’OTAN.",
+          "references": [
+            {
+              "source": "ukrainePhilippe"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "riner": {
+          "text": "Teddy Riner a contesté le niveau d’engagement français. Il a ensuite reconnu le principe du soutien à l’Ukraine tout en demandant ce que son coût impliquait pour le budget français.",
+          "references": [
+            {
+              "source": "ukraineRiner"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Accroître l’aide militaire et financière à l’Ukraine et saisir les avoirs russes gelés pour contribuer à la financer. Il soutient également l’adhésion de l’Ukraine à l’Union européenne.",
+          "references": [
+            {
+              "source": "ukraineGlucksmann"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Maintenir l’aide au niveau actuel. Bruno Retailleau estime que les négociations de paix doivent s’appuyer sur un rapport de force dissuadant la Russie de poursuivre son offensive.",
+          "references": [
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes soutient l’intégrité territoriale de l’Ukraine et propose de renforcer l’aide militaire, humanitaire et à la reconstruction. Il défend l’ouverture de négociations d’adhésion à l’Union européenne.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 196
+            },
+            {
+              "source": "tondelier",
+              "page": 197
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
