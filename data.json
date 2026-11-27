@@ -71,7 +71,7 @@
       "party": "Les Écologistes",
       "initials": "MT",
       "color": "#56803e",
-      "note": "Sélection du programme collectif des Écologistes de juillet 2026. Texte du parti, distinct d’un programme présidentiel personnel complet."
+      "note": "Pour une prospérité écologique · Programme collectif des Écologistes (juillet 2026). Le parti annonce 557 mesures. Le corpus couvre plusieurs chapitres, dont l’accès aux soins et les retraites, et reste partiel."
     }
   ],
   "themes": [
@@ -219,7 +219,7 @@
       "type": "Programme du parti",
       "date": null,
       "dateLabel": "Juillet 2026",
-      "context": "Programme collectif des Écologistes, avec un avant-propos de Marine Tondelier. Ne constitue pas un programme personnel complet."
+      "context": "Programme collectif des Écologistes de juillet 2026, avec un avant-propos de Marine Tondelier. La page Projet 2027 du parti annonce 557 mesures. Les liens paginés renvoient à cette édition."
     },
     "tondelierSynthese": {
       "label": "Les Écologistes · Synthèse officielle du nouveau programme",
@@ -346,6 +346,12 @@
       "label": "L’Avenir en commun · Coopérations et migrations",
       "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/",
       "type": "Programme officiel",
+      "date": null
+    },
+    "tondelierProjet": {
+      "label": "Les Écologistes · Projet 2027 · Page de téléchargement",
+      "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "type": "Programme du parti",
       "date": null
     }
   },
@@ -784,7 +790,8 @@
       "detail": "Cibler notamment les zones rurales et quartiers prioritaires, avec des équipes pluridisciplinaires.",
       "source": "tondelier",
       "page": 114,
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-1"
     },
     {
       "id": "p48",
@@ -794,7 +801,8 @@
       "detail": "Mobiliser MaPrimeRénov’ et prendre en charge directement les travaux des propriétaires à faible revenu.",
       "source": "tondelier",
       "page": 21,
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-8"
     },
     {
       "id": "p49",
@@ -835,6 +843,303 @@
       "source": "tondelierSynthese",
       "page": null,
       "checked": "2026-11-27"
+    },
+    {
+      "id": "tondelier-2026-2-1",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Étendre l’encadrement des loyers et créer une garantie universelle des loyers",
+      "detail": "Inclure l’ensemble des villes universitaires dans l’encadrement.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-1"
+    },
+    {
+      "id": "tondelier-2026-2-2",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Relancer la construction et la rénovation des HLM",
+      "detail": "Supprimer la réduction de loyer de solidarité et baisser la TVA sur la construction.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-2"
+    },
+    {
+      "id": "tondelier-2026-2-3",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Viser 30 % de logements sociaux d’ici 2035 dans les communes les plus tendues",
+      "detail": "Renforcer aussi les sanctions prévues par la loi SRU.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-3"
+    },
+    {
+      "id": "tondelier-2026-2-4",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Faciliter l’achat d’un logement pour les ménages modestes",
+      "detail": "Renforcer la location-accession sociale et le bail réel solidaire.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-4"
+    },
+    {
+      "id": "tondelier-2026-2-5",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Limiter les licences de location touristique dans les zones tendues",
+      "detail": "",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-5"
+    },
+    {
+      "id": "tondelier-2026-2-6",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Réquisitionner des logements vacants",
+      "detail": "Moduler la surtaxe selon le nombre de biens et la durée de vacance.",
+      "source": "tondelier",
+      "page": 20,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-6"
+    },
+    {
+      "id": "tondelier-2026-2-7",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Revitaliser les quartiers et villages en réhabilitant les logements vacants ou dégradés",
+      "detail": "",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-7"
+    },
+    {
+      "id": "tondelier-2026-2-9",
+      "candidate": "tondelier",
+      "theme": "ecologie",
+      "title": "Remplacer les chauffages au fioul d’ici 2032",
+      "detail": "Viser 300 000 changements de système de chauffage par an.",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-9"
+    },
+    {
+      "id": "tondelier-2026-2-10",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Former les professionnels du bâtiment à la rénovation et à la construction écologiques",
+      "detail": "",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-10"
+    },
+    {
+      "id": "tondelier-2026-2-11",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Faciliter le déménagement volontaire des seniors vers des logements plus petits ou partagés",
+      "detail": "",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-11"
+    },
+    {
+      "id": "tondelier-2026-2-12",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Ouvrir les aides au logement à l’habitat léger permanent",
+      "detail": "Définir des normes de décence adaptées à ces logements.",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27",
+      "sourceMeasure": "2-12"
+    },
+    {
+      "id": "tondelier-2026-30-2",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Former davantage de soignants dans les régions les moins dotées",
+      "detail": "",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-2"
+    },
+    {
+      "id": "tondelier-2026-30-3",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Recruter et revaloriser les personnels des hôpitaux publics",
+      "detail": "Intégrer la coordination des soins et les transmissions dans les horaires.",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-3"
+    },
+    {
+      "id": "tondelier-2026-30-4",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Réduire la part du financement hospitalier liée à l’activité",
+      "detail": "Accroître les dotations associées à des objectifs de santé publique.",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-4"
+    },
+    {
+      "id": "tondelier-2026-30-5",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Élargir les possibilités d’investissement des hôpitaux publics",
+      "detail": "Permettre notamment des prises de participation dans certains établissements privés.",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-5"
+    },
+    {
+      "id": "tondelier-2026-30-6",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Conditionner le remboursement public en clinique privée à une permanence des soins ouverte à tous",
+      "detail": "",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-6"
+    },
+    {
+      "id": "tondelier-2026-30-7",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Organiser un service public local de santé mentale",
+      "detail": "S’appuyer sur les conseils locaux et renforcer la psychiatrie publique.",
+      "source": "tondelier",
+      "page": 115,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-7"
+    },
+    {
+      "id": "tondelier-2026-30-8",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Pourvoir les postes vacants du soin et du médico-social",
+      "detail": "Revaloriser les métiers et ajuster les places de formation selon les besoins.",
+      "source": "tondelier",
+      "page": 115,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-8"
+    },
+    {
+      "id": "tondelier-2026-30-9",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Étendre la production publique de médicaments",
+      "detail": "Cibler les médicaments majeurs en rupture et ceux sous licence obligatoire.",
+      "source": "tondelier",
+      "page": 115,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-9"
+    },
+    {
+      "id": "tondelier-2026-30-10",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Créer un pôle européen de recherche publique sur les médicaments",
+      "detail": "Cibler notamment les maladies émergentes, chroniques et négligées.",
+      "source": "tondelier",
+      "page": 115,
+      "checked": "2026-11-27",
+      "sourceMeasure": "30-10"
+    },
+    {
+      "id": "tondelier-2026-31-1",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Ramener l’âge minimum de départ à 62 ans",
+      "detail": "Viser 60 ans en priorité pour les personnes ayant commencé tôt et exercé un travail pénible.",
+      "source": "tondelier",
+      "page": 116,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-1"
+    },
+    {
+      "id": "tondelier-2026-31-2",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Réunir les partenaires sociaux autour de l’équilibre des retraites en 2050",
+      "detail": "Maintenir le système par répartition.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-2"
+    },
+    {
+      "id": "tondelier-2026-31-3",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Mieux prendre en compte la pénibilité pour les départs anticipés",
+      "detail": "Rétablir quatre critères supprimés en 2017 et ajouter les risques psychosociaux.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-3"
+    },
+    {
+      "id": "tondelier-2026-31-4",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Relever les petites pensions",
+      "detail": "Rapprocher progressivement le minimum contributif et l’ASPA du seuil de pauvreté.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-4"
+    },
+    {
+      "id": "tondelier-2026-31-5",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Élargir les cotisations retraite à l’épargne salariale et augmenter les cotisations vieillesse",
+      "detail": "",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-5"
+    },
+    {
+      "id": "tondelier-2026-31-6",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Exclure les énergies fossiles des placements des fonds de retraite",
+      "detail": "Orienter les placements vers la transition et le logement social.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-6"
+    },
+    {
+      "id": "tondelier-2026-31-7",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Harmoniser les droits familiaux et conjugaux entre les caisses de retraite",
+      "detail": "Inclure notamment les pensions de réversion et les majorations.",
+      "source": "tondelier",
+      "page": 117,
+      "checked": "2026-11-27",
+      "sourceMeasure": "31-7"
     }
   ],
   "faq": [
@@ -998,7 +1303,7 @@
           ]
         },
         "tondelier": {
-          "text": "Le programme des Écologistes propose de revenir immédiatement à un âge minimum de 62 ans et de viser 60 ans en tenant compte de la pénibilité.",
+          "text": "Le programme des Écologistes propose de revenir à 62 ans et de viser un départ à 60 ans en priorité pour les personnes ayant commencé tôt et exercé un travail pénible.",
           "references": [
             {
               "source": "tondelier",
