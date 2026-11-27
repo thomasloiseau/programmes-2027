@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'medias-2027';
+const DATA_VERSION = 'medias-2027-v2';
 const tabs = new Set(['explore', 'compare', 'faq', 'candidats', 'quiz', 'actualites', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed'];
 

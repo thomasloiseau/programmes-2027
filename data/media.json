@@ -334,7 +334,7 @@
         {
           "id": "inter-questions-pol",
           "name": "Questions Politiques (France Inter / France TV / Le Monde)",
-          "schedule": "Dimanche · 12h",
+          "schedule": "Dimanche (jusqu’en juin 2026)",
           "description": "Grand entretien politique dominical en partenariat avec Le Monde et France Télévisions."
         }
       ]
@@ -442,8 +442,8 @@
       "name": "HugoDécrypte",
       "category": "youtube",
       "kind": "YouTube / Web",
-      "url": "https://www.youtube.com/@HugoDecrypte",
-      "youtubeUrl": "https://www.youtube.com/@HugoDecrypte",
+      "url": "https://www.youtube.com/@hugodecryptegrandsformats",
+      "youtubeUrl": "https://www.youtube.com/@hugodecryptegrandsformats",
       "shows": [
         {
           "id": "hugo-entretiens",
@@ -474,12 +474,12 @@
       "name": "Legend",
       "category": "youtube",
       "kind": "YouTube / Web",
-      "url": "https://www.youtube.com/@LEGEND_OFFICIEL",
-      "youtubeUrl": "https://www.youtube.com/@LEGEND_OFFICIEL",
+      "url": "https://www.youtube.com/@legendmedia",
+      "youtubeUrl": "https://www.youtube.com/@legendmedia",
       "shows": [
         {
           "id": "legend-itw",
-          "name": "Entretiens Legend",
+          "name": "Legend 2027 · Grands entretiens",
           "schedule": "Format long YouTube",
           "description": "Conversations longues filmées avec des personnalités publiques et politiques."
         }
@@ -604,7 +604,7 @@
       "name": "Les Échos",
       "category": "nationale",
       "kind": "Quotidien national",
-      "url": "https://www.lesechos.fr/politique-societe",
+      "url": "https://www.lesechos.fr/elections/presidentielle",
       "youtubeUrl": "https://www.youtube.com/@LesEchos"
     },
     {
@@ -684,7 +684,7 @@
       "name": "La Tribune Dimanche",
       "category": "magazine",
       "kind": "Dominical",
-      "url": "https://www.latribune.fr/economie/france.html",
+      "url": "https://www.latribune.fr/",
       "youtubeUrl": null
     },
     {

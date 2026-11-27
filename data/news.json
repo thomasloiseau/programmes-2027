@@ -2,6 +2,174 @@
   "updated": "2026-11-27",
   "articles": [
     {
+      "id": "lacroix-lepen-enquetes",
+      "people": [
+        "lepen"
+      ],
+      "media": "lacroix",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Marine Le Pen veut obliger les journalistes à respecter le secret des enquêtes",
+      "summary": "La Croix revient sur les propositions de Marine Le Pen concernant la presse et le secret de l’instruction.",
+      "url": "https://www.la-croix.com/politique/presidentielle-2027-marine-le-pen-veut-obliger-les-journalistes-a-respecter-le-secret-des-enquetes-20261127"
+    },
+    {
+      "id": "lexpress-constitution-2027",
+      "people": [
+        "melenchon",
+        "lepen",
+        "retailleau"
+      ],
+      "media": "lexpress",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Jean-Luc Mélenchon, Marine Le Pen, Bruno Retailleau : qui veut encore d’une Constitution ?",
+      "summary": "Tribune et analyse dans L’Express sur les projets institutionnels des trois personnalités pour 2027.",
+      "url": "https://www.lexpress.fr/politique/jean-luc-melenchon-marine-le-pen-bruno-retailleau-qui-veut-encore-dune-constitution-par-jean-marc-YDXXNIC5IZCL7HSNFVCTGG4CGU/"
+    },
+    {
+      "id": "marianne-lisnard-200md",
+      "people": [
+        "lisnard"
+      ],
+      "media": "marianne",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "200 milliards d’économies : le grand coup de rabot de David Lisnard",
+      "summary": "Marianne décortique le plan de baisse des dépenses publiques annoncé par David Lisnard.",
+      "url": "https://www.marianne.net/economie/200-milliards-d-economies-le-grand-coup-de-rabot-de-david-lisnard"
+    },
+    {
+      "id": "marianne-melenchon-lepen",
+      "people": [
+        "melenchon",
+        "lepen"
+      ],
+      "media": "marianne",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Présidentielle : le face-à-face stratégique entre Jean-Luc Mélenchon et Marine Le Pen",
+      "summary": "Analyse politique publiée par Marianne sur la polarisation entre LFI et le RN pour 2027.",
+      "url": "https://www.marianne.net/politique/presidentielle-melenchon-ou-l-antifascisme-qui-prepare-la-victoire-de-marine-le-pen"
+    },
+    {
+      "id": "va-retailleau-enseignement-sup",
+      "people": [
+        "retailleau"
+      ],
+      "media": "va",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "« Université des métiers », étudiants étrangers… Bruno Retailleau dévoile son projet pour le supérieur",
+      "summary": "Valeurs Actuelles détaille les propositions de Bruno Retailleau pour l’université et la formation professionnelle.",
+      "url": "https://www.valeursactuelles.com/clubvaleurs/politique/presidentielle-2027-universite-des-metiers-baisse-du-nombre-detudiants-etrangers-bruno-retailleau-devoile-son-projet-pour-lenseignement-superieur"
+    },
+    {
+      "id": "va-droite-lisnard-philippe",
+      "people": [
+        "lisnard",
+        "philippe"
+      ],
+      "media": "va",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Présidentielle 2027 : la droite choisit David Lisnard, Édouard Philippe résiste au centre",
+      "summary": "Décryptage des derniers sondages à droite et au centre dans Valeurs Actuelles.",
+      "url": "https://www.valeursactuelles.com/politique/presidentielle-2027-la-droite-choisit-david-lisnard-edouard-philippe-resiste-au-centre"
+    },
+    {
+      "id": "latribune-lepen-bardella",
+      "people": [
+        "lepen"
+      ],
+      "media": "latribune",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Marine Le Pen réaffirme sa confiance à Jordan Bardella (La Tribune Dimanche)",
+      "summary": "La Tribune Dimanche revient sur la réaction de Marine Le Pen après de nouvelles publications dans la presse.",
+      "url": "https://www.latribune.fr/article/la-tribune-dimanche/politique/23437034777177/marine-le-pen-reaffirme-sa-confiance-a-bardella-apres-la-publication-de-nouveaux-elements-du-monde-et-de-mediapart"
+    },
+    {
+      "id": "ladepeche-reunion-droite-centre",
+      "people": [
+        "lisnard",
+        "attal",
+        "philippe",
+        "retailleau"
+      ],
+      "media": "ladepeche",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Gérard Larcher va réunir Édouard Philippe, Gabriel Attal, David Lisnard et Bruno Retailleau",
+      "summary": "La Dépêche du Midi suit la tentative de concertation entre les quatre figures du centre et de la droite.",
+      "url": "https://www.ladepeche.fr/2026/11/27/direct-presidentielle-2027-emmanuel-macron-tacle-marine-le-pen-depuis-bruxelles-jusqua-preuve-du-contraire-elle-na-pas-ete-elue-13673866.php"
+    },
+    {
+      "id": "ladepeche-sondages-2027",
+      "people": [
+        "melenchon",
+        "lepen",
+        "glucksmann"
+      ],
+      "media": "ladepeche",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Présidentielle 2027 : l’évolution des intentions de vote (La Dépêche du Midi)",
+      "summary": "Infographies et suivi par La Dépêche des dynamiques sondagières des principaux candidats.",
+      "url": "https://www.ladepeche.fr/2026/11/27/infographies-presidentielle-2027-sondages-jean-luc-melenchon-marine-le-pen-raphael-glucksmann-suivez-levolution-des-intentions-de-vote-pour-les-13672921.php"
+    },
+    {
+      "id": "sudouest-reunion-departage",
+      "people": [
+        "lisnard",
+        "attal",
+        "philippe",
+        "retailleau"
+      ],
+      "media": "sudouest",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Réunion entre Philippe, Retailleau, Attal et Lisnard pour trouver un mode de départage",
+      "summary": "Sud Ouest détaille les enjeux de la réunion organisée au Sénat entre les candidats du bloc central et de la droite.",
+      "url": "https://www.sudouest.fr/elections/presidentielle/presidentielle-2027-une-reunion-entre-edouard-philippe-bruno-retailleau-gabriel-attal-et-david-lisnard-prevue-lundi-soir-pour-trouver-un-mode-de-departage-31698448.php"
+    },
+    {
+      "id": "sudouest-lepen-outremer",
+      "people": [
+        "lepen"
+      ],
+      "media": "sudouest",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Marine Le Pen promet une « grande loi-programme » pour l’Outre-mer",
+      "summary": "Sud Ouest présente les propositions de Marine Le Pen concernant les territoires ultramarins.",
+      "url": "https://www.sudouest.fr/elections/presidentielle/presidentielle-2027-marine-le-pen-promet-une-grande-loi-programme-pour-l-outre-mer-mais-pas-de-reforme-institutionnelle-31697628.php"
+    },
+    {
+      "id": "sudouest-zemmour-prets",
+      "people": [
+        "eric-zemmour"
+      ],
+      "media": "sudouest",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Prêts consentis au parti Reconquête : Éric Zemmour placé sous statut de témoin assisté",
+      "summary": "Sud Ouest fait le point sur l’enquête financière concernant le parti d’Éric Zemmour.",
+      "url": "https://www.sudouest.fr/politique/eric-zemmour/prets-consentis-au-parti-reconquete-eric-zemmour-place-sous-le-statut-de-temoin-assiste-31694714.php"
+    },
+    {
+      "id": "voixdunord-philippe-challenger",
+      "people": [
+        "philippe"
+      ],
+      "media": "voixdunord",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "« Il faut imaginer qu’on est challenger » : analyse de la campagne d’Édouard Philippe",
+      "summary": "La Voix du Nord examine les difficultés et ajustements stratégiques de la campagne d’Édouard Philippe.",
+      "url": "https://www.lavoixdunord.fr/1758789/article/2026-11-27/il-faut-imaginer-qu-est-challenger-et-non-favori-les-sept-peches-capitaux-de-la"
+    },
+    {
       "id": "gluck-riner-ukraine",
       "people": [
         "glucksmann",
@@ -28,6 +196,179 @@
       "show": "rtl-matin"
     },
     {
+      "id": "echos-lepen-patrons",
+      "people": [
+        "lepen"
+      ],
+      "media": "echos",
+      "date": "2026-11-26",
+      "format": "Article",
+      "title": "Présidentielle 2027 : Marine Le Pen en opération séduction auprès des petits patrons",
+      "summary": "Les Échos décryptent les propositions économiques de Marine Le Pen à destination des PME et indépendants.",
+      "url": "https://www.lesechos.fr/elections/presidentielle/presidentielle-2027-marine-le-pen-en-operation-seduction-aupres-des-petits-patrons-2264677"
+    },
+    {
+      "id": "lacroix-melenchon-rassemblement",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lacroix",
+      "date": "2026-11-26",
+      "format": "Article",
+      "title": "Attraction et soumission : le rassemblement façon Jean-Luc Mélenchon",
+      "summary": "Analyse par La Croix de la stratégie d’alliances menée par Jean-Luc Mélenchon à l’approche de 2027.",
+      "url": "https://www.la-croix.com/politique/presidentielle-2027-attraction-et-soumission-le-rassemblement-facon-melenchon-20261126"
+    },
+    {
+      "id": "lacroix-riner-ukraine",
+      "people": [
+        "riner"
+      ],
+      "media": "lacroix",
+      "date": "2026-11-26",
+      "format": "Article",
+      "title": "Après ses propos sur l’Ukraine, comment Teddy Riner s’est retrouvé au cœur de la polémique",
+      "summary": "La Croix retrace la séquence médiatique suscitée par les déclarations de Teddy Riner sur la guerre en Ukraine.",
+      "url": "https://www.la-croix.com/politique/presidentielle-2027-apres-ses-propos-sur-l-ukraine-comment-teddy-riner-sest-retrouve-au-cour-de-la-polemique-20261126"
+    },
+    {
+      "id": "lexpress-lisnard-liberaux",
+      "people": [
+        "lisnard"
+      ],
+      "media": "lexpress",
+      "date": "2026-11-26",
+      "format": "Article",
+      "title": "« Cette fois, j’y crois vraiment » : pourquoi les libéraux misent sur David Lisnard",
+      "summary": "Enquête de L’Express sur la percée de David Lisnard dans les milieux libéraux.",
+      "url": "https://www.lexpress.fr/politique/elections/cette-fois-jy-crois-vraiment-pourquoi-les-liberaux-pensent-que-david-lisnard-peut-mettre-fin-a-leur-ZOMCTRB4PVBB7MF476E7TTCQN4/"
+    },
+    {
+      "id": "ladepeche-sondage-lisnard-lepen-philippe",
+      "people": [
+        "lisnard",
+        "lepen",
+        "philippe"
+      ],
+      "media": "ladepeche",
+      "date": "2026-11-26",
+      "format": "Article",
+      "title": "Sondage 2027 : David Lisnard bondit, Marine Le Pen en tête, Édouard Philippe recule",
+      "summary": "Analyse par La Dépêche du Midi du baromètre de fin novembre 2026.",
+      "url": "https://www.ladepeche.fr/2026/11/26/presidentielle-2027-sondage-david-lisnard-bondit-a-la-troisieme-position-marine-le-pen-toujours-en-tete-edouard-philippe-poursuit-sa-degringolade-13673088.php"
+    },
+    {
+      "id": "sudouest-glucksmann-riner-ukraine",
+      "people": [
+        "glucksmann",
+        "riner"
+      ],
+      "media": "sudouest",
+      "date": "2026-11-26",
+      "format": "Article",
+      "title": "« La guerre en Ukraine est notre guerre », répond Raphaël Glucksmann à Teddy Riner",
+      "summary": "Sud Ouest rapporte la réponse de Raphaël Glucksmann aux propos de Teddy Riner sur le soutien à l’Ukraine.",
+      "url": "https://www.sudouest.fr/politique/raphael-glucksmann/la-guerre-en-ukraine-est-notre-guerre-repond-raphael-glucksmann-a-teddy-riner-au-lendemain-de-sa-prise-de-position-31680222.php"
+    },
+    {
+      "id": "echos-melenchon-gauche",
+      "people": [
+        "melenchon"
+      ],
+      "media": "echos",
+      "date": "2026-11-25",
+      "format": "Article",
+      "title": "À gauche, le rouleau compresseur Mélenchon fait plier les petites candidatures",
+      "summary": "État des lieux de la dynamique de Jean-Luc Mélenchon et de la recomposition à gauche dans Les Échos.",
+      "url": "https://www.lesechos.fr/elections/presidentielle/presidentielle-2027-a-gauche-le-rouleau-compresseur-melenchon-fait-plier-les-petites-candidatures-2264176"
+    },
+    {
+      "id": "echos-congres-maires-droite",
+      "people": [
+        "philippe",
+        "retailleau",
+        "lisnard"
+      ],
+      "media": "echos",
+      "date": "2026-11-25",
+      "format": "Article",
+      "title": "Au Congrès des maires, Édouard Philippe et Bruno Retailleau sur les terres de David Lisnard",
+      "summary": "Les Échos racontent la confrontation à distance entre les figures de la droite et du centre au Salon des maires.",
+      "url": "https://www.lesechos.fr/elections/presidentielle/presidentielle-2027-en-campagne-au-congres-des-maires-philippe-et-retailleau-sur-les-terres-de-lisnard-2264433"
+    },
+    {
+      "id": "lacroix-lisnard-maires",
+      "people": [
+        "lisnard"
+      ],
+      "media": "lacroix",
+      "date": "2026-11-25",
+      "format": "Article",
+      "title": "Le large succès de David Lisnard auprès des maires l’installe dans la course à l’Élysée",
+      "summary": "Réélu à la tête de l’AMF, David Lisnard capitalise sur son ancrage local pour la présidentielle 2027.",
+      "url": "https://www.la-croix.com/politique/presidentielle-2027-le-large-succes-de-david-lisnard-aupres-des-maires-l-installe-dans-la-course-a-lelysee-20261125"
+    },
+    {
+      "id": "lexpress-philippe-campagne",
+      "people": [
+        "philippe"
+      ],
+      "media": "lexpress",
+      "date": "2026-11-25",
+      "format": "Article",
+      "title": "Les coulisses de la campagne d’Édouard Philippe (L’Express)",
+      "summary": "Enquête de L’Express sur l’organisation et les soutiens de la campagne présidentielle d’Édouard Philippe.",
+      "url": "https://www.lexpress.fr/politique/il-ny-a-pas-de-carotte-donc-il-sennuie-gerald-darmanin-rabatteur-desabuse-de-la-campagne-dedouard-TGQXMOLN5NFIZCG3EJIDD25QO4/"
+    },
+    {
+      "id": "voixdunord-lisnard-amf",
+      "people": [
+        "lisnard"
+      ],
+      "media": "voixdunord",
+      "date": "2026-11-25",
+      "format": "Article",
+      "title": "David Lisnard réélu patron des maires : un argument pour 2027",
+      "summary": "La Voix du Nord revient sur la réélection de David Lisnard à la tête de l’AMF et son impact sur la campagne.",
+      "url": "https://www.lavoixdunord.fr/1758132/article/2026-11-25/david-lisnard-reelu-patron-des-maires-pas-un-tremplin-mais-deja-un-argument-pour"
+    },
+    {
+      "id": "echos-lisnard-programme",
+      "people": [
+        "lisnard"
+      ],
+      "media": "echos",
+      "date": "2026-11-24",
+      "format": "Article",
+      "title": "Derrière le succès de David Lisnard, un programme radical mais avec encore des zones d’ombre",
+      "summary": "Analyse économique du programme libéral porté par David Lisnard (Nouvelle Énergie) pour 2027.",
+      "url": "https://www.lesechos.fr/elections/presidentielle/presidentielle-2027-derriere-le-succes-de-david-lisnard-un-programme-radical-mais-avec-encore-des-zones-dombre-2263970"
+    },
+    {
+      "id": "echos-villepin-candidat",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "echos",
+      "date": "2026-11-24",
+      "format": "Article",
+      "title": "Officiellement candidat, Dominique de Villepin veut incarner l’alternative au duel RN-LFI",
+      "summary": "Les Échos reviennent sur le positionnement politique de Dominique de Villepin après son entrée officielle en campagne.",
+      "url": "https://www.lesechos.fr/elections/presidentielle/presidentielle-2027-officiellement-candidat-villepin-veut-incarner-lalternative-au-macronisme-et-au-duel-rn-lfi-2263867"
+    },
+    {
+      "id": "voixdunord-lepen-parrainages",
+      "people": [
+        "lepen"
+      ],
+      "media": "voixdunord",
+      "date": "2026-11-24",
+      "format": "Article",
+      "title": "Les maires sous pression pour les parrainages : la réaction de Marine Le Pen",
+      "summary": "La Voix du Nord rapporte la prise de position de Marine Le Pen sur la question des 500 parrainages.",
+      "url": "https://www.lavoixdunord.fr/1757779/article/2026-11-24/les-maires-sous-pression-pour-les-parrainages-marine-le-pen-regrette-que"
+    },
+    {
       "id": "gen-lfi",
       "people": [
         "melenchon"
@@ -40,6 +381,42 @@
       "url": "https://lcp.fr/actualites/presidentielle-generations-officialise-son-soutien-a-jean-luc-melenchon-445502"
     },
     {
+      "id": "lexpress-melenchon-universite",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lexpress",
+      "date": "2026-11-23",
+      "format": "Article",
+      "title": "Du collège à l’université : le plan de Jean-Luc Mélenchon pour supprimer toute sélection",
+      "summary": "L’Express examine les propositions de Jean-Luc Mélenchon sur l’éducation et l’enseignement supérieur.",
+      "url": "https://www.lexpress.fr/campus/du-college-a-luniversite-le-plan-de-jean-luc-melenchon-pour-supprimer-toute-selection-des-etudiants-PR2AHWUNIVG4XOK2CLO6U7Y7LE/"
+    },
+    {
+      "id": "lacroix-villepin-onu",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "lacroix",
+      "date": "2026-11-20",
+      "format": "Article",
+      "title": "Villepin candidat en 2027 : retour sur le parcours diplomatique et politique",
+      "summary": "La Croix dresse le portrait politique de Dominique de Villepin à l’occasion de sa candidature à la présidentielle.",
+      "url": "https://www.la-croix.com/politique/villepin-candidat-en-2027-le-jour-ou-son-discours-a-l-onu-la-place-sous-les-projecteurs-20261120"
+    },
+    {
+      "id": "voixdunord-villepin-analyse",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "voixdunord",
+      "date": "2026-11-20",
+      "format": "Article",
+      "title": "Analyse : quel espace électoral pour Dominique de Villepin en 2027 ?",
+      "summary": "La Voix du Nord analyse le positionnement et le potentiel de la candidature de Dominique de Villepin.",
+      "url": "https://www.lavoixdunord.fr/1756698/article/2026-11-20/analyse-dominique-de-villepin-candidat-attrape-tout-ou-ramasse-poussiere"
+    },
+    {
       "id": "philippe-plan",
       "people": [
         "philippe"
@@ -50,6 +427,39 @@
       "title": "Édouard Philippe présente ses premières mesures",
       "summary": "Le programme présenté aborde notamment les finances publiques, le travail et la défense.",
       "url": "https://www.lemonde.fr/politique/article/2026/11/18/presidentielle-2027-edouard-philippe-presente-une-partie-de-son-programme-pour-retablir-l-ordre-et-remettre-la-france-sur-le-chemin-du-progres_6813122_823448.html"
+    },
+    {
+      "id": "debat-precarite",
+      "people": [
+        "melenchon",
+        "lepen",
+        "attal",
+        "glucksmann",
+        "retailleau"
+      ],
+      "media": "tf1",
+      "date": "2026-11-17",
+      "format": "Vérification",
+      "title": "Les chiffres avancés au débat sur la précarité",
+      "summary": "TF1 Info examine les déclarations sur les salaires, l’impôt et le financement des associations.",
+      "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-debat-sur-tf1-lci-en-association-avec-les-restos-du-coeur-salaries-au-smic-impots-aides-aux-associations-nous-avons-verifie-les-inexactitudes-des-candidats-au-sujet-de-la-precarite-2476393.html"
+    },
+    {
+      "id": "lefigaro-debrief-restos",
+      "people": [
+        "attal",
+        "glucksmann",
+        "lepen",
+        "melenchon",
+        "retailleau"
+      ],
+      "media": "lf",
+      "date": "2026-11-17",
+      "format": "Vidéo",
+      "title": "Présidentielle 2027 : le débrief du débat aux Restos du Cœur (Le Figaro)",
+      "summary": "La rédaction du Figaro analyse en vidéo le débat réunissant Attal, Glucksmann, Le Pen, Mélenchon et Retailleau.",
+      "url": "https://www.youtube.com/watch?v=RkrD6iaIfxE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RkrD6iaIfxE"
     },
     {
       "id": "lci-debat-precarite-yt",
@@ -68,22 +478,6 @@
       "summary": "Débat télévisé en association avec les Restos du Cœur réunissant plusieurs candidats autour du pouvoir d’achat, des salaires et de la précarité.",
       "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo",
       "youtubeUrl": "https://www.youtube.com/watch?v=omQ6RQwV_vo"
-    },
-    {
-      "id": "debat-precarite",
-      "people": [
-        "melenchon",
-        "lepen",
-        "attal",
-        "glucksmann",
-        "retailleau"
-      ],
-      "media": "tf1",
-      "date": "2026-11-17",
-      "format": "Vérification",
-      "title": "Les chiffres avancés au débat sur la précarité",
-      "summary": "TF1 Info examine les déclarations sur les salaires, l’impôt et le financement des associations.",
-      "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-debat-sur-tf1-lci-en-association-avec-les-restos-du-coeur-salaries-au-smic-impots-aides-aux-associations-nous-avons-verifie-les-inexactitudes-des-candidats-au-sujet-de-la-precarite-2476393.html"
     },
     {
       "id": "ukraine-tour",
@@ -115,19 +509,6 @@
       "url": "https://www.lemonde.fr/politique/article/2026/11/16/presidentielle-2027-marine-le-pen-assume-sa-volonte-d-abandonner-l-ukraine-en-mettant-fin-aux-aides-francaises_6811338_823448.html"
     },
     {
-      "id": "franceinfo-grand-oral-nov2026",
-      "people": [
-        "philippe"
-      ],
-      "media": "info",
-      "show": "info-grand-oral",
-      "date": "2026-11-12",
-      "format": "Interview",
-      "title": "Le grand oral des candidats sur franceinfo (services publics)",
-      "summary": "Huit candidats répondent sur les services publics lors du grand oral organisé par franceinfo (suivi en direct par Le Monde).",
-      "url": "https://www.lemonde.fr/politique/live/2026/11/12/en-direct-presidentielle-2027-suivez-le-grand-oral-de-huit-candidats-sur-franceinfo-edouard-philippe-maintient-sa-position-je-ne-me-soumettrai-pas-a-une-primaire-de-la-droite-et-du-centre_6809070_823448.html"
-    },
-    {
       "id": "riner-equipe",
       "people": [
         "riner"
@@ -139,6 +520,19 @@
       "summary": "Le Parisien décrit les premiers membres et les départs dans l’équipe du candidat.",
       "url": "https://www.youtube.com/watch?v=6j5jw9Q2s2k",
       "youtubeUrl": "https://www.youtube.com/watch?v=6j5jw9Q2s2k"
+    },
+    {
+      "id": "franceinfo-grand-oral-nov2026",
+      "people": [
+        "philippe"
+      ],
+      "media": "info",
+      "show": "info-grand-oral",
+      "date": "2026-11-12",
+      "format": "Interview",
+      "title": "Le grand oral des candidats sur franceinfo (services publics)",
+      "summary": "Huit candidats répondent sur les services publics lors du grand oral organisé par franceinfo (suivi en direct par Le Monde).",
+      "url": "https://www.lemonde.fr/politique/live/2026/11/12/en-direct-presidentielle-2027-suivez-le-grand-oral-de-huit-candidats-sur-franceinfo-edouard-philippe-maintient-sa-position-je-ne-me-soumettrai-pas-a-une-primaire-de-la-droite-et-du-centre_6809070_823448.html"
     },
     {
       "id": "lisnard-soutien",
@@ -163,6 +557,23 @@
       "title": "Le financement du plan écologique de Raphaël Glucksmann",
       "summary": "L’enquête distingue les dépenses annoncées, les recettes chiffrées et les mesures européennes à négocier.",
       "url": "https://factamundi.com/articles/glucksmann-plan-ecologique-2026-11-12/"
+    },
+    {
+      "id": "f5-cdanslair-droite-oct2026",
+      "people": [
+        "philippe",
+        "attal",
+        "retailleau",
+        "lisnard"
+      ],
+      "media": "france5",
+      "show": "f5-cdanslair",
+      "date": "2026-10-15",
+      "format": "Vidéo",
+      "title": "Philippe, Attal, Retailleau, Lisnard… il n’en restera qu’un ? (C dans l’air)",
+      "summary": "Émission C dans l’air sur France 5 analysant la concurrence au centre et à droite pour la présidentielle 2027.",
+      "url": "https://www.youtube.com/watch?v=EHGHamgStoU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=EHGHamgStoU"
     },
     {
       "id": "tondelier-candidature",
@@ -213,6 +624,20 @@
       "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
     },
     {
+      "id": "rtl-gj-villepin",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "rtl",
+      "show": "rtl-grand-jury",
+      "date": "2026-09-27",
+      "format": "Interview",
+      "title": "Dominique de Villepin invité du Grand Jury sur RTL (intégrale)",
+      "summary": "Entretien dominical complet de Dominique de Villepin dans Le Grand Jury sur RTL.",
+      "url": "https://www.youtube.com/watch?v=gyvOZ_S6mWw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gyvOZ_S6mWw"
+    },
+    {
       "id": "attal-rtl",
       "people": [
         "attal"
@@ -238,6 +663,34 @@
       "url": "https://www.youtube.com/watch?v=YJzsLAdtnis",
       "youtubeUrl": "https://www.youtube.com/watch?v=YJzsLAdtnis",
       "show": "lci-matin"
+    },
+    {
+      "id": "lcp-parlement-hebdo-lepen",
+      "people": [
+        "lepen"
+      ],
+      "media": "lcp",
+      "show": "lcp-politiques",
+      "date": "2026-07-10",
+      "format": "Vidéo",
+      "title": "Présidentielle 2027, Marine Le Pen candidate · Parlement Hebdo (LCP)",
+      "summary": "Émission Parlement Hebdo sur LCP consacrée à la candidature de Marine Le Pen pour 2027.",
+      "url": "https://www.youtube.com/watch?v=_eJP9w16PKI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_eJP9w16PKI"
+    },
+    {
+      "id": "info-8h30-attal",
+      "people": [
+        "attal"
+      ],
+      "media": "info",
+      "show": "info-8h30",
+      "date": "2026-06-18",
+      "format": "Interview",
+      "title": "Le 8h30 franceinfo de Gabriel Attal (accord de paix, IA, présidentielle)",
+      "summary": "Interview matinale complète de Gabriel Attal sur franceinfo TV et radio.",
+      "url": "https://www.youtube.com/watch?v=OjoFQdDGYO4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OjoFQdDGYO4"
     },
     {
       "id": "lfi-budget",
@@ -286,6 +739,809 @@
       "title": "Gabriel Attal présente son équipe de campagne",
       "summary": "Les personnes annoncées comprennent notamment Violette Spillebout et Jean-Charles Orsucci.",
       "url": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-la-saison-3-du-macronisme-ni-un-retour-a-lump-gabriel-attal-joue-la-carte-des-nouveaux-visages-pour-marquer-sa-dif"
+    },
+    {
+      "id": "bfm-faf-lepen",
+      "people": [
+        "lepen"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-faceaface",
+      "date": null,
+      "format": "Interview",
+      "title": "Face à face : Marine Le Pen sur BFMTV",
+      "summary": "Entretien politique matinal de Marine Le Pen dans Face à face sur BFMTV.",
+      "url": "https://www.youtube.com/watch?v=O4xG6gEL6uY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=O4xG6gEL6uY"
+    },
+    {
+      "id": "bfm-faf-retailleau-rn",
+      "people": [
+        "retailleau"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-faceaface",
+      "date": null,
+      "format": "Interview",
+      "title": "Bruno Retailleau sur BFMTV : procès en appel du RN et stratégie de la droite",
+      "summary": "Interview de Bruno Retailleau sur BFMTV autour des enjeux judiciaires du RN et de la présidentielle 2027.",
+      "url": "https://www.youtube.com/watch?v=9lw99kA8uTs",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9lw99kA8uTs"
+    },
+    {
+      "id": "bfm-faf-retailleau-mun",
+      "people": [
+        "retailleau"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-faceaface",
+      "date": null,
+      "format": "Interview",
+      "title": "Municipales 2026 : l’interview de Bruno Retailleau sur BFMTV",
+      "summary": "Le président des Républicains répond aux questions de BFMTV sur les municipales et la préparation de 2027.",
+      "url": "https://www.youtube.com/watch?v=tP-ZQZB7-6w",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tP-ZQZB7-6w"
+    },
+    {
+      "id": "rmc-faf-attal",
+      "people": [
+        "attal"
+      ],
+      "media": "rmc",
+      "show": "rmc-faceaface",
+      "date": null,
+      "format": "Interview",
+      "title": "Gabriel Attal invité du Face à face d’Apolline de Malherbe",
+      "summary": "Grand entretien matinal de Gabriel Attal en direct sur RMC / BFMTV.",
+      "url": "https://www.youtube.com/watch?v=WPqm82AmG50",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WPqm82AmG50"
+    },
+    {
+      "id": "rmc-faf-glucksmann",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "rmc",
+      "show": "rmc-faceaface",
+      "date": null,
+      "format": "Interview",
+      "title": "Raphaël Glucksmann sur RMC : « J’en ai marre de cette gauche qui joue toujours le coup d’après »",
+      "summary": "Entretien matinal de Raphaël Glucksmann dans Face à face sur RMC / BFMTV sur la gauche et 2027.",
+      "url": "https://www.youtube.com/watch?v=aON3l-inUrY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=aON3l-inUrY"
+    },
+    {
+      "id": "rmc-faf-polony",
+      "people": [
+        "natacha-polony"
+      ],
+      "media": "rmc",
+      "show": "rmc-faceaface",
+      "date": null,
+      "format": "Interview",
+      "title": "Présidentielle 2027 — Natacha Polony : « Nous allons vers l’iceberg et donc j’ai décidé d’agir »",
+      "summary": "Natacha Polony explique les raisons de sa candidature à la présidentielle 2027 sur RMC.",
+      "url": "https://www.youtube.com/watch?v=jBlFECCVs-Y",
+      "youtubeUrl": "https://www.youtube.com/watch?v=jBlFECCVs-Y"
+    },
+    {
+      "id": "bfm-pol-glucksmann",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-politique",
+      "date": null,
+      "format": "Interview",
+      "title": "Raphaël Glucksmann sur BFMTV : « Nous sommes les seuls à pouvoir battre l’extrême droite »",
+      "summary": "Grand entretien politique de Raphaël Glucksmann sur BFMTV autour de sa stratégie pour 2027.",
+      "url": "https://www.youtube.com/watch?v=aCSZ18xLpGU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=aCSZ18xLpGU"
+    },
+    {
+      "id": "bfm-pol-zemmour",
+      "people": [
+        "eric-zemmour"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-politique",
+      "date": null,
+      "format": "Interview",
+      "title": "Éric Zemmour annonce sur BFMTV qu’il « sera candidat » en 2027",
+      "summary": "Interview sur BFMTV lors de laquelle Éric Zemmour confirme sa candidature à l’élection présidentielle de 2027.",
+      "url": "https://www.youtube.com/watch?v=CIu0oOF0c28",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CIu0oOF0c28"
+    },
+    {
+      "id": "info-8h30-lisnard",
+      "people": [
+        "lisnard"
+      ],
+      "media": "info",
+      "show": "info-8h30",
+      "date": null,
+      "format": "Interview",
+      "title": "David Lisnard dans Le 8h30 franceinfo",
+      "summary": "Entretien matinal de David Lisnard (Nouvelle Énergie) sur franceinfo consacré à la campagne 2027.",
+      "url": "https://www.youtube.com/watch?v=l_VgvjaY2Us",
+      "youtubeUrl": "https://www.youtube.com/watch?v=l_VgvjaY2Us"
+    },
+    {
+      "id": "rtl-gj-polony",
+      "people": [
+        "natacha-polony"
+      ],
+      "media": "rtl",
+      "show": "rtl-grand-jury",
+      "date": null,
+      "format": "Interview",
+      "title": "Le Grand Jury de Natacha Polony sur RTL (intégrale)",
+      "summary": "Entretien dominical complet de Natacha Polony dans Le Grand Jury sur RTL.",
+      "url": "https://www.youtube.com/watch?v=q6Rzd4l7U_8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=q6Rzd4l7U_8"
+    },
+    {
+      "id": "rtl-gj-tondelier",
+      "people": [
+        "tondelier"
+      ],
+      "media": "rtl",
+      "show": "rtl-grand-jury",
+      "date": null,
+      "format": "Interview",
+      "title": "Le Grand Jury de Marine Tondelier sur RTL (intégrale)",
+      "summary": "Entretien dominical complet de Marine Tondelier (Les Écologistes) dans Le Grand Jury sur RTL.",
+      "url": "https://www.youtube.com/watch?v=MSGUxp2Eqhw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=MSGUxp2Eqhw"
+    },
+    {
+      "id": "rtl-matin-retailleau-cl",
+      "people": [
+        "retailleau"
+      ],
+      "media": "rtl",
+      "show": "rtl-matin",
+      "date": null,
+      "format": "Interview",
+      "title": "Bruno Retailleau invité de Céline Landreau sur RTL (intégrale)",
+      "summary": "Interview matinale intégrale de Bruno Retailleau sur RTL autour de la présidentielle et de la droite.",
+      "url": "https://www.youtube.com/watch?v=3Eo1x37MQ3E",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3Eo1x37MQ3E"
+    },
+    {
+      "id": "rtl-matin-retailleau-ts",
+      "people": [
+        "retailleau"
+      ],
+      "media": "rtl",
+      "show": "rtl-matin",
+      "date": null,
+      "format": "Interview",
+      "title": "Bruno Retailleau face à Thomas Sotto sur RTL (intégrale)",
+      "summary": "Entretien matinal intégral de Bruno Retailleau dans RTL Matin.",
+      "url": "https://www.youtube.com/watch?v=U-JhNW-PUS8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=U-JhNW-PUS8"
+    },
+    {
+      "id": "rtl-matin-lisnard",
+      "people": [
+        "lisnard"
+      ],
+      "media": "rtl",
+      "show": "rtl-matin",
+      "date": null,
+      "format": "Interview",
+      "title": "David Lisnard invité de Thomas Sotto sur RTL (intégrale)",
+      "summary": "Entretien matinal intégral de David Lisnard dans RTL Matin.",
+      "url": "https://www.youtube.com/watch?v=Ro_N_DDqLOg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Ro_N_DDqLOg"
+    },
+    {
+      "id": "rtl-matin-glucksmann-int",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "rtl",
+      "show": "rtl-matin",
+      "date": null,
+      "format": "Interview",
+      "title": "Raphaël Glucksmann face à Olivier Boy sur RTL (intégrale)",
+      "summary": "Interview matinale intégrale de Raphaël Glucksmann sur RTL.",
+      "url": "https://www.youtube.com/watch?v=UvN0TZVtdgM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=UvN0TZVtdgM"
+    },
+    {
+      "id": "rtl-matin-glucksmann-lfi",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "rtl",
+      "show": "rtl-matin",
+      "date": null,
+      "format": "Interview",
+      "title": "Raphaël Glucksmann sur RTL : « LFI brutalise le débat public »",
+      "summary": "Entretien de Raphaël Glucksmann sur RTL consacré aux fractures à gauche et au débat public.",
+      "url": "https://www.youtube.com/watch?v=-F5rGvqoJSs",
+      "youtubeUrl": "https://www.youtube.com/watch?v=-F5rGvqoJSs"
+    },
+    {
+      "id": "inter-710-philippe",
+      "people": [
+        "philippe"
+      ],
+      "media": "franceinter",
+      "show": "inter-710",
+      "date": null,
+      "format": "Interview",
+      "title": "Présidentielle 2027 : Édouard Philippe envisage un référendum sur les retraites (France Inter)",
+      "summary": "Grand entretien matinal d’Édouard Philippe sur France Inter autour des retraites et de son projet pour 2027.",
+      "url": "https://www.youtube.com/watch?v=9eKhrm-zwJE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9eKhrm-zwJE"
+    },
+    {
+      "id": "inter-710-glucksmann",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "franceinter",
+      "show": "inter-710",
+      "date": null,
+      "format": "Interview",
+      "title": "Raphaël Glucksmann sur France Inter : « J’ai envie de me battre pour la France »",
+      "summary": "Grand entretien de Raphaël Glucksmann dans la matinale de France Inter.",
+      "url": "https://www.youtube.com/watch?v=pywh94BMeBY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pywh94BMeBY"
+    },
+    {
+      "id": "inter-710-attal",
+      "people": [
+        "attal"
+      ],
+      "media": "franceinter",
+      "show": "inter-710",
+      "date": null,
+      "format": "Interview",
+      "title": "Gabriel Attal sur France Inter : « Il faut une grande primaire ! »",
+      "summary": "Passage de Gabriel Attal dans la matinale de France Inter autour de sa proposition de primaire de la droite et du centre.",
+      "url": "https://www.youtube.com/watch?v=pCu-qJyfLak",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pCu-qJyfLak"
+    },
+    {
+      "id": "cnews-gi-attal",
+      "people": [
+        "attal"
+      ],
+      "media": "cnews",
+      "show": "cnews-grande-itw",
+      "date": null,
+      "format": "Interview",
+      "title": "La Grande Interview : Gabriel Attal sur CNews / Europe 1",
+      "summary": "Interview politique matinale de Gabriel Attal dans La Grande Interview (CNews / Europe 1).",
+      "url": "https://www.youtube.com/watch?v=DnfEp2lgYzY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DnfEp2lgYzY"
+    },
+    {
+      "id": "cnews-gi-lisnard",
+      "people": [
+        "lisnard"
+      ],
+      "media": "cnews",
+      "show": "cnews-grande-itw",
+      "date": null,
+      "format": "Interview",
+      "title": "La Grande Interview : David Lisnard face à Laurence Ferrari",
+      "summary": "Entretien politique de David Lisnard dans La Grande Interview sur CNews et Europe 1.",
+      "url": "https://www.youtube.com/watch?v=ESHmQJtoEtE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ESHmQJtoEtE"
+    },
+    {
+      "id": "sudradio-retailleau",
+      "people": [
+        "retailleau"
+      ],
+      "media": "sudradio",
+      "show": "sudradio-invite",
+      "date": null,
+      "format": "Interview",
+      "title": "Bruno Retailleau sur Sud Radio : « La primaire n’aura pas lieu si on inclut Éric Zemmour »",
+      "summary": "Entretien politique de Bruno Retailleau sur Sud Radio consacré à la stratégie de la droite pour 2027.",
+      "url": "https://www.youtube.com/watch?v=cRcdV7dKWcs",
+      "youtubeUrl": "https://www.youtube.com/watch?v=cRcdV7dKWcs"
+    },
+    {
+      "id": "sudradio-zemmour",
+      "people": [
+        "eric-zemmour"
+      ],
+      "media": "sudradio",
+      "show": "sudradio-invite",
+      "date": null,
+      "format": "Interview",
+      "title": "Éric Zemmour invité politique sur Sud Radio",
+      "summary": "Entretien politique d’Éric Zemmour diffusé sur Sud Radio.",
+      "url": "https://www.youtube.com/watch?v=jbhjwiS1ea4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=jbhjwiS1ea4"
+    },
+    {
+      "id": "sudradio-asselineau",
+      "people": [
+        "francois-asselineau"
+      ],
+      "media": "sudradio",
+      "show": "sudradio-invite",
+      "date": null,
+      "format": "Interview",
+      "title": "François Asselineau sur Sud Radio : politique étrangère et souveraineté",
+      "summary": "Interview vidéo de François Asselineau (UPR) sur Sud Radio.",
+      "url": "https://www.youtube.com/watch?v=zrNOJjX5w70",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zrNOJjX5w70"
+    },
+    {
+      "id": "thinkerview-branco",
+      "people": [
+        "juan-branco"
+      ],
+      "media": "thinkerview",
+      "show": "thinkerview-itw",
+      "date": null,
+      "format": "Interview",
+      "title": "Juan Branco sur Thinkerview : « Guerre mondiale, l’échec de l’élite ? »",
+      "summary": "Grand entretien long format de Juan Branco sur la chaîne YouTube Thinkerview.",
+      "url": "https://www.youtube.com/watch?v=BwisLTtzSik",
+      "youtubeUrl": "https://www.youtube.com/watch?v=BwisLTtzSik"
+    },
+    {
+      "id": "tf1-20h-retailleau",
+      "people": [
+        "retailleau"
+      ],
+      "media": "tf1",
+      "show": "tf1-20h",
+      "date": null,
+      "format": "Interview",
+      "title": "« Route nationale » avec Bruno Retailleau dans le 20h de TF1",
+      "summary": "Format d’immersion et d’entretien de campagne avec Bruno Retailleau diffusé dans le journal de 20h de TF1.",
+      "url": "https://www.youtube.com/watch?v=1WWIt6gAieM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1WWIt6gAieM"
+    },
+    {
+      "id": "tf1-20h-glucksmann",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "tf1",
+      "show": "tf1-20h",
+      "date": null,
+      "format": "Interview",
+      "title": "Raphaël Glucksmann annonce sa candidature à la présidentielle au 20h de TF1",
+      "summary": "Grand entretien au journal de 20h de TF1 lors duquel Raphaël Glucksmann officialise sa candidature pour 2027.",
+      "url": "https://www.youtube.com/watch?v=IWgtgaxmYlA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=IWgtgaxmYlA"
+    },
+    {
+      "id": "tf1-20h-lepen",
+      "people": [
+        "lepen"
+      ],
+      "media": "tf1",
+      "show": "tf1-20h",
+      "date": null,
+      "format": "Interview",
+      "title": "« Ce soir, je suis candidate à l’élection présidentielle » : Marine Le Pen au 20h de TF1",
+      "summary": "Marine Le Pen officialise sa candidature à l’élection présidentielle de 2027 sur le plateau du 20h de TF1.",
+      "url": "https://www.youtube.com/watch?v=B7oJeJhjadk",
+      "youtubeUrl": "https://www.youtube.com/watch?v=B7oJeJhjadk"
+    },
+    {
+      "id": "tf1-20h-roussel",
+      "people": [
+        "fabien-roussel"
+      ],
+      "media": "tf1",
+      "show": "tf1-20h",
+      "date": null,
+      "format": "Interview",
+      "title": "Invité du 20h de TF1, Fabien Roussel officialise sa candidature pour 2027",
+      "summary": "Le secrétaire national du PCF détaille sa candidature à la présidentielle 2027 dans le journal de 20h de TF1.",
+      "url": "https://www.youtube.com/watch?v=FMkiu_j6_Os",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FMkiu_j6_Os"
+    },
+    {
+      "id": "lci-roussel-obj2027",
+      "people": [
+        "fabien-roussel"
+      ],
+      "media": "lci",
+      "show": "lci-debats",
+      "date": null,
+      "format": "Interview",
+      "title": "Objectif 2027 : Fabien Roussel invité de LCI",
+      "summary": "Entretien sur LCI consacré au budget, au pouvoir d’achat, à la sécurité et à la stratégie à gauche.",
+      "url": "https://www.youtube.com/watch?v=dDcAROj53zc",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dDcAROj53zc"
+    },
+    {
+      "id": "bfm-riner-candidat",
+      "people": [
+        "riner"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-20h",
+      "date": null,
+      "format": "Vidéo",
+      "title": "Teddy Riner annonce être candidat à l’élection présidentielle (BFMTV)",
+      "summary": "Séquence BFMTV consacrée à l’annonce de candidature de Teddy Riner pour la présidentielle 2027.",
+      "url": "https://www.youtube.com/watch?v=DlaVZ7ypCas",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DlaVZ7ypCas"
+    },
+    {
+      "id": "bfm-polony-candidat",
+      "people": [
+        "natacha-polony"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-politique",
+      "date": null,
+      "format": "Interview",
+      "title": "Natacha Polony explique sur BFMTV pourquoi elle se présente en 2027",
+      "summary": "Entretien sur BFMTV dans lequel Natacha Polony expose les raisons de sa candidature et son projet.",
+      "url": "https://www.youtube.com/watch?v=hR3W5Qgfc1w",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hR3W5Qgfc1w"
+    },
+    {
+      "id": "bfm-roussel-lycees",
+      "people": [
+        "fabien-roussel"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-politique",
+      "date": null,
+      "format": "Interview",
+      "title": "Fabien Roussel, candidat PCF à la présidentielle, invité sur BFMTV",
+      "summary": "Intervention de Fabien Roussel sur BFMTV autour de la situation sociale et de sa campagne.",
+      "url": "https://www.youtube.com/watch?v=eyfrCXymUAI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=eyfrCXymUAI"
+    },
+    {
+      "id": "bfm-nda-gouv",
+      "people": [
+        "nicolas-dupont-aignan"
+      ],
+      "media": "bfmtv",
+      "show": "bfm-faceaface",
+      "date": null,
+      "format": "Interview",
+      "title": "Nicolas Dupont-Aignan, candidat à la présidentielle, invité de BFMTV",
+      "summary": "Interview sur BFMTV de Nicolas Dupont-Aignan (Debout la France) sur le bilan gouvernemental et son projet.",
+      "url": "https://www.youtube.com/watch?v=Mc_3Z_AtOWI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Mc_3Z_AtOWI"
+    },
+    {
+      "id": "info-philippe-prepare",
+      "people": [
+        "philippe"
+      ],
+      "media": "info",
+      "show": "info-8h30",
+      "date": null,
+      "format": "Interview",
+      "title": "Édouard Philippe sur franceinfo : « Je me prépare pour cette élection présidentielle »",
+      "summary": "Entretien vidéo d’Édouard Philippe sur franceinfo autour de sa préparation pour 2027.",
+      "url": "https://www.youtube.com/watch?v=2OF569P0ad4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2OF569P0ad4"
+    },
+    {
+      "id": "info-polony-grand-enjeu",
+      "people": [
+        "natacha-polony"
+      ],
+      "media": "info",
+      "show": "info-grand-oral",
+      "date": null,
+      "format": "Interview",
+      "title": "Natacha Polony détaille sa vision pour la France dans Le Grand Enjeu (franceinfo)",
+      "summary": "Grand entretien de Natacha Polony sur franceinfo consacré à son projet pour la présidentielle 2027.",
+      "url": "https://www.youtube.com/watch?v=DiV3iFSSOUs",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DiV3iFSSOUs"
+    },
+    {
+      "id": "info-roussel-8h30",
+      "people": [
+        "fabien-roussel"
+      ],
+      "media": "info",
+      "show": "info-8h30",
+      "date": null,
+      "format": "Interview",
+      "title": "Fabien Roussel sur franceinfo : salaires, nucléaire et présidentielle 2027",
+      "summary": "Interview de Fabien Roussel sur franceinfo autour de ses priorités économiques et énergétiques.",
+      "url": "https://www.youtube.com/watch?v=-crmm1UXPzw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=-crmm1UXPzw"
+    },
+    {
+      "id": "inter-710-retailleau",
+      "people": [
+        "retailleau"
+      ],
+      "media": "franceinter",
+      "show": "inter-710",
+      "date": null,
+      "format": "Interview",
+      "title": "Bruno Retailleau sur France Inter : « Mme Le Pen ou M. Zemmour seront des adversaires »",
+      "summary": "Entretien de Bruno Retailleau sur France Inter sur le positionnement de LR face à l’extrême droite pour 2027.",
+      "url": "https://www.youtube.com/watch?v=1odoAKv4KXo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1odoAKv4KXo"
+    },
+    {
+      "id": "lcp-philippe-lisnard-debat",
+      "people": [
+        "philippe",
+        "lisnard"
+      ],
+      "media": "lcp",
+      "date": null,
+      "format": "Article",
+      "title": "Édouard Philippe défie David Lisnard et lui propose un débat (LCP)",
+      "summary": "LCP revient sur l’échange entre Édouard Philippe et David Lisnard autour de la stratégie de la droite et du centre.",
+      "url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-defie-david-lisnard-et-lui-propose-un-debat"
+    },
+    {
+      "id": "ps-lisnard-plan",
+      "people": [
+        "lisnard"
+      ],
+      "media": "ps",
+      "date": null,
+      "format": "Interview",
+      "title": "« J’ai mon plan qui est prévu depuis le départ » : David Lisnard sur Public Sénat",
+      "summary": "Entretien de David Lisnard auprès de Public Sénat sur son calendrier et son projet présidentiel.",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-jai-mon-plan-qui-est-prevu-depuis-le-depart-de-facon-minutieuse-defend-david-lisnard"
+    },
+    {
+      "id": "ps-tondelier-ecolo-lfi",
+      "people": [
+        "tondelier",
+        "melenchon"
+      ],
+      "media": "ps",
+      "date": null,
+      "format": "Article",
+      "title": "Main tendue des Écologistes à Mélenchon : Marine Tondelier précise sa candidature",
+      "summary": "Public Sénat analyse les déclarations de Marine Tondelier sur une possible coalition avec Jean-Luc Mélenchon.",
+      "url": "https://www.publicsenat.fr/actualites/politique/main-tendue-des-ecologistes-a-melenchon-je-suis-candidate-aujourdhui-je-serai-candidate-demain-jusqua-ce-quon-en-decide-autrement-au-sein-du-mouvement"
+    },
+    {
+      "id": "elucid-polony",
+      "people": [
+        "natacha-polony"
+      ],
+      "media": "elucid",
+      "show": "elucid-entretiens",
+      "date": null,
+      "format": "Interview",
+      "title": "Grand entretien Élucid : Natacha Polony",
+      "summary": "Entretien long format de Natacha Polony sur Élucid autour des médias, de la souveraineté et de la démocratie.",
+      "url": "https://www.youtube.com/watch?v=ZriDX40Fr4g",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZriDX40Fr4g"
+    },
+    {
+      "id": "huma-melenchon-redaction",
+      "people": [
+        "melenchon"
+      ],
+      "media": "huma",
+      "date": null,
+      "format": "Interview",
+      "title": "Jean-Luc Mélenchon face à la rédaction de L’Humanité",
+      "summary": "Grand entretien vidéo de Jean-Luc Mélenchon face aux journalistes de L’Humanité en vue de la présidentielle 2027.",
+      "url": "https://www.youtube.com/watch?v=kp4uw9uy2TY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kp4uw9uy2TY"
+    },
+    {
+      "id": "huma-arthaud-debat",
+      "people": [
+        "nathalie-arthaud"
+      ],
+      "media": "huma",
+      "date": null,
+      "format": "Interview",
+      "title": "Débat avec Nathalie Arthaud, candidate à l’élection présidentielle 2027 (Fête de l’Humanité)",
+      "summary": "Intervention et échange vidéo avec Nathalie Arthaud (Lutte ouvrière) sur son programme pour 2027.",
+      "url": "https://www.youtube.com/watch?v=NHE8ZAtoyLI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NHE8ZAtoyLI"
+    },
+    {
+      "id": "libe-villepin-debat",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "libe",
+      "date": null,
+      "format": "Interview",
+      "title": "« Libé 2027 » : Dominique de Villepin en débat pour Libération",
+      "summary": "Débat vidéo organisé par Libération dans son cycle « Libé 2027 » avec Dominique de Villepin.",
+      "url": "https://www.youtube.com/watch?v=D7vTQp2iM00",
+      "youtubeUrl": "https://www.youtube.com/watch?v=D7vTQp2iM00"
+    },
+    {
+      "id": "nouvelobs-glucksmann-itw",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "nouvelobs",
+      "date": null,
+      "format": "Interview",
+      "title": "Raphaël Glucksmann en interview pour Le Nouvel Obs",
+      "summary": "Entretien vidéo de Raphaël Glucksmann réalisé par Le Nouvel Obs sur sa ligne politique pour 2027.",
+      "url": "https://www.youtube.com/watch?v=J_b7RLnpfHw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=J_b7RLnpfHw"
+    },
+    {
+      "id": "lepoint-bruits-campagne-1",
+      "people": [
+        "glucksmann",
+        "lepen"
+      ],
+      "media": "lepoint",
+      "date": null,
+      "format": "Vidéo",
+      "title": "Bruits de campagne #1 : Glucksmann, le PS et le RN (Le Point)",
+      "summary": "Podcast vidéo de la rédaction du Point sur les coulisses de la campagne présidentielle 2027.",
+      "url": "https://www.youtube.com/watch?v=M74VUxXoWc4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=M74VUxXoWc4"
+    },
+    {
+      "id": "leparisien-riner-analyse",
+      "people": [
+        "riner"
+      ],
+      "media": "lp",
+      "date": null,
+      "format": "Vidéo",
+      "title": "Teddy Riner candidat : peut-il vraiment bousculer la présidentielle ? (Le Parisien)",
+      "summary": "Vidéo du Parisien consacrée à l’entrée en campagne présidentielle de Teddy Riner.",
+      "url": "https://www.youtube.com/watch?v=jIfNKcByuzE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=jIfNKcByuzE"
+    },
+    {
+      "id": "mediapart-gauche-2027",
+      "people": [
+        "melenchon",
+        "tondelier",
+        "glucksmann",
+        "fabien-roussel"
+      ],
+      "media": "mediapart",
+      "date": null,
+      "format": "Vidéo",
+      "title": "À un an de la présidentielle, cette gauche qui s’active (Mediapart)",
+      "summary": "Émission vidéo de Mediapart sur les recompositions et candidatures à gauche pour 2027.",
+      "url": "https://www.youtube.com/watch?v=SjN8cwNRusY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SjN8cwNRusY"
+    },
+    {
+      "id": "lopinion-lisnard-liberalisme",
+      "people": [
+        "lisnard"
+      ],
+      "media": "lopinion",
+      "date": null,
+      "format": "Article",
+      "title": "Libéralisme : dans la tête de David Lisnard (L’Opinion)",
+      "summary": "Portrait intellectuel et programmatique de David Lisnard consacré à ses références libérales.",
+      "url": "https://www.lopinion.fr/politique/liberalisme-dans-la-tete-de-david-lisnard"
+    },
+    {
+      "id": "lopinion-retailleau-etau",
+      "people": [
+        "retailleau",
+        "lisnard",
+        "philippe"
+      ],
+      "media": "lopinion",
+      "date": null,
+      "format": "Article",
+      "title": "Bruno Retailleau pris en étau entre David Lisnard et Édouard Philippe",
+      "summary": "L’Opinion analyse les équilibres à droite et au centre face à la concurrence des trois candidatures.",
+      "url": "https://www.lopinion.fr/politique/bruno-retailleau-pris-en-etau-entre-david-lisnard-et-edouard-philippe"
+    },
+    {
+      "id": "lopinion-lisnard-philippe-sante",
+      "people": [
+        "lisnard",
+        "philippe"
+      ],
+      "media": "lopinion",
+      "date": null,
+      "format": "Article",
+      "title": "David Lisnard donne du relief au programme « santé » d’Édouard Philippe",
+      "summary": "Comparaison des propositions de santé et de dépenses sociales d’Édouard Philippe et David Lisnard.",
+      "url": "https://www.lopinion.fr/politique/david-lisnard-donne-du-relief-au-programme-sante-dedouard-philippe"
+    },
+    {
+      "id": "lopinion-riner-ukraine",
+      "people": [
+        "riner"
+      ],
+      "media": "lopinion",
+      "date": null,
+      "format": "Article",
+      "title": "Emmanuel Macron réagit aux propos de Teddy Riner sur l’Ukraine (L’Opinion)",
+      "summary": "Retour sur la polémique internationale ouverte par les déclarations de Teddy Riner en campagne.",
+      "url": "https://www.lopinion.fr/politique/il-ne-faut-pas-creer-de-doute-et-de-trouble-emmanuel-macron-reagit-aux-propos-de-teddy-riner-sur-lukraine"
+    },
+    {
+      "id": "marianne-lisnard-troisieme-homme",
+      "people": [
+        "lisnard",
+        "lepen"
+      ],
+      "media": "marianne",
+      "date": null,
+      "format": "Article",
+      "title": "David Lisnard, « troisième homme » de la présidentielle ? (Marianne)",
+      "summary": "Marianne interroge le potentiel électoral de David Lisnard face à Marine Le Pen et à la droite classique.",
+      "url": "https://www.marianne.net/politique/droite/david-lisnard-troisieme-homme-de-la-presidentielle-c-est-le-seul-qui-peut-aller-prendre-des-voix-a-le-pen"
+    },
+    {
+      "id": "va-retailleau-plan-elysee",
+      "people": [
+        "retailleau"
+      ],
+      "media": "va",
+      "date": null,
+      "format": "Article",
+      "title": "Devant les maires, Bruno Retailleau déroule son plan pour l’Élysée",
+      "summary": "Compte rendu dans Valeurs Actuelles de l’intervention de Bruno Retailleau au Congrès des maires.",
+      "url": "https://www.valeursactuelles.com/clubvaleurs/politique/le-president-tiktok-on-la-depuis-dix-ans-devant-les-maires-bruno-retailleau-deroule-son-plan-pour-lelysee"
+    },
+    {
+      "id": "of-zemmour-derniere-campagne",
+      "people": [
+        "eric-zemmour"
+      ],
+      "media": "ouestfrance",
+      "date": null,
+      "format": "Article",
+      "title": "« C’est ma dernière campagne », annonce Éric Zemmour (Ouest-France)",
+      "summary": "Ouest-France rapporte les déclarations d’Éric Zemmour sur sa candidature pour 2027 et l’avenir de Reconquête.",
+      "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-cest-ma-derniere-campagne-annonce-eric-zemmour-qui-pourrait-passer-le-relais-a-sarah-knafo-en-2032-ff0f1456-ea3f-11f1-bb2d-c71dc7920c2a"
+    },
+    {
+      "id": "of-melenchon-allemagne",
+      "people": [
+        "melenchon"
+      ],
+      "media": "ouestfrance",
+      "date": null,
+      "format": "Article",
+      "title": "Jean-Luc Mélenchon et ses relations avec l’Allemagne (Ouest-France)",
+      "summary": "Décryptage par Ouest-France des positions européennes et diplomatiques de Jean-Luc Mélenchon.",
+      "url": "https://www.ouest-france.fr/elections/presidentielle/on-ma-fait-une-reputation-absurde-de-germanophobe-pourquoi-jean-luc-melenchon-est-accuse-davoir-une-obsession-contre-lallemagne-5528adb0-ea6e-11f1-bb2d-c71dc7920c2a"
+    },
+    {
+      "id": "of-lisnard-tribune-lr",
+      "people": [
+        "lisnard"
+      ],
+      "media": "ouestfrance",
+      "date": null,
+      "format": "Article",
+      "title": "Présidentielle 2027 : la tribune de députés LR en soutien à David Lisnard",
+      "summary": "Ouest-France analyse les ralliements parlementaires autour de la candidature de David Lisnard.",
+      "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-la-tribune-de-deputes-lr-en-soutien-a-david-lisnard-sonne-t-elle-le-debut-dun-mouvement-plus-large-en-sa-faveur-c330a704-ea4b-11f1-bb2d-c71dc7920c2a"
+    },
+    {
+      "id": "of-lepen-presse",
+      "people": [
+        "lepen"
+      ],
+      "media": "ouestfrance",
+      "date": null,
+      "format": "Article",
+      "title": "Marine Le Pen réitère sa confiance à Jordan Bardella et s’en prend aux journalistes",
+      "summary": "Ouest-France rapporte les déclarations de campagne de Marine Le Pen face à la presse.",
+      "url": "https://www.ouest-france.fr/elections/presidentielle/ecrits-antisemites-marine-le-pen-reitere-sa-confiance-a-jordan-bardella-et-sen-prend-frontalement-aux-journalistes-7f71ec3e-ea51-11f1-bb2d-c71dc7920c2a"
     }
   ],
   "factChecks": [
