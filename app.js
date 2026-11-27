@@ -355,7 +355,8 @@ function setupNews() {
   });
 
   $('#newsSearch').addEventListener('input', renderNews);
-  $('#newsDate').addEventListener('input', renderNews);
+  $('#newsDateFrom').addEventListener('input', renderNews);
+  $('#newsDateTo').addEventListener('input', renderNews);
   $('#resetNews').addEventListener('click', () => {
     resetNewsFilters();
     $('#newsCandidates button').focus();
@@ -382,17 +383,26 @@ function resetNewsFilters() {
   newsCandidate = '';
   selectedNewsFormats.clear();
   $('#newsSearch').value = '';
-  $('#newsDate').value = '';
+  $('#newsDateFrom').value = '';
+  $('#newsDateTo').value = '';
 }
 
 function renderNews() {
   const text = $('#newsSearch').value.trim();
-  const date = $('#newsDate').value;
+  const dateTo = $('#newsDateTo');
+  const from = $('#newsDateFrom').valueAsNumber;
+  const to = dateTo.valueAsNumber;
+  const hasPeriod = !Number.isNaN(from) || !Number.isNaN(to);
+  const invalidPeriod = from > to;
   const words = text ? normalize(text).split(/\s+/) : [];
   function matchesNews(item, format, ...fields) {
     if (newsCandidate && !item.people.includes(newsCandidate)) return false;
     if (selectedNewsFormats.size && !selectedNewsFormats.has(format)) return false;
-    if (date && item.date !== date) return false;
+    if (invalidPeriod) return false;
+    if (hasPeriod) {
+      const date = Date.parse(item.date);
+      if (Number.isNaN(date) || date < from || date > to) return false;
+    }
     if (!words.length) return true;
 
     const names = item.people.map(id => candidate(id).name);
@@ -412,9 +422,11 @@ function renderNews() {
     button.setAttribute('aria-pressed', String(pressed));
   }
 
-  $('#resetNews').hidden = !(newsCandidate || selectedNewsFormats.size || text || date);
-  $('#articleCount').textContent = `${articles.length} publication${articles.length === 1 ? '' : 's'} · ${checks.length} déclaration${checks.length === 1 ? ' vérifiée' : 's vérifiées'}`;
-  $('#newsEmpty').hidden = Boolean(articles.length || checks.length);
+  dateTo.setAttribute('aria-invalid', String(invalidPeriod));
+  $('#newsDateError').hidden = !invalidPeriod;
+  $('#resetNews').hidden = !(newsCandidate || selectedNewsFormats.size || text || hasPeriod);
+  $('#articleCount').textContent = invalidPeriod ? '' : `${articles.length} publication${articles.length === 1 ? '' : 's'} · ${checks.length} déclaration${checks.length === 1 ? ' vérifiée' : 's vérifiées'}`;
+  $('#newsEmpty').hidden = invalidPeriod || Boolean(articles.length || checks.length);
   $('#articles').hidden = !articles.length;
   $('#articles').innerHTML = articles.map(renderNewsArticle).join('');
   $('#newsChecks').hidden = !checks.length;
