@@ -1,0 +1,100 @@
+'use strict';
+const tabs = new Set(['explore', 'compare', 'faq', 'sources', 'saved']);
+let data, view=tabFromUrl(), selected=new Set(), theme='all', query='', sourceType='all', saved=new Set();
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR'):'Non précisée';
+try{saved=new Set(JSON.parse(localStorage.getItem('comparateur-favoris')||'[]'));}catch{}
+const candidate=id=>data.candidates.find(c=>c.id===id), topic=id=>data.themes.find(t=>t[0]===id)?.[1]||id;
+function matches(p){return (!selected.size||selected.has(p.candidate))&&(theme==='all'||p.theme===theme)&&(sourceType==='all'||data.sources[p.source].type===sourceType)&&(!query||normalize([p.title,p.detail,candidate(p.candidate).name,topic(p.theme)].join(' ')).includes(normalize(query)))&&(view!=='saved'||saved.has(p.id));}
+function normalize(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function avatar(c){return '<span class="avatar" style="--candidate:'+c.color+'">'+c.initials+'</span>';}
+function sourceLink(p){const s=data.sources[p.source];return '<a href="'+esc(s.url+(p.page?'#page='+p.page:''))+'" target="_blank" rel="noopener noreferrer" title="'+esc(s.label)+'">Consulter la source</a>';}
+function card(p){const c=candidate(p.candidate),s=data.sources[p.source],isSaved=saved.has(p.id);return '<article class="card"><div class="card-top"><span class="pill">'+topic(p.theme)+'</span><button class="bookmark" data-save="'+p.id+'" aria-pressed="'+isSaved+'" aria-label="'+(isSaved?'Retirer des':'Ajouter aux')+' favoris : '+esc(p.title)+'">'+(isSaved?'★':'☆')+'</button></div><h3>'+esc(p.title)+'</h3>'+(p.detail?'<p class="detail">'+esc(p.detail)+'</p>':'')+'<div class="candidate-line">'+avatar(c)+'<strong>'+c.name+'</strong></div><div class="kind">'+s.type+'</div><div class="card-source">'+sourceLink(p)+'<span>Vérifié le '+fmt(p.checked)+'</span></div><details class="source-details"><summary>Contexte de la source</summary><p>'+esc(s.label)+'<br>Publication : '+esc(s.dateLabel||fmt(s.date))+'<br>'+esc(s.context||'Campagne 2027')+(p.page?'<br>Page '+p.page:'')+'<br>Résumé reformulé</p></details></article>';}
+function render(){const results=data.proposals.filter(matches);$('#savedCount').textContent=saved.size;$('#candidateFilters').innerHTML=data.candidates.map(c=>'<button class="candidate-button" data-candidate="'+c.id+'" aria-pressed="'+selected.has(c.id)+'">'+avatar(c)+'<span><b>'+c.name+'</b><small>'+c.party+'</small></span></button>').join('');$('#themeFilters').innerHTML=data.themes.map(t=>'<button class="theme-button" data-theme="'+t[0]+'" aria-pressed="'+(theme===t[0])+'"><span class="theme-icon" aria-hidden="true">'+t[2]+'</span>'+t[1]+'<span class="num">'+data.proposals.filter(p=>t[0]==='all'||p.theme===t[0]).length+'</span></button>').join('');$('#workspace').hidden=view==='sources'||view==='faq';$('#faq').hidden=view!=='faq';$('#method').hidden=view!=='sources';document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('#sectionTitle').textContent=view==='compare'?'Comparer les propositions':view==='saved'?'Vos propositions favorites':'Les propositions, par thématique';$('#sectionKicker').textContent=view==='compare'?'METTRE LES IDÉES EN REGARD':view==='saved'?'VOTRE SÉLECTION PERSONNELLE':'EXPLORER LES PROGRAMMES';$('#resultCount').textContent=results.length+' proposition'+(results.length!==1?'s':'')+' dans cette sélection';if(view==='compare'){renderCompare(results);return;}$('#content').innerHTML=results.length?'<div class="cards">'+results.map(card).join('')+'</div>':'<div class="empty"><h3>'+ (view==='saved'?'Votre sélection commence ici.':'Aucune proposition dans cette sélection.')+'</h3><p>'+(view==='saved'?'Utilisez l’étoile sur une proposition pour la retrouver ici.':'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.')+'</p></div>';}
+function renderCompare(results){const cs=data.candidates.filter(c=>selected.has(c.id));let intro='<p class="compare-prompt">Sélectionnez au moins 2 personnalités ci-dessus, puis un thème. Les éléments rapprochés concernent une même thématique ; ils ne sont pas nécessairement équivalents. Les données absentes sont signalées.</p>';if(cs.length<2){$('#content').innerHTML=intro+'<div class="empty"><h3>Quelles idées souhaitez-vous comparer ?</h3><p>Sélectionnez au moins deux personnalités.</p></div>';return;}const ts=data.themes.filter(t=>t[0]!=='all'&&(theme==='all'||t[0]===theme));$('#content').innerHTML=intro+'<div class="table-wrap" tabindex="0" aria-label="Tableau de comparaison défilant"><table><caption class="sr-only">Comparaison thématique des propositions sourcées</caption><thead><tr><th scope="col">Thématique</th>'+cs.map(c=>'<th scope="col">'+c.name+'</th>').join('')+'</tr></thead><tbody>'+ts.map(t=>'<tr><th scope="row">'+t[1]+'</th>'+cs.map(c=>{const ps=results.filter(p=>p.candidate===c.id&&p.theme===t[0]);return '<td>'+(ps.length?ps.map(p=>'<div class="table-item"><strong>'+esc(p.title)+'</strong>'+(p.detail?'<p>'+esc(p.detail)+'</p>':'')+'<small>'+data.sources[p.source].type+'</small>'+sourceLink(p)+'</div>').join(''):'<span class="missing">Aucune mesure recensée dans les filtres actuels.<br>Position non documentée dans ce corpus.</span>')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';}
+
+function setupFaq() {
+  const questions = $('#faqQuestions');
+  questions.innerHTML = data.faq.map(question => `
+    <button type="button" data-faq-question="${esc(question.id)}" aria-pressed="false" aria-controls="faqResult">
+      ${esc(question.label)}
+    </button>`).join('');
+
+  questions.addEventListener('click', event => {
+    const button = event.target.closest('[data-faq-question]');
+    if (button) showFaqQuestion(button.dataset.faqQuestion);
+  });
+  if (data.faq.length) showFaqQuestion(data.faq[0].id);
+}
+
+function showFaqQuestion(id) {
+  const question = data.faq.find(entry => entry.id === id);
+  if (!question) return;
+
+  for (const button of $('#faqQuestions').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.faqQuestion === id));
+  }
+  $('#faqQuestion').textContent = question.title;
+  const candidatesWithAnswers = data.candidates.filter(person => question.answers[person.id]);
+  const candidatesWithoutAnswers = data.candidates.filter(person => !question.answers[person.id]);
+  const orderedCandidates = [...candidatesWithAnswers, ...candidatesWithoutAnswers];
+  $('#faqAnswers').innerHTML = orderedCandidates.map(person => {
+    const answer = question.answers[person.id];
+    return `
+      <article class="faq-card${answer ? '' : ' faq-card-missing'}">
+        <div class="faq-person">${avatar(person)}<div>
+          <h4>${esc(person.name)}</h4><p>${esc(person.party)}</p>
+        </div></div>
+        <p class="faq-answer">${esc(answer?.text ?? 'Aucune réponse vérifiée sur cette question dans le corpus.')}</p>
+        ${answer ? `<ul class="faq-sources" aria-label="Sources">${answer.references.map(renderFaqSource).join('')}</ul>` : ''}
+      </article>`;
+  }).join('');
+}
+
+function renderFaqSource(reference) {
+  const source = data.sources[reference.source];
+  const url = source.url + (reference.page ? '#page=' + reference.page : '');
+  const page = reference.page ? ' · p. ' + reference.page : '';
+  const date = source.dateLabel || (source.date ? fmt(source.date) : '');
+  return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(source.label + page)}</a>
+    <span>${esc(source.type)}${date ? ' · ' + esc(date) : ''}</span></li>`;
+}
+
+function tabFromUrl() {
+  const url = new URL(window.location.href);
+  const fragmentTab = url.hash.startsWith('#tab=') ? url.hash.slice(5) : null;
+  const tab = fragmentTab ?? url.searchParams.get('tab');
+  return tabs.has(tab) ? tab : 'explore';
+}
+
+function changeView(tab) {
+  if (!tabs.has(tab) || tab === view) return;
+
+  const url = new URL(window.location.href);
+  if (tab === 'explore') url.searchParams.delete('tab');
+  else url.searchParams.set('tab', tab);
+  if (url.hash.startsWith('#tab=')) url.hash = '';
+
+  try {
+    window.history.pushState(null, '', url);
+  } catch (error) {
+    if (error.name !== 'SecurityError') throw error;
+    // Keep the current document open when a browser restricts URL changes.
+    window.location.hash = 'tab=' + tab;
+  }
+
+  view = tab;
+  if (data) render();
+}
+
+function restoreViewFromUrl() {
+  const tab = tabFromUrl();
+  if (tab === view) return;
+  view = tab;
+  if (data) render();
+}
+
+window.addEventListener('popstate', restoreViewFromUrl);
+window.addEventListener('hashchange', restoreViewFromUrl);
+document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v)changeView(v.dataset.view);const c=e.target.closest('[data-candidate]');if(c){selected.has(c.dataset.candidate)?selected.delete(c.dataset.candidate):selected.add(c.dataset.candidate);render();}const t=e.target.closest('[data-theme]');if(t){theme=t.dataset.theme;render();}const b=e.target.closest('[data-save]');if(b){saved.has(b.dataset.save)?saved.delete(b.dataset.save):saved.add(b.dataset.save);try{localStorage.setItem('comparateur-favoris',JSON.stringify([...saved]));}catch{}render();}});
+$('#search').addEventListener('input',e=>{query=e.target.value;render();});$('#sourceType').addEventListener('change',e=>{sourceType=e.target.value;render();});$('#reset').addEventListener('click',()=>{selected.clear();theme='all';query='';sourceType='all';$('#search').value='';$('#sourceType').value='all';render();});$('#export').addEventListener('click',()=>{const ps=data.proposals.filter(matches), csv=[['Candidat','Thématique','Proposition','Précisions','Type de source','Source','URL','Date de publication','Vérification'],...ps.map(p=>[candidate(p.candidate).name,topic(p.theme),p.title,p.detail,data.sources[p.source].type,data.sources[p.source].label,data.sources[p.source].url,data.sources[p.source].dateLabel||data.sources[p.source].date||'Non précisée',p.checked])].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='propositions-2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#toast').textContent=ps.length+' propositions exportées';$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2500);});
+fetch('data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{data=d;$('#candidateTotal').textContent=data.candidates.length;$('#proposalTotal').textContent=data.proposals.length;$('#methodProposalTotal').textContent=data.proposals.length;$('#methodCandidateTotal').textContent=data.candidates.length;saved=new Set([...saved].filter(id=>data.proposals.some(p=>p.id===id)));$('#coverage').innerHTML=data.candidates.map(c=>'<article><h3>'+c.name+'</h3><p>'+c.note+'</p><span class="pill">'+data.proposals.filter(p=>p.candidate===c.id).length+' mesures recensées</span></article>').join('');$('#sourceList').innerHTML=Object.values(data.sources).map(s=>'<article class="source-row"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a><p>'+s.type+' · Publication : '+esc(s.dateLabel||fmt(s.date))+' · Consulté le 27/11/2026</p></article>').join('');setupFaq();render();}).catch(()=>{$('#content').innerHTML='<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';});

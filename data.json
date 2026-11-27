@@ -1,0 +1,1287 @@
+{
+  "updated": "2026-11-27",
+  "candidates": [
+    {
+      "id": "lisnard",
+      "name": "David Lisnard",
+      "party": "Nouvelle Énergie",
+      "initials": "DL",
+      "color": "#40617b",
+      "note": "Programme de Nouvelle Énergie : premières mesures indexées."
+    },
+    {
+      "id": "melenchon",
+      "name": "Jean-Luc Mélenchon",
+      "party": "La France insoumise",
+      "initials": "JM",
+      "color": "#9d4b47",
+      "note": "L’Avenir en commun 2027 : sélection initiale de mesures."
+    },
+    {
+      "id": "lepen",
+      "name": "Marine Le Pen",
+      "party": "Rassemblement national",
+      "initials": "ML",
+      "color": "#344d78",
+      "note": "Une annonce fiscale recensée. Aucun programme complet indexé ici."
+    },
+    {
+      "id": "attal",
+      "name": "Gabriel Attal",
+      "party": "Renaissance",
+      "initials": "GA",
+      "color": "#8a6841",
+      "note": "Premières orientations sur l’éducation recensées dans un entretien."
+    },
+    {
+      "id": "philippe",
+      "name": "Édouard Philippe",
+      "party": "Horizons",
+      "initials": "EP",
+      "color": "#397b7c",
+      "note": "Programme publié progressivement : sélection de mesures."
+    },
+    {
+      "id": "riner",
+      "name": "Teddy Riner",
+      "party": "La France qu’on veut",
+      "initials": "TR",
+      "color": "#725789",
+      "note": "Première orientation sur les retraites. Programme détaillé non indexé."
+    },
+    {
+      "id": "glucksmann",
+      "name": "Raphaël Glucksmann",
+      "party": "Place publique",
+      "initials": "RG",
+      "color": "#a44f73",
+      "note": "Première sélection du livret de campagne Révolution écologique, présenté avec Yannick Jadot le 9 novembre 2026. Programme non exhaustif."
+    },
+    {
+      "id": "retailleau",
+      "name": "Bruno Retailleau",
+      "party": "Les Républicains",
+      "initials": "BR",
+      "color": "#365b96",
+      "note": "Sélection du livret collectif LR Le travail gagnant, préfacé par Bruno Retailleau. Socle de son parti, distinct d’un programme présidentiel personnel complet."
+    },
+    {
+      "id": "tondelier",
+      "name": "Marine Tondelier",
+      "party": "Les Écologistes",
+      "initials": "MT",
+      "color": "#56803e",
+      "note": "Sélection du programme collectif des Écologistes de juillet 2026. Texte du parti, distinct d’un programme présidentiel personnel complet."
+    }
+  ],
+  "themes": [
+    [
+      "all",
+      "Toutes les thématiques",
+      "◈"
+    ],
+    [
+      "economie",
+      "Économie & fiscalité",
+      "€"
+    ],
+    [
+      "education",
+      "Éducation & jeunesse",
+      "▤"
+    ],
+    [
+      "sante",
+      "Santé & solidarité",
+      "✚"
+    ],
+    [
+      "ecologie",
+      "Écologie & énergie",
+      "♧"
+    ],
+    [
+      "retraites",
+      "Travail & retraites",
+      "◷"
+    ],
+    [
+      "securite",
+      "Sécurité & justice",
+      "◇"
+    ],
+    [
+      "institutions",
+      "Institutions & démocratie",
+      "▥"
+    ],
+    [
+      "immigration",
+      "Immigration",
+      "◎"
+    ],
+    [
+      "logement",
+      "Logement & famille",
+      "⌂"
+    ],
+    [
+      "defense",
+      "Europe & défense",
+      "⊕"
+    ]
+  ],
+  "sources": {
+    "lisnard": {
+      "label": "Nouvelle Énergie · Programme 2027",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lecole": {
+      "label": "Nouvelle Énergie · Éducation",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/education/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lsante": {
+      "label": "Nouvelle Énergie · Santé",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "ph": {
+      "label": "Avec Édouard · Programme",
+      "url": "https://www.edouardphilippe.fr/programme",
+      "type": "Programme officiel",
+      "date": "2026-11-26"
+    },
+    "jeco": {
+      "label": "L’Avenir en commun · Planification écologique",
+      "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jargent": {
+      "label": "L’Avenir en commun · Partager les richesses",
+      "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jsante": {
+      "label": "L’Avenir en commun · Santé",
+      "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jinst": {
+      "label": "L’Avenir en commun · Le pouvoir au peuple",
+      "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "attal": {
+      "label": "Le Monde · Entretien sur l’éducation (accès limité)",
+      "url": "https://www.lemonde.fr/en/france/article/2026/08/25/2027-presidential-candidate-gabriel-attal-my-goal-is-for-france-to-top-education-rankings-within-10-to-15-years_6756826_7.html",
+      "type": "Déclaration publique",
+      "date": "2026-08-25"
+    },
+    "lepen": {
+      "label": "Le Monde · Réforme fiscale des entreprises (accès limité)",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/26/presidentielle-2027-marine-le-pen-courtise-les-pme-avec-un-nouveau-projet-de-reforme-fiscale_6815572_823448.html",
+      "type": "Déclaration publique",
+      "date": "2026-11-26"
+    },
+    "riner": {
+      "label": "Public Sénat · Annonce de candidature",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-judoka-teddy-riner-se-lance-dans-la-course-a-lelysee-au-milieu-dune-multitude-de-candidats",
+      "type": "Déclaration publique",
+      "date": "2026-11-09"
+    },
+    "glucksmann": {
+      "label": "Raphaël Glucksmann et Yannick Jadot · Révolution écologique · Livret des 100 jours",
+      "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf",
+      "type": "Programme officiel",
+      "date": "2026-11-09",
+      "context": "Livret de campagne partiel présenté le 9 novembre 2026. Pages indiquées selon la version accessible."
+    },
+    "retailleau": {
+      "label": "Les Républicains · Le travail gagnant · Préface de Bruno Retailleau",
+      "url": "https://republicains.fr/wp-content/uploads/2026/01/LesRepublicains_NosPropositionsPourLaFrance_TravailGagnant.pdf",
+      "type": "Programme du parti",
+      "date": null,
+      "dateLabel": "Décembre 2025 (édition), diffusé en janvier 2026",
+      "context": "Texte collectif des Républicains, préfacé par Bruno Retailleau. Ce document ne constitue pas son programme présidentiel personnel complet."
+    },
+    "tondelier": {
+      "label": "Les Écologistes · Pour une prospérité écologique · Juillet 2026",
+      "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf",
+      "type": "Programme du parti",
+      "date": null,
+      "dateLabel": "Juillet 2026",
+      "context": "Programme collectif des Écologistes, avec un avant-propos de Marine Tondelier. Ne constitue pas un programme personnel complet."
+    },
+    "tondelierSynthese": {
+      "label": "Les Écologistes · Synthèse officielle du nouveau programme",
+      "url": "https://idf.lesecologistes.fr/",
+      "type": "Programme du parti",
+      "date": null,
+      "context": "Synthèse du programme collectif des Écologistes sur le site régional officiel."
+    },
+    "lisPouvoir": {
+      "label": "Nouvelle Énergie · Pouvoir d’achat",
+      "url": "https://www.unenouvelleenergie.fr/questions/que-propose-david-lisnard-pour-le-pouvoir-d-achat/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "lisRetraite": {
+      "label": "Nouvelle Énergie · Âge de départ",
+      "url": "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/",
+      "type": "Déclaration publique",
+      "date": "2026-10-16"
+    },
+    "lisImmigration": {
+      "label": "Nouvelle Énergie · Immigration",
+      "url": "https://www.unenouvelleenergie.fr/questions/que-propose-david-lisnard-sur-l-immigration/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jlmSocial": {
+      "label": "L’Avenir en commun · À chacun selon ses besoins",
+      "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "rnRetraite": {
+      "label": "Marine Le Pen · Présentation du projet de réforme des retraites",
+      "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites",
+      "type": "Programme officiel",
+      "date": "2026-11-24"
+    },
+    "rnEnergie": {
+      "label": "Marine Le Pen · Une énergie moins chère",
+      "url": "https://www.marinelepen.com/materiel-de-campagne/une-energie-moins-chere/01a21885-6629-79f3-8970-2f0504345a23",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "debatNovembre": {
+      "label": "Le Monde · Compte rendu du débat LCI et Restos du cœur",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/live/2026/11/16/en-direct-debat-de-la-presidentielle-2027-les-cinq-candidats-s-affrontent-sur-les-retraites-marine-le-pen-cible-la-ligue-des-droits-de-l-homme-un-ramassis-de-gauchistes_6811633_6205049.html",
+      "type": "Déclaration publique",
+      "date": "2026-11-16"
+    },
+    "gaSalaires": {
+      "label": "Gabriel Attal · Fiche Droit au brut",
+      "url": "https://attalpresident.fr/programme/mesures/droit-au-brut",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "gaTravail": {
+      "label": "Gabriel Attal · Travail et salaires",
+      "url": "https://attalpresident.fr/programme/travail-salaires",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "gaCampagne": {
+      "label": "Gabriel Attal · Mes chantiers capitaux",
+      "url": "https://attalpresident.fr/programme",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "gaImmigration": {
+      "label": "Gabriel Attal · Immigration à points",
+      "url": "https://attalpresident.fr/programme/mesures/immigration-systeme-a-points",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "epTravail": {
+      "label": "Édouard Philippe · Travail et salaires",
+      "url": "https://www.edouardphilippe.fr/programme/travail",
+      "type": "Programme officiel",
+      "date": "2026-11-18"
+    },
+    "rgRetraite": {
+      "label": "Place publique Vendée · Positions de Raphaël Glucksmann",
+      "url": "https://placepublique85.fr/raphael-glucksmann/propositions.html",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "brRetraite": {
+      "label": "Bruno Retailleau · Projet sur les retraites",
+      "url": "https://www.avecretailleau.fr/projet/theme/retraites",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "brFaq": {
+      "label": "Bruno Retailleau · Questions fréquentes du projet",
+      "url": "https://www.avecretailleau.fr/projet/faq",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "brLogement": {
+      "label": "Bruno Retailleau · Projet sur le logement",
+      "url": "https://www.avecretailleau.fr/projet/theme/logement",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "brImmigration": {
+      "label": "Bruno Retailleau · Limiter l’immigration de travail",
+      "url": "https://www.avecretailleau.fr/projet/mesure/limiter-strictement-l-immigration-de-travail-a-nos-besoins",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jlmEcole": {
+      "label": "L’Avenir en commun · Élever le niveau d’éducation et de savoirs",
+      "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jlmLogement": {
+      "label": "L’Avenir en commun · Plan BTP et logement",
+      "url": "https://melenchon2027.fr/programme/plans-investissement/btp-logement/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "jlmMigr": {
+      "label": "L’Avenir en commun · Coopérations et migrations",
+      "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/",
+      "type": "Programme officiel",
+      "date": null
+    }
+  },
+  "proposals": [
+    {
+      "id": "p1",
+      "candidate": "lisnard",
+      "theme": "education",
+      "title": "Supprimer la carte scolaire",
+      "detail": "Instaurer progressivement un chèque-éducation pour permettre le choix de l’établissement public ou privé.",
+      "source": "lecole",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p2",
+      "candidate": "lisnard",
+      "theme": "education",
+      "title": "Donner davantage d’autonomie aux établissements",
+      "detail": "Confier aux directions le recrutement des équipes, les méthodes et le budget, avec évaluation publique des résultats.",
+      "source": "lecole",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p3",
+      "candidate": "lisnard",
+      "theme": "education",
+      "title": "Revaloriser les enseignants de 20 % en cinq ans",
+      "detail": "Hausse conditionnée à une réorganisation du métier, à une présence renforcée et à la formation continue.",
+      "source": "lecole",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p4",
+      "candidate": "lisnard",
+      "theme": "sante",
+      "title": "Mieux rémunérer les actes dans les zones sous-dotées",
+      "detail": "Différencier le conventionnement pour encourager l’installation des soignants dans les déserts médicaux.",
+      "source": "lsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p5",
+      "candidate": "lisnard",
+      "theme": "sante",
+      "title": "Supprimer les agences régionales de santé",
+      "detail": "Transférer des responsabilités aux préfets et aux élus locaux.",
+      "source": "lsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p6",
+      "candidate": "lisnard",
+      "theme": "sante",
+      "title": "Doubler les étudiants en médecine d’ici 2030",
+      "detail": "Élargir les capacités de formation et les terrains de stage.",
+      "source": "lsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p7",
+      "candidate": "lisnard",
+      "theme": "retraites",
+      "title": "Développer la capitalisation pour la retraite",
+      "detail": "Permettre aux travailleurs de se constituer un capital pour leur retraite.",
+      "source": "lisnard",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p8",
+      "candidate": "lisnard",
+      "theme": "institutions",
+      "title": "Décentraliser l’action publique",
+      "detail": "Renforcer la libre administration des collectivités et la décision locale.",
+      "source": "lisnard",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p9",
+      "candidate": "melenchon",
+      "theme": "ecologie",
+      "title": "Inscrire une règle verte dans la Constitution",
+      "detail": "Limiter les prélèvements sur la nature à ce qu’elle peut reconstituer.",
+      "source": "jeco",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p10",
+      "candidate": "melenchon",
+      "theme": "ecologie",
+      "title": "Réduire les émissions de 65 % d’ici 2033",
+      "detail": "Relever l’ambition climatique française et publier un bilan annuel intégrant les émissions importées.",
+      "source": "jeco",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p11",
+      "candidate": "melenchon",
+      "theme": "economie",
+      "title": "Porter le SMIC à 1 700 € net par mois",
+      "detail": "Relever immédiatement le salaire minimum et indexer les salaires sur l’inflation.",
+      "source": "jargent",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p12",
+      "candidate": "melenchon",
+      "theme": "economie",
+      "title": "Encadrer les prix des produits essentiels",
+      "detail": "Bloquer et encadrer les prix de l’alimentation, de l’énergie et du carburant.",
+      "source": "jargent",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p13",
+      "candidate": "melenchon",
+      "theme": "economie",
+      "title": "Créer un impôt sur le revenu à 14 tranches",
+      "detail": "Renforcer la progressivité du barème.",
+      "source": "jargent",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p14",
+      "candidate": "melenchon",
+      "theme": "sante",
+      "title": "Développer un pôle public du médicament",
+      "detail": "Relocaliser la production et constituer des réserves de médicaments essentiels.",
+      "source": "jsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p15",
+      "candidate": "melenchon",
+      "theme": "sante",
+      "title": "Réguler l’installation des médecins",
+      "detail": "Renforcer aussi les centres de santé publics et les maisons de santé.",
+      "source": "jsante",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p16",
+      "candidate": "melenchon",
+      "theme": "institutions",
+      "title": "Convoquer une Assemblée constituante",
+      "detail": "Engager le passage à une VIe République ; soumettre le projet de Constitution à référendum.",
+      "source": "jinst",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p17",
+      "candidate": "melenchon",
+      "theme": "institutions",
+      "title": "Instaurer le référendum d’initiative citoyenne",
+      "detail": "Permettre de proposer ou abroger des lois, révoquer des élus et modifier la Constitution par initiative citoyenne.",
+      "source": "jinst",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p18",
+      "candidate": "lepen",
+      "theme": "economie",
+      "title": "Rendre l’impôt sur les sociétés progressif",
+      "detail": "Proposition de réforme fiscale des entreprises présentée dans la campagne, rapportée par Le Monde. Les paramètres détaillés ne sont pas repris ici.",
+      "source": "lepen",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p19",
+      "candidate": "attal",
+      "theme": "education",
+      "title": "Placer l’éducation en tête des priorités",
+      "detail": "Objectif annoncé : un système éducatif parmi les meilleurs en Europe pour la génération qui entre à l’école.",
+      "source": "attal",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p20",
+      "candidate": "attal",
+      "theme": "education",
+      "title": "Améliorer la rémunération des enseignants",
+      "detail": "Orientation exprimée dans l’entretien. Le chiffrage n’a pas été retenu faute d’accès au texte intégral.",
+      "source": "attal",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p21",
+      "candidate": "riner",
+      "theme": "retraites",
+      "title": "Préserver la répartition et tenir compte de la pénibilité",
+      "detail": "Première orientation : intégrer la démographie et la pénibilité dans une réforme, sans exclure une part de capitalisation. Aucun âge de départ n’est précisé dans la source.",
+      "source": "riner",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p22",
+      "candidate": "philippe",
+      "theme": "education",
+      "title": "Augmenter le salaire des professeurs de 20 %",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p23",
+      "candidate": "philippe",
+      "theme": "education",
+      "title": "Créer un statut d’école publique autonome",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p24",
+      "candidate": "philippe",
+      "theme": "sante",
+      "title": "Mobiliser chaque médecin une semaine par an",
+      "detail": "Déploiement sur le territoire pour améliorer l’accès aux soins.",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p25",
+      "candidate": "philippe",
+      "theme": "retraites",
+      "title": "Fixer le départ à 65 ans et 45 ans de cotisation",
+      "detail": "Le programme prévoit aussi des départs précoces pour un tiers des Français.",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p26",
+      "candidate": "philippe",
+      "theme": "retraites",
+      "title": "Développer une capitalisation collective pour tous",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p27",
+      "candidate": "philippe",
+      "theme": "securite",
+      "title": "Rétablir les peines planchers",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p28",
+      "candidate": "philippe",
+      "theme": "securite",
+      "title": "Créer 30 000 places de prison pour les peines courtes",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p29",
+      "candidate": "philippe",
+      "theme": "immigration",
+      "title": "Diviser par deux l’immigration légale",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p30",
+      "candidate": "philippe",
+      "theme": "logement",
+      "title": "Supprimer les frais de notaire au premier achat avant 35 ans",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p31",
+      "candidate": "philippe",
+      "theme": "logement",
+      "title": "Créer une allocation de 350 € dès le premier enfant",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p32",
+      "candidate": "philippe",
+      "theme": "ecologie",
+      "title": "Relancer le nucléaire",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p33",
+      "candidate": "philippe",
+      "theme": "defense",
+      "title": "Rétablir un service national obligatoire et universel",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p34",
+      "candidate": "philippe",
+      "theme": "economie",
+      "title": "Adopter une règle d’or budgétaire par référendum",
+      "detail": "",
+      "source": "ph",
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p35",
+      "candidate": "glucksmann",
+      "theme": "ecologie",
+      "title": "Investir 200 milliards d’euros publics sur cinq ans",
+      "detail": "Financer la transition écologique sur la durée du quinquennat.",
+      "source": "glucksmann",
+      "page": 7,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p36",
+      "candidate": "glucksmann",
+      "theme": "economie",
+      "title": "Créer une contribution climatique sur les plus hauts patrimoines",
+      "detail": "Prélèvement exceptionnel sur une année ; objectif de recettes annoncé de 50 milliards d’euros.",
+      "source": "glucksmann",
+      "page": 8,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p37",
+      "candidate": "glucksmann",
+      "theme": "ecologie",
+      "title": "Proposer un million de voitures électriques en location sociale",
+      "detail": "Sur cinq ans, à 100 € par mois sans apport ; priorité initiale aux auxiliaires de vie et soignants ruraux.",
+      "source": "glucksmann",
+      "page": 10,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p38",
+      "candidate": "glucksmann",
+      "theme": "economie",
+      "title": "Renforcer le chèque énergie",
+      "detail": "500 € pour six millions de familles et 200 € pour dix millions de familles des classes moyennes.",
+      "source": "glucksmann",
+      "page": 10,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p39",
+      "candidate": "glucksmann",
+      "theme": "logement",
+      "title": "Déployer un million de pompes à chaleur à 1 € par jour",
+      "detail": "Priorité aux logements chauffés au fioul ou au gaz, ou fortement exposés à la chaleur.",
+      "source": "glucksmann",
+      "page": 11,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p40",
+      "candidate": "glucksmann",
+      "theme": "education",
+      "title": "Créer un pass de mobilité à 1 € par jour avant 25 ans",
+      "detail": "Pass Mobilité Durable Jeunes annoncé dans le volet transports du livret.",
+      "source": "glucksmann",
+      "page": 11,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p41",
+      "candidate": "retailleau",
+      "theme": "retraites",
+      "title": "Exonérer de cotisations les heures au-delà de 1 623 heures annuelles",
+      "detail": "Seuil relevé de deux jours rémunérés ; exonération salariale et patronale hors CSG et CRDS.",
+      "source": "retailleau",
+      "page": 21,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p42",
+      "candidate": "retailleau",
+      "theme": "retraites",
+      "title": "Créer un revenu d’incitation à l’activité",
+      "detail": "Fusionner le RSA, la prime d’activité et l’allocation de solidarité spécifique (ASS) pour accompagner la reprise d’emploi.",
+      "source": "retailleau",
+      "page": 23,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p43",
+      "candidate": "retailleau",
+      "theme": "retraites",
+      "title": "Assouplir le minimum horaire du temps partiel",
+      "detail": "Supprimer l’obligation légale de 24 heures hebdomadaires, sauf accord collectif.",
+      "source": "retailleau",
+      "page": 24,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p44",
+      "candidate": "retailleau",
+      "theme": "retraites",
+      "title": "Exonérer de cotisations retraite et chômage certains seniors",
+      "detail": "Avant l’âge légal, pour les salariés ayant tous leurs trimestres et ne relevant pas d’un départ anticipé spécifique.",
+      "source": "retailleau",
+      "page": 26,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p45",
+      "candidate": "retailleau",
+      "theme": "sante",
+      "title": "Créer un compte social unique",
+      "detail": "Recenser toutes les aides dans un registre partagé entre les organismes publics et sociaux.",
+      "source": "retailleau",
+      "page": 29,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p46",
+      "candidate": "retailleau",
+      "theme": "sante",
+      "title": "Plafonner les aides sociales à 70 % du SMIC net par adulte",
+      "detail": "Après recensement des aides ; exceptions pour le handicap, la dépendance et la vieillesse.",
+      "source": "retailleau",
+      "page": 29,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p47",
+      "candidate": "tondelier",
+      "theme": "sante",
+      "title": "Créer 2 000 centres de santé d’ici 2030",
+      "detail": "Cibler notamment les zones rurales et quartiers prioritaires, avec des équipes pluridisciplinaires.",
+      "source": "tondelier",
+      "page": 114,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p48",
+      "candidate": "tondelier",
+      "theme": "logement",
+      "title": "Atteindre 500 000 rénovations performantes chaque année",
+      "detail": "Mobiliser MaPrimeRénov’ et prendre en charge directement les travaux des propriétaires à faible revenu.",
+      "source": "tondelier",
+      "page": 21,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p49",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Créer cinq jours de congé climatique par an",
+      "detail": "Protéger les travailleurs lors de températures extrêmes ou de catastrophes climatiques ; financement partagé employeurs et Sécurité sociale.",
+      "source": "tondelier",
+      "page": 57,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p50",
+      "candidate": "tondelier",
+      "theme": "retraites",
+      "title": "Passer à 32 heures dans les métiers pénibles ou de nuit",
+      "detail": "Sans perte de salaire, en conditionnant les aides aux entreprises.",
+      "source": "tondelier",
+      "page": 57,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p51",
+      "candidate": "tondelier",
+      "theme": "institutions",
+      "title": "Instaurer un référendum d’initiative citoyenne",
+      "detail": "RIC pour proposer ou abroger une loi, avec contrôle préalable de constitutionnalité.",
+      "source": "tondelier",
+      "page": 161,
+      "checked": "2026-11-27"
+    },
+    {
+      "id": "p52",
+      "candidate": "tondelier",
+      "theme": "economie",
+      "title": "Porter le salaire minimum à 2 000 € brut",
+      "detail": "Mesure présentée dans la synthèse officielle du nouveau programme des Écologistes.",
+      "source": "tondelierSynthese",
+      "page": null,
+      "checked": "2026-11-27"
+    }
+  ],
+  "faq": [
+    {
+      "id": "pouvoir-achat",
+      "label": "Pouvoir d’achat",
+      "title": "Que propose chaque candidat pour améliorer le pouvoir d’achat ?",
+      "answers": {
+        "lisnard": {
+          "text": "Augmenter le salaire net en baissant les cotisations sur le travail. Nouvelle Énergie propose d’y consacrer une partie des économies prévues sur la dépense publique.",
+          "references": [
+            {
+              "source": "lisPouvoir"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Porter le SMIC à 1 700 € net par mois et encadrer les prix des produits essentiels, dont l’alimentation, l’énergie et le carburant.",
+          "references": [
+            {
+              "source": "jargent"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Ramener la TVA sur l’énergie à 5,5 %. Au débat du 16 novembre, elle a aussi proposé une TVA à 0 % sur un panier de produits de première nécessité.",
+          "references": [
+            {
+              "source": "rnEnergie"
+            },
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Réduire les cotisations sur le travail. Sa fiche chiffre le gain visé à 250 € nets par mois pour un salarié payé au niveau médian de 2 200 € nets.",
+          "references": [
+            {
+              "source": "gaSalaires"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Redistribuer aux salariés une partie des économies sur les dépenses sociales et exonérer d’impôt et de cotisations salariales les heures travaillées au-delà de 35 heures, en cas d’accord d’entreprise.",
+          "references": [
+            {
+              "source": "epTravail"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Verser un chèque énergie de 500 € à six millions de familles et de 200 € à dix millions de familles des classes moyennes. Développer aussi la location sociale de voitures électriques.",
+          "references": [
+            {
+              "source": "glucksmann",
+              "page": 10
+            },
+            {
+              "source": "glucksmann",
+              "page": 10
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Le livret des Républicains propose d’exonérer de cotisations salariales et patronales les heures au-delà de 1 623 heures annuelles, hors CSG et CRDS.",
+          "references": [
+            {
+              "source": "retailleau",
+              "page": 21
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes prévoit un salaire minimum de 2 000 € brut et des aides à la rénovation pour réduire les dépenses d’énergie.",
+          "references": [
+            {
+              "source": "tondelierSynthese"
+            },
+            {
+              "source": "tondelier",
+              "page": 21
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "retraites",
+      "label": "Retraites",
+      "title": "Que propose chaque candidat pour l’âge de départ à la retraite ?",
+      "answers": {
+        "lisnard": {
+          "text": "Nouvelle Énergie indique qu’il refuse d’abroger la réforme de 2023 et défend une capitalisation collective obligatoire. La page consultée ne fixe pas de nouvel âge de départ.",
+          "references": [
+            {
+              "source": "lisRetraite"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Abroger la réforme de 2023, puis rétablir le départ à 60 ans à taux plein après 40 annuités de cotisations.",
+          "references": [
+            {
+              "source": "jlmSocial"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Abroger la réforme de 2023 au 1er janvier 2028 et moduler le départ selon l’âge du premier emploi stable. Elle a évoqué un départ à 60 ans après 40 annuités pour ceux ayant commencé avant 20 ans. Le taux plein automatique resterait à 67 ans.",
+          "references": [
+            {
+              "source": "rnRetraite"
+            },
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Supprimer l’âge légal de départ et prendre la durée de cotisation comme critère. Il défend aussi un pilier de capitalisation.",
+          "references": [
+            {
+              "source": "gaTravail"
+            },
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Fixer l’âge de départ à 65 ans et la durée de cotisation à 45 ans. Son projet prévoit des départs plus précoces pour environ un tiers des Français.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "riner": {
+          "text": "Conserver la retraite par répartition et tenir compte de la démographie et de la pénibilité, avec une éventuelle part de capitalisation. Aucun âge de départ n’est donné dans l’entretien de lancement.",
+          "references": [
+            {
+              "source": "riner"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Revenir à un âge de référence de 62 ans, avec des départs plus tôt pour les métiers pénibles. Il souhaite préciser les critères avec les partenaires sociaux.",
+          "references": [
+            {
+              "source": "rgRetraite"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Permettre de partir à partir de 63 ans et garantir le taux plein à 65 ans. Son projet prévoit une prise en compte de la pénibilité par métier.",
+          "references": [
+            {
+              "source": "brRetraite"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes propose de revenir immédiatement à un âge minimum de 62 ans et de viser 60 ans en tenant compte de la pénibilité.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 116
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sante",
+      "label": "Santé",
+      "title": "Que propose chaque candidat pour faciliter l’accès aux soins ?",
+      "answers": {
+        "lisnard": {
+          "text": "Mieux rémunérer les actes dans les zones qui manquent de soignants et développer les maisons de santé pluridisciplinaires à l’échelle des cantons.",
+          "references": [
+            {
+              "source": "lsante"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Réguler l’installation des médecins, recruter des médecins publics et renforcer le réseau de centres de santé et de maisons de santé.",
+          "references": [
+            {
+              "source": "jsante"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Mobiliser chaque médecin une semaine par an pour améliorer l’accès aux soins sur le territoire.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Réguler l’installation là où l’offre de soins manque, soutenir les maisons de santé pluridisciplinaires et revaloriser les carrières hospitalières.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes vise 2 000 nouveaux centres de santé d’ici 2030, notamment en zone rurale et dans les quartiers prioritaires.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 114
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ecole",
+      "label": "École",
+      "title": "Que propose chaque candidat pour l’école ?",
+      "answers": {
+        "lisnard": {
+          "text": "Supprimer la carte scolaire, introduire progressivement un financement par élève utilisable dans le public ou le privé et donner davantage d’autonomie aux établissements.",
+          "references": [
+            {
+              "source": "lecole"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Au débat du 16 novembre, elle a proposé de revaloriser la rémunération des apprentis en fonction de leur âge.",
+          "references": [
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Revaloriser les enseignants, rétablir un certificat d’études en fin de CM2 et viser moins de 20 élèves par classe en moyenne en primaire d’ici cinq ans.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Augmenter le salaire des professeurs de 20 %, créer un statut d’école publique autonome et réduire la taille des classes en maternelle.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Consacrer la moitié du temps du primaire au français et aux mathématiques, généraliser l’uniforme au collège et développer les formations professionnelles en lien avec les entreprises.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Assurer la gratuité de la cantine, des transports et des fournitures scolaires, réduire les effectifs des classes et renforcer les remplacements.",
+          "references": [
+            {
+              "source": "jlmEcole"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "logement",
+      "label": "Logement",
+      "title": "Que propose chaque candidat pour faciliter l’accès au logement ?",
+      "answers": {
+        "melenchon": {
+          "text": "Le plan vise 400 000 nouveaux logements abordables par an, dont 200 000 logements publics, avec une partie créée en mobilisant le parc existant.",
+          "references": [
+            {
+              "source": "jlmLogement"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Transformer des bureaux vacants en logements étudiants et appliquer une priorité nationale pour l’accès au logement social, selon ses interventions au débat du 16 novembre.",
+          "references": [
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Étendre à l’ensemble des locataires la garantie Visale, qui peut servir de garant auprès du bailleur.",
+          "references": [
+            {
+              "source": "debatNovembre"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Supprimer les frais de notaire à l’occasion du premier achat des moins de 35 ans et créer un prêt à taux zéro après une naissance.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Créer un statut du bailleur privé avec un avantage fiscal plus marqué pour les loyers modérés et cibler davantage le logement social sur les actifs et les familles avec enfants.",
+          "references": [
+            {
+              "source": "brLogement"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes propose d’atteindre 500 000 rénovations performantes par an et de prendre directement en charge les travaux des propriétaires à faible revenu.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 21
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "energie",
+      "label": "Énergie et climat",
+      "title": "Que propose chaque candidat pour l’énergie et le climat ?",
+      "answers": {
+        "melenchon": {
+          "text": "Inscrire une limite aux prélèvements sur la nature dans la Constitution et viser une baisse de 65 % des émissions de gaz à effet de serre d’ici 2033.",
+          "references": [
+            {
+              "source": "jeco"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Baisser la TVA sur l’énergie à 5,5 %, fixer le prix français de l’électricité à partir des productions nucléaire et hydraulique, et créer un prêt à taux zéro pour la rénovation.",
+          "references": [
+            {
+              "source": "rnEnergie"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Multiplier par cinq les capacités de production en géoénergie d’ici 2035 et développer la recherche européenne sur la fusion nucléaire.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Relancer le nucléaire, soutenir le véhicule électrique d’occasion et réduire le prix de l’électricité pour les industriels.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Viser au moins un doublement des capacités renouvelables d’ici 2035, prolonger les réacteurs nucléaires existants et consacrer 200 milliards d’euros publics à la transition sur cinq ans.",
+          "references": [
+            {
+              "source": "glucksmann",
+              "page": 12
+            },
+            {
+              "source": "glucksmann",
+              "page": 7
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Engager la relance des six réacteurs nucléaires EPR2 dès le premier budget.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes vise 500 000 rénovations performantes par an pour réduire la précarité énergétique.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 21
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "immigration",
+      "label": "Immigration",
+      "title": "Quelle politique d’immigration chaque candidat propose-t-il ?",
+      "answers": {
+        "lisnard": {
+          "text": "Réduire l’immigration légale. Il présente aussi le contrôle des séjours après expiration d’un titre comme un enjeu de la lutte contre l’immigration irrégulière.",
+          "references": [
+            {
+              "source": "lisImmigration"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Instaurer un système à points donnant la priorité à l’immigration de travail, avec des quotas votés tous les deux ans par le Parlement.",
+          "references": [
+            {
+              "source": "gaImmigration"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Diviser par deux l’immigration légale, instaurer un moratoire sur le regroupement familial et dénoncer l’accord franco-algérien de 1968.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Restreindre l’immigration de travail aux talents et aux saisonniers, instaurer un système à points et fermer les régularisations par le travail.",
+          "references": [
+            {
+              "source": "brImmigration"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Créer un statut de protection pour les personnes déplacées par une catastrophe environnementale et garantir l’accès à l’aide médicale d’État.",
+          "references": [
+            {
+              "source": "jlmMigr"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
