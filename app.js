@@ -1138,9 +1138,9 @@ function renderChannelsView() {
 
     return `<article class="channel-card" data-tone="${tone}">
       <header class="channel-card-head">
-        <div>
-          <span class="news-tag">${esc(channel.kind)}</span>
+        <div class="channel-title-line">
           <h3>${profileLink(channel.url, channel.name)}</h3>
+          <span class="news-tag">${esc(channel.kind)}</span>
         </div>
         <div class="channel-links">
           ${channel.youtubeUrl ? `<a class="yt-channel-link" href="${esc(channel.youtubeUrl)}" target="_blank" rel="noopener noreferrer"><span class="yt-play" aria-hidden="true">▶</span> Chaîne YouTube</a>` : ''}
@@ -1268,9 +1268,9 @@ function renderPressView() {
       <header class="press-card-head">
         <div class="press-title-wrap">
           <span class="press-rank">#${idx + 1}</span>
-          <div>
-            <span class="news-tag">${esc(paper.kind)}</span>
+          <div class="press-title-line">
             <h3>${profileLink(paper.url, paper.name)}</h3>
+            <span class="news-tag">${esc(paper.kind)}</span>
           </div>
         </div>
         ${statusBadge}
