@@ -170,7 +170,52 @@
               "url": "https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html"
             }
           }
-        ]
+        ],
+        "supports": [
+          {
+            "name": "Alexandra Martin",
+            "category": "Politique",
+            "status": "Proche politique",
+            "summary": "Nouvelle Énergie la cite parmi les élus qui accompagnent David Lisnard.",
+            "source": {
+              "label": "Nouvelle Énergie · Soutiens de David Lisnard",
+              "url": "https://www.unenouvelleenergie.fr/questions/qui-soutient-david-lisnard/"
+            }
+          },
+          {
+            "name": "Sardoche",
+            "category": "Créateur de contenu",
+            "status": "Soutien déclaré",
+            "summary": "Le streamer a expliqué avoir choisi de soutenir la candidature de David Lisnard.",
+            "source": {
+              "label": "Le Monde · Les influenceurs dans la campagne",
+              "url": "https://www.lemonde.fr/pixels/article/2026/11/12/presidentielle-2027-comment-les-influenceurs-attisent-les-convoitises-des-equipes-de-campagne_6809062_4408996.html"
+            }
+          }
+        ],
+        "budget": [
+          {
+            "kind": "Réduction des dépenses",
+            "amount": "200 Md€",
+            "period": "En année pleine, en fin de quinquennat",
+            "detail": "Montant que David Lisnard dit avoir documenté. Il annonce un objectif plus élevé de 300 Md€.",
+            "source": {
+              "label": "Nouvelle Énergie · Le chiffrage du programme",
+              "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
+            }
+          },
+          {
+            "kind": "Baisses de cotisations",
+            "amount": "120 Md€",
+            "period": "Dans le scénario à 200 Md€ d’économies",
+            "detail": "Part des économies qu’il propose de restituer en pouvoir d’achat par la baisse des cotisations.",
+            "source": {
+              "label": "Nouvelle Énergie · Le chiffrage du programme",
+              "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
+            }
+          }
+        ],
+        "voteNote": "Aucun mandat de député documenté sur cette fiche."
       }
     },
     {
@@ -350,6 +395,76 @@
               "url": "https://www.polifra.fr/Polfr/politiques/personne.php?id=83"
             }
           }
+        ],
+        "supports": [
+          {
+            "name": "Génération.s",
+            "category": "Parti politique",
+            "status": "Soutien officiel",
+            "summary": "Le parti a annoncé son soutien à Jean-Luc Mélenchon en novembre 2026.",
+            "source": {
+              "label": "LCP · Le soutien de Génération.s",
+              "url": "https://lcp.fr/actualites/presidentielle-generations-officialise-son-soutien-a-jean-luc-melenchon-445502"
+            }
+          }
+        ],
+        "budget": [
+          {
+            "kind": "Recettes nouvelles",
+            "amount": "106,4 Md€",
+            "period": "Contre-budget 2027",
+            "detail": "Recettes supplémentaires du contre-budget présenté par LFI à l’Assemblée.",
+            "source": {
+              "label": "LCP · Présentation du contre-budget de LFI",
+              "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+            }
+          },
+          {
+            "kind": "Dépenses nouvelles",
+            "amount": "81,7 Md€",
+            "period": "Contre-budget 2027",
+            "detail": "Dépenses supplémentaires du contre-budget présenté par LFI à l’Assemblée.",
+            "source": {
+              "label": "LCP · Présentation du contre-budget de LFI",
+              "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+            }
+          },
+          {
+            "kind": "Réduction du déficit visée",
+            "amount": "24,7 Md€",
+            "period": "Contre-budget 2027",
+            "detail": "Écart entre les recettes nouvelles et les dépenses nouvelles proposées.",
+            "source": {
+              "label": "LCP · Présentation du contre-budget de LFI",
+              "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+            }
+          }
+        ],
+        "hasAssemblyVotes": true,
+        "voteLinks": [
+          {
+            "label": "Assemblée nationale · Archives de la XVe législature",
+            "url": "https://data.assemblee-nationale.fr/archives-anterieures/archives-15e/scrutins"
+          },
+          {
+            "label": "Parlement européen · Mandats de Jean-Luc Mélenchon",
+            "url": "https://www.europarl.europa.eu/meps/fr/96743/JEAN-LUC_MELENCHON/history/8"
+          }
+        ],
+        "coherence": [
+          {
+            "title": "Encadrement des prix essentiels",
+            "detail": "Le 13 janvier 2022, Jean-Luc Mélenchon a voté pour le premier article de la proposition de loi sur le blocage de certains prix. Son programme 2027 propose à nouveau d’agir sur les prix des biens essentiels. Les listes de produits peuvent différer.",
+            "program": {
+              "label": "L’Avenir en commun · Prix et pouvoir d’achat",
+              "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
+            },
+            "vote": {
+              "label": "Assemblée nationale · Scrutin n°4289",
+              "url": "https://www.assemblee-nationale.fr/dyn/15/scrutins/4289"
+            },
+            "aligned": true
+          }
         ]
       }
     },
@@ -487,6 +602,59 @@
               "label": "Institut Montaigne · Parcours électif",
               "url": "https://www.institutmontaigne.org/presidentielle-2022/candidats/marine-le-pen/"
             }
+          }
+        ],
+        "supports": [
+          {
+            "name": "Jordan Bardella",
+            "category": "Politique",
+            "status": "Proche politique",
+            "summary": "Le président du RN a présenté le contre-budget et la trajectoire financière aux côtés de Marine Le Pen.",
+            "source": {
+              "label": "Public Sénat · Trajectoire budgétaire du RN",
+              "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+            }
+          },
+          {
+            "name": "Jean-Philippe Tanguy",
+            "category": "Politique",
+            "status": "Proche politique",
+            "summary": "Le député du RN a participé à la présentation du plan budgétaire du parti.",
+            "source": {
+              "label": "Public Sénat · Trajectoire budgétaire du RN",
+              "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+            }
+          }
+        ],
+        "budget": [
+          {
+            "kind": "Économies nettes",
+            "amount": "140 Md€",
+            "period": "Objectif à l’horizon 2032",
+            "detail": "Trajectoire financière annoncée par le Rassemblement national.",
+            "source": {
+              "label": "Public Sénat · Trajectoire budgétaire du RN",
+              "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+            }
+          }
+        ],
+        "hasAssemblyVotes": true,
+        "voteLinks": [
+          {
+            "label": "Assemblée nationale · Archives de la XVe législature",
+            "url": "https://data.assemblee-nationale.fr/archives-anterieures/archives-15e/scrutins"
+          },
+          {
+            "label": "Assemblée nationale · Archives de la XVIe législature",
+            "url": "https://data.assemblee-nationale.fr/archives-16e/votes"
+          },
+          {
+            "label": "Assemblée nationale · Scrutins publics de la XVIIe législature",
+            "url": "https://data.assemblee-nationale.fr/travaux-parlementaires/votes"
+          },
+          {
+            "label": "Parlement européen · Mandats de Marine Le Pen",
+            "url": "https://www.europarl.europa.eu/meps/fr/28210/MARINE_LE+PEN/history/8"
           }
         ]
       }
@@ -652,6 +820,80 @@
               "label": "Assemblée nationale · Gabriel Attal",
               "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190/fonctions"
             }
+          }
+        ],
+        "budget": [
+          {
+            "kind": "Économies annoncées",
+            "amount": "150 Md€",
+            "period": "Sur cinq ans",
+            "detail": "Objectif annoncé par Gabriel Attal dans son discours économique.",
+            "source": {
+              "label": "Gabriel Attal · Discours économique",
+              "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france"
+            }
+          },
+          {
+            "kind": "Gains administratifs pour les entreprises",
+            "amount": "20 Md€ par an",
+            "period": "À terme",
+            "detail": "Estimation de l’effet de la simplification pour les entreprises. Il s’agit d’un montant distinct des économies publiques.",
+            "source": {
+              "label": "Gabriel Attal · Discours économique",
+              "url": "https://attalpresident.fr/actualites/gabriel-attal-vision-economique-liberer-innover-independance-france"
+            }
+          }
+        ],
+        "supports": [
+          {
+            "name": "Violette Spillebout",
+            "category": "Politique",
+            "status": "Porte-parole",
+            "summary": "La députée Renaissance fait partie des porte-parole de campagne.",
+            "source": {
+              "label": "Public Sénat · Équipe de campagne de Gabriel Attal",
+              "url": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-la-saison-3-du-macronisme-ni-un-retour-a-lump-gabriel-attal-joue-la-carte-des-nouveaux-visages-pour-marquer-sa-dif"
+            }
+          },
+          {
+            "name": "Jean-Charles Orsucci",
+            "category": "Politique",
+            "status": "Porte-parole",
+            "summary": "Le maire de Bonifacio suit notamment les questions de décentralisation pour la campagne.",
+            "source": {
+              "label": "Public Sénat · Équipe de campagne de Gabriel Attal",
+              "url": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-la-saison-3-du-macronisme-ni-un-retour-a-lump-gabriel-attal-joue-la-carte-des-nouveaux-visages-pour-marquer-sa-dif"
+            }
+          }
+        ],
+        "hasAssemblyVotes": true,
+        "voteLinks": [
+          {
+            "label": "Assemblée nationale · Archives de la XVe législature",
+            "url": "https://data.assemblee-nationale.fr/archives-anterieures/archives-15e/scrutins"
+          },
+          {
+            "label": "Assemblée nationale · Archives de la XVIe législature",
+            "url": "https://data.assemblee-nationale.fr/archives-16e/votes"
+          },
+          {
+            "label": "Assemblée nationale · Scrutins publics de la XVIIe législature",
+            "url": "https://data.assemblee-nationale.fr/travaux-parlementaires/votes"
+          }
+        ],
+        "coherence": [
+          {
+            "title": "Soutien à l’Ukraine",
+            "detail": "Le 12 mars 2025, Gabriel Attal a voté pour une résolution appelant à renforcer le soutien à l’Ukraine. En septembre 2026, il a défendu la poursuite du soutien français. Le rapprochement porte sur le principe du soutien.",
+            "program": {
+              "label": "RTL · Entretien de Gabriel Attal",
+              "url": "https://www.rtl.fr/actu/politique/elle-a-toujours-refuse-ou-essaye-de-bloquer-les-mesures-de-soutien-a-l-ukraine-sur-rtl-gabriel-attal-accuse-marine-le-pen-d-etre-le-proxy-du-regime-du-kremlin-7900676814"
+            },
+            "vote": {
+              "label": "Assemblée nationale · Scrutin n°988",
+              "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/988"
+            },
+            "aligned": true
           }
         ]
       }
@@ -859,7 +1101,53 @@
               "url": "https://polifra.fr/Polfr/politiques/personne.php?id=66"
             }
           }
-        ]
+        ],
+        "supports": [
+          {
+            "name": "Christophe Béchu",
+            "category": "Politique",
+            "status": "Soutien public",
+            "summary": "Christophe Béchu défend publiquement la candidature d’Édouard Philippe. Son comité de campagne annonce par ailleurs qu’il prendra la tête d’Horizons le 1er octobre 2026.",
+            "source": {
+              "label": "Édouard Philippe · Comité de campagne",
+              "url": "https://www.edouardphilippe.fr/actualites/le-comite-de-campagne-est-lance"
+            }
+          }
+        ],
+        "budget": [
+          {
+            "kind": "Effort budgétaire annoncé",
+            "amount": "Près de 150 Md€",
+            "period": "D’ici la fin du quinquennat",
+            "detail": "La campagne répartit l’effort entre les dépenses sociales, l’État et les collectivités, et les effets attendus de la croissance.",
+            "source": {
+              "label": "Édouard Philippe · Programme de finances publiques",
+              "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+            }
+          },
+          {
+            "kind": "Objectif de déficit",
+            "amount": "Sous 2,5 % du PIB",
+            "period": "En fin de quinquennat",
+            "detail": "Objectif figurant dans le programme de finances publiques.",
+            "source": {
+              "label": "Édouard Philippe · Programme de finances publiques",
+              "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+            }
+          }
+        ],
+        "hasAssemblyVotes": true,
+        "voteLinks": [
+          {
+            "label": "Assemblée nationale · Archives de la XIVe législature",
+            "url": "https://data.assemblee-nationale.fr/archives-anterieures/archives-14e/scrutins"
+          },
+          {
+            "label": "Assemblée nationale · Fonctions et mandats",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA345619/fonctions?archive=oui"
+          }
+        ],
+        "voteNote": "Le comparateur reprend les mentions individuelles du fichier ouvert de la XIVe législature. Les résultats collectifs ne permettent pas d’attribuer automatiquement un vote à Édouard Philippe."
       }
     },
     {
@@ -951,7 +1239,30 @@
               "url": "https://www.equipedefrance.com/athlete/teddy-riner"
             }
           }
-        ]
+        ],
+        "supports": [
+          {
+            "name": "Philippe Véran",
+            "category": "Chef d’entreprise",
+            "status": "Soutien documenté",
+            "summary": "Le 10 novembre, Le Dauphiné libéré présente l’entrepreneur et son réseau parmi les premiers soutiens de Teddy Riner.",
+            "source": {
+              "label": "Le Dauphiné libéré · Les soutiens de Teddy Riner",
+              "url": "https://www.ledauphine.com/elections/2026/11/10/il-ne-sera-pas-un-candidat-paillette-comment-teddy-riner-bouscule-la-campagne"
+            }
+          },
+          {
+            "name": "François Braun",
+            "category": "Politique",
+            "status": "A pris ses distances",
+            "summary": "L’ancien ministre de la Santé a pris ses distances quelques jours après le lancement de la candidature.",
+            "source": {
+              "label": "Le Parisien · L’équipe et les premiers soutiens de Teddy Riner",
+              "url": "https://www.youtube.com/watch?v=6j5jw9Q2s2k"
+            }
+          }
+        ],
+        "voteNote": "Aucun mandat de député documenté sur cette fiche."
       }
     },
     {
@@ -1088,6 +1399,66 @@
               "label": "Parlement européen · Curriculum vitae",
               "url": "https://www.europarl.europa.eu/meps/fr/197694/name/cv"
             }
+          }
+        ],
+        "supports": [
+          {
+            "name": "Yannick Jadot",
+            "category": "Politique",
+            "status": "Appui au projet",
+            "summary": "Le sénateur porte avec Raphaël Glucksmann le livret de mesures écologiques des 100 premiers jours.",
+            "source": {
+              "label": "Livret des 100 jours · Révolution écologique",
+              "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+            }
+          }
+        ],
+        "budget": [
+          {
+            "kind": "Investissements annoncés",
+            "amount": "200 Md€",
+            "period": "Sur cinq ans",
+            "detail": "Enveloppe annoncée pour le plan de transition écologique.",
+            "source": {
+              "label": "Livret des 100 jours · Révolution écologique",
+              "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+            }
+          },
+          {
+            "kind": "Recette annoncée",
+            "amount": "Environ 50 Md€",
+            "period": "Prélèvement unique",
+            "detail": "Prélèvement de 5 % sur les patrimoines supérieurs à 100 millions d’euros, avec produit estimé par les auteurs du livret.",
+            "source": {
+              "label": "Livret des 100 jours · Révolution écologique",
+              "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+            }
+          }
+        ],
+        "voteLinks": [
+          {
+            "label": "Parlement européen · Profil et activités",
+            "url": "https://www.europarl.europa.eu/meps/fr/197694/RAPHAEL_GLUCKSMANN/home"
+          },
+          {
+            "label": "Parlement européen · Résolution 2025/2528",
+            "url": "https://www.europarl.europa.eu/doceo/document/TA-10-2025-0033_FR.html"
+          }
+        ],
+        "voteNote": "Sélection de votes au Parlement européen.",
+        "coherence": [
+          {
+            "title": "Soutien à l’Ukraine",
+            "detail": "Le 12 mars 2025, Raphaël Glucksmann a voté pour la résolution sur la poursuite du soutien européen. Sa position de campagne défend également une aide accrue. Le rapprochement porte sur le principe du soutien.",
+            "program": {
+              "label": "Place publique · Le soutien à l’Ukraine",
+              "url": "https://place-publique.eu/posts/4dI4tTIGPNyO7Y8fvfpddJ/4-ans-plus-tard-proteger-l-ukraine-c-est-toujours-proteger-l-europe"
+            },
+            "vote": {
+              "label": "Parlement européen · Vote nominatif du 12 mars 2025",
+              "url": "https://data.europarl.europa.eu/distribution/reds_iPlPv_Rcv/PV-10-2025-03-12-RCV/PV-10-2025-03-12-RCV-FNL_en.xml"
+            },
+            "aligned": true
           }
         ]
       }
@@ -1237,7 +1608,52 @@
               "url": "https://www2.assemblee-nationale.fr/sycomore/fiche?num_dept=6689"
             }
           }
-        ]
+        ],
+        "supports": [
+          {
+            "name": "Othman Nasrou",
+            "category": "Politique",
+            "status": "Équipe de campagne",
+            "summary": "Le secrétaire général des Républicains coordonne l’équipe de porte-parole de Bruno Retailleau.",
+            "source": {
+              "label": "Public Sénat · Porte-parole de Bruno Retailleau",
+              "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-qui-sont-les-porte-parole-de-bruno-retailleau"
+            }
+          }
+        ],
+        "budget": [
+          {
+            "kind": "Économies annoncées",
+            "amount": "197 Md€",
+            "period": "À l’horizon du quinquennat",
+            "detail": "Montant présenté par Bruno Retailleau en octobre 2026.",
+            "source": {
+              "label": "Public Sénat · Le plan d’économies de Bruno Retailleau",
+              "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+            }
+          },
+          {
+            "kind": "Baisses d’impôts",
+            "amount": "56 Md€",
+            "period": "Plan présenté en octobre 2026",
+            "detail": "Part annoncée pour des baisses de fiscalité visant les ménages et les entreprises.",
+            "source": {
+              "label": "Public Sénat · Le plan d’économies de Bruno Retailleau",
+              "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+            }
+          }
+        ],
+        "voteLinks": [
+          {
+            "label": "Assemblée nationale · Mandats de Bruno Retailleau",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA2538/fonctions?archive=oui"
+          },
+          {
+            "label": "Sénat · Les scrutins publics",
+            "url": "https://www.senat.fr/scrutin-public/"
+          }
+        ],
+        "voteNote": "La sélection ci-dessous couvre son mandat de sénateur. Les données nominatives de son mandat de député de 1994 à 1997 ne sont pas importées."
       }
     },
     {
@@ -1365,7 +1781,52 @@
               "url": "https://polifra.fr/Polfr/politiques/personne.php?id=85"
             }
           }
-        ]
+        ],
+        "supports": [
+          {
+            "name": "Les Écologistes",
+            "category": "Parti politique",
+            "status": "Désignation interne",
+            "summary": "La stratégie correspond à une candidature portée par le parti, dans le contexte des discussions sur l’union à gauche.",
+            "source": {
+              "label": "Le Figaro · Les Écologistes et leur candidature",
+              "url": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-marine-tondelier-precipite-les-ecologistes-vers-une-candidature-autonome-et-incertaine-20261013"
+            }
+          }
+        ],
+        "budget": [
+          {
+            "kind": "Dépenses proposées",
+            "amount": "7 Md€ par an",
+            "period": "D’ici 2032",
+            "detail": "Dotation proposée pour le plan national d’adaptation au changement climatique.",
+            "source": {
+              "label": "Les Écologistes · Programme 2027",
+              "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=27"
+            }
+          },
+          {
+            "kind": "Dépenses proposées",
+            "amount": "3 Md€",
+            "period": "Loi sur les violences sexistes et sexuelles",
+            "detail": "Montant prévu pour doter une loi intégrale de lutte contre les violences sexistes et sexuelles. Périodicité non indiquée dans la mesure.",
+            "source": {
+              "label": "Les Écologistes · Programme 2027",
+              "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=133"
+            }
+          },
+          {
+            "kind": "Taux d’imposition proposé",
+            "amount": "2 %",
+            "period": "Au-delà de 100 M€ de patrimoine",
+            "detail": "Taux proposé pour la taxe Zucman. Le programme présente aussi un ISF à composante climatique.",
+            "source": {
+              "label": "Les Écologistes · Programme 2027",
+              "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=66"
+            }
+          }
+        ],
+        "voteNote": "Aucun mandat de député documenté sur cette fiche."
       }
     }
   ],
@@ -1648,6 +2109,54 @@
       "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
       "type": "Programme du parti",
       "date": null
+    },
+    "ukraineLisnard": {
+      "label": "Nouvelle Énergie · La position de David Lisnard sur l’Ukraine",
+      "url": "https://www.unenouvelleenergie.fr/questions/quelle-est-la-position-de-david-lisnard-sur-la-guerre-en-ukraine/",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "ukraineLfi": {
+      "label": "L’Avenir en commun · Droit international et guerres",
+      "url": "https://www.lavenirencommun.org/programme/un-monde-ordonne/agir-pour-le-respect-du-droit-international-contre-les-guerres/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "ukrainePen": {
+      "label": "TF1 Info · Entretien de Marine Le Pen",
+      "url": "https://www.youtube.com/watch?v=YJzsLAdtnis",
+      "type": "Déclaration publique",
+      "date": "2026-09-16"
+    },
+    "ukrainePublicSenat": {
+      "label": "Public Sénat · Positions sur l’Ukraine",
+      "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+      "type": "Déclaration publique",
+      "date": "2026-11-16"
+    },
+    "ukraineAttal": {
+      "label": "RTL · Entretien de Gabriel Attal",
+      "url": "https://www.rtl.fr/actu/politique/elle-a-toujours-refuse-ou-essaye-de-bloquer-les-mesures-de-soutien-a-l-ukraine-sur-rtl-gabriel-attal-accuse-marine-le-pen-d-etre-le-proxy-du-regime-du-kremlin-7900676814",
+      "type": "Déclaration publique",
+      "date": "2026-09-17"
+    },
+    "ukraineRiner": {
+      "label": "RTL · Teddy Riner précise sa position",
+      "url": "https://www.rtl.fr/actu/politique/aider-l-ukraine-au-detriment-de-quoi-apres-la-polemique-pas-de-mea-culpa-de-teddy-riner-7900701040",
+      "type": "Déclaration publique",
+      "date": "2026-11-26"
+    },
+    "ukraineGlucksmann": {
+      "label": "Place publique · Le soutien à l’Ukraine",
+      "url": "https://place-publique.eu/posts/4dI4tTIGPNyO7Y8fvfpddJ/4-ans-plus-tard-proteger-l-ukraine-c-est-toujours-proteger-l-europe",
+      "type": "Déclaration publique",
+      "date": null
+    },
+    "ukrainePhilippe": {
+      "label": "Édouard Philippe · Programme de défense",
+      "url": "https://www.edouardphilippe.fr/programme/defense",
+      "type": "Programme officiel",
+      "date": "2026-11-18"
     }
   },
   "proposals": [
@@ -2882,7 +3391,2742 @@
           ]
         }
       }
+    },
+    {
+      "id": "ukraine",
+      "label": "Ukraine",
+      "title": "Quelle politique chaque candidat défend-il face à la guerre en Ukraine ?",
+      "answers": {
+        "lisnard": {
+          "text": "David Lisnard qualifie la guerre d’invasion russe et défend le soutien militaire à l’Ukraine. Il plaide pour produire et livrer des armements, notamment des munitions, et pour préserver le droit des Ukrainiens à décider de leur avenir.",
+          "references": [
+            {
+              "source": "ukraineLisnard"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Son programme propose une initiative diplomatique pour obtenir un cessez-le-feu, le retrait des troupes russes et des négociations de paix. La France insoumise défend la poursuite du soutien pendant l’agression russe, avec des limites concernant les missiles de longue portée et l’envoi de troupes au sol.",
+          "references": [
+            {
+              "source": "ukraineLfi"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Mettre fin dans les six mois à l’aide financière française. Elle envisage de poursuivre des formes de soutien matériel et la formation de soldats ukrainiens.",
+          "references": [
+            {
+              "source": "ukrainePen"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Poursuivre l’aide française à l’Ukraine. Il propose aussi de saisir les avoirs russes gelés pour soutenir l’effort ukrainien.",
+          "references": [
+            {
+              "source": "ukraineAttal"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Poursuivre pleinement le soutien à l’Ukraine et utiliser les avoirs russes gelés. Après la paix, il soutient le déploiement de forces européennes comme garantie de sécurité. Il est également favorable à une adhésion de l’Ukraine à l’OTAN.",
+          "references": [
+            {
+              "source": "ukrainePhilippe"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "riner": {
+          "text": "Teddy Riner a contesté le niveau d’engagement français. Il a ensuite reconnu le principe du soutien à l’Ukraine tout en demandant ce que son coût impliquait pour le budget français.",
+          "references": [
+            {
+              "source": "ukraineRiner"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Accroître l’aide militaire et financière à l’Ukraine et saisir les avoirs russes gelés pour contribuer à la financer. Il soutient également l’adhésion de l’Ukraine à l’Union européenne.",
+          "references": [
+            {
+              "source": "ukraineGlucksmann"
+            },
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Maintenir l’aide au niveau actuel. Bruno Retailleau estime que les négociations de paix doivent s’appuyer sur un rapport de force dissuadant la Russie de poursuivre son offensive.",
+          "references": [
+            {
+              "source": "ukrainePublicSenat"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Le programme des Écologistes soutient l’intégrité territoriale de l’Ukraine et propose de renforcer l’aide militaire, humanitaire et à la reconstruction. Il défend l’ouverture de négociations d’adhésion à l’Union européenne.",
+          "references": [
+            {
+              "source": "tondelier",
+              "page": 196
+            },
+            {
+              "source": "tondelier",
+              "page": 197
+            }
+          ]
+        }
+      }
     }
   ],
-  "profilesChecked": "2026-11-27"
+  "profilesChecked": "2026-11-27",
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Réduire fortement l’immigration légale en France.",
+        "theme": "Immigration"
+      },
+      {
+        "id": "q2",
+        "text": "Augmenter les peines encourues pour les infractions violentes.",
+        "theme": "Sécurité · Justice"
+      },
+      {
+        "id": "q3",
+        "text": "Imposer davantage les très grandes fortunes.",
+        "theme": "Économie · Fiscalité"
+      },
+      {
+        "id": "q4",
+        "text": "Abaisser l’âge légal de départ à la retraite.",
+        "theme": "Social · Travail"
+      },
+      {
+        "id": "q5",
+        "text": "Exécuter les mandats de la Cour pénale internationale, même lorsqu’ils concernent des dirigeants de pays alliés.",
+        "theme": "International · Diplomatie · Justice"
+      },
+      {
+        "id": "q6",
+        "text": "Faire sortir la France de l’Union européenne.",
+        "theme": "Europe"
+      },
+      {
+        "id": "q7",
+        "text": "Élire une partie des députés à la proportionnelle.",
+        "theme": "Democratie · Institutions"
+      },
+      {
+        "id": "q8",
+        "text": "Procéder à des recrutements massifs dans les hôpitaux publics et l’Éducation nationale.",
+        "theme": "Santé · Éducation · Social"
+      },
+      {
+        "id": "q9",
+        "text": "Revaloriser fortement le SMIC.",
+        "theme": "Social · Travail · Économie"
+      },
+      {
+        "id": "q10",
+        "text": "Garder le nucléaire au cœur de la stratégie énergétique de la France.",
+        "theme": "Énergie"
+      },
+      {
+        "id": "q11",
+        "text": "Confier la gestion de certains services publics à des acteurs privés.",
+        "theme": "Économie · Social"
+      },
+      {
+        "id": "q12",
+        "text": "Retirer la France de l’OTAN.",
+        "theme": "International · Defense"
+      },
+      {
+        "id": "q13",
+        "text": "Créer un référendum d’initiative citoyenne.",
+        "theme": "Democratie · Institutions"
+      },
+      {
+        "id": "q14",
+        "text": "Imposer une tenue scolaire commune à l’école.",
+        "theme": "Éducation"
+      },
+      {
+        "id": "q15",
+        "text": "Supprimer les aides françaises aux énergies fossiles.",
+        "theme": "Environnement · Fiscalité"
+      },
+      {
+        "id": "q16",
+        "text": "Autoriser l’usage récréatif du cannabis.",
+        "theme": "Societe · Santé"
+      },
+      {
+        "id": "q17",
+        "text": "Présenter des excuses officielles au nom de la France pour son passé colonial.",
+        "theme": "International · Societe"
+      },
+      {
+        "id": "q18",
+        "text": "Lancer un vaste programme d’investissements publics, quitte à creuser le déficit.",
+        "theme": "Économie · Fiscalité"
+      },
+      {
+        "id": "q19",
+        "text": "Mettre fin à l’aide médicale d’État destinée aux étrangers en situation irrégulière.",
+        "theme": "Immigration · Santé"
+      },
+      {
+        "id": "q20",
+        "text": "Augmenter l’aide française au développement des pays du Sud.",
+        "theme": "International"
+      },
+      {
+        "id": "q21",
+        "text": "Abolir le droit du sol en France.",
+        "theme": "Immigration"
+      },
+      {
+        "id": "q22",
+        "text": "Expulser systématiquement les étrangers en situation irrégulière.",
+        "theme": "Immigration · Sécurité"
+      },
+      {
+        "id": "q23",
+        "text": "Accorder aux étrangers en séjour régulier le droit de voter aux élections locales.",
+        "theme": "Democratie · Immigration"
+      },
+      {
+        "id": "q24",
+        "text": "Exiger cinq années de résidence des étrangers avant de leur ouvrir l’accès aux aides sociales.",
+        "theme": "Immigration · Social"
+      },
+      {
+        "id": "q25",
+        "text": "Restreindre la possibilité de cumuler la nationalité française et une autre nationalité.",
+        "theme": "Immigration"
+      },
+      {
+        "id": "q26",
+        "text": "Privilégier l’accueil des personnes étrangères venant travailler.",
+        "theme": "Immigration · Économie"
+      },
+      {
+        "id": "q27",
+        "text": "Assouplir les règles du regroupement familial.",
+        "theme": "Immigration"
+      },
+      {
+        "id": "q28",
+        "text": "Augmenter le nombre de demandeurs d’asile accueillis par la France.",
+        "theme": "Immigration"
+      },
+      {
+        "id": "q29",
+        "text": "Réintroduire des peines minimales pour les personnes récidivistes.",
+        "theme": "Sécurité · Justice"
+      },
+      {
+        "id": "q30",
+        "text": "Appliquer la justice des majeurs aux mineurs délinquants dès 16 ans.",
+        "theme": "Sécurité · Justice"
+      },
+      {
+        "id": "q31",
+        "text": "Étendre la retraite par capitalisation en complément de la répartition.",
+        "theme": "Social · Économie"
+      },
+      {
+        "id": "q32",
+        "text": "Privilégier les alternatives à la prison pour les délits sans violence.",
+        "theme": "Justice"
+      },
+      {
+        "id": "q33",
+        "text": "Confier les enquêtes sur les violences policières à une instance indépendante.",
+        "theme": "Sécurité · Institutions"
+      },
+      {
+        "id": "q34",
+        "text": "Interdire aux parlementaires d’exercer en parallèle toute activité professionnelle rémunérée.",
+        "theme": "Institutions · Democratie"
+      },
+      {
+        "id": "q35",
+        "text": "Augmenter le nombre de places dans les prisons.",
+        "theme": "Sécurité · Justice"
+      },
+      {
+        "id": "q36",
+        "text": "Rendre les réseaux sociaux responsables des contenus préjudiciables que publient leurs utilisateurs.",
+        "theme": "Numerique · Societe"
+      },
+      {
+        "id": "q37",
+        "text": "Garantir aux agriculteurs des prix de vente minimaux permettant de rémunérer leur travail.",
+        "theme": "Agriculture · Social · Économie"
+      },
+      {
+        "id": "q38",
+        "text": "Prélever une contribution exceptionnelle sur les héritages supérieurs à 2 millions d’euros.",
+        "theme": "Fiscalité · Économie · Social"
+      },
+      {
+        "id": "q39",
+        "text": "Réduire les cotisations sociales payées par les employeurs.",
+        "theme": "Économie · Travail"
+      },
+      {
+        "id": "q40",
+        "text": "Interdire pendant dix ans les délocalisations aux entreprises qui ont reçu des aides publiques.",
+        "theme": "Économie · Travail"
+      },
+      {
+        "id": "q41",
+        "text": "Nationaliser les secteurs stratégiques comme l’énergie et les transports.",
+        "theme": "Économie"
+      },
+      {
+        "id": "q42",
+        "text": "Autoriser la France à s’écarter de la Convention européenne des droits de l’homme pour sa politique migratoire.",
+        "theme": "Immigration · International"
+      },
+      {
+        "id": "q43",
+        "text": "Engager la France dans une démarche de désarmement nucléaire.",
+        "theme": "Defense · International"
+      },
+      {
+        "id": "q44",
+        "text": "Mettre fin à la vente de véhicules thermiques neufs d’ici 2035.",
+        "theme": "Transport · Environnement"
+      },
+      {
+        "id": "q45",
+        "text": "Instaurer un revenu de base versé à tous.",
+        "theme": "Social · Économie"
+      },
+      {
+        "id": "q46",
+        "text": "Supprimer la TVA sur les biens de première nécessité.",
+        "theme": "Économie · Fiscalité · Social"
+      },
+      {
+        "id": "q47",
+        "text": "Fixer la durée légale hebdomadaire du travail au-dessus de 35 heures.",
+        "theme": "Travail · Économie"
+      },
+      {
+        "id": "q48",
+        "text": "Restreindre l’exercice du droit de grève dans les services publics.",
+        "theme": "Travail · Social"
+      },
+      {
+        "id": "q49",
+        "text": "Rembourser la procréation médicalement assistée à 100 % et élargir ses critères d’accès.",
+        "theme": "Societe"
+      },
+      {
+        "id": "q50",
+        "text": "Autoriser la gestation pour autrui en France.",
+        "theme": "Societe"
+      },
+      {
+        "id": "q51",
+        "text": "Inscrire dans la loi un droit à une aide médicale pour mourir.",
+        "theme": "Societe · Santé"
+      },
+      {
+        "id": "q52",
+        "text": "Élargir et faciliter l’accès à l’interruption volontaire de grossesse.",
+        "theme": "Societe · Santé"
+      },
+      {
+        "id": "q53",
+        "text": "Soumettre les billets d’avion à une taxation carbone progressive.",
+        "theme": "Environnement · Transport · Fiscalité"
+      },
+      {
+        "id": "q54",
+        "text": "Donner aux salariés autant de représentants qu’aux actionnaires dans la gouvernance des grandes entreprises.",
+        "theme": "Économie · Travail"
+      },
+      {
+        "id": "q55",
+        "text": "Encadrer strictement les loyers des grandes villes.",
+        "theme": "Logement"
+      },
+      {
+        "id": "q56",
+        "text": "Alléger les procédures de licenciement pour motif économique.",
+        "theme": "Travail · Économie"
+      },
+      {
+        "id": "q57",
+        "text": "Relever la taxe carbone.",
+        "theme": "Environnement · Fiscalité"
+      },
+      {
+        "id": "q58",
+        "text": "Mettre progressivement fin à l’élevage intensif.",
+        "theme": "Environnement"
+      },
+      {
+        "id": "q59",
+        "text": "Retirer progressivement l’autorisation d’utiliser des pesticides.",
+        "theme": "Environnement"
+      },
+      {
+        "id": "q60",
+        "text": "Bannir la corrida en France.",
+        "theme": "Societe · Culture"
+      },
+      {
+        "id": "q61",
+        "text": "Produire toute l’électricité à partir d’énergies renouvelables d’ici 2050.",
+        "theme": "Énergie · Environnement"
+      },
+      {
+        "id": "q62",
+        "text": "Cesser de construire de nouvelles autoroutes en France.",
+        "theme": "Transport · Environnement"
+      },
+      {
+        "id": "q63",
+        "text": "Consacrer 3 % du PIB à la défense nationale.",
+        "theme": "Defense · Fiscalité"
+      },
+      {
+        "id": "q64",
+        "text": "Taxer les bénéfices exceptionnels des compagnies pétrolières.",
+        "theme": "Environnement · Économie · Fiscalité"
+      },
+      {
+        "id": "q65",
+        "text": "Accroître l’aide militaire de la France à l’Ukraine.",
+        "theme": "International · Defense"
+      },
+      {
+        "id": "q66",
+        "text": "Durcir les contrôles aux frontières extérieures de l’Union européenne.",
+        "theme": "Europe · Immigration"
+      },
+      {
+        "id": "q67",
+        "text": "Participer à la création d’une armée commune européenne.",
+        "theme": "Europe · Defense"
+      },
+      {
+        "id": "q68",
+        "text": "Maintenir la condition de 15 heures hebdomadaires d’activités d’insertion pour le RSA.",
+        "theme": "Social · Travail"
+      },
+      {
+        "id": "q69",
+        "text": "Conserver des relations diplomatiques avec la Russie.",
+        "theme": "International · Diplomatie"
+      },
+      {
+        "id": "q70",
+        "text": "Proscrire la reconnaissance faciale dans les lieux publics.",
+        "theme": "Numerique · Sécurité"
+      },
+      {
+        "id": "q71",
+        "text": "Réduire le déploiement militaire français en Afrique.",
+        "theme": "International · Defense"
+      },
+      {
+        "id": "q72",
+        "text": "Rapprocher les règles fiscales des États membres pour réduire la concurrence fiscale dans l’UE.",
+        "theme": "Europe · Fiscalité"
+      },
+      {
+        "id": "q73",
+        "text": "Remplacer la Ve République par une VIe République.",
+        "theme": "Institutions · Democratie"
+      },
+      {
+        "id": "q74",
+        "text": "Abroger le 49.3 de la Constitution.",
+        "theme": "Institutions · Democratie"
+      },
+      {
+        "id": "q75",
+        "text": "Renforcer les pouvoirs du Parlement vis-à-vis du gouvernement.",
+        "theme": "Institutions · Democratie"
+      },
+      {
+        "id": "q76",
+        "text": "Permettre à l’État de réquisitionner les logements vacants pour répondre à la crise du logement.",
+        "theme": "Logement · Social"
+      },
+      {
+        "id": "q77",
+        "text": "Réserver les aides agricoles aux exploitations respectant des exigences environnementales strictes.",
+        "theme": "Agriculture · Environnement"
+      },
+      {
+        "id": "q78",
+        "text": "Interdire les signes religieux ostensibles aux agents comme aux usagers des services publics.",
+        "theme": "Laicite · Societe"
+      },
+      {
+        "id": "q79",
+        "text": "Créer un congé menstruel pris en charge par la Sécurité sociale.",
+        "theme": "Santé · Travail · Societe"
+      },
+      {
+        "id": "q80",
+        "text": "Augmenter et consolider le financement public de France Télévisions et de Radio France.",
+        "theme": "Medias · Culture"
+      },
+      {
+        "id": "q81",
+        "text": "Rendre obligatoire et renforcer l’éducation à la sexualité du primaire jusqu’au lycée.",
+        "theme": "Éducation · Santé"
+      },
+      {
+        "id": "q82",
+        "text": "Fixer dans la loi un plafond individuel de revenu.",
+        "theme": "Économie · Fiscalité · Social"
+      },
+      {
+        "id": "q83",
+        "text": "Limiter légalement la concentration de la propriété des médias d’information.",
+        "theme": "Medias · Democratie"
+      },
+      {
+        "id": "q84",
+        "text": "Abolir la carte scolaire pour permettre aux familles de choisir librement leur établissement.",
+        "theme": "Éducation"
+      },
+      {
+        "id": "q85",
+        "text": "Donner davantage de pouvoir institutionnel aux territoires ultramarins.",
+        "theme": "Outremer · Institutions"
+      },
+      {
+        "id": "q86",
+        "text": "Ouvrir le droit de vote dès l’âge de 16 ans.",
+        "theme": "Democratie · Jeunesse"
+      },
+      {
+        "id": "q87",
+        "text": "Revaloriser fortement les minima sociaux comme le RSA et l’AAH.",
+        "theme": "Social"
+      },
+      {
+        "id": "q88",
+        "text": "Imposer aux jeunes un service national civil, militaire ou mixte.",
+        "theme": "Jeunesse · Defense"
+      },
+      {
+        "id": "q89",
+        "text": "Rembourser intégralement les frais de santé par la Sécurité sociale.",
+        "theme": "Santé · Social"
+      },
+      {
+        "id": "q90",
+        "text": "Ouvrir des centres de santé publics à médecins salariés dans les déserts médicaux.",
+        "theme": "Santé · Social"
+      },
+      {
+        "id": "q91",
+        "text": "Mettre fin à Parcoursup.",
+        "theme": "Jeunesse · Éducation"
+      },
+      {
+        "id": "q92",
+        "text": "Autoriser une mention de genre neutre à l’état civil.",
+        "theme": "Societe · Institutions"
+      },
+      {
+        "id": "q93",
+        "text": "Remettre les autoroutes sous propriété publique.",
+        "theme": "Transport · Économie"
+      },
+      {
+        "id": "q94",
+        "text": "Renforcer les restrictions publicitaires sur l’alcool, le tabac et la malbouffe.",
+        "theme": "Consommation · Santé"
+      },
+      {
+        "id": "q95",
+        "text": "Augmenter la construction de logements sociaux.",
+        "theme": "Logement · Social"
+      },
+      {
+        "id": "q96",
+        "text": "Autoriser l’État à bloquer les réseaux sociaux lors de troubles à l’ordre public.",
+        "theme": "Numerique · Sécurité"
+      },
+      {
+        "id": "q97",
+        "text": "Simplifier l’expulsion des locataires qui ne paient pas leur loyer.",
+        "theme": "Logement"
+      },
+      {
+        "id": "q98",
+        "text": "Taxer la mode à très bas coût produite à l’étranger.",
+        "theme": "Consommation · Environnement"
+      },
+      {
+        "id": "q99",
+        "text": "Créer une qualification pénale pour le crime d’écocide.",
+        "theme": "Environnement · Justice"
+      },
+      {
+        "id": "q100",
+        "text": "Assouplir les règles de construction dans les zones protégées pour répondre à la demande de logements.",
+        "theme": "Logement · Environnement"
+      }
+    ],
+    "quick": [
+      {
+        "id": "q1",
+        "text": "Réduire fortement l’immigration légale en France.",
+        "theme": "Immigration"
+      },
+      {
+        "id": "q2",
+        "text": "Augmenter les peines encourues pour les infractions violentes.",
+        "theme": "Sécurité · Justice"
+      },
+      {
+        "id": "q3",
+        "text": "Imposer davantage les très grandes fortunes.",
+        "theme": "Économie · Fiscalité"
+      },
+      {
+        "id": "q4",
+        "text": "Abaisser l’âge légal de départ à la retraite.",
+        "theme": "Social · Travail"
+      },
+      {
+        "id": "q5",
+        "text": "Exécuter les mandats de la Cour pénale internationale, même lorsqu’ils concernent des dirigeants de pays alliés.",
+        "theme": "International · Diplomatie · Justice"
+      },
+      {
+        "id": "q6",
+        "text": "Faire sortir la France de l’Union européenne.",
+        "theme": "Europe"
+      },
+      {
+        "id": "q7",
+        "text": "Élire une partie des députés à la proportionnelle.",
+        "theme": "Democratie · Institutions"
+      },
+      {
+        "id": "q8",
+        "text": "Procéder à des recrutements massifs dans les hôpitaux publics et l’Éducation nationale.",
+        "theme": "Santé · Éducation · Social"
+      },
+      {
+        "id": "q9",
+        "text": "Revaloriser fortement le SMIC.",
+        "theme": "Social · Travail · Économie"
+      },
+      {
+        "id": "q10",
+        "text": "Garder le nucléaire au cœur de la stratégie énergétique de la France.",
+        "theme": "Énergie"
+      },
+      {
+        "id": "q11",
+        "text": "Confier la gestion de certains services publics à des acteurs privés.",
+        "theme": "Économie · Social"
+      },
+      {
+        "id": "q12",
+        "text": "Retirer la France de l’OTAN.",
+        "theme": "International · Defense"
+      },
+      {
+        "id": "q13",
+        "text": "Créer un référendum d’initiative citoyenne.",
+        "theme": "Democratie · Institutions"
+      },
+      {
+        "id": "q14",
+        "text": "Imposer une tenue scolaire commune à l’école.",
+        "theme": "Éducation"
+      },
+      {
+        "id": "q15",
+        "text": "Supprimer les aides françaises aux énergies fossiles.",
+        "theme": "Environnement · Fiscalité"
+      },
+      {
+        "id": "q16",
+        "text": "Autoriser l’usage récréatif du cannabis.",
+        "theme": "Societe · Santé"
+      },
+      {
+        "id": "q17",
+        "text": "Présenter des excuses officielles au nom de la France pour son passé colonial.",
+        "theme": "International · Societe"
+      },
+      {
+        "id": "q18",
+        "text": "Lancer un vaste programme d’investissements publics, quitte à creuser le déficit.",
+        "theme": "Économie · Fiscalité"
+      },
+      {
+        "id": "q19",
+        "text": "Mettre fin à l’aide médicale d’État destinée aux étrangers en situation irrégulière.",
+        "theme": "Immigration · Santé"
+      },
+      {
+        "id": "q20",
+        "text": "Augmenter l’aide française au développement des pays du Sud.",
+        "theme": "International"
+      }
+    ],
+    "positions": {
+      "lisnard": {
+        "q1": 2,
+        "q2": 2,
+        "q3": -2,
+        "q4": -2,
+        "q5": -1,
+        "q6": -1,
+        "q7": -1,
+        "q8": -1,
+        "q9": -2,
+        "q10": 2,
+        "q11": 1,
+        "q12": -2,
+        "q13": 2,
+        "q15": -1,
+        "q16": -2,
+        "q17": -2,
+        "q18": -2,
+        "q19": 2,
+        "q20": -1,
+        "q21": 1,
+        "q22": 2,
+        "q23": -2,
+        "q24": 2,
+        "q26": 0,
+        "q27": -1,
+        "q28": -2,
+        "q29": 2,
+        "q30": 2,
+        "q31": 2,
+        "q32": -1,
+        "q33": -2,
+        "q35": 2,
+        "q36": 0,
+        "q37": -1,
+        "q38": -2,
+        "q39": 2,
+        "q40": -1,
+        "q41": -2,
+        "q42": 2,
+        "q43": -2,
+        "q44": -2,
+        "q45": -2,
+        "q46": 0,
+        "q47": 1,
+        "q48": 1,
+        "q50": -2,
+        "q51": -2,
+        "q53": -1,
+        "q54": -2,
+        "q55": -2,
+        "q56": 2,
+        "q57": -1,
+        "q58": -1,
+        "q59": -1,
+        "q61": -1,
+        "q62": -1,
+        "q63": 2,
+        "q64": -2,
+        "q65": 2,
+        "q66": 2,
+        "q67": -2,
+        "q68": 2,
+        "q69": 0,
+        "q70": -2,
+        "q71": -1,
+        "q72": -1,
+        "q73": -1,
+        "q76": -2,
+        "q77": -1,
+        "q78": 1,
+        "q79": -1,
+        "q82": -2,
+        "q83": -1,
+        "q84": 2,
+        "q86": -1,
+        "q87": -2,
+        "q88": 2,
+        "q89": -1,
+        "q90": -1,
+        "q91": -1,
+        "q92": -2,
+        "q93": -2,
+        "q94": -1,
+        "q95": -1,
+        "q96": -1,
+        "q97": 2,
+        "q98": -1,
+        "q99": -2,
+        "q100": 1,
+        "q75": 1,
+        "q80": -2
+      },
+      "melenchon": {
+        "q1": -2,
+        "q2": -1,
+        "q3": 2,
+        "q4": 2,
+        "q5": 2,
+        "q6": -2,
+        "q7": 2,
+        "q8": 2,
+        "q9": 2,
+        "q10": -2,
+        "q11": -2,
+        "q12": 2,
+        "q13": 2,
+        "q14": -2,
+        "q15": 2,
+        "q16": 2,
+        "q17": 1,
+        "q18": 1,
+        "q19": -2,
+        "q20": 2,
+        "q21": -2,
+        "q22": -2,
+        "q23": 2,
+        "q24": -2,
+        "q25": -2,
+        "q26": -1,
+        "q27": 2,
+        "q28": 2,
+        "q29": -2,
+        "q30": -2,
+        "q31": -2,
+        "q32": 2,
+        "q33": 2,
+        "q34": 2,
+        "q35": -2,
+        "q36": 0,
+        "q37": 2,
+        "q38": 2,
+        "q39": -2,
+        "q40": 2,
+        "q41": 2,
+        "q42": -2,
+        "q43": 1,
+        "q44": 1,
+        "q45": 0,
+        "q46": 2,
+        "q47": -2,
+        "q48": -2,
+        "q49": 2,
+        "q50": -2,
+        "q51": 2,
+        "q52": 2,
+        "q53": 2,
+        "q54": 1,
+        "q55": 2,
+        "q56": -2,
+        "q57": -1,
+        "q58": 2,
+        "q59": 2,
+        "q60": 2,
+        "q61": 2,
+        "q62": 2,
+        "q63": -2,
+        "q64": 2,
+        "q65": -1,
+        "q66": -2,
+        "q67": -2,
+        "q68": -2,
+        "q69": 2,
+        "q70": 2,
+        "q71": 1,
+        "q72": 2,
+        "q73": 2,
+        "q74": 2,
+        "q75": 2,
+        "q76": 2,
+        "q77": 2,
+        "q78": -2,
+        "q79": 1,
+        "q80": 2,
+        "q81": 2,
+        "q82": 2,
+        "q83": 2,
+        "q84": -2,
+        "q85": 2,
+        "q86": 2,
+        "q87": 2,
+        "q88": 2,
+        "q89": 2,
+        "q90": 2,
+        "q91": 2,
+        "q92": 1,
+        "q93": 2,
+        "q94": 2,
+        "q95": 2,
+        "q96": -2,
+        "q97": -2,
+        "q98": 2,
+        "q99": 2,
+        "q100": -2
+      },
+      "lepen": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 0,
+        "q4": 2,
+        "q5": -2,
+        "q6": -1,
+        "q7": 2,
+        "q8": -1,
+        "q9": -1,
+        "q10": 2,
+        "q11": 1,
+        "q12": -1,
+        "q13": 2,
+        "q14": 1,
+        "q15": -2,
+        "q16": -2,
+        "q17": -2,
+        "q18": -2,
+        "q19": 2,
+        "q20": -2,
+        "q21": 2,
+        "q22": 2,
+        "q23": -2,
+        "q24": 2,
+        "q25": -1,
+        "q26": -1,
+        "q27": -2,
+        "q28": -2,
+        "q29": 2,
+        "q30": 2,
+        "q31": 2,
+        "q32": -2,
+        "q33": -2,
+        "q35": 2,
+        "q36": -2,
+        "q37": 1,
+        "q38": -2,
+        "q39": 1,
+        "q40": 1,
+        "q41": 1,
+        "q42": 2,
+        "q43": -2,
+        "q44": -2,
+        "q45": -1,
+        "q46": 2,
+        "q47": -1,
+        "q48": 1,
+        "q49": -1,
+        "q50": -2,
+        "q51": -2,
+        "q52": -1,
+        "q53": -2,
+        "q54": -1,
+        "q55": -2,
+        "q57": -2,
+        "q58": -2,
+        "q59": -2,
+        "q60": -1,
+        "q61": -1,
+        "q62": -1,
+        "q63": 2,
+        "q64": -1,
+        "q65": -1,
+        "q66": 2,
+        "q67": -2,
+        "q68": 1,
+        "q69": 2,
+        "q70": -2,
+        "q71": 1,
+        "q72": -1,
+        "q73": -1,
+        "q74": -2,
+        "q75": -2,
+        "q76": -1,
+        "q77": -1,
+        "q78": 2,
+        "q79": 1,
+        "q80": -2,
+        "q81": -2,
+        "q82": -1,
+        "q83": -2,
+        "q85": -2,
+        "q86": -1,
+        "q87": -1,
+        "q88": 2,
+        "q89": -1,
+        "q90": -1,
+        "q91": 0,
+        "q92": -2,
+        "q93": 2,
+        "q94": -1,
+        "q95": -1,
+        "q96": -2,
+        "q97": 1,
+        "q98": 1,
+        "q99": -2,
+        "q100": 1,
+        "q56": -1
+      },
+      "attal": {
+        "q1": 2,
+        "q2": 1,
+        "q3": -2,
+        "q4": -1,
+        "q5": -1,
+        "q6": -2,
+        "q7": -1,
+        "q8": -1,
+        "q9": -1,
+        "q10": 2,
+        "q11": 1,
+        "q12": -2,
+        "q13": -1,
+        "q14": 1,
+        "q15": -1,
+        "q16": -1,
+        "q17": -2,
+        "q18": -2,
+        "q19": -1,
+        "q20": -1,
+        "q21": -1,
+        "q22": 1,
+        "q23": -1,
+        "q24": 0,
+        "q25": -1,
+        "q26": 2,
+        "q27": -2,
+        "q28": -1,
+        "q29": 1,
+        "q30": 1,
+        "q31": 2,
+        "q32": -1,
+        "q33": -2,
+        "q35": 2,
+        "q36": 1,
+        "q37": 0,
+        "q38": -2,
+        "q39": 2,
+        "q40": -1,
+        "q41": -1,
+        "q42": -1,
+        "q43": -2,
+        "q44": 1,
+        "q46": -1,
+        "q47": 1,
+        "q48": 1,
+        "q49": 2,
+        "q50": 1,
+        "q51": 1,
+        "q52": 1,
+        "q53": -1,
+        "q54": -1,
+        "q55": -1,
+        "q56": 2,
+        "q57": -1,
+        "q58": -1,
+        "q59": -1,
+        "q61": -1,
+        "q62": -1,
+        "q63": 2,
+        "q64": -1,
+        "q65": 2,
+        "q66": 2,
+        "q67": 2,
+        "q68": 2,
+        "q69": -1,
+        "q70": -1,
+        "q72": 1,
+        "q73": -1,
+        "q74": 1,
+        "q76": 1,
+        "q77": -1,
+        "q78": 1,
+        "q79": -1,
+        "q80": -1,
+        "q81": 2,
+        "q82": -2,
+        "q83": -1,
+        "q85": -1,
+        "q86": -1,
+        "q87": -1,
+        "q88": 1,
+        "q89": -1,
+        "q90": -1,
+        "q91": -1,
+        "q92": -1,
+        "q93": -1,
+        "q95": 0,
+        "q96": 1,
+        "q97": 1,
+        "q98": 1,
+        "q99": -1,
+        "q100": 1
+      },
+      "philippe": {
+        "q1": 2,
+        "q2": 1,
+        "q3": -2,
+        "q4": -2,
+        "q5": -1,
+        "q6": -2,
+        "q7": -2,
+        "q8": -1,
+        "q9": -1,
+        "q10": 1,
+        "q11": 1,
+        "q12": -2,
+        "q13": -2,
+        "q16": -1,
+        "q17": -2,
+        "q18": -2,
+        "q19": -1,
+        "q20": 1,
+        "q21": 0,
+        "q22": 1,
+        "q23": -1,
+        "q24": 1,
+        "q25": -1,
+        "q26": 2,
+        "q27": -1,
+        "q29": 2,
+        "q30": 1,
+        "q31": 2,
+        "q32": -1,
+        "q33": -1,
+        "q34": -1,
+        "q35": 2,
+        "q36": 2,
+        "q37": 0,
+        "q38": -1,
+        "q39": 2,
+        "q40": -1,
+        "q41": -1,
+        "q42": 1,
+        "q43": -2,
+        "q44": -1,
+        "q45": -1,
+        "q46": 0,
+        "q47": 1,
+        "q48": 0,
+        "q49": 1,
+        "q51": -1,
+        "q52": 1,
+        "q53": -1,
+        "q54": -1,
+        "q55": -2,
+        "q56": 2,
+        "q57": 0,
+        "q58": -1,
+        "q59": -1,
+        "q60": 1,
+        "q61": -1,
+        "q62": -1,
+        "q63": 1,
+        "q64": -1,
+        "q65": 2,
+        "q66": 2,
+        "q67": 1,
+        "q68": 1,
+        "q69": -1,
+        "q70": -1,
+        "q71": 0,
+        "q72": 1,
+        "q73": -1,
+        "q74": -1,
+        "q75": 1,
+        "q76": -1,
+        "q77": -1,
+        "q78": -1,
+        "q80": 0,
+        "q82": -1,
+        "q83": 0,
+        "q84": 0,
+        "q85": -1,
+        "q86": -1,
+        "q87": -1,
+        "q88": 2,
+        "q89": -1,
+        "q90": -1,
+        "q91": -1,
+        "q92": -1,
+        "q93": -1,
+        "q95": 0,
+        "q97": 1,
+        "q98": 1,
+        "q99": 0,
+        "q100": 1,
+        "q14": 0,
+        "q28": -1
+      },
+      "glucksmann": {
+        "q1": -1,
+        "q2": 0,
+        "q3": 2,
+        "q4": -1,
+        "q5": 1,
+        "q6": -2,
+        "q7": 2,
+        "q8": 2,
+        "q9": 1,
+        "q10": 1,
+        "q11": -1,
+        "q12": -1,
+        "q13": 1,
+        "q15": 2,
+        "q16": 1,
+        "q17": 1,
+        "q18": 1,
+        "q19": -2,
+        "q20": 2,
+        "q21": -2,
+        "q22": 1,
+        "q23": 2,
+        "q24": -2,
+        "q25": -2,
+        "q26": 0,
+        "q27": 1,
+        "q28": 1,
+        "q29": 0,
+        "q30": -1,
+        "q31": -1,
+        "q33": 1,
+        "q35": 0,
+        "q36": 2,
+        "q37": 2,
+        "q38": 2,
+        "q39": -1,
+        "q40": 1,
+        "q41": -1,
+        "q42": -2,
+        "q43": -2,
+        "q44": 2,
+        "q45": 0,
+        "q46": 2,
+        "q47": -2,
+        "q48": -2,
+        "q49": 2,
+        "q50": 1,
+        "q51": 2,
+        "q52": 2,
+        "q53": 2,
+        "q54": 1,
+        "q55": 2,
+        "q56": -1,
+        "q57": 1,
+        "q58": 1,
+        "q59": 1,
+        "q60": 2,
+        "q61": 0,
+        "q62": 1,
+        "q63": 1,
+        "q64": 2,
+        "q65": 2,
+        "q66": 1,
+        "q67": 2,
+        "q68": -1,
+        "q69": -2,
+        "q70": 2,
+        "q71": 1,
+        "q72": 2,
+        "q73": 1,
+        "q74": 2,
+        "q75": 2,
+        "q77": 2,
+        "q78": -1,
+        "q79": 2,
+        "q80": 2,
+        "q83": 2,
+        "q84": -2,
+        "q86": 1,
+        "q87": 1,
+        "q88": 2,
+        "q89": 1,
+        "q90": 1,
+        "q91": 1,
+        "q92": 1,
+        "q93": 0,
+        "q94": 2,
+        "q95": 2,
+        "q96": -1,
+        "q97": -1,
+        "q98": 2,
+        "q99": 2,
+        "q100": -1
+      },
+      "retailleau": {
+        "q1": 2,
+        "q2": 2,
+        "q3": -2,
+        "q4": -2,
+        "q5": -2,
+        "q6": -1,
+        "q7": -2,
+        "q8": -2,
+        "q9": -2,
+        "q10": 2,
+        "q11": 2,
+        "q12": -2,
+        "q13": 0,
+        "q14": 2,
+        "q15": -1,
+        "q16": -2,
+        "q17": -2,
+        "q18": -2,
+        "q19": 2,
+        "q20": -1,
+        "q21": 2,
+        "q22": 2,
+        "q23": -2,
+        "q24": 2,
+        "q25": 1,
+        "q26": 0,
+        "q27": -1,
+        "q28": -2,
+        "q29": 2,
+        "q30": 2,
+        "q31": 2,
+        "q32": -2,
+        "q33": -2,
+        "q34": -1,
+        "q35": 2,
+        "q36": 2,
+        "q37": -1,
+        "q38": -2,
+        "q39": 2,
+        "q41": -2,
+        "q42": 2,
+        "q43": -2,
+        "q44": -2,
+        "q45": -2,
+        "q47": 2,
+        "q48": 2,
+        "q49": -1,
+        "q50": -2,
+        "q51": -2,
+        "q52": -2,
+        "q53": -1,
+        "q54": -1,
+        "q55": -2,
+        "q56": 1,
+        "q57": -1,
+        "q58": -1,
+        "q59": -1,
+        "q60": -2,
+        "q61": -2,
+        "q62": -1,
+        "q63": 2,
+        "q64": -1,
+        "q65": 2,
+        "q66": 2,
+        "q67": -1,
+        "q68": 2,
+        "q70": -2,
+        "q71": -1,
+        "q73": -1,
+        "q74": -2,
+        "q75": 0,
+        "q76": -2,
+        "q77": -2,
+        "q78": 2,
+        "q79": -1,
+        "q80": -1,
+        "q81": -1,
+        "q82": -2,
+        "q83": -1,
+        "q84": 1,
+        "q85": -1,
+        "q86": -2,
+        "q87": -2,
+        "q89": 0,
+        "q90": -1,
+        "q91": -1,
+        "q92": -2,
+        "q93": -2,
+        "q94": -1,
+        "q95": 0,
+        "q96": 1,
+        "q97": 2,
+        "q98": 0,
+        "q99": -1,
+        "q100": 1
+      },
+      "tondelier": {
+        "q1": -2,
+        "q2": -1,
+        "q3": 2,
+        "q4": 2,
+        "q5": 2,
+        "q6": -2,
+        "q7": 2,
+        "q8": 2,
+        "q9": 2,
+        "q10": -2,
+        "q11": -2,
+        "q12": -1,
+        "q13": 2,
+        "q14": -1,
+        "q15": 2,
+        "q16": 2,
+        "q17": 2,
+        "q18": 1,
+        "q19": -2,
+        "q20": 2,
+        "q21": -2,
+        "q22": -2,
+        "q23": 2,
+        "q24": -2,
+        "q25": -1,
+        "q27": 2,
+        "q28": 2,
+        "q29": -1,
+        "q30": -2,
+        "q31": -2,
+        "q32": 2,
+        "q33": 2,
+        "q35": -2,
+        "q36": 2,
+        "q37": 2,
+        "q38": 1,
+        "q39": -1,
+        "q40": 1,
+        "q41": 1,
+        "q42": -2,
+        "q43": 1,
+        "q44": 2,
+        "q45": 1,
+        "q46": 1,
+        "q47": -2,
+        "q48": -2,
+        "q49": 2,
+        "q50": 0,
+        "q51": 2,
+        "q52": 2,
+        "q53": 2,
+        "q54": 2,
+        "q55": 2,
+        "q56": -2,
+        "q57": 0,
+        "q58": 2,
+        "q59": 2,
+        "q60": 2,
+        "q61": 2,
+        "q62": 2,
+        "q63": 0,
+        "q64": 2,
+        "q65": 2,
+        "q66": -2,
+        "q67": 1,
+        "q68": -2,
+        "q69": 0,
+        "q70": 2,
+        "q71": 2,
+        "q72": 2,
+        "q73": 2,
+        "q74": 2,
+        "q75": 2,
+        "q76": 2,
+        "q77": 2,
+        "q78": -2,
+        "q79": 1,
+        "q80": 1,
+        "q81": 2,
+        "q82": 1,
+        "q83": 2,
+        "q84": -1,
+        "q85": 2,
+        "q86": 2,
+        "q87": 2,
+        "q88": -1,
+        "q89": 1,
+        "q90": 2,
+        "q91": 2,
+        "q92": 2,
+        "q93": 2,
+        "q94": 2,
+        "q95": 2,
+        "q96": -1,
+        "q97": -2,
+        "q98": 2,
+        "q99": 2,
+        "q100": -2,
+        "q26": -1,
+        "q34": 1
+      }
+    },
+    "quickPositions": {
+      "lisnard": {
+        "q1": 2,
+        "q2": 2,
+        "q3": -2,
+        "q4": -2,
+        "q5": -1,
+        "q6": -1,
+        "q7": -1,
+        "q8": -1,
+        "q9": -2,
+        "q10": 2,
+        "q11": 1,
+        "q12": -2,
+        "q13": 2,
+        "q15": -1,
+        "q16": -2,
+        "q17": -2,
+        "q18": -2,
+        "q19": 2,
+        "q20": -1,
+        "q21": 1,
+        "q22": 2,
+        "q23": -2,
+        "q24": 2,
+        "q26": 0,
+        "q27": -1,
+        "q28": -2,
+        "q29": 2,
+        "q30": 2,
+        "q31": 2,
+        "q32": -1,
+        "q33": -2,
+        "q35": 2,
+        "q36": 0,
+        "q37": -1,
+        "q38": -2,
+        "q39": 2,
+        "q40": -1,
+        "q41": -2,
+        "q42": 2,
+        "q43": -2,
+        "q44": -2,
+        "q45": -2,
+        "q46": 0,
+        "q47": 1,
+        "q48": 1,
+        "q50": -2,
+        "q51": -2,
+        "q53": -1,
+        "q54": -2,
+        "q55": -2,
+        "q56": 2,
+        "q57": -1,
+        "q58": -1,
+        "q59": -1,
+        "q61": -1,
+        "q62": -1,
+        "q63": 2,
+        "q64": -2,
+        "q65": 2,
+        "q66": 2,
+        "q67": -2,
+        "q68": 2,
+        "q69": 0,
+        "q70": -2,
+        "q71": -1,
+        "q72": -1,
+        "q73": -1,
+        "q76": -2,
+        "q77": -1,
+        "q78": 1,
+        "q79": -1,
+        "q82": -2,
+        "q83": -1,
+        "q84": 2,
+        "q86": -1,
+        "q87": -2,
+        "q88": 2,
+        "q89": -1,
+        "q90": -1,
+        "q91": -1,
+        "q92": -2,
+        "q93": -2,
+        "q94": -1,
+        "q95": -1,
+        "q96": -1,
+        "q97": 2,
+        "q98": -1,
+        "q99": -2,
+        "q100": 1,
+        "q75": 1,
+        "q80": -2
+      },
+      "melenchon": {
+        "q1": -2,
+        "q2": -1,
+        "q3": 2,
+        "q4": 2,
+        "q5": 2,
+        "q6": -2,
+        "q7": 2,
+        "q8": 2,
+        "q9": 2,
+        "q10": -2,
+        "q11": -2,
+        "q12": 2,
+        "q13": 2,
+        "q14": -2,
+        "q15": 2,
+        "q16": 2,
+        "q17": 1,
+        "q18": 1,
+        "q19": -2,
+        "q20": 2,
+        "q21": -2,
+        "q22": -2,
+        "q23": 2,
+        "q24": -2,
+        "q25": -2,
+        "q26": -1,
+        "q27": 2,
+        "q28": 2,
+        "q29": -2,
+        "q30": -2,
+        "q31": -2,
+        "q32": 2,
+        "q33": 2,
+        "q34": 2,
+        "q35": -2,
+        "q36": 0,
+        "q37": 2,
+        "q38": 2,
+        "q39": -2,
+        "q40": 2,
+        "q41": 2,
+        "q42": -2,
+        "q43": 1,
+        "q44": 1,
+        "q45": 0,
+        "q46": 2,
+        "q47": -2,
+        "q48": -2,
+        "q49": 2,
+        "q50": -2,
+        "q51": 2,
+        "q52": 2,
+        "q53": 2,
+        "q54": 1,
+        "q55": 2,
+        "q56": -2,
+        "q57": -1,
+        "q58": 2,
+        "q59": 2,
+        "q60": 2,
+        "q61": 2,
+        "q62": 2,
+        "q63": -2,
+        "q64": 2,
+        "q65": -1,
+        "q66": -2,
+        "q67": -2,
+        "q68": -2,
+        "q69": 2,
+        "q70": 2,
+        "q71": 1,
+        "q72": 2,
+        "q73": 2,
+        "q74": 2,
+        "q75": 2,
+        "q76": 2,
+        "q77": 2,
+        "q78": -2,
+        "q79": 1,
+        "q80": 2,
+        "q81": 2,
+        "q82": 2,
+        "q83": 2,
+        "q84": -2,
+        "q85": 2,
+        "q86": 2,
+        "q87": 2,
+        "q88": 2,
+        "q89": 2,
+        "q90": 2,
+        "q91": 2,
+        "q92": 1,
+        "q93": 2,
+        "q94": 2,
+        "q95": 2,
+        "q96": -2,
+        "q97": -2,
+        "q98": 2,
+        "q99": 2,
+        "q100": -2
+      },
+      "lepen": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 0,
+        "q4": 2,
+        "q5": -2,
+        "q6": -1,
+        "q7": 2,
+        "q8": -1,
+        "q9": -1,
+        "q10": 2,
+        "q11": 1,
+        "q12": -1,
+        "q13": 2,
+        "q14": 1,
+        "q15": -2,
+        "q16": -2,
+        "q17": -2,
+        "q18": -2,
+        "q19": 2,
+        "q20": -2,
+        "q21": 2,
+        "q22": 2,
+        "q23": -2,
+        "q24": 2,
+        "q25": -1,
+        "q26": -1,
+        "q27": -2,
+        "q28": -2,
+        "q29": 2,
+        "q30": 2,
+        "q31": 2,
+        "q32": -2,
+        "q33": -2,
+        "q35": 2,
+        "q36": -2,
+        "q37": 1,
+        "q38": -2,
+        "q39": 1,
+        "q40": 1,
+        "q41": 1,
+        "q42": 2,
+        "q43": -2,
+        "q44": -2,
+        "q45": -1,
+        "q46": 2,
+        "q47": -1,
+        "q48": 1,
+        "q49": -1,
+        "q50": -2,
+        "q51": -2,
+        "q52": -1,
+        "q53": -2,
+        "q54": -1,
+        "q55": -2,
+        "q57": -2,
+        "q58": -2,
+        "q59": -2,
+        "q60": -1,
+        "q61": -1,
+        "q62": -1,
+        "q63": 2,
+        "q64": -1,
+        "q65": -1,
+        "q66": 2,
+        "q67": -2,
+        "q68": 1,
+        "q69": 2,
+        "q70": -2,
+        "q71": 1,
+        "q72": -1,
+        "q73": -1,
+        "q74": -2,
+        "q75": -2,
+        "q76": -1,
+        "q77": -1,
+        "q78": 2,
+        "q79": 1,
+        "q80": -2,
+        "q81": -2,
+        "q82": -1,
+        "q83": -2,
+        "q85": -2,
+        "q86": -1,
+        "q87": -1,
+        "q88": 2,
+        "q89": -1,
+        "q90": -1,
+        "q91": 0,
+        "q92": -2,
+        "q93": 2,
+        "q94": -1,
+        "q95": -1,
+        "q96": -2,
+        "q97": 1,
+        "q98": 1,
+        "q99": -2,
+        "q100": 1,
+        "q56": -1
+      },
+      "attal": {
+        "q1": 2,
+        "q2": 1,
+        "q3": -2,
+        "q4": -1,
+        "q5": -1,
+        "q6": -2,
+        "q7": -1,
+        "q8": -1,
+        "q9": -1,
+        "q10": 2,
+        "q11": 1,
+        "q12": -2,
+        "q13": -1,
+        "q14": 1,
+        "q15": -1,
+        "q16": -1,
+        "q17": -2,
+        "q18": -2,
+        "q19": -1,
+        "q20": -1,
+        "q21": -1,
+        "q22": 1,
+        "q23": -1,
+        "q24": 0,
+        "q25": -1,
+        "q26": 2,
+        "q27": -2,
+        "q28": -1,
+        "q29": 1,
+        "q30": 1,
+        "q31": 2,
+        "q32": -1,
+        "q33": -2,
+        "q35": 2,
+        "q36": 1,
+        "q37": 0,
+        "q38": -2,
+        "q39": 2,
+        "q40": -1,
+        "q41": -1,
+        "q42": -1,
+        "q43": -2,
+        "q44": 1,
+        "q46": -1,
+        "q47": 1,
+        "q48": 1,
+        "q49": 2,
+        "q50": 1,
+        "q51": 1,
+        "q52": 1,
+        "q53": -1,
+        "q54": -1,
+        "q55": -1,
+        "q56": 2,
+        "q57": -1,
+        "q58": -1,
+        "q59": -1,
+        "q61": -1,
+        "q62": -1,
+        "q63": 2,
+        "q64": -1,
+        "q65": 2,
+        "q66": 2,
+        "q67": 2,
+        "q68": 2,
+        "q69": -1,
+        "q70": -1,
+        "q72": 1,
+        "q73": -1,
+        "q74": 1,
+        "q76": 1,
+        "q77": -1,
+        "q78": 1,
+        "q79": -1,
+        "q80": -1,
+        "q81": 2,
+        "q82": -2,
+        "q83": -1,
+        "q85": -1,
+        "q86": -1,
+        "q87": -1,
+        "q88": 1,
+        "q89": -1,
+        "q90": -1,
+        "q91": -1,
+        "q92": -1,
+        "q93": -1,
+        "q95": 0,
+        "q96": 1,
+        "q97": 1,
+        "q98": 1,
+        "q99": -1,
+        "q100": 1
+      },
+      "philippe": {
+        "q1": 2,
+        "q2": 1,
+        "q3": -2,
+        "q4": -2,
+        "q5": -1,
+        "q6": -2,
+        "q7": -2,
+        "q8": -1,
+        "q9": -1,
+        "q10": 1,
+        "q11": 1,
+        "q12": -2,
+        "q13": -2,
+        "q16": -1,
+        "q17": -2,
+        "q18": -2,
+        "q19": -1,
+        "q20": 1,
+        "q21": 0,
+        "q22": 1,
+        "q23": -1,
+        "q24": 1,
+        "q25": -1,
+        "q26": 2,
+        "q27": -1,
+        "q29": 2,
+        "q30": 1,
+        "q31": 2,
+        "q32": -1,
+        "q33": -1,
+        "q34": -1,
+        "q35": 2,
+        "q36": 2,
+        "q37": 0,
+        "q38": -1,
+        "q39": 2,
+        "q40": -1,
+        "q41": -1,
+        "q42": 1,
+        "q43": -2,
+        "q44": -1,
+        "q45": -1,
+        "q46": 0,
+        "q47": 1,
+        "q48": 0,
+        "q49": 1,
+        "q51": -1,
+        "q52": 1,
+        "q53": -1,
+        "q54": -1,
+        "q55": -2,
+        "q56": 2,
+        "q57": 0,
+        "q58": -1,
+        "q59": -1,
+        "q60": 1,
+        "q61": -1,
+        "q62": -1,
+        "q63": 1,
+        "q64": -1,
+        "q65": 2,
+        "q66": 2,
+        "q67": 1,
+        "q68": 1,
+        "q69": -1,
+        "q70": -1,
+        "q71": 0,
+        "q72": 1,
+        "q73": -1,
+        "q74": -1,
+        "q75": 1,
+        "q76": -1,
+        "q77": -1,
+        "q78": -1,
+        "q80": 0,
+        "q82": -1,
+        "q83": 0,
+        "q84": 0,
+        "q85": -1,
+        "q86": -1,
+        "q87": -1,
+        "q88": 2,
+        "q89": -1,
+        "q90": -1,
+        "q91": -1,
+        "q92": -1,
+        "q93": -1,
+        "q95": 0,
+        "q97": 1,
+        "q98": 1,
+        "q99": 0,
+        "q100": 1,
+        "q14": 0,
+        "q28": -1
+      },
+      "glucksmann": {
+        "q1": -1,
+        "q2": 0,
+        "q3": 2,
+        "q4": -1,
+        "q5": 1,
+        "q6": -2,
+        "q7": 2,
+        "q8": 2,
+        "q9": 1,
+        "q10": 1,
+        "q11": -1,
+        "q12": -1,
+        "q13": 1,
+        "q15": 2,
+        "q16": 1,
+        "q17": 1,
+        "q18": 1,
+        "q19": -2,
+        "q20": 2,
+        "q21": -2,
+        "q22": 1,
+        "q23": 2,
+        "q24": -2,
+        "q25": -2,
+        "q26": 0,
+        "q27": 1,
+        "q28": 1,
+        "q29": 0,
+        "q30": -1,
+        "q31": -1,
+        "q33": 1,
+        "q35": 0,
+        "q36": 2,
+        "q37": 2,
+        "q38": 2,
+        "q39": -1,
+        "q40": 1,
+        "q41": -1,
+        "q42": -2,
+        "q43": -2,
+        "q44": 2,
+        "q45": 0,
+        "q46": 2,
+        "q47": -2,
+        "q48": -2,
+        "q49": 2,
+        "q50": 1,
+        "q51": 2,
+        "q52": 2,
+        "q53": 2,
+        "q54": 1,
+        "q55": 2,
+        "q56": -1,
+        "q57": 1,
+        "q58": 1,
+        "q59": 1,
+        "q60": 2,
+        "q61": 0,
+        "q62": 1,
+        "q63": 1,
+        "q64": 2,
+        "q65": 2,
+        "q66": 1,
+        "q67": 2,
+        "q68": -1,
+        "q69": -2,
+        "q70": 2,
+        "q71": 1,
+        "q72": 2,
+        "q73": 1,
+        "q74": 2,
+        "q75": 2,
+        "q77": 2,
+        "q78": -1,
+        "q79": 2,
+        "q80": 2,
+        "q83": 2,
+        "q84": -2,
+        "q86": 1,
+        "q87": 1,
+        "q88": 2,
+        "q89": 1,
+        "q90": 1,
+        "q91": 1,
+        "q92": 1,
+        "q93": 0,
+        "q94": 2,
+        "q95": 2,
+        "q96": -1,
+        "q97": -1,
+        "q98": 2,
+        "q99": 2,
+        "q100": -1
+      },
+      "retailleau": {
+        "q1": 2,
+        "q2": 2,
+        "q3": -2,
+        "q4": -2,
+        "q5": -2,
+        "q6": -1,
+        "q7": -2,
+        "q8": -2,
+        "q9": -2,
+        "q10": 2,
+        "q11": 2,
+        "q12": -2,
+        "q13": 0,
+        "q14": 2,
+        "q15": -1,
+        "q16": -2,
+        "q17": -2,
+        "q18": -2,
+        "q19": 2,
+        "q20": -1,
+        "q21": 2,
+        "q22": 2,
+        "q23": -2,
+        "q24": 2,
+        "q25": 1,
+        "q26": 0,
+        "q27": -1,
+        "q28": -2,
+        "q29": 2,
+        "q30": 2,
+        "q31": 2,
+        "q32": -2,
+        "q33": -2,
+        "q34": -1,
+        "q35": 2,
+        "q36": 2,
+        "q37": -1,
+        "q38": -2,
+        "q39": 2,
+        "q41": -2,
+        "q42": 2,
+        "q43": -2,
+        "q44": -2,
+        "q45": -2,
+        "q47": 2,
+        "q48": 2,
+        "q49": -1,
+        "q50": -2,
+        "q51": -2,
+        "q52": -2,
+        "q53": -1,
+        "q54": -1,
+        "q55": -2,
+        "q56": 1,
+        "q57": -1,
+        "q58": -1,
+        "q59": -1,
+        "q60": -2,
+        "q61": -2,
+        "q62": -1,
+        "q63": 2,
+        "q64": -1,
+        "q65": 2,
+        "q66": 2,
+        "q67": -1,
+        "q68": 2,
+        "q70": -2,
+        "q71": -1,
+        "q73": -1,
+        "q74": -2,
+        "q75": 0,
+        "q76": -2,
+        "q77": -2,
+        "q78": 2,
+        "q79": -1,
+        "q80": -1,
+        "q81": -1,
+        "q82": -2,
+        "q83": -1,
+        "q84": 1,
+        "q85": -1,
+        "q86": -2,
+        "q87": -2,
+        "q89": 0,
+        "q90": -1,
+        "q91": -1,
+        "q92": -2,
+        "q93": -2,
+        "q94": -1,
+        "q95": 0,
+        "q96": 1,
+        "q97": 2,
+        "q98": 0,
+        "q99": -1,
+        "q100": 1
+      },
+      "tondelier": {
+        "q1": -2,
+        "q2": -1,
+        "q3": 2,
+        "q4": 2,
+        "q5": 2,
+        "q6": -2,
+        "q7": 2,
+        "q8": 2,
+        "q9": 2,
+        "q10": -2,
+        "q11": -2,
+        "q12": -1,
+        "q13": 2,
+        "q14": -1,
+        "q15": 2,
+        "q16": 2,
+        "q17": 2,
+        "q18": 1,
+        "q19": -2,
+        "q20": 2,
+        "q21": -2,
+        "q22": -2,
+        "q23": 2,
+        "q24": -2,
+        "q25": -1,
+        "q27": 2,
+        "q28": 2,
+        "q29": -1,
+        "q30": -2,
+        "q31": -2,
+        "q32": 2,
+        "q33": 2,
+        "q35": -2,
+        "q36": 2,
+        "q37": 2,
+        "q38": 1,
+        "q39": -1,
+        "q40": 1,
+        "q41": 1,
+        "q42": -2,
+        "q43": 1,
+        "q44": 2,
+        "q45": 1,
+        "q46": 1,
+        "q47": -2,
+        "q48": -2,
+        "q49": 2,
+        "q50": 0,
+        "q51": 2,
+        "q52": 2,
+        "q53": 2,
+        "q54": 2,
+        "q55": 2,
+        "q56": -2,
+        "q57": 0,
+        "q58": 2,
+        "q59": 2,
+        "q60": 2,
+        "q61": 2,
+        "q62": 2,
+        "q63": 0,
+        "q64": 2,
+        "q65": 2,
+        "q66": -2,
+        "q67": 1,
+        "q68": -2,
+        "q69": 0,
+        "q70": 2,
+        "q71": 2,
+        "q72": 2,
+        "q73": 2,
+        "q74": 2,
+        "q75": 2,
+        "q76": 2,
+        "q77": 2,
+        "q78": -2,
+        "q79": 1,
+        "q80": 1,
+        "q81": 2,
+        "q82": 1,
+        "q83": 2,
+        "q84": -1,
+        "q85": 2,
+        "q86": 2,
+        "q87": 2,
+        "q88": -1,
+        "q89": 1,
+        "q90": 2,
+        "q91": 2,
+        "q92": 2,
+        "q93": 2,
+        "q94": 2,
+        "q95": 2,
+        "q96": -1,
+        "q97": -2,
+        "q98": 2,
+        "q99": 2,
+        "q100": -2,
+        "q26": -1,
+        "q34": 1
+      }
+    },
+    "evidence": {
+      "lisnard": "https://monvote2027.fr/candidat/lisnard",
+      "melenchon": "https://monvote2027.fr/candidat/melenchon",
+      "lepen": "https://monvote2027.fr/candidat/le-pen",
+      "attal": "https://monvote2027.fr/candidat/attal",
+      "philippe": "https://monvote2027.fr/candidat/philippe",
+      "glucksmann": "https://monvote2027.fr/candidat/glucksmann",
+      "retailleau": "https://monvote2027.fr/candidat/retailleau",
+      "tondelier": "https://monvote2027.fr/candidat/tondelier"
+    },
+    "checked": "2026-11-27"
+  },
+  "media": {
+    "lm": {
+      "name": "Le Monde",
+      "kind": "Presse",
+      "url": "https://www.lemonde.fr/politique/"
+    },
+    "lp": {
+      "name": "Le Parisien",
+      "kind": "Presse",
+      "url": "https://www.leparisien.fr/politique/"
+    },
+    "lf": {
+      "name": "Le Figaro",
+      "kind": "Presse",
+      "url": "https://www.lefigaro.fr/politique"
+    },
+    "ld": {
+      "name": "Le Dauphiné libéré",
+      "kind": "Presse régionale",
+      "url": "https://www.ledauphine.com/elections"
+    },
+    "rtl": {
+      "name": "RTL",
+      "kind": "Radio",
+      "url": "https://www.rtl.fr/actu/politique"
+    },
+    "info": {
+      "name": "franceinfo",
+      "kind": "Radio et télévision",
+      "url": "https://www.franceinfo.fr/politique/"
+    },
+    "tf1": {
+      "name": "TF1 Info / LCI",
+      "kind": "Télévision",
+      "url": "https://www.tf1info.fr/politique/"
+    },
+    "tf1yt": {
+      "name": "TF1 Info",
+      "kind": "YouTube",
+      "url": "https://www.youtube.com/@tf1info"
+    },
+    "lcp": {
+      "name": "LCP",
+      "kind": "Télévision",
+      "url": "https://lcp.fr/actualites"
+    },
+    "ps": {
+      "name": "Public Sénat",
+      "kind": "Télévision",
+      "url": "https://www.publicsenat.fr/actualites"
+    },
+    "f24": {
+      "name": "France 24",
+      "kind": "YouTube",
+      "url": "https://www.youtube.com/@France24_fr"
+    },
+    "afp": {
+      "name": "AFP Factuel",
+      "kind": "Vérification",
+      "url": "https://factuel.afp.com/"
+    },
+    "facta": {
+      "name": "Facta Mundi",
+      "kind": "Vérification",
+      "url": "https://factamundi.com/"
+    }
+  },
+  "articles": [
+    {
+      "id": "gluck-riner-ukraine",
+      "people": [
+        "glucksmann",
+        "riner"
+      ],
+      "media": "ld",
+      "date": "2026-11-26",
+      "format": "Article",
+      "title": "Raphaël Glucksmann répond à Teddy Riner sur l’Ukraine",
+      "summary": "Le candidat de Place publique défend la poursuite de l’aide à l’Ukraine et présente le conflit comme un enjeu de sécurité européenne.",
+      "url": "https://www.ledauphine.com/elections/2026/11/26/la-guerre-en-ukraine-est-notre-guerre-repond-glucksmann-a-riner"
+    },
+    {
+      "id": "riner-ukraine",
+      "people": [
+        "riner"
+      ],
+      "media": "rtl",
+      "date": "2026-11-26",
+      "format": "Interview",
+      "title": "Teddy Riner revient sur ses propos sur l’Ukraine",
+      "summary": "L’entretien revient sur le niveau de l’aide française et sur ses conséquences budgétaires.",
+      "url": "https://www.rtl.fr/actu/politique/aider-l-ukraine-au-detriment-de-quoi-apres-la-polemique-pas-de-mea-culpa-de-teddy-riner-7900701040"
+    },
+    {
+      "id": "gen-lfi",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lcp",
+      "date": "2026-11-23",
+      "format": "Article",
+      "title": "Génération.s officialise son soutien à Jean-Luc Mélenchon",
+      "summary": "Le mouvement annonce un accord pour la présidentielle et les législatives.",
+      "url": "https://lcp.fr/actualites/presidentielle-generations-officialise-son-soutien-a-jean-luc-melenchon-445502"
+    },
+    {
+      "id": "philippe-plan",
+      "people": [
+        "philippe"
+      ],
+      "media": "lm",
+      "date": "2026-11-18",
+      "format": "Article",
+      "title": "Édouard Philippe présente ses premières mesures",
+      "summary": "Le programme présenté aborde notamment les finances publiques, le travail et la défense.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/18/presidentielle-2027-edouard-philippe-presente-une-partie-de-son-programme-pour-retablir-l-ordre-et-remettre-la-france-sur-le-chemin-du-progres_6813122_823448.html"
+    },
+    {
+      "id": "debat-precarite",
+      "people": [
+        "melenchon",
+        "lepen",
+        "attal",
+        "glucksmann",
+        "retailleau"
+      ],
+      "media": "tf1",
+      "date": "2026-11-17",
+      "format": "Vérification",
+      "title": "Les chiffres avancés au débat sur la précarité",
+      "summary": "TF1 Info examine les déclarations sur les salaires, l’impôt et le financement des associations.",
+      "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-debat-sur-tf1-lci-en-association-avec-les-restos-du-coeur-salaries-au-smic-impots-aides-aux-associations-nous-avons-verifie-les-inexactitudes-des-candidats-au-sujet-de-la-precarite-2476393.html"
+    },
+    {
+      "id": "ukraine-tour",
+      "people": [
+        "lepen",
+        "melenchon",
+        "attal",
+        "philippe",
+        "glucksmann",
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": "2026-11-16",
+      "format": "Article",
+      "title": "Les positions des candidats sur l’aide à l’Ukraine",
+      "summary": "Le dossier compare l’aide financière, le soutien militaire, les avoirs russes et les garanties de sécurité.",
+      "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle"
+    },
+    {
+      "id": "lepen-ukraine",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-11-16",
+      "format": "Article",
+      "title": "Marine Le Pen et l’aide financière à l’Ukraine",
+      "summary": "La candidate du RN explicite ce qu’elle envisage pour le financement et l’aide matérielle.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/16/presidentielle-2027-marine-le-pen-assume-sa-volonte-d-abandonner-l-ukraine-en-mettant-fin-aux-aides-francaises_6811338_823448.html"
+    },
+    {
+      "id": "riner-equipe",
+      "people": [
+        "riner"
+      ],
+      "media": "lp",
+      "date": "2026-11-14",
+      "format": "Vidéo",
+      "title": "L’équipe de campagne de Teddy Riner",
+      "summary": "Le Parisien décrit les premiers membres et les départs dans l’équipe du candidat.",
+      "url": "https://www.youtube.com/watch?v=6j5jw9Q2s2k"
+    },
+    {
+      "id": "lisnard-soutien",
+      "people": [
+        "lisnard"
+      ],
+      "media": "lm",
+      "date": "2026-11-12",
+      "format": "Article",
+      "title": "Les influenceurs dans la campagne présidentielle",
+      "summary": "L’article documente notamment le soutien déclaré de Sardoche à David Lisnard.",
+      "url": "https://www.lemonde.fr/pixels/article/2026/11/12/presidentielle-2027-comment-les-influenceurs-attisent-les-convoitises-des-equipes-de-campagne_6809062_4408996.html"
+    },
+    {
+      "id": "gluck-budget",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "facta",
+      "date": "2026-11-12",
+      "format": "Vérification",
+      "title": "Le financement du plan écologique de Raphaël Glucksmann",
+      "summary": "L’enquête distingue les dépenses annoncées, les recettes chiffrées et les mesures européennes à négocier.",
+      "url": "https://factamundi.com/articles/glucksmann-plan-ecologique-2026-11-12/"
+    },
+    {
+      "id": "tondelier-candidature",
+      "people": [
+        "tondelier"
+      ],
+      "media": "lf",
+      "date": "2026-10-13",
+      "format": "Article",
+      "title": "La candidature de Marine Tondelier chez Les Écologistes",
+      "summary": "Le Figaro revient sur la stratégie du parti et les débats sur une candidature commune à gauche.",
+      "url": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-marine-tondelier-precipite-les-ecologistes-vers-une-candidature-autonome-et-incertaine-20261013"
+    },
+    {
+      "id": "retailleau-economies",
+      "people": [
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": "2026-10-12",
+      "format": "Article",
+      "title": "Bruno Retailleau présente un plan d’économies",
+      "summary": "Public Sénat détaille le montant annoncé et la part que le candidat prévoit de rendre aux ménages et aux entreprises.",
+      "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+    },
+    {
+      "id": "rn-taux",
+      "people": [
+        "lepen"
+      ],
+      "media": "tf1",
+      "date": "2026-10-07",
+      "format": "Vérification",
+      "title": "Les taux d’emprunt ont-ils réagi au contre-budget du RN ?",
+      "summary": "TF1 Info reconstitue la chronologie du marché obligataire avant et après la présentation du plan.",
+      "url": "https://www.tf1info.fr/economie/verif-les-taux-d-emprunt-de-l-etat-ont-ils-baisse-juste-apres-la-presentation-du-contre-budget-du-rassemblement-national-2468605.html"
+    },
+    {
+      "id": "rn-budget",
+      "people": [
+        "lepen"
+      ],
+      "media": "ps",
+      "date": "2026-10-06",
+      "format": "Article",
+      "title": "Le contre-budget et la trajectoire du Rassemblement national",
+      "summary": "Marine Le Pen, Jordan Bardella et Jean-Philippe Tanguy présentent les économies et la trajectoire jusqu’en 2032.",
+      "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+    },
+    {
+      "id": "attal-rtl",
+      "people": [
+        "attal"
+      ],
+      "media": "rtl",
+      "date": "2026-09-17",
+      "format": "Interview",
+      "title": "Gabriel Attal défend le soutien français à l’Ukraine",
+      "summary": "Gabriel Attal réagit à la proposition de Marine Le Pen de mettre fin au soutien financier.",
+      "url": "https://www.rtl.fr/actu/politique/elle-a-toujours-refuse-ou-essaye-de-bloquer-les-mesures-de-soutien-a-l-ukraine-sur-rtl-gabriel-attal-accuse-marine-le-pen-d-etre-le-proxy-du-regime-du-kremlin-7900676814"
+    },
+    {
+      "id": "lepen-lci",
+      "people": [
+        "lepen"
+      ],
+      "media": "tf1yt",
+      "date": "2026-09-17",
+      "format": "Vidéo",
+      "title": "Marine Le Pen et l’aide à l’Ukraine",
+      "summary": "TF1 Info revient sur l’annonce de la fin du soutien financier envisagée par la candidate.",
+      "url": "https://www.youtube.com/watch?v=YJzsLAdtnis"
+    },
+    {
+      "id": "lfi-budget",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lcp",
+      "date": null,
+      "format": "Article",
+      "title": "Le contre-budget de La France insoumise",
+      "summary": "LCP présente les nouvelles recettes et dépenses avancées par le groupe pour le projet de loi de finances.",
+      "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+    },
+    {
+      "id": "riner-programme",
+      "people": [
+        "riner"
+      ],
+      "media": "lcp",
+      "date": null,
+      "format": "Article",
+      "title": "Les premières propositions de Teddy Riner",
+      "summary": "LCP fait le point sur les déclarations du candidat concernant les retraites, le travail et la sécurité.",
+      "url": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
+    },
+    {
+      "id": "retailleau-equipe",
+      "people": [
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": null,
+      "format": "Article",
+      "title": "Les porte-parole de Bruno Retailleau",
+      "summary": "L’article présente l’équipe de porte-parole et son coordinateur Othman Nasrou.",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-qui-sont-les-porte-parole-de-bruno-retailleau"
+    },
+    {
+      "id": "attal-equipe",
+      "people": [
+        "attal"
+      ],
+      "media": "ps",
+      "date": null,
+      "format": "Article",
+      "title": "Gabriel Attal présente son équipe de campagne",
+      "summary": "Les personnes annoncées comprennent notamment Violette Spillebout et Jean-Charles Orsucci.",
+      "url": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-la-saison-3-du-macronisme-ni-un-retour-a-lump-gabriel-attal-joue-la-carte-des-nouveaux-visages-pour-marquer-sa-dif"
+    }
+  ],
+  "factChecks": [
+    {
+      "people": [
+        "riner"
+      ],
+      "speaker": "Teddy Riner",
+      "date": "2026-11-25",
+      "title": "Présence de militaires français en Ukraine",
+      "statement": "« On envoie des troupes en Ukraine sans qu’on soit au courant. »",
+      "verdict": "Présence rapportée, rôle à préciser",
+      "check": "Des enquêtes publiées avant la déclaration ont documenté des passages de formateurs et de techniciens français en Ukraine. Ces éléments établissent des missions de soutien, dont l’entretien de matériel et l’instruction. Ils ne permettent pas de conclure à l’engagement d’unités françaises au combat.",
+      "context": "La nature de la mission compte. La formation et l’entretien de matériel pendant la guerre relèvent d’un autre cadre que les forces de réassurance envisagées pour une période suivant un cessez-le-feu.",
+      "sources": [
+        {
+          "label": "RTL · Déclaration au Congrès des maires",
+          "url": "https://www.rtl.fr/actu/politique/ce-n-est-pas-notre-guerre-teddy-riner-questionne-l-engagement-francais-en-ukraine-au-congres-des-maires-7900700611"
+        },
+        {
+          "label": "Facta Mundi · Déclarations sur l’Ukraine",
+          "url": "https://factamundi.com/articles/presidentielle-2027-riner-ukraine-2026-11-27/"
+        },
+        {
+          "label": "Le Monde · Formateurs et techniciens en Ukraine",
+          "url": "https://www.lemonde.fr/en/international/article/2026/11/16/french-troops-are-now-operating-in-ukraine_6782174_4.html"
+        }
+      ]
+    },
+    {
+      "people": [
+        "attal"
+      ],
+      "speaker": "Gabriel Attal",
+      "date": "2026-11-16",
+      "title": "Salariés rémunérés autour du salaire minimum",
+      "statement": "« Il y a plus de monde au Smic que dans les autres pays européens. »",
+      "verdict": "Classement à nuancer",
+      "check": "D’après les données de 2022 utilisées par TF1 Info, la part des salariés sous 105 % du salaire minimum est de 12,7 % en France. C’est une part élevée, mais inférieure aux 13 % relevés en Bulgarie.",
+      "context": "La comparaison porte sur la part des salariés proches du salaire minimum dans chaque pays. Le seuil de 105 % inclut des personnes payées au-dessus du minimum, et les chiffres correspondent à une année donnée.",
+      "sources": [
+        {
+          "label": "TF1 Info · Vérifications du débat sur la précarité",
+          "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-debat-sur-tf1-lci-en-association-avec-les-restos-du-coeur-salaries-au-smic-impots-aides-aux-associations-nous-avons-verifie-les-inexactitudes-des-candidats-au-sujet-de-la-precarite-2476393.html"
+        },
+        {
+          "label": "Eurostat · Statistiques sur les salaires minimaux",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Minimum_wage_statistics"
+        }
+      ]
+    },
+    {
+      "people": [
+        "lepen"
+      ],
+      "speaker": "Jean-Philippe Tanguy · Conférence de presse avec Marine Le Pen",
+      "date": "2026-10-06",
+      "title": "Taux d’emprunt après la présentation du contre-budget du RN",
+      "statement": "Jean-Philippe Tanguy a mis en avant la baisse du taux à dix ans pendant la présentation du plan par Marine Le Pen.",
+      "verdict": "Lien de causalité non établi",
+      "check": "La baisse la plus marquée avait débuté avant la prise de parole, selon les données de marché examinées par TF1 Info. Le taux est revenu près de son niveau de la veille dans l’après-midi.",
+      "context": "Une obligation assimilable du Trésor est un titre qui permet à l’État d’emprunter. Les taux évoluent avec plusieurs facteurs, dont les perspectives d’inflation, les décisions monétaires et le contexte économique.",
+      "sources": [
+        {
+          "label": "TF1 Info · Évolution du taux des OAT",
+          "url": "https://www.tf1info.fr/economie/verif-les-taux-d-emprunt-de-l-etat-ont-ils-baisse-juste-apres-la-presentation-du-contre-budget-du-rassemblement-national-2468605.html"
+        },
+        {
+          "label": "Public Sénat · Trajectoire budgétaire du RN",
+          "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+        }
+      ]
+    },
+    {
+      "people": [
+        "glucksmann"
+      ],
+      "speaker": "Raphaël Glucksmann et Yannick Jadot · Livret écologique",
+      "date": null,
+      "title": "Taxe européenne sur les profits pétroliers",
+      "statement": "Le livret affirme que la France « bloque » cette taxe européenne.",
+      "verdict": "Blocage formel non établi",
+      "check": "La France n’a pas rejoint la demande commune de six gouvernements. Les ministres des Finances européens ont chargé un groupe de travail d’étudier la question. À la date du livret, aucun texte fiscal n’avait été proposé au vote.",
+      "context": "La mesure viserait les bénéfices exceptionnels liés à la hausse des prix de l’énergie. Le choix de la base juridique détermine les conditions d’adoption dans l’Union européenne.",
+      "sources": [
+        {
+          "label": "Livret des 100 jours · Révolution écologique",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+        },
+        {
+          "label": "Facta Mundi · Financement du plan écologique",
+          "url": "https://factamundi.com/articles/glucksmann-plan-ecologique-2026-11-12/"
+        }
+      ]
+    },
+    {
+      "people": [
+        "glucksmann"
+      ],
+      "speaker": "Raphaël Glucksmann et Yannick Jadot · Livret écologique",
+      "date": null,
+      "title": "Financement des 200 Md€ annoncés pour l’écologie",
+      "statement": "Le plan annonce 200 Md€ d’investissement sur cinq ans.",
+      "verdict": "Chiffrage partiel des recettes",
+      "check": "Le livret chiffre à environ 50 Md€ le produit d’un prélèvement exceptionnel sur les grandes fortunes. Il évoque d’autres ressources et un emprunt européen dont le financement détaillé reste à établir.",
+      "context": "Un prélèvement exceptionnel fournit une recette une seule fois. Un emprunt finance une dépense à court terme puis doit être remboursé. Il faut connaître le calendrier et la part des dépenses nouvelles pour juger du financement total.",
+      "sources": [
+        {
+          "label": "Livret des 100 jours · Révolution écologique",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+        },
+        {
+          "label": "Facta Mundi · Financement du plan écologique",
+          "url": "https://factamundi.com/articles/glucksmann-plan-ecologique-2026-11-12/"
+        }
+      ]
+    }
+  ],
+  "otherVotes": {
+    "retailleau": [
+      {
+        "date": "2023-05-09",
+        "title": "Projet de loi relatif à l’accélération de la construction de nouvelles installations nucléaires · texte de la commission mixte paritaire",
+        "position": "Pour",
+        "label": "Sénat · Scrutin n°281",
+        "url": "https://www.senat.fr/scrutin-public/2022/scr2022-281.html"
+      }
+    ],
+    "glucksmann": [
+      {
+        "date": "2025-03-12",
+        "title": "Résolution sur la poursuite du soutien de l’Union européenne à l’Ukraine",
+        "position": "Pour",
+        "label": "Parlement européen · Vote nominatif du 12 mars 2025",
+        "url": "https://data.europarl.europa.eu/distribution/reds_iPlPv_Rcv/PV-10-2025-03-12-RCV/PV-10-2025-03-12-RCV-FNL_en.xml"
+      }
+    ]
+  }
 }

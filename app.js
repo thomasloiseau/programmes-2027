@@ -1,16 +1,19 @@
 'use strict';
-const tabs = new Set(['explore', 'compare', 'faq', 'candidats', 'sources', 'saved']);
+const tabs = new Set(['explore', 'compare', 'faq', 'candidats', 'quiz', 'actualites', 'sources', 'saved']);
 let data, view=tabFromUrl(), selected=new Set(), theme='all', query='', sourceType='all', saved=new Set();
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR'):'Non précisée';
 try{saved=new Set(JSON.parse(localStorage.getItem('comparateur-favoris')||'[]'));}catch{}
 const candidate=id=>data.candidates.find(c=>c.id===id), topic=id=>data.themes.find(t=>t[0]===id)?.[1]||id;
-function matches(p){return (!selected.size||selected.has(p.candidate))&&(theme==='all'||p.theme===theme)&&(sourceType==='all'||data.sources[p.source].type===sourceType)&&(!query||normalize([p.title,p.detail,candidate(p.candidate).name,topic(p.theme)].join(' ')).includes(normalize(query)))&&(view!=='saved'||saved.has(p.id));}
+function matches(p){return (theme==='all'||p.theme===theme)&&matchesSelection(p);}
+function matchesSelection(p){return (!selected.size||selected.has(p.candidate))&&(sourceType==='all'||data.sources[p.source].type===sourceType)&&(!query||normalize([p.title,p.detail,candidate(p.candidate).name,topic(p.theme)].join(' ')).includes(normalize(query)))&&(view!=='saved'||saved.has(p.id));}
 function normalize(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function avatar(c){return '<span class="avatar" style="--candidate:'+c.color+'">'+c.initials+'</span>';}
 function sourceLink(p){const s=data.sources[p.source];return '<a href="'+esc(s.url+(p.page?'#page='+p.page:''))+'" target="_blank" rel="noopener noreferrer" title="'+esc(s.label)+'">Consulter la source</a>';}
 function card(p){const c=candidate(p.candidate),s=data.sources[p.source],isSaved=saved.has(p.id);return '<article class="card"><div class="card-top"><span class="pill">'+topic(p.theme)+'</span><button class="bookmark" data-save="'+p.id+'" aria-pressed="'+isSaved+'" aria-label="'+(isSaved?'Retirer des':'Ajouter aux')+' favoris : '+esc(p.title)+'">'+(isSaved?'★':'☆')+'</button></div><h3>'+esc(p.title)+'</h3>'+(p.detail?'<p class="detail">'+esc(p.detail)+'</p>':'')+'<div class="candidate-line">'+avatar(c)+'<strong>'+c.name+'</strong></div><div class="kind">'+s.type+'</div><div class="card-source">'+sourceLink(p)+'<span>Vérifié le '+fmt(p.checked)+'</span></div><details class="source-details"><summary>Contexte de la source</summary><p>'+esc(s.label)+'<br>Publication : '+esc(s.dateLabel||fmt(s.date))+'<br>'+esc(s.context||'Campagne 2027')+(p.page?'<br>Page '+p.page:'')+'<br>Résumé reformulé</p></details></article>';}
 function renderNavigation() {
-  $('.hero').hidden = view === 'candidats';
+  $('.hero').hidden = ['candidats','quiz','actualites'].includes(view);
+  $('#quiz').hidden = view !== 'quiz';
+  $('#actualites').hidden = view !== 'actualites';
   $('#workspace').hidden = !['explore', 'compare', 'saved'].includes(view);
   $('#faq').hidden = view !== 'faq';
   $('#candidats').hidden = view !== 'candidats';
@@ -20,7 +23,7 @@ function renderNavigation() {
   }
 }
 
-function render(){const results=data.proposals.filter(matches);$('#savedCount').textContent=saved.size;$('#candidateFilters').innerHTML=data.candidates.map(c=>'<button class="candidate-button" data-candidate="'+c.id+'" aria-pressed="'+selected.has(c.id)+'">'+avatar(c)+'<span><b>'+c.name+'</b><small>'+c.party+'</small></span></button>').join('');$('#themeFilters').innerHTML=data.themes.map(t=>'<button class="theme-button" data-theme="'+t[0]+'" aria-pressed="'+(theme===t[0])+'"><span class="theme-icon" aria-hidden="true">'+t[2]+'</span>'+t[1]+'<span class="num">'+data.proposals.filter(p=>t[0]==='all'||p.theme===t[0]).length+'</span></button>').join('');renderNavigation();if(view==='candidats'){if(!$('#profileChooser').hasChildNodes()) setupProfiles();return;}$('#sectionTitle').textContent=view==='compare'?'Comparer les propositions':view==='saved'?'Vos propositions favorites':'Les propositions, par thématique';$('#sectionKicker').textContent=view==='compare'?'METTRE LES IDÉES EN REGARD':view==='saved'?'VOTRE SÉLECTION PERSONNELLE':'EXPLORER LES PROGRAMMES';$('#resultCount').textContent=results.length+' proposition'+(results.length!==1?'s':'')+' dans cette sélection';if(view==='compare'){renderCompare(results);return;}$('#content').innerHTML=results.length?'<div class="cards">'+results.map(card).join('')+'</div>':'<div class="empty"><h3>'+ (view==='saved'?'Votre sélection commence ici.':'Aucune proposition dans cette sélection.')+'</h3><p>'+(view==='saved'?'Utilisez l’étoile sur une proposition pour la retrouver ici.':'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.')+'</p></div>';}
+function render(){renderNavigation();$('#savedCount').textContent=saved.size;if(view==='candidats'){if(!$('#profileChooser').hasChildNodes()) setupProfiles();return;}if(!['explore','compare','saved'].includes(view))return;const inScope=data.proposals.filter(matchesSelection);const results=inScope.filter(p=>theme==='all'||p.theme===theme);$('#candidateFilters').innerHTML=data.candidates.map(c=>'<button class="candidate-button" data-candidate="'+c.id+'" aria-pressed="'+selected.has(c.id)+'">'+avatar(c)+'<span><b>'+c.name+'</b><small>'+c.party+'</small></span></button>').join('');$('#themeFilters').innerHTML=data.themes.map(t=>'<button class="theme-button" data-theme="'+t[0]+'" aria-pressed="'+(theme===t[0])+'"><span class="theme-icon" aria-hidden="true">'+t[2]+'</span>'+t[1]+'<span class="num">'+inScope.filter(p=>t[0]==='all'||p.theme===t[0]).length+'</span></button>').join('');$('#sectionTitle').textContent=view==='compare'?'Comparer les propositions':view==='saved'?'Vos propositions favorites':'Les propositions, par thématique';$('#sectionKicker').textContent=view==='compare'?'METTRE LES IDÉES EN REGARD':view==='saved'?'VOTRE SÉLECTION PERSONNELLE':'EXPLORER LES PROGRAMMES';$('#resultCount').textContent=results.length+' proposition'+(results.length!==1?'s':'')+' dans cette sélection';if(view==='compare'){renderCompare(results);return;}$('#content').innerHTML=results.length?'<div class="cards">'+results.map(card).join('')+'</div>':'<div class="empty"><h3>'+ (view==='saved'?'Votre sélection commence ici.':'Aucune proposition dans cette sélection.')+'</h3><p>'+(view==='saved'?'Utilisez l’étoile sur une proposition pour la retrouver ici.':'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.')+'</p></div>';}
 function renderCompare(results){const cs=data.candidates.filter(c=>selected.has(c.id));let intro='<p class="compare-prompt">Sélectionnez au moins 2 personnalités ci-dessus, puis un thème. Les éléments rapprochés concernent une même thématique ; ils ne sont pas nécessairement équivalents. Les données absentes sont signalées.</p>';if(cs.length<2){$('#content').innerHTML=intro+'<div class="empty"><h3>Quelles idées souhaitez-vous comparer ?</h3><p>Sélectionnez au moins deux personnalités.</p></div>';return;}const ts=data.themes.filter(t=>t[0]!=='all'&&(theme==='all'||t[0]===theme));$('#content').innerHTML=intro+'<div class="table-wrap" tabindex="0" aria-label="Tableau de comparaison défilant"><table><caption class="sr-only">Comparaison thématique des propositions sourcées</caption><thead><tr><th scope="col">Thématique</th>'+cs.map(c=>'<th scope="col">'+c.name+'</th>').join('')+'</tr></thead><tbody>'+ts.map(t=>'<tr><th scope="row">'+t[1]+'</th>'+cs.map(c=>{const ps=results.filter(p=>p.candidate===c.id&&p.theme===t[0]);return '<td>'+(ps.length?ps.map(p=>'<div class="table-item"><strong>'+esc(p.title)+'</strong>'+(p.detail?'<p>'+esc(p.detail)+'</p>':'')+'<small>'+data.sources[p.source].type+'</small>'+sourceLink(p)+'</div>').join(''):'<span class="missing">Aucune mesure recensée dans les filtres actuels.<br>Position non documentée dans ce corpus.</span>')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';}
 
 function setupFaq() {
@@ -34,7 +37,9 @@ function setupFaq() {
     const button = event.target.closest('[data-faq-question]');
     if (button) showFaqQuestion(button.dataset.faqQuestion);
   });
-  if (data.faq.length) showFaqQuestion(data.faq[0].id);
+  const requested = new URLSearchParams(location.search).get('question');
+  const entry = data.faq.find(question => question.id === requested) ?? data.faq[0];
+  if (entry) showFaqQuestion(entry.id);
 }
 
 function showFaqQuestion(id) {
@@ -226,7 +231,218 @@ function showProfile(id) {
             ${profileLink(step.source.url, step.source.label)}
           </li>`).join('')}
       </ol>
-    </div>`;
+    </div>
+    ${renderDossier(person)}`;
+  wireVotes(person);
+}
+
+
+const quizScale = ['Tout à fait en désaccord', 'Plutôt en désaccord', 'Neutre ou sans opinion', 'Plutôt d’accord', 'Tout à fait d’accord'];
+let quizRun;
+function setupQuiz() {
+  renderQuiz();
+  $('#quizContent').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.start) {
+      const questions = button.dataset.start === '20' ? data.quiz.quick : data.quiz.questions;
+      const shuffled = [...questions];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      quizRun = { questions: shuffled, index: 0, answers: new Map() };
+    } else if (button.dataset.answer !== undefined) {
+      quizRun.answers.set(quizRun.questions[quizRun.index].id, button.dataset.answer === 'skip' ? null : Number(button.dataset.answer));
+      quizRun.index++;
+    } else if ('back' in button.dataset) {
+      quizRun.index--;
+    } else if ('restart' in button.dataset) {
+      quizRun = undefined;
+    } else return;
+    renderQuiz(true);
+  });
+}
+function scoreQuiz(person, answers) {
+  const positions = (quizRun.questions.length === 20 ? data.quiz.quickPositions : data.quiz.positions)[person.id] ?? {};
+  const comparable = [...answers].filter(([id, answer]) => Number.isInteger(answer) && Number.isInteger(positions[id]));
+  const score = comparable.length
+    ? comparable.reduce((sum, [id, answer]) => sum + 1 - Math.abs(answer - positions[id]) / 4, 0) * 100 / comparable.length
+    : null;
+  return { person, comparable, score, positions };
+}
+function quizResult({ person, comparable, score, positions }) {
+  const source = data.quiz.evidence[person.id];
+  return `<article class="aux-card quiz-result">
+    <h4>${avatar(person)} ${esc(person.name)}</h4>
+    <strong class="quiz-score">${score === null ? 'Score indisponible' : Math.round(score) + ' %'}</strong>
+    <p class="aux-note">${comparable.length} réponse${comparable.length === 1 ? '' : 's'} comparable${comparable.length === 1 ? '' : 's'}</p>
+    ${score === null ? '' : `<meter max="100" value="${score}" aria-label="Proximité avec ${esc(person.name)}"></meter>`}
+    ${source ? profileLink(source, 'Positions documentées · MonVote2027') : ''}
+    ${comparable.length ? `<details><summary>Détail des réponses</summary><ul>${comparable.map(([id, answer]) => {
+      const question = data.quiz.questions.find(q => q.id === id) ?? data.quiz.quick.find(q => q.id === id);
+      return `<li><strong>${esc(question.text)}</strong><p>Vous · ${quizScale[answer + 2]}<br>Candidat · ${quizScale[positions[id] + 2]}</p></li>`;
+    }).join('')}</ul></details>` : ''}
+  </article>`;
+}
+function renderQuiz(focus = false) {
+  const root = $('#quizContent');
+  const credit = `<p class="aux-note quiz-credit">Questionnaires et positions de MonVote2027. Vos réponses restent dans cette page. ${profileLink('https://monvote2027.fr/donnees', 'Données ouvertes')} · ${profileLink('https://monvote2027.fr/methodologie', 'Méthode d’origine')}</p>`;
+  if (!quizRun) {
+    root.innerHTML = `<div class="aux-grid quiz-formats">
+      <article class="aux-card"><h3>20 questions</h3><p>Un premier aperçu sur les thèmes du parcours rapide.</p><button type="button" class="aux-primary" data-start="20">Commencer le parcours rapide</button></article>
+      <article class="aux-card"><h3>100 questions</h3><p>Un aperçu plus détaillé de vos points d’accord et de désaccord.</p><button type="button" class="aux-primary" data-start="100">Commencer le parcours complet</button></article>
+      </div>${credit}`;
+  } else {
+    const { questions, index, answers } = quizRun;
+    const question = questions[index];
+    if (question) {
+      root.innerHTML = `<div class="aux-card quiz-panel">
+        <p class="quiz-progress-label"><span>Question ${index + 1} sur ${questions.length}</span><span>${esc(question.theme)}</span></p>
+        <progress max="${questions.length}" value="${index + 1}" aria-label="Avancement"></progress>
+        <h3 data-quiz-focus tabindex="-1">${esc(question.text)}</h3>
+        <div class="quiz-choices" role="group" aria-label="Votre réponse">${quizScale.map((label, i) => `<button type="button" aria-pressed="${answers.get(question.id) === i - 2}" data-answer="${i - 2}">${label}</button>`).reverse().join('')}</div>
+        <div class="aux-actions"><button type="button" class="secondary" data-back ${index === 0 ? 'disabled' : ''}>Question précédente</button><button type="button" class="secondary" data-answer="skip">Passer</button></div>
+        </div>${credit}`;
+    } else {
+      const answered = [...answers.values()].filter(Number.isInteger).length;
+      const ranking = data.candidates.map(person => scoreQuiz(person, answers))
+        .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || b.comparable.length - a.comparable.length);
+      root.innerHTML = `<h3 data-quiz-focus tabindex="-1">Vos résultats</h3>
+        <p class="aux-note">${answered} réponse${answered === 1 ? '' : 's'} sur ${questions.length}. Le score porte sur vos réponses auxquelles correspond une position documentée. Teddy Riner est absent des données de MonVote2027.</p>
+        ${answered ? `<div class="aux-grid">${ranking.map(quizResult).join('')}</div>` : '<p>Répondez à au moins une question pour comparer vos positions.</p>'}
+        <div class="aux-actions"><button type="button" class="secondary" data-back>Revenir aux réponses</button><button type="button" class="aux-primary" data-restart>Choisir un questionnaire</button></div>${credit}`;
+    }
+  }
+  if (focus) (root.querySelector('[data-quiz-focus]') ?? root.querySelector('button'))?.focus();
+}
+
+function setupNews() {
+  $('#newsCandidate').innerHTML += data.candidates.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $('#newsFormat').innerHTML += [...new Set(data.articles.map(a => a.format))].sort().map(format => `<option>${esc(format)}</option>`).join('');
+  $('#mediaList').innerHTML = Object.values(data.media).map(m => `<li>${profileLink(m.url, m.name)} <span class="aux-note">· ${esc(m.kind)}</span></li>`).join('');
+  $('#newsFilters').addEventListener('change', renderNews);
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-news-person]');
+    if (!button) return;
+    $('#newsCandidate').value = button.dataset.newsPerson;
+    $('#newsFormat').value = '';
+    renderNews();
+    changeView('actualites');
+    $('#actualites').scrollIntoView({ block: 'start' });
+  });
+  renderNews();
+}
+function renderNews() {
+  const person = $('#newsCandidate').value;
+  const format = $('#newsFormat').value;
+  const articles = data.articles.filter(a => (!person || a.people.includes(person)) && (!format || a.format === format));
+  const checks = data.factChecks.filter(f => !person || f.people.includes(person));
+  $('#articleCount').textContent = articles.length + (articles.length === 1 ? ' publication' : ' publications');
+  $('#articles').innerHTML = articles.length ? articles.map(a => `
+    <article class="aux-card">
+      <p class="aux-meta">${esc(data.media[a.media].name)} · ${esc(a.format)}${a.date ? ' · ' + fmt(a.date) : ''}</p>
+      <h3>${profileLink(a.url, a.title)}</h3>
+      <p>${esc(a.summary)}</p>
+      <p class="aux-note">${a.people.map(id => esc(candidate(id).name)).join(' · ')}</p>
+    </article>`).join('') : '<p>Aucune publication dans cette sélection.</p>';
+  $('#factChecks').innerHTML = checks.length ? checks.map(f => `
+    <article class="aux-card">
+      <p class="aux-meta">${esc(f.speaker)}${f.date ? ' · ' + fmt(f.date) : ''}</p>
+      <h4>${esc(f.title)}</h4>
+      <p class="check-statement">${esc(f.statement)}</p>
+      <strong>${esc(f.verdict)}</strong>
+      <p>${esc(f.check)}</p>
+      <details><summary>Comprendre le sujet</summary><p>${esc(f.context)}</p></details>
+      <ul class="source-links">${f.sources.map(s => `<li>${profileLink(s.url, s.label)}</li>`).join('')}</ul>
+    </article>`).join('') : '<p>Aucune déclaration vérifiée dans cette sélection.</p>';
+}
+function renderCoherence(pairs) {
+  if (!pairs.length) return '<p>Taux indisponible. Aucun rapprochement documenté dans ce corpus.</p>';
+  const yes = pairs.filter(pair => pair.aligned).length;
+  return `<p><strong>${Math.round(100 * yes / pairs.length)} % de concordance</strong> · ${yes} sur ${pairs.length} rapprochement${pairs.length === 1 ? '' : 's'}. ${pairs.length === 1 ? 'Un seul rapprochement documenté.' : ''}</p>
+    <ul class="record-list">${pairs.map(pair => `<li><h5>${esc(pair.title)} · ${pair.aligned ? 'Concordant' : 'Écart'}</h5><p>${esc(pair.detail)}</p>
+      ${profileLink(pair.program.url, pair.program.label)} · ${profileLink(pair.vote.url, pair.vote.label)}</li>`).join('')}</ul>`;
+}
+function renderDossier(person) {
+  const { supports = [], budget = [], voteLinks = [], coherence = [], hasAssemblyVotes, voteNote } = person.profile;
+  const auxiliaryVotes = data.otherVotes[person.id] ?? [];
+  return `<div class="profile-dossier">
+    <section class="dossier-section">
+      <h4>Budget et mesures chiffrées</h4>
+      <p class="aux-note">Montants annoncés dans les sources, avec leur période et leur périmètre. Les annonces peuvent se recouper.</p>
+      ${budget.length ? `<ul class="record-list">${budget.map(b => `<li><p class="aux-meta">${esc(b.kind)} · ${esc(b.period)}</p><h5>${esc(b.amount)}</h5><p>${esc(b.detail)}</p>${profileLink(b.source.url, b.source.label)}</li>`).join('')}</ul>` : '<p>Aucun chiffrage budgétaire documenté dans cette sélection.</p>'}
+    </section>
+    <section class="dossier-section">
+      <h4>Soutiens et entourage</h4>
+      ${supports.length ? `<ul class="record-list">${supports.map(s => `<li><h5>${esc(s.name)}</h5><p class="aux-meta">${esc(s.category)} · ${esc(s.status)}</p><p>${esc(s.summary)}</p>${profileLink(s.source.url, s.source.label)}</li>`).join('')}</ul>` : '<p>Aucun soutien documenté dans cette sélection.</p>'}
+      <button type="button" class="secondary" data-news-person="${person.id}">Voir les articles et interviews</button>
+    </section>
+    <section class="dossier-section">
+      <h4>Votes parlementaires et programme</h4>
+      ${voteNote ? `<p>${esc(voteNote)}</p>` : ''}
+      ${voteLinks.length ? `<ul class="source-links">${voteLinks.map(s => `<li>${profileLink(s.url, s.label)}</li>`).join('')}</ul>` : ''}
+      ${hasAssemblyVotes || auxiliaryVotes.length ? `<details id="candidateVotes"><summary>Consulter les scrutins nominatifs</summary><p class="aux-note">Seules les mentions nominatives publiées sont affichées. Le libellé « Non-votant » est celui de l’Assemblée nationale.</p>
+        <div class="aux-filters"><label>Rechercher un scrutin<input type="search" data-vote-query placeholder="Ex. retraites, Ukraine"></label>
+          <label>Position<select data-vote-position><option value="">Toutes les positions</option><option>Pour</option><option>Contre</option><option>Abstention</option><option>Non-votant</option></select></label></div>
+        <p data-vote-status role="status"></p><ul class="record-list" data-vote-records></ul><button class="secondary" type="button" data-vote-more hidden>Voir plus de scrutins</button>
+        </details>` : ''}
+      <details class="coherence"><summary>Concordance avec le programme</summary>
+        <p class="aux-note">Chaque rapprochement lie une proposition datée à un vote identifiable. Le calcul divise les votes concordants par les rapprochements documentés. Les abstentions et les textes sans proposition comparable sont écartés.</p>${renderCoherence(coherence)}</details>
+    </section>
+  </div>`;
+}
+let assemblyVotes;
+function loadAssemblyVotes() {
+  const embedded = $('#voteData');
+  if (!assemblyVotes) {
+    assemblyVotes = embedded ? Promise.resolve().then(() => JSON.parse(embedded.textContent)) : jsonFrom('votes.json?v=dossiers');
+    assemblyVotes.catch(() => { assemblyVotes = undefined; });
+  }
+  return assemblyVotes;
+}
+function wireVotes(person) {
+  const root = $('#candidateVotes');
+  if (!root) return;
+  const query = root.querySelector('[data-vote-query]');
+  const position = root.querySelector('[data-vote-position]');
+  const status = root.querySelector('[data-vote-status]');
+  const results = root.querySelector('[data-vote-records]');
+  const more = root.querySelector('[data-vote-more]');
+  let rows, limit = 12;
+  function display() {
+    if (!rows) return;
+    const found = rows.filter(row => (!position.value || row.position === position.value) &&
+      normalize([row.title, row.label, row.date].join(' ')).includes(normalize(query.value.trim())));
+    status.textContent = found.length + (found.length === 1 ? ' scrutin' : ' scrutins');
+    results.innerHTML = found.slice(0, limit).map(row => `<li><p class="aux-meta">${fmt(row.date)} · ${esc(row.position)}</p><h5>${esc(row.title)}</h5>${profileLink(row.url, row.label)}</li>`).join('');
+    more.hidden = found.length <= limit;
+  }
+  const filter = () => { limit = 12; display(); };
+  query.addEventListener('input', filter);
+  position.addEventListener('change', filter);
+  more.addEventListener('click', () => { limit += 12; display(); });
+  root.addEventListener('toggle', async () => {
+    if (!root.open || rows) return;
+    status.textContent = 'Chargement des scrutins…';
+    try {
+      const records = person.profile.hasAssemblyVotes ? await loadAssemblyVotes() : [];
+      rows = records.filter(row => row[4][person.id]).map(([legislature, number, date, title, positions]) => ({
+        date, title, position: positions[person.id],
+        label: `Assemblée nationale · ${legislature}e législature · Scrutin n°${number}`,
+        url: `https://www.assemblee-nationale.fr/dyn/${legislature}/scrutins/${number}`
+      })).concat(data.otherVotes[person.id] ?? []).sort((a, b) => b.date.localeCompare(a.date));
+      display();
+    } catch {
+      status.textContent = 'Les scrutins sont indisponibles. Fermez puis rouvrez la rubrique pour réessayer.';
+    }
+  });
+}
+function jsonFrom(url) {
+  return fetch(url).then(response => {
+    if (!response.ok) throw new Error('Chargement impossible');
+    return response.json();
+  });
 }
 
 function tabFromUrl() {
@@ -271,4 +487,4 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if
 $('#search').addEventListener('input',e=>{query=e.target.value;render();});$('#sourceType').addEventListener('change',e=>{sourceType=e.target.value;render();});$('#reset').addEventListener('click',()=>{selected.clear();theme='all';query='';sourceType='all';$('#search').value='';$('#sourceType').value='all';render();});$('#export').addEventListener('click',()=>{const ps=data.proposals.filter(matches), csv=[['Candidat','Thématique','Proposition','Précisions','Type de source','Source','URL','Date de publication','Vérification'],...ps.map(p=>[candidate(p.candidate).name,topic(p.theme),p.title,p.detail,data.sources[p.source].type,data.sources[p.source].label,data.sources[p.source].url,data.sources[p.source].dateLabel||data.sources[p.source].date||'Non précisée',p.checked])].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='propositions-2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#toast').textContent=ps.length+' propositions exportées';$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2500);});
 renderNavigation();
 
-fetch('data.json?v=mandats').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{data=d;$('#candidateTotal').textContent=data.candidates.length;$('#proposalTotal').textContent=data.proposals.length;$('#methodProposalTotal').textContent=data.proposals.length;$('#methodCandidateTotal').textContent=data.candidates.length;saved=new Set([...saved].filter(id=>data.proposals.some(p=>p.id===id)));$('#coverage').innerHTML=data.candidates.map(c=>'<article><h3>'+c.name+'</h3><p>'+c.note+'</p><span class="pill">'+data.proposals.filter(p=>p.candidate===c.id).length+' mesures recensées</span></article>').join('');$('#sourceList').innerHTML=Object.values(data.sources).map(s=>'<article class="source-row"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a><p>'+s.type+' · Publication : '+esc(s.dateLabel||fmt(s.date))+' · Consulté le 27/11/2026</p></article>').join('');setupFaq();render();}).catch(()=>{const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';$('#content').innerHTML=message;$('#candidateProfile').innerHTML=message;});
+($('#programmeData') ? Promise.resolve(JSON.parse($('#programmeData').textContent)) : jsonFrom('data.json?v=dossiers')).then(d=>{data=d;$('#candidateTotal').textContent=data.candidates.length;$('#proposalTotal').textContent=data.proposals.length;$('#methodProposalTotal').textContent=data.proposals.length;$('#methodCandidateTotal').textContent=data.candidates.length;saved=new Set([...saved].filter(id=>data.proposals.some(p=>p.id===id)));$('#coverage').innerHTML=data.candidates.map(c=>'<article><h3>'+c.name+'</h3><p>'+c.note+'</p><span class="pill">'+data.proposals.filter(p=>p.candidate===c.id).length+' mesures recensées</span></article>').join('');$('#sourceList').innerHTML=Object.values(data.sources).map(s=>'<article class="source-row"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a><p>'+s.type+' · Publication : '+esc(s.dateLabel||fmt(s.date))+' · Consulté le 27/11/2026</p></article>').join('');setupFaq();setupQuiz();setupNews();render();}).catch(()=>{const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';$('#content').innerHTML=message;$('#candidateProfile').innerHTML=message;$('#quizContent').innerHTML=message;$('#articles').innerHTML=message;$('#faqAnswers').innerHTML=message;});
