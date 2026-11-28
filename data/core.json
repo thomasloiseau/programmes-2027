@@ -697,6 +697,16 @@
       "defense",
       "Europe & défense",
       "⊕"
+    ],
+    [
+      "agriculture",
+      "Agriculture & alimentation",
+      "✾"
+    ],
+    [
+      "numerique",
+      "Numérique, IA & espace",
+      "⌘"
     ]
   ],
   "sources": {
@@ -3454,6 +3464,582 @@
       "detail": "Utiliser les contrats pour différence prévus par la réforme européenne afin de découpler les factures du prix du gaz.",
       "source": "villepinElec26",
       "checked": "2026-11-27"
+    },
+    {
+      "id": "attal-ia-200md",
+      "candidate": "attal",
+      "theme": "numerique",
+      "title": "Mobiliser 200 Md€ (public et privé) d’ici 2040 pour l’IA et le quantique",
+      "detail": "Utiliser la commande publique comme levier industriel, rendre la formation à l’IA universelle dès le collège et soutenir son adoption par les entreprises.",
+      "source": "gaCampagne",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ph-ia-calcul-souverain",
+      "candidate": "philippe",
+      "theme": "numerique",
+      "title": "Doubler la capacité de calcul souveraine française en cinq ans et former 100 000 ingénieurs par an",
+      "detail": "Bâtir un pacte européen de puissance numérique autour d’acteurs européens et moderniser les démarches administratives.",
+      "source": "ph",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "br-ministere-ia-25md",
+      "candidate": "retailleau",
+      "theme": "numerique",
+      "title": "Créer un ministère de plein exercice de l’IA et lancer un plan d’investissement de 25 Md€",
+      "detail": "Développer des data-centers souverains (1 GW en 2030, 4 GW en 2035) et déployer des outils souverains pour l’administration et la sécurité.",
+      "source": "brFaq",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "dl-ia-quantique-liberte",
+      "candidate": "lisnard",
+      "theme": "numerique",
+      "title": "Alléger la réglementation sur l’IA et le quantique pour moderniser l’État et la compétitivité",
+      "detail": "Inscrire l’innovation numérique et spatiale dans une stratégie de liberté d’entreprendre et de coalitions européennes volontaires.",
+      "source": "lisnard",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "jlm-ia-controle-citoyen",
+      "candidate": "melenchon",
+      "theme": "numerique",
+      "title": "Instaurer un contrôle citoyen sur l’IA et bâtir des infrastructures publiques souveraines",
+      "detail": "Encadrer la consommation énergétique des data-centers, partager les gains de productivité et porter une régulation internationale à l’ONU.",
+      "source": "jlmSpatial",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "jlm-espace-cnes-ariane",
+      "candidate": "melenchon",
+      "theme": "numerique",
+      "title": "Redonner la maîtrise d’œuvre spatiale au CNES, nationaliser ArianeGroup et refuser la militarisation",
+      "detail": "Créer un pôle public du satellite, soutenir Ariane 6 et MaiaSpace et fermer le centre spatial de l’OTAN à Toulouse.",
+      "source": "jlmSpatial",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rg-agence-europeenne-ia",
+      "candidate": "glucksmann",
+      "theme": "numerique",
+      "title": "Créer une Agence industrielle européenne du numérique et de l’IA financée par une taxe GAFAM",
+      "detail": "Sortir de la dépendance aux géants américains, promouvoir un traité international sur l’IA à haut risque et mobiliser la BPI et France 2030.",
+      "source": "ppSouverainete",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rg-spatial-defense-ue",
+      "candidate": "glucksmann",
+      "theme": "numerique",
+      "title": "Lancer des programmes européens communs dans le spatial, les drones et l’IA de défense",
+      "detail": "Intégrer les capacités spatiales militaires dans un commandement européen unifié au service de l’autonomie stratégique.",
+      "source": "ppSouverainete",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mt-ia-act-sobriete",
+      "candidate": "tondelier",
+      "theme": "numerique",
+      "title": "Appliquer strictement l’AI Act, encadrer l’impact des data-centers et interdire la reconnaissance faciale",
+      "detail": "Limiter la consommation d’eau et d’électricité des infrastructures IA et garantir la transparence algorithmique (programme des Écologistes).",
+      "source": "tondelierProjet",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mlp-espace-ariane-kourou",
+      "candidate": "lepen",
+      "theme": "numerique",
+      "title": "Sanctuariser l’accès indépendant à l’espace autour d’Ariane et du Centre spatial guyanais",
+      "detail": "Appliquer une préférence nationale et européenne dans la commande publique spatiale (programme du Rassemblement national).",
+      "source": "rnSouverainete",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mlp-ia-donnees-nucleaire",
+      "candidate": "lepen",
+      "theme": "numerique",
+      "title": "Protéger la souveraineté des données françaises et appuyer les infrastructures IA sur le nucléaire",
+      "detail": "S’appuyer sur une électricité nucléaire compétitive pour héberger les technologies d’avenir sur le territoire national.",
+      "source": "rnSouverainete",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fr-ia-appropriation-publique",
+      "candidate": "fabien-roussel",
+      "theme": "numerique",
+      "title": "Défendre une appropriation publique et démocratique de l’IA et encadrer son impact sur l’emploi",
+      "detail": "Empêcher les suppressions d’emplois non concertées dans les services publics et promouvoir une gouvernance coopérative.",
+      "source": "pcfPacte",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "db-sobriete-numerique",
+      "candidate": "delphine-batho",
+      "theme": "numerique",
+      "title": "Appliquer un principe de sobriété numérique et limiter l’empreinte énergétique des centres de données",
+      "detail": "Inscrire le développement technologique dans le respect des limites planétaires (projet de Génération Écologie).",
+      "source": "geProjet",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "nda-souverainete-numerique",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "numerique",
+      "title": "Héberger les données publiques françaises sur des infrastructures souveraines",
+      "detail": "Protéger la souveraineté numérique nationale face à la dépendance aux fournisseurs extra-européens.",
+      "source": "ndaCandidature27",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "np-souverainete-alimentaire",
+      "candidate": "natacha-polony",
+      "theme": "agriculture",
+      "title": "Faire de la souveraineté alimentaire et du revenu agricole un pilier de l’indépendance nationale",
+      "detail": "Défendre les filières agricoles françaises face à la concurrence internationale déloyale.",
+      "source": "polonyAgriculture",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "jlm-prix-planchers-agriculture",
+      "candidate": "melenchon",
+      "theme": "agriculture",
+      "title": "Instaurer des prix planchers rémunérateurs pour les agriculteurs et sortir des traités de libre-échange",
+      "detail": "Planifier la bifurcation agroécologique, protéger les fermes face aux importations à bas coûts et encadrer les marges de l’agroalimentaire.",
+      "source": "jeco",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mt-agroecologie-cantines-bio",
+      "candidate": "tondelier",
+      "theme": "agriculture",
+      "title": "Accélérer la sortie des pesticides de synthèse et soutenir les circuits courts et le bio dans les cantines",
+      "detail": "Accompagner financièrement la transition des exploitations vers l’agroécologie (programme des Écologistes).",
+      "source": "tondelier",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rg-agriculture-libre-echange",
+      "candidate": "glucksmann",
+      "theme": "agriculture",
+      "title": "Refuser les accords de libre-échange dérégulateurs et financer la transition vers une alimentation locale",
+      "detail": "Protéger le revenu des agriculteurs européens par des clauses miroirs strictes et investir dans l’agriculture durable.",
+      "source": "glucksmann",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fr-agriculture-mercosur-marges",
+      "candidate": "fabien-roussel",
+      "theme": "agriculture",
+      "title": "Garantir des prix rémunérateurs aux producteurs, refuser l’accord UE-Mercosur et encadrer les marges",
+      "detail": "Défendre l’élevage et la souveraineté alimentaire française face à la grande distribution et aux importations.",
+      "source": "pcfPacte",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mlp-agriculture-preference-locale",
+      "candidate": "lepen",
+      "theme": "agriculture",
+      "title": "Imposer la préférence locale et française dans la restauration collective et refuser les traités de libre-échange",
+      "detail": "Lutter contre la concurrence déloyale et alléger les contraintes environnementales pesant sur les exploitations (programme du RN).",
+      "source": "rnSouverainete",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "br-agriculture-simplification",
+      "candidate": "retailleau",
+      "theme": "agriculture",
+      "title": "Simplifier massivement les normes agricoles et défendre la compétitivité de la ferme France",
+      "detail": "Mettre fin aux surtranspositions françaises de directives européennes qui pénalisent les exploitants (projet LR).",
+      "source": "retailleau",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ph-agriculture-souverainete-prod",
+      "candidate": "philippe",
+      "theme": "agriculture",
+      "title": "Soutenir la souveraineté productive agricole par la simplification administrative et l’innovation",
+      "detail": "Renforcer la compétitivité des filières agricoles et faciliter le renouvellement des générations.",
+      "source": "ph",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "attal-agriculture-normes-25",
+      "candidate": "attal",
+      "theme": "agriculture",
+      "title": "Réduire de 25 % les normes pesant sur les producteurs et garantir la stabilité fiscale des exploitations",
+      "detail": "Alléger la charge réglementaire et fiscale pour favoriser l’investissement et l’installation agricole.",
+      "source": "attalStrategieEco",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "dl-agriculture-surtranspositions",
+      "candidate": "lisnard",
+      "theme": "agriculture",
+      "title": "Supprimer les surtranspositions de normes et baisser les charges sur le travail agricole",
+      "detail": "Restaurer la liberté d’entreprendre et la rentabilité des exploitations françaises.",
+      "source": "lisnard",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "db-agriculture-pesticides",
+      "candidate": "delphine-batho",
+      "theme": "agriculture",
+      "title": "Planifier la sortie des pesticides de synthèse et relocaliser la production alimentaire",
+      "detail": "Protéger la biodiversité, l’eau et la santé publique par une réorientation des aides agricoles (Génération Écologie).",
+      "source": "geProjet",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mm-fin-elevage-intensif",
+      "candidate": "mira-markovic",
+      "theme": "agriculture",
+      "title": "Mettre fin à l’élevage intensif et développer l’alimentation végétale",
+      "detail": "Soutenir la reconversion des filières vers des pratiques respectueuses de la condition animale (Parti animaliste).",
+      "source": "animaliste",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mlp-priorite-nationale-immig",
+      "candidate": "lepen",
+      "theme": "immigration",
+      "title": "Appliquer la priorité nationale pour les aides sociales et le logement social et durcir le séjour",
+      "detail": "Réformer les conditions d’entrée, d’asile et de séjour et soumettre la politique migratoire à référendum.",
+      "source": "debatNovembre",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mlp-budget-immigration-frontieres",
+      "candidate": "lepen",
+      "theme": "immigration",
+      "title": "Réduire les dépenses publiques liées à l’immigration et renforcer le contrôle aux frontières",
+      "detail": "Réserver les prestations non contributives aux nationaux dans la trajectoire d’économies du Rassemblement national.",
+      "source": "rnContreBudget26",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "jlm-deplaces-climatiques-ame",
+      "candidate": "melenchon",
+      "theme": "immigration",
+      "title": "Créer un statut de protection pour les déplacés climatiques et garantir l’aide médicale d’État",
+      "detail": "Défendre le droit d’asile et une politique migratoire fondée sur la coopération et les droits fondamentaux.",
+      "source": "jlmMigr",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "br-regroupement-familial-oqtf",
+      "candidate": "retailleau",
+      "theme": "immigration",
+      "title": "Durcir le regroupement familial et rendre effective l’exécution des obligations de quitter le territoire",
+      "detail": "Réduire les flux migratoires par des critères de ressources et de durée de présence plus stricts.",
+      "source": "brImmigration",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ez-suppression-aides-etrangers",
+      "candidate": "eric-zemmour",
+      "theme": "immigration",
+      "title": "Supprimer les aides sociales non contributives aux étrangers extra-européens et expulser les délinquants",
+      "detail": "Mettre fin aux régularisations et organiser un référendum sur l’immigration dès le début du quinquennat.",
+      "source": "zemmourBfM26",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mt-droit-asile-accueil-digne",
+      "candidate": "tondelier",
+      "theme": "immigration",
+      "title": "Garantir le droit d’asile, un accueil digne et une solidarité européenne dans la répartition",
+      "detail": "S’opposer aux politiques restrictives remettant en cause les conventions internationales (programme des Écologistes).",
+      "source": "tondelierProjet",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rg-migration-europe-passeurs",
+      "candidate": "glucksmann",
+      "theme": "immigration",
+      "title": "Organiser une gestion européenne solidaire des migrations tout en luttant contre les passeurs",
+      "detail": "Préserver le droit d’asile et la dignité de l’accueil tout en combattant les filières mafieuses.",
+      "source": "ppSouverainete",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "nda-controle-frontieres-ref",
+      "candidate": "nicolas-dupont-aignan",
+      "theme": "immigration",
+      "title": "Rétablir le contrôle effectif des frontières nationales et consulter les Français par référendum",
+      "detail": "Reprendre la maîtrise nationale des flux migratoires et des règles d’entrée sur le territoire.",
+      "source": "ndaCandidature27",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "xb-eloignement-maitrise-flux",
+      "candidate": "xavier-bertrand",
+      "theme": "immigration",
+      "title": "Durcir la maîtrise des flux migratoires et assurer l’exécution effective des décisions d’éloignement",
+      "detail": "Conditionner les visas et la coopération avec les pays d’origine à la délivrance des laissez-passer consulaires.",
+      "source": "nousFranceAutorite",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fp-sortie-schengen-frontieres",
+      "candidate": "florian-philippot",
+      "theme": "immigration",
+      "title": "Sortir de l’espace Schengen pour rétablir le contrôle permanent des frontières nationales",
+      "detail": "Mettre fin à la subordination de la politique migratoire aux directives européennes (Les Patriotes).",
+      "source": "patriotesProjet",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mlp-securite-legitime-defense",
+      "candidate": "lepen",
+      "theme": "securite",
+      "title": "Instaurer la présomption de légitime défense pour les policiers et supprimer les remises de peine automatiques",
+      "detail": "Renforcer les sanctions contre les auteurs de violences et expulser systématiquement les délinquants étrangers.",
+      "source": "debatNovembre",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "br-choc-autorite-mineurs",
+      "candidate": "retailleau",
+      "theme": "securite",
+      "title": "Engager un choc d’autorité face à la récidive et durcir la réponse pénale pour les mineurs",
+      "detail": "Renforcer les moyens humains et matériels de la police, de la gendarmerie et de l’administration pénitentiaire.",
+      "source": "brFaq",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "attal-securite-mineurs-justice",
+      "candidate": "attal",
+      "theme": "securite",
+      "title": "Durcir les sanctions contre la délinquance des mineurs et accélérer la réponse judiciaire",
+      "detail": "Soutenir les forces de l’ordre, lutter contre les incivilités et augmenter les moyens de la justice du quotidien.",
+      "source": "gaCampagne",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "dl-regalien-execution-peines",
+      "candidate": "lisnard",
+      "theme": "securite",
+      "title": "Recentrer l’État sur police, justice et prisons et garantir l’exécution effective de chaque peine",
+      "detail": "Supprimer les aménagements automatiques et construire les places de prison nécessaires.",
+      "source": "lisnard",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ez-tolerance-zero-delinquance",
+      "candidate": "eric-zemmour",
+      "theme": "securite",
+      "title": "Appliquer la tolérance zéro face à la délinquance et durcir l’exécution des peines de prison",
+      "detail": "Réarmer les forces régaliennes et expulser les délinquants et criminels étrangers.",
+      "source": "zemmourBfM26",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "jlm-police-proximite-doctrine",
+      "candidate": "melenchon",
+      "theme": "securite",
+      "title": "Refonder la police de proximité, réformer le maintien de l’ordre et cibler la délinquance financière",
+      "detail": "Renforcer l’indépendance et les moyens de la justice tout en luttant contre les causes sociales de la délinquance.",
+      "source": "jinst",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rg-police-judiciaire-narcotrafic",
+      "candidate": "glucksmann",
+      "theme": "securite",
+      "title": "Renforcer la police judiciaire, la justice de proximité et la lutte contre le narcotrafic",
+      "detail": "Accroître également les moyens dédiés à la lutte contre les violences faites aux femmes et la criminalité organisée.",
+      "source": "ppSouverainete",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mt-justice-proximite-prevention",
+      "candidate": "tondelier",
+      "theme": "securite",
+      "title": "Investir dans la justice de proximité, la prévention et la protection des victimes",
+      "detail": "Développer une police de proximité formée à la désescalade et renforcer les moyens judiciaires (Les Écologistes).",
+      "source": "tondelierProjet",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fr-securite-proximite-magistrats",
+      "candidate": "fabien-roussel",
+      "theme": "securite",
+      "title": "Recruter des policiers de proximité et des magistrats pour garantir le droit à la sûreté partout",
+      "detail": "Réimplanter des commissariats, brigades de gendarmerie et tribunaux dans les quartiers populaires et zones rurales.",
+      "source": "pcfPacte",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bc-etat-regalien-droit",
+      "candidate": "bernard-cazeneuve",
+      "theme": "securite",
+      "title": "Renforcer les moyens de l’État régalien, de la police et de la justice dans le respect de l’État de droit",
+      "detail": "Assurer la sécurité du quotidien et la cohésion républicaine sur l’ensemble du territoire.",
+      "source": "cazeneuveCampagne",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "jlm-sortie-otan-paix",
+      "candidate": "melenchon",
+      "theme": "defense",
+      "title": "Sortir du commandement intégré de l’OTAN et mener une diplomatie non alignée pour la paix",
+      "detail": "Porter une initiative diplomatique de cessez-le-feu en Ukraine et refuser l’envoi de troupes françaises au sol.",
+      "source": "ukraineLfi",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rg-defense-europeenne-emprunt",
+      "candidate": "glucksmann",
+      "theme": "defense",
+      "title": "Construire une défense européenne commune et lancer un grand emprunt européen de souveraineté",
+      "detail": "Renforcer l’industrie européenne de défense, soutenir l’adhésion de l’Ukraine à l’UE et bâtir une Europe géopolitique.",
+      "source": "glucksmann",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "br-ukraine-interets-ue",
+      "candidate": "retailleau",
+      "theme": "defense",
+      "title": "Maintenir le soutien à l’Ukraine pour un rapport de force dissuasif et défendre les intérêts français dans l’UE",
+      "detail": "Rester dans l’Union européenne tout en s’opposant aux transferts fédéraux jugés contraires à la souveraineté nationale.",
+      "source": "ukrainePublicSenat",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mlp-europe-nations-primaute",
+      "candidate": "lepen",
+      "theme": "defense",
+      "title": "Affirmer la primauté du droit national sur les règles européennes sans proposer de sortie de l’euro",
+      "detail": "S’affranchir des règles européennes sur le marché de l’électricité et l’immigration tout en préservant la dissuasion nucléaire française.",
+      "source": "psMarcheElec",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ph-budget-defense-dissuasion",
+      "candidate": "philippe",
+      "theme": "defense",
+      "title": "Augmenter durablement l’effort de défense et moderniser la dissuasion et l’industrie militaire",
+      "detail": "Consolider la base industrielle de défense française et européenne face au durcissement géopolitique.",
+      "source": "philippeDefenseActuel",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "attal-cooperation-ue-defense",
+      "candidate": "attal",
+      "theme": "defense",
+      "title": "Renforcer la coopération européenne en matière de défense, d’industrie stratégique et de recherche",
+      "detail": "Mutualiser les grands projets européens (défense, fusion nucléaire) pour accroître l’indépendance du continent.",
+      "source": "gaCampagne",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ez-primaute-droit-pacte-vert",
+      "candidate": "eric-zemmour",
+      "theme": "defense",
+      "title": "Rétablir la primauté du droit français sur le droit européen et abroger le Pacte vert",
+      "detail": "Sanctuariser la défense nationale et refuser toute intégration fédérale ou fiscalité européenne directe.",
+      "source": "zemmourBfM26",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fr-diplomatie-independante-paix",
+      "candidate": "fabien-roussel",
+      "theme": "defense",
+      "title": "Défendre une diplomatie française indépendante pour la paix et la souveraineté industrielle en Europe",
+      "detail": "Promouvoir des coopérations européennes respectueuses des services publics et des souverainetés nationales.",
+      "source": "pcfPacte",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ddv-diplomatie-multilaterale",
+      "candidate": "dominique-de-villepin",
+      "theme": "defense",
+      "title": "Relancer une diplomatie française indépendante, multilatérale et porteuse d’une Europe équilibrée",
+      "detail": "Défendre la voix singulière de la France au Conseil de sécurité de l’ONU et dans la prévention des conflits.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fa-sortie-otan-independance",
+      "candidate": "francois-asselineau",
+      "theme": "defense",
+      "title": "Retirer la France de l’OTAN pour retrouver une défense et une diplomatie strictement indépendantes",
+      "detail": "Mettre fin à l’alignement militaire atlantiste en complément de la sortie de l’Union européenne (UPR).",
+      "source": "uprFondamentaux",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "jlm-recruter-profs-allocation",
+      "candidate": "melenchon",
+      "theme": "education",
+      "title": "Recruter massivement des enseignants, réduire les effectifs par classe et créer une allocation d’autonomie jeunesse",
+      "detail": "Garantir la gratuité réelle de la scolarité (fournitures, cantine, transports) et réinvestir dans l’université publique.",
+      "source": "jlmEcole",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mt-ecole-publique-cantines",
+      "candidate": "tondelier",
+      "theme": "education",
+      "title": "Investir dans l’école publique, revaloriser les enseignants et développer la gratuité des cantines bio",
+      "detail": "Renforcer la mixité sociale et l’accompagnement des élèves en situation de handicap (programme des Écologistes).",
+      "source": "tondelierProjet",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mlp-ecole-fondamentaux-autorite",
+      "candidate": "lepen",
+      "theme": "education",
+      "title": "Recentrer l’école sur les savoirs fondamentaux, rétablir l’autorité et valoriser la voie professionnelle",
+      "detail": "Renforcer l’enseignement du français et des mathématiques et soutenir les enseignants face aux incivilités.",
+      "source": "debatNovembre",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fr-ecole-salaires-universite",
+      "candidate": "fabien-roussel",
+      "theme": "education",
+      "title": "Revaloriser les salaires des enseignants, créer des postes et financer l’université publique",
+      "detail": "Supprimer Parcoursup et garantir l’accès de tous les jeunes à une formation publique gratuite et qualifiante.",
+      "source": "pcfPacte",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ez-ecole-blouse-college-unique",
+      "candidate": "eric-zemmour",
+      "theme": "education",
+      "title": "Recentrer l’école sur les savoirs fondamentaux, rétablir l’autorité et supprimer le collège unique",
+      "detail": "Instaurer des filières précoces adaptées aux aptitudes des élèves et le port de la blouse à l’école primaire.",
+      "source": "zemmourBfM26",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "xb-apprentissage-autorite-ecole",
+      "candidate": "xavier-bertrand",
+      "theme": "education",
+      "title": "Renforcer l’apprentissage, l’orientation professionnelle et l’autorité dans les établissements scolaires",
+      "detail": "Mieux rapprocher l’école des métiers et des besoins des territoires (Nous France).",
+      "source": "nousFranceVision",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ddv-ecole-egalite-chances",
+      "candidate": "dominique-de-villepin",
+      "theme": "education",
+      "title": "Faire de l’école républicaine et de l’égalité des chances une priorité de cohésion nationale",
+      "detail": "Réinvestir dans les savoirs fondamentaux et l’accompagnement éducatif pour réduire les fractures sociales.",
+      "source": "villepinInstitutions",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "na-ecole-embauches-salaires",
+      "candidate": "nathalie-arthaud",
+      "theme": "education",
+      "title": "Embaucher massivement des enseignants et personnels éducatifs et augmenter fortement les salaires",
+      "detail": "Dégager des moyens publics massifs pour réduire le nombre d’élèves par classe dans tous les établissements (LO).",
+      "source": "loCampagne2027",
+      "checked": "2026-11-28"
     }
   ]
 }

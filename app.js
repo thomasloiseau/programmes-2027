@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'lot2-duel-search-2027';
+const DATA_VERSION = 'lot3-themes-proposals-2027';
 const tabs = new Set(['explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
