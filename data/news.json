@@ -2,6 +2,193 @@
   "updated": "2026-11-28",
   "articles": [
     {
+      "id": "lemonde-lepen-rancourt-fuites-20261128",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Fuites de Beauvau vers le RN : Ambroise de Rancourt, coordinateur du programme de Marine Le Pen, visé par l’enquête",
+      "summary": "Enquête du Monde sur le rôle d’Ambroise de Rancourt, collaborateur de Marine Le Pen chargé de coordonner son programme présidentiel, dont le domicile et le bureau ont été perquisitionnés dans le dossier des fuites présumées du ministère de l’Intérieur.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/28/fuites-de-beauvau-vers-le-rn-ambroise-de-rancourt-le-missi-dominici-de-marine-le-pen-aupres-des-grands-patrons-et-de-la-haute-fonction-publique_6816116_823448.html"
+    },
+    {
+      "id": "lemonde-riner-credibilite-20261128",
+      "people": [
+        "riner"
+      ],
+      "media": "lm",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Présidentielle 2027 : Teddy Riner, un candidat hors système à l’épreuve des premiers débats",
+      "summary": "Analyse du Monde sur les débuts de campagne de Teddy Riner, confronté aux critiques après ses prises de position récentes, tandis que son entourage défend une démarche indépendante des partis traditionnels.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/28/presidentielle-2027-teddy-riner-un-candidat-hors-systeme-en-quete-de-credibilite_6816104_823448.html"
+    },
+    {
+      "id": "lemonde-quartiers-apres-melenchon-20261128",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lm",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Des militants des quartiers populaires veulent peser face à LFI et préparer « l’après-Mélenchon »",
+      "summary": "Reportage du Monde auprès de militants réunis en « Assemblée des quartiers », qui souhaitent affirmer leur autonomie politique vis-à-vis de La France insoumise à l’approche des scrutins de 2027.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/28/les-militants-des-quartiers-populaires-veulent-compter-dans-le-jeu-politique-face-a-lfi-et-preparer-l-apres-melenchon_6816089_823448.html"
+    },
+    {
+      "id": "sudouest-lisnard-programme-20261128",
+      "people": [
+        "lisnard"
+      ],
+      "media": "sudouest",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Présidentielle 2027 : les grandes lignes du programme économique et régalien de David Lisnard",
+      "summary": "Sud Ouest passe en revue les propositions de David Lisnard (Nouvelle Énergie), articulées autour d’importantes réductions de dépenses publiques et d’effectifs administratifs ainsi que d’un durcissement des règles migratoires.",
+      "url": "https://www.sudouest.fr/politique/presidentielle-2027-a-quoi-ressemble-le-programme-ultra-liberal-de-david-lisnard-31707871.php"
+    },
+    {
+      "id": "bfmtv-attal-verdun-coalition-20261128",
+      "people": [
+        "attal",
+        "melenchon",
+        "lepen"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "À Verdun, Gabriel Attal appelle à une coalition des sociaux-démocrates à la droite républicaine pour éviter un duel LFI-RN",
+      "summary": "Lors du débat des Gracques à Verdun, le candidat de Renaissance plaide pour une coalition large afin d’écarter l’hypothèse d’un second tour opposant Jean-Luc Mélenchon à Marine Le Pen.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-pour-eviter-un-deuxieme-tour-entre-lfi-et-le-rn-il-faudra-construire-une-coalition-des-sociaux-democrates-jusqu-a-la-droite-republicaine-reaffirme-gabriel-attal_VN-202611280357.html"
+    },
+    {
+      "id": "bfmtv-arthaud-melenchon-capitalisme-20261128",
+      "people": [
+        "nathalie-arthaud",
+        "melenchon"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "Nathalie Arthaud critique le programme de Jean-Luc Mélenchon, jugé « dans le cadre du système capitaliste »",
+      "summary": "Sur BFMTV, la candidate de Lutte ouvrière se démarque de La France insoumise et appelle à une transformation anticapitaliste en profondeur face à la colère sociale.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-pour-nathalie-arthaud-candidate-lutte-ouvriere-a-l-election-presidentielle-jean-luc-melenchon-propose-une-politique-dans-le-cadre-du-systeme-capitaliste-ce-en-quoi-je-ne-crois-absolument-pas_VN-202611280382.html"
+    },
+    {
+      "id": "bfmtv-roussel-soutien-renaud-20261128",
+      "people": [
+        "fabien-roussel"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "Le chanteur Renaud annonce son intention de voter pour Fabien Roussel en 2027",
+      "summary": "BFMTV relaie l’entretien accordé par le chanteur Renaud au groupe EBRA, dans lequel il déclare soutenir le candidat du PCF pour ses valeurs de solidarité ; Fabien Roussel a salué cette prise de position.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/je-vais-voter-fabien-roussel-renaud-apporte-son-soutien-au-candidat-pcf-a-l-election-presidentielle-pour-ses-valeurs-d-empathie-et-de-solidarite-envers-les-plus-faibles_AN-202611280295.html"
+    },
+    {
+      "id": "ps-retailleau-titres-sejour-20261128",
+      "people": [
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "Budget au Sénat : un amendement de Bruno Retailleau double le tarif des titres de séjour et naturalisations",
+      "summary": "Public Sénat rapporte l’adoption par le Sénat d’un amendement porté par Bruno Retailleau (LR) visant à porter de 300 à 600 euros le montant d’une première demande de titre de séjour ou de naturalisation.",
+      "url": "https://www.publicsenat.fr/actualites/politique/budget-un-amendement-de-bruno-retailleau-double-le-prix-des-demandes-de-titres-de-sejour-et-de-naturalisation"
+    },
+    {
+      "id": "vraioufaux-retailleau-ices-20261128",
+      "people": [
+        "retailleau"
+      ],
+      "media": "vraioufaux",
+      "date": "2026-11-28",
+      "format": "Vérification",
+      "title": "Vrai ou Faux : Bruno Retailleau recrute-t-il ses collaborateurs à l’ICES de Vendée ?",
+      "summary": "Vérification de franceinfo sur les liens entre l’entourage de campagne de Bruno Retailleau et l’Institut catholique de Vendée (ICES), ainsi que sur les enseignements dispensés dans cet établissement.",
+      "url": "https://www.franceinfo.fr/vrai-ou-fake/ecole-catholique-de-vendee-bruno-retailleau-recrute-t-il-ses-collaborateurs-a-l-ices-de-philippe-de-villiers_8304780.html"
+    },
+    {
+      "id": "vraioufaux-riner-maroc-20261128",
+      "people": [
+        "riner"
+      ],
+      "media": "vraioufaux",
+      "date": "2026-11-28",
+      "format": "Vérification",
+      "title": "Vrai ou Faux : les liens économiques entre Teddy Riner et le Maroc posent-ils un risque de conflit d’intérêts ?",
+      "summary": "L’émission Vrai ou Faux sur franceinfo examine les relations d’affaires de Teddy Riner au Maroc évoquées par Mediapart et les questions déontologiques soulevées dans le cadre d’une candidature présidentielle.",
+      "url": "https://www.franceinfo.fr/replay-magazine/franceinfo/vrai-ou-fake-l-emission/mohammed-vi-partenaire-embarrassant-de-teddy-riner_8304792.html"
+    },
+    {
+      "id": "decodeurs-lisnard-parcours-20261127",
+      "people": [
+        "lisnard"
+      ],
+      "media": "decodeurs",
+      "date": "2026-11-27",
+      "format": "Vérification",
+      "title": "Les Décodeurs : le parcours politique de David Lisnard, entre vote Macron en 2022 et ouverture à droite",
+      "summary": "Les Décodeurs du Monde retracent l’évolution des prises de position de David Lisnard, depuis son vote en faveur d’Emmanuel Macron en 2022 jusqu’à ses récents positionnements sur l’union des droites.",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/11/27/les-subtiles-oscillations-de-david-lisnard-du-vote-macron-a-la-main-tendue-au-rn_6815839_4355770.html"
+    },
+    {
+      "id": "backseat-ecolos-lisnard-20261127",
+      "people": [
+        "melenchon",
+        "tondelier",
+        "lisnard"
+      ],
+      "media": "backseat",
+      "show": "backseat-emission",
+      "date": "2026-11-27",
+      "format": "Vidéo",
+      "title": "Backseat : Les Écologistes face au ralliement à Jean-Luc Mélenchon, et l’ascension de David Lisnard à droite",
+      "summary": "Dans l’émission hebdomadaire sur YouTube et Twitch, Jean Massiet et les chroniqueurs analysent les discussions entre Les Écologistes, Génération.s et LFI ainsi que la dynamique de la candidature de David Lisnard.",
+      "url": "https://www.youtube.com/watch?v=2EI7LjPwjys"
+    },
+    {
+      "id": "arte-28min-lisnard-pac-20261127",
+      "people": [
+        "lisnard"
+      ],
+      "media": "arte",
+      "show": "arte-28min",
+      "date": "2026-11-27",
+      "format": "Vidéo",
+      "title": "28 Minutes (Arte) : la percée de David Lisnard dans les sondages présidentiels décryptée par Le Club",
+      "summary": "Sur Arte, Renaud Dély et les intervenants du Club commentent la progression de David Lisnard dans les enquêtes d’opinion à cinq mois du premier tour, ainsi que les enjeux européens autour de la PAC.",
+      "url": "https://www.youtube.com/watch?v=K4FyyKn2WSo"
+    },
+    {
+      "id": "rmc-philippe-vaccin-grippe-20261127",
+      "people": [
+        "philippe"
+      ],
+      "media": "rmc",
+      "date": "2026-11-27",
+      "format": "Interview",
+      "title": "Santé : Édouard Philippe propose l’obligation vaccinale contre la grippe pour les soignants et résidents d’Ehpad",
+      "summary": "RMC revient sur la présentation du volet santé du programme d’Édouard Philippe à l’Institut Curie, incluant l’obligation vaccinale antigrippale en Ehpad et une « loi Évin des écrans ».",
+      "url": "https://rmc.bfmtv.com/actualites/politique/vaccin-contre-la-grippe-edouard-philippe-propose-l-obligation-pour-soignants-et-residents-d-ehpad-les-autres-candidats-partages_AV-202611270427.html"
+    },
+    {
+      "id": "cnews-zemmour-derniere-campagne-20261126",
+      "people": [
+        "eric-zemmour"
+      ],
+      "media": "cnews",
+      "date": "2026-11-26",
+      "format": "Interview",
+      "title": "Éric Zemmour annonce sur CNews qu’il ne se représentera plus après 2027 et revient sur sa position sur la primaire",
+      "summary": "Invité de l’émission Objectif Élysée 2027 sur CNews, le candidat de Reconquête indique que 2027 sera sa dernière campagne présidentielle et assume avoir changé d’avis sur le principe d’une primaire à droite.",
+      "url": "https://www.cnews.fr/france/2026-11-26/cest-ma-derniere-campagne-eric-zemmour-annonce-quil-ne-se-representera-plus-apres"
+    },
+    {
       "id": "lemonde-melenchon-berlin-20261128",
       "people": [
         "melenchon"
