@@ -1,17 +1,18 @@
 'use strict';
 
-const DATA_VERSION = 'election-guide-2027';
-const tabs = new Set(['explore', 'faq', 'candidats', 'quiz', 'actualites', 'sondages', 'election', 'sources', 'saved']);
+const DATA_VERSION = 'shuffle-proposals-2027';
+const tabs = new Set(['explore', 'faq', 'candidats', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
+const bilanTabOrder = ['governments', 'reforms', 'crises'];
 
 const cache = {};
-let core, profilesData, faqData, quizData, mediaData, newsData, pollsData;
+let core, profilesData, faqData, quizData, mediaData, newsData, pollsData, bilanData;
 let mediaById = new Map(), showById = new Map(), ownerById = new Map();
-let faqReady = false, quizReady = false, profilesReady = false, newsReady = false, pollsReady = false;
+let faqReady = false, quizReady = false, profilesReady = false, newsReady = false, pollsReady = false, bilanReady = false;
 
 let proposalMode = 'cards', proposalModeManual = false;
 let view = tabFromUrl();
-let selected = new Set(), theme = 'all', query = '', sourceType = 'all', saved = new Set();
+let selected = new Set(), theme = 'all', query = '', sourceType = 'all', saved = new Set(), hiddenCandidates = new Set();
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,6 +21,45 @@ const normalize = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]
 const isYouTubeUrl = url => typeof url === 'string' && /(?:youtube\.com\/|youtu\.be\/)/i.test(url);
 
 try { saved = new Set(JSON.parse(localStorage.getItem('comparateur-favoris') || '[]')); } catch {}
+try { hiddenCandidates = new Set(JSON.parse(localStorage.getItem('comparateur-candidats-masques') || '[]')); } catch {}
+
+function saveHiddenCandidates() {
+  try { localStorage.setItem('comparateur-candidats-masques', JSON.stringify([...hiddenCandidates])); } catch {}
+}
+
+function formatCandidateName(name) {
+  const s = String(name ?? '').trim();
+  if (!s) return s;
+  if (/\ble pen$/i.test(s)) return s.replace(/\ble pen$/i, 'LE PEN');
+  if (/\bde villepin$/i.test(s)) return s.replace(/\bde villepin$/i, 'de VILLEPIN');
+  const idx = s.lastIndexOf(' ');
+  if (idx === -1) return s.toLocaleUpperCase('fr-FR');
+  return `${s.slice(0, idx)} ${s.slice(idx + 1).toLocaleUpperCase('fr-FR')}`;
+}
+
+function candidateLastName(person) {
+  const s = String(person?.name ?? '').trim();
+  if (/\ble pen$/i.test(s)) return 'LE PEN';
+  if (/\bde villepin$/i.test(s)) return 'de VILLEPIN';
+  const parts = s.split(/\s+/);
+  return parts[parts.length - 1] || s;
+}
+
+function candidateSortKey(person) {
+  const n = normalize(person.name).trim();
+  const special = n.match(/\b(le pen|de villepin)\b$/);
+  if (special) {
+    const surname = special[1] === 'de villepin' ? 'villepin' : special[1];
+    return `${surname} ${n}`;
+  }
+  const parts = n.split(/\s+/);
+  const last = parts[parts.length - 1] || n;
+  return `${last} ${n}`;
+}
+
+function visibleCandidates() {
+  return (core?.candidates ?? []).filter(c => !hiddenCandidates.has(c.id));
+}
 
 function jsonFrom(url) {
   return fetch(url).then(response => {
@@ -67,7 +107,8 @@ function sourceLink(p) {
 }
 
 function matchesSelection(p) {
-  return (!selected.size || selected.has(p.candidate)) &&
+  return !hiddenCandidates.has(p.candidate) &&
+    (!selected.size || selected.has(p.candidate)) &&
     (sourceType === 'all' || core.sources[p.source].type === sourceType) &&
     (!query || normalize([p.title, p.detail, candidate(p.candidate).name, topic(p.theme)].join(' ')).includes(normalize(query))) &&
     (view !== 'saved' || saved.has(p.id));
@@ -83,11 +124,12 @@ function card(p) {
 }
 
 function renderNavigation() {
-  $('.hero').hidden = ['candidats', 'quiz', 'actualites', 'sondages', 'election'].includes(view);
+  $('.hero').hidden = ['candidats', 'quiz', 'actualites', 'sondages', 'election', 'bilan'].includes(view);
   $('#quiz').hidden = view !== 'quiz';
   $('#actualites').hidden = view !== 'actualites';
   $('#sondages').hidden = view !== 'sondages';
   $('#election').hidden = view !== 'election';
+  $('#bilan').hidden = view !== 'bilan';
   $('#workspace').hidden = !['explore', 'saved'].includes(view);
   $('#faq').hidden = view !== 'faq';
   $('#candidats').hidden = view !== 'candidats';
@@ -106,6 +148,7 @@ function render() {
   if (view === 'actualites') { ensureNewsLoaded(); return; }
   if (view === 'sondages') { ensurePollsLoaded(); return; }
   if (view === 'election') { renderElectionGuide(); return; }
+  if (view === 'bilan') { ensureBilanLoaded(); return; }
   if (!['explore', 'saved'].includes(view)) return;
 
   const isCompare = view === 'explore' && proposalMode === 'table';
@@ -200,13 +243,14 @@ function showFaqQuestion(id) {
     button.setAttribute('aria-pressed', String(button.dataset.faqQuestion === id));
   }
   $('#faqQuestion').textContent = question.title;
-  const candidatesWithAnswers = core.candidates.filter(person => question.answers[person.id]);
-  const candidatesWithoutAnswers = core.candidates.filter(person => !question.answers[person.id]);
+  const visible = visibleCandidates();
+  const candidatesWithAnswers = visible.filter(person => question.answers[person.id]);
+  const candidatesWithoutAnswers = visible.filter(person => !question.answers[person.id]);
   const hideMissing = Boolean($('#faqHideMissing')?.checked);
   const orderedCandidates = hideMissing ? candidatesWithAnswers : [...candidatesWithAnswers, ...candidatesWithoutAnswers];
   const cov = $('#faqCoverage');
   if (cov) {
-    cov.textContent = `${candidatesWithAnswers.length} personnalité${candidatesWithAnswers.length > 1 ? 's' : ''} documentée${candidatesWithAnswers.length > 1 ? 's' : ''} sur ${core.candidates.length}`;
+    cov.textContent = `${candidatesWithAnswers.length} personnalité${candidatesWithAnswers.length > 1 ? 's' : ''} documentée${candidatesWithAnswers.length > 1 ? 's' : ''} sur ${visible.length}${hiddenCandidates.size ? ` (${hiddenCandidates.size} masquée${hiddenCandidates.size > 1 ? 's' : ''})` : ''}`;
   }
   $('#faqAnswers').innerHTML = orderedCandidates.map(person => {
     const answer = question.answers[person.id];
@@ -247,14 +291,16 @@ function renderRosterNote() {
   const label = official ? 'candidatures validées' : 'candidatures et intentions annoncées';
   const note = official ? 'Le Conseil constitutionnel a publié la liste.'
     : 'Le Conseil constitutionnel publiera la liste officielle après examen des parrainages.';
-  $('#rosterStatus').innerHTML = `<strong>${core.candidates.length} ${label}</strong><span>Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${profileLink(roster.authority.url, roster.authority.label)}</span>`;
-  $('#proposalRosterStatus').textContent = official ? 'Liste officielle du Conseil constitutionnel' : 'Liste provisoire · Candidatures et intentions annoncées';
+  const visCount = visibleCandidates().length;
+  const hiddenSuffix = hiddenCandidates.size ? ` · ${hiddenCandidates.size} masqué${hiddenCandidates.size > 1 ? 's' : ''}` : '';
+  $('#rosterStatus').innerHTML = `<strong>${visCount} ${label}</strong><span>Classés par ordre alphabétique (nom de famille) · Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${profileLink(roster.authority.url, roster.authority.label)}${hiddenSuffix}</span>`;
+  $('#proposalRosterStatus').textContent = (official ? 'Liste officielle · Tri alphabétique' : 'Liste provisoire · Tri alphabétique (nom)') + hiddenSuffix;
   $('#rosterReference').innerHTML = profileLink(roster.authority.url, roster.authority.label);
 }
 
 function candidateChoices(input) {
   const words = normalize(input?.value ?? '').match(/[a-z0-9]+/g) ?? [];
-  return core.candidates.filter(person => {
+  return visibleCandidates().filter(person => {
     const nameAndParty = normalize(person.name + ' ' + person.party);
     return words.every(word => nameAndParty.includes(word));
   });
@@ -340,7 +386,9 @@ function setupProfiles() {
   });
   profile.addEventListener('keydown', handleProfileTabKey);
   renderProfileChoices();
-  if (core.candidates.length) showProfile(core.candidates[0].id);
+  const initialList = visibleCandidates();
+  if (initialList.length) showProfile(initialList[0].id);
+  else if (core.candidates.length) showProfile(core.candidates[0].id);
 }
 
 function ageInYears(birthDate, now = new Date()) {
@@ -1003,7 +1051,7 @@ function renderQuiz(focus = false) {
         </div>${credit}`;
     } else {
       const answered = [...answers.values()].filter(Number.isInteger).length;
-      const ranking = core.candidates.map(person => scoreQuiz(person, answers))
+      const ranking = visibleCandidates().map(person => scoreQuiz(person, answers))
         .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || b.comparable.length - a.comparable.length);
       const scored = ranking.filter(item => item.score !== null);
       const unscored = ranking.filter(item => item.score === null);
@@ -2123,8 +2171,14 @@ function renderPolls() {
 
   // Compute averages per candidate across filtered polls
   const stats = new Map();
+  let hiddenInPolls = 0;
+  const hiddenPollIds = new Set();
   for (const poll of filtered) {
     for (const [cid, val] of Object.entries(poll.scores)) {
+      if (hiddenCandidates.has(cid)) {
+        hiddenPollIds.add(cid);
+        continue;
+      }
       if (!stats.has(cid)) stats.set(cid, { cid, values: [], latest: null, latestDate: '' });
       const s = stats.get(cid);
       s.values.push(val);
@@ -2134,6 +2188,7 @@ function renderPolls() {
       }
     }
   }
+  hiddenInPolls = hiddenPollIds.size;
   const ranked = [...stats.values()].map(s => {
     const sum = s.values.reduce((a, b) => a + b, 0);
     return {
@@ -2153,7 +2208,7 @@ function renderPolls() {
     <div class="polls-panel-head">
       <div>
         <h3>Classement moyen · 1er tour</h3>
-        <p class="aux-note">Moyenne des intentions de vote sur les ${filtered.length} sondage${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}. Cliquez sur un candidat pour mettre en avant sa courbe ci-dessous.</p>
+        <p class="aux-note">Moyenne des intentions de vote sur les ${filtered.length} sondage${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}. Cliquez sur un candidat pour mettre en avant sa courbe ci-dessous.${hiddenInPolls ? ` <strong>(${hiddenInPolls} personnalité${hiddenInPolls > 1 ? 's' : ''} masquée${hiddenInPolls > 1 ? 's' : ''} via vos préférences ⚙)</strong>` : ''}</p>
       </div>
       <span class="polls-period-pill">${pollsPeriod === '30d' ? '30 derniers jours' : 'Sept.–nov. 2026'}</span>
     </div>
@@ -2234,7 +2289,7 @@ function renderPolls() {
       const opacity = dimmed ? 0.2 : 0.95;
       const dAttr = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
       const lastPt = pts[pts.length - 1];
-      const shortName = person.name.split(' ').slice(-1)[0];
+      const shortName = candidateLastName(person);
       return `<g opacity="${opacity}">
         ${pts.length > 1 ? `<path d="${dAttr}" fill="none" stroke="${esc(person.color)}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
         ${pts.map(pt => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${pollsHighlightCandidate === cid ? 4.8 : 3.6}" fill="${esc(person.color)}" stroke="#fff" stroke-width="1.4"><title>${esc(person.name)} · ${fmt1.format(pt.val)} % (${esc(pt.poll.institute)}, ${esc(pt.poll.fieldwork)})</title></circle>`).join('')}
@@ -2440,6 +2495,411 @@ function renderElectionGuide() {
 }
 
 /* ===========================
+   LAZY LOAD: BILAN QUINQUENNAT (2017–2026)
+   =========================== */
+let activeBilanTab = 'governments';
+let bilanTerm = 'all';
+let bilanTheme = 'all';
+
+function ensureBilanLoaded() {
+  if (bilanReady) {
+    renderActiveBilanView();
+    return Promise.resolve();
+  }
+  $('#bilanGovTimeline').innerHTML = '<li class="empty">Chargement du bilan des quinquennats…</li>';
+  return loadDataset('bilan').then(d => {
+    bilanData = d;
+    if (!bilanReady) {
+      bilanReady = true;
+      setupBilan();
+    } else {
+      renderActiveBilanView();
+    }
+  }).catch(() => {
+    $('#bilanGovTimeline').innerHTML = '<li class="empty">Le bilan n’a pas pu être chargé. Rechargez la page.</li>';
+  });
+}
+
+function setBilanTab(tab, focus = false) {
+  if (!bilanTabOrder.includes(tab)) return;
+  activeBilanTab = tab;
+  for (const btn of $('#bilanSubtabs').querySelectorAll('[data-bilan-tab]')) {
+    const isSel = btn.dataset.bilanTab === tab;
+    btn.setAttribute('aria-selected', String(isSel));
+    btn.tabIndex = isSel ? 0 : -1;
+    if (isSel && focus) btn.focus();
+  }
+  $('#bilanPanelGovernments').hidden = tab !== 'governments';
+  $('#bilanPanelReforms').hidden = tab !== 'reforms';
+  $('#bilanPanelCrises').hidden = tab !== 'crises';
+  $('#bilanThemeWrap').hidden = tab !== 'reforms';
+  renderActiveBilanView();
+}
+
+function setupBilan() {
+  $('#bilanIntro').textContent = bilanData.intro || '';
+  $('#bilanGovCount').textContent = String(bilanData.governments.length);
+  $('#bilanReformCount').textContent = String(bilanData.reforms.length);
+  $('#bilanCrisisCount').textContent = String(bilanData.crises.length);
+
+  const themes = [...new Set(bilanData.reforms.map(r => r.theme))].sort((a, b) => a.localeCompare(b, 'fr'));
+  $('#bilanThemeFilters').innerHTML = '<button type="button" class="news-chip" data-bilan-theme="all" aria-pressed="true">Toutes</button>' +
+    themes.map(t => `<button type="button" class="news-chip" data-bilan-theme="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+
+  const subtabs = $('#bilanSubtabs');
+  subtabs.addEventListener('click', e => {
+    const btn = e.target.closest('[data-bilan-tab]');
+    if (btn) setBilanTab(btn.dataset.bilanTab);
+  });
+  subtabs.addEventListener('keydown', e => {
+    const btn = e.target.closest('[data-bilan-tab]');
+    if (!btn || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const idx = bilanTabOrder.indexOf(btn.dataset.bilanTab);
+    let next = 0;
+    if (e.key === 'End') next = bilanTabOrder.length - 1;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + bilanTabOrder.length) % bilanTabOrder.length;
+    else if (e.key === 'ArrowRight') next = (idx + 1) % bilanTabOrder.length;
+    setBilanTab(bilanTabOrder[next], true);
+  });
+
+  $('#bilanTermFilters').addEventListener('click', e => {
+    const btn = e.target.closest('[data-bilan-term]');
+    if (!btn) return;
+    bilanTerm = btn.dataset.bilanTerm;
+    for (const b of $('#bilanTermFilters').querySelectorAll('[data-bilan-term]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.bilanTerm === bilanTerm));
+    }
+    renderActiveBilanView();
+  });
+
+  $('#bilanThemeFilters').addEventListener('click', e => {
+    const btn = e.target.closest('[data-bilan-theme]');
+    if (!btn) return;
+    bilanTheme = btn.dataset.bilanTheme;
+    for (const b of $('#bilanThemeFilters').querySelectorAll('[data-bilan-theme]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.bilanTheme === bilanTheme));
+    }
+    renderActiveBilanView();
+  });
+
+  $('#bilanSearch').addEventListener('input', renderActiveBilanView);
+  $('#resetBilan').addEventListener('click', () => {
+    bilanTerm = 'all';
+    bilanTheme = 'all';
+    $('#bilanSearch').value = '';
+    for (const b of $('#bilanTermFilters').querySelectorAll('[data-bilan-term]')) b.setAttribute('aria-pressed', String(b.dataset.bilanTerm === 'all'));
+    for (const b of $('#bilanThemeFilters').querySelectorAll('[data-bilan-theme]')) b.setAttribute('aria-pressed', String(b.dataset.bilanTheme === 'all'));
+    renderActiveBilanView();
+  });
+
+  $('#bilan').addEventListener('click', e => {
+    const jump = e.target.closest('[data-open-candidate-profile]');
+    if (!jump) return;
+    const cid = jump.dataset.openCandidateProfile;
+    if (hiddenCandidates.has(cid)) {
+      hiddenCandidates.delete(cid);
+      saveHiddenCandidates();
+      applyHiddenCandidatesEverywhere();
+    }
+    changeView('candidats');
+    ensureProfilesLoaded().then(() => {
+      showProfile(cid);
+      $('#candidats').scrollIntoView({ block: 'start' });
+    });
+  });
+
+  setBilanTab(activeBilanTab);
+}
+
+function renderActiveBilanView() {
+  if (!bilanReady) return;
+  const q = $('#bilanSearch').value.trim();
+  const words = q ? normalize(q).split(/\s+/) : [];
+  const hasFilter = bilanTerm !== 'all' || (activeBilanTab === 'reforms' && bilanTheme !== 'all') || Boolean(q);
+  $('#resetBilan').hidden = !hasFilter;
+
+  if (activeBilanTab === 'governments') {
+    const rankOrder = [
+      ['pm', 'Chef du Gouvernement'],
+      ['etat', 'Ministres d’État'],
+      ['ministre', 'Ministres de plein exercice'],
+      ['delegue', 'Ministres délégués et ministres auprès'],
+      ['secretaire', 'Secrétaires d’État']
+    ];
+    const list = bilanData.governments.filter(g => {
+      if (bilanTerm !== 'all' && g.term !== bilanTerm) return false;
+      if (!words.length) return true;
+      const hay = normalize([g.name, g.pm, g.periodLabel, g.context, ...g.ministers.map(m => m.role + ' ' + m.name)].join(' '));
+      return words.every(w => hay.includes(w));
+    });
+    $('#bilanSummary').textContent = `${list.length} gouvernement${list.length > 1 ? 's' : ''} affiché${list.length > 1 ? 's' : ''} (du plus récent au plus ancien)`;
+    $('#bilanGovTimeline').innerHTML = list.length ? list.map((g, idx) => {
+      const counts = { etat: 0, ministre: 0, delegue: 0, secretaire: 0 };
+      for (const m of g.ministers) {
+        if (counts[m.rank] !== undefined) counts[m.rank]++;
+      }
+      const breakdownParts = [];
+      if (counts.etat) breakdownParts.push(`${counts.etat} min. d’État`);
+      if (counts.ministre) breakdownParts.push(`${counts.ministre} ministres`);
+      if (counts.delegue) breakdownParts.push(`${counts.delegue} délégués`);
+      if (counts.secretaire) breakdownParts.push(`${counts.secretaire} secrétaires d’État`);
+      const groupsHtml = rankOrder.map(([rankKey, rankLabel]) => {
+        const members = g.ministers.filter(m => (m.rank || 'ministre') === rankKey);
+        if (!members.length) return '';
+        return `<div class="bilan-rank-group">
+          <h4 class="bilan-rank-heading">${esc(rankLabel)} <span>(${members.length})</span></h4>
+          <ul class="bilan-ministers-grid">
+            ${members.map(m => {
+              const displayName = m.candidateId ? (candidate(m.candidateId)?.name || m.name) : m.name;
+              const isHit = words.length > 0 && words.every(w => normalize(m.role + ' ' + m.name + ' ' + displayName).includes(w));
+              return `<li${isHit ? ' class="bilan-minister-hit"' : ''}>
+                <span class="bilan-minister-role">${esc(m.role)}</span>
+                <strong>${m.candidateId ? `<button type="button" class="owner-jump-btn" data-open-candidate-profile="${esc(m.candidateId)}">${esc(displayName)}</button>` : esc(displayName)}</strong>
+              </li>`;
+            }).join('')}
+          </ul>
+        </div>`;
+      }).join('');
+
+      return `
+      <li class="bilan-timeline-item${!g.end ? ' bilan-item-current' : ''}">
+        <div class="bilan-tl-marker" aria-hidden="true">${list.length - idx}</div>
+        <article class="bilan-card">
+          <div class="bilan-card-head">
+            <div>
+              <div class="bilan-badges">
+                <span class="news-tag">${g.term === '2017-2022' ? '1er quinquennat' : '2nd quinquennat'}</span>
+                <span class="bilan-duration-pill${!g.end ? ' bilan-duration-live' : ''}">${esc(g.durationLabel)}</span>
+              </div>
+              <h3>${esc(g.name)}</h3>
+              <p class="bilan-period">${esc(g.periodLabel)}</p>
+            </div>
+            ${g.pmCandidateId ? `<button type="button" class="poll-profile-link" data-open-candidate-profile="${esc(g.pmCandidateId)}">Fiche ${esc(candidate(g.pmCandidateId)?.name || g.pm)} →</button>` : ''}
+          </div>
+          <p class="bilan-context">${esc(g.context)}</p>
+          <details class="bilan-ministers-box" ${idx === 0 || words.length > 0 ? 'open' : ''}>
+            <summary>Composition complète (${g.ministers.length} membres${breakdownParts.length ? ' · ' + breakdownParts.join(', ') : ''})</summary>
+            ${groupsHtml}
+          </details>
+          <p class="profile-record-source">${profileLink(g.source.url, g.source.label)}</p>
+        </article>
+      </li>`;
+    }).join('') : '<li class="empty">Aucun gouvernement ne correspond à ces filtres.</li>';
+  } else if (activeBilanTab === 'reforms') {
+    const list = bilanData.reforms.filter(r => {
+      if (bilanTerm !== 'all' && r.term !== bilanTerm) return false;
+      if (bilanTheme !== 'all' && r.theme !== bilanTheme) return false;
+      if (!words.length) return true;
+      const hay = normalize([r.year, r.theme, r.title, r.summary, r.argumentsFor, r.argumentsAgainst].join(' '));
+      return words.every(w => hay.includes(w));
+    });
+    $('#bilanSummary').textContent = `${list.length} réforme${list.length > 1 ? 's' : ''} majeure${list.length > 1 ? 's' : ''} affichée${list.length > 1 ? 's' : ''}`;
+    $('#bilanReformsGrid').innerHTML = list.length ? list.map(r => `
+      <article class="bilan-reform-card">
+        <div class="bilan-badges">
+          <span class="bilan-year-badge">${esc(r.year)}</span>
+          <span class="news-tag">${esc(r.theme)}</span>
+          <span class="bilan-duration-pill">${r.term === '2017-2022' ? '1er quinquennat' : '2nd quinquennat'}</span>
+        </div>
+        <h3>${esc(r.title)}</h3>
+        <p class="bilan-context">${esc(r.summary)}</p>
+        <div class="bilan-balance">
+          <div class="bilan-bal-col bilan-bal-for">
+            <span>Objectifs &amp; points mis en avant</span>
+            <p>${esc(r.argumentsFor)}</p>
+          </div>
+          <div class="bilan-bal-col bilan-bal-against">
+            <span>Critiques &amp; limites relevées</span>
+            <p>${esc(r.argumentsAgainst)}</p>
+          </div>
+        </div>
+        <p class="profile-record-source">${profileLink(r.source.url, r.source.label)}</p>
+      </article>`).join('') : '<div class="empty">Aucune réforme ne correspond à ces filtres.</div>';
+  } else {
+    const list = bilanData.crises.filter(c => {
+      if (bilanTerm !== 'all' && c.term !== bilanTerm) return false;
+      if (!words.length) return true;
+      const hay = normalize([c.period, c.category, c.title, c.summary, c.response, c.impact].join(' '));
+      return words.every(w => hay.includes(w));
+    });
+    $('#bilanSummary').textContent = `${list.length} crise${list.length > 1 ? 's' : ''} majeure${list.length > 1 ? 's' : ''} affichée${list.length > 1 ? 's' : ''} (chronologie 2018–2026)`;
+    $('#bilanCrisesTimeline').innerHTML = list.length ? list.map((c, idx) => `
+      <li class="bilan-timeline-item">
+        <div class="bilan-tl-marker bilan-tl-crisis" aria-hidden="true">${idx + 1}</div>
+        <article class="bilan-card bilan-crisis-card">
+          <div class="bilan-badges">
+            <span class="bilan-year-badge">${esc(c.period)}</span>
+            <span class="bilan-crisis-cat">${esc(c.category)}</span>
+            <span class="bilan-duration-pill">${c.term === '2017-2022' ? '1er quinquennat' : '2nd quinquennat'}</span>
+          </div>
+          <h3>${esc(c.title)}</h3>
+          <p class="bilan-context">${esc(c.summary)}</p>
+          <div class="bilan-balance">
+            <div class="bilan-bal-col">
+              <span>Réponses publiques engagées</span>
+              <p>${esc(c.response)}</p>
+            </div>
+            <div class="bilan-bal-col">
+              <span>Conséquences durables</span>
+              <p>${esc(c.impact)}</p>
+            </div>
+          </div>
+          <p class="profile-record-source">${profileLink(c.source.url, c.source.label)}</p>
+        </article>
+      </li>`).join('') : '<li class="empty">Aucune crise ne correspond à ces filtres.</li>';
+  }
+}
+
+/* ===========================
+   PREFERENCES : MASQUER DES CANDIDATS (⚙) & MENU BURGER MOBILE
+   =========================== */
+function syncHiddenBadge() {
+  const badge = $('#hiddenCountBadge');
+  if (!badge) return;
+  badge.hidden = hiddenCandidates.size === 0;
+  badge.textContent = String(hiddenCandidates.size);
+  const btn = $('#settingsBtn');
+  if (btn) {
+    btn.title = hiddenCandidates.size
+      ? `${hiddenCandidates.size} candidat${hiddenCandidates.size > 1 ? 's' : ''} masqué${hiddenCandidates.size > 1 ? 's' : ''} · Gérer les candidats affichés`
+      : 'Gérer les candidats affichés';
+  }
+}
+
+function renderSettingsList() {
+  if (!core) return;
+  const q = normalize($('#settingsSearch')?.value ?? '').trim();
+  const words = q ? q.split(/\s+/) : [];
+  const total = core.candidates.length;
+  const visibleCount = total - hiddenCandidates.size;
+  const counter = $('#settingsCounter');
+  if (counter) counter.textContent = `${visibleCount} / ${total} candidats affichés`;
+  const showAllBtn = $('#settingsShowAll');
+  if (showAllBtn) showAllBtn.hidden = hiddenCandidates.size === 0;
+
+  const list = core.candidates.filter(c => {
+    if (!words.length) return true;
+    const hay = normalize(c.name + ' ' + c.party);
+    return words.every(w => hay.includes(w));
+  });
+
+  $('#settingsCandidateList').innerHTML = list.length ? list.map(person => {
+    const isVisible = !hiddenCandidates.has(person.id);
+    return `<li class="settings-item${isVisible ? '' : ' is-hidden-cand'}">
+      <label>
+        <input type="checkbox" data-toggle-hidden="${esc(person.id)}" ${isVisible ? 'checked' : ''}>
+        ${profilePortrait(person, true)}
+        <span class="settings-item-info">
+          <strong>${esc(person.name)}</strong>
+          <small>${esc(person.party)}</small>
+        </span>
+        <span class="settings-item-state">${isVisible ? 'Affiché' : 'Masqué'}</span>
+      </label>
+    </li>`;
+  }).join('') : '<li class="candidate-empty">Aucun candidat trouvé.</li>';
+}
+
+function applyHiddenCandidatesEverywhere() {
+  if (!core) return;
+  // Clean up selected/active state for newly hidden candidates
+  for (const id of [...selected]) {
+    if (hiddenCandidates.has(id)) selected.delete(id);
+  }
+  if (!proposalModeManual) {
+    proposalMode = selected.size >= 2 ? 'table' : 'cards';
+  }
+  if (newsCandidate && hiddenCandidates.has(newsCandidate)) newsCandidate = '';
+
+  syncHiddenBadge();
+  $('#candidateTotal').textContent = visibleCandidates().length;
+  renderRosterNote();
+  renderProposalCandidates();
+  if (profilesReady) {
+    renderProfileChoices();
+    if (hiddenCandidates.has(activeProfile)) {
+      const first = visibleCandidates()[0];
+      if (first) showProfile(first.id);
+    }
+  }
+  if (newsReady) {
+    renderNewsCandidateStrip();
+    renderActiveNewsView();
+  }
+  if (faqReady && activeFaqId) showFaqQuestion(activeFaqId);
+  if (pollsReady) renderPolls();
+  if (quizReady && quizRun && !quizRun.questions[quizRun.index]) renderQuiz();
+  render();
+}
+
+function openSettingsModal() {
+  if (!core) return;
+  renderSettingsList();
+  $('#candidateSettingsModal').hidden = false;
+  document.body.classList.add('modal-open');
+  $('#settingsSearch')?.focus();
+}
+
+function closeSettingsModal() {
+  $('#candidateSettingsModal').hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
+function setMobileMenuOpen(open) {
+  const nav = $('#mainNav');
+  const btn = $('#mobileMenuBtn');
+  const backdrop = $('#mobileMenuBackdrop');
+  if (!nav || !btn) return;
+  nav.classList.toggle('is-open', open);
+  btn.setAttribute('aria-expanded', String(open));
+  btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  if (backdrop) backdrop.hidden = !open;
+  document.body.classList.toggle('nav-open', open);
+}
+
+$('#mobileMenuBtn')?.addEventListener('click', () => {
+  const isOpen = $('#mainNav')?.classList.contains('is-open');
+  setMobileMenuOpen(!isOpen);
+});
+$('#mobileMenuBackdrop')?.addEventListener('click', () => setMobileMenuOpen(false));
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1080) setMobileMenuOpen(false);
+});
+
+$('#settingsBtn')?.addEventListener('click', () => {
+  setMobileMenuOpen(false);
+  openSettingsModal();
+});
+$('#closeSettingsBtn')?.addEventListener('click', closeSettingsModal);
+$('#doneSettingsBtn')?.addEventListener('click', closeSettingsModal);
+$('#candidateSettingsModal')?.addEventListener('click', e => {
+  if (e.target.id === 'candidateSettingsModal') closeSettingsModal();
+});
+$('#settingsSearch')?.addEventListener('input', renderSettingsList);
+$('#settingsShowAll')?.addEventListener('click', () => {
+  hiddenCandidates.clear();
+  saveHiddenCandidates();
+  renderSettingsList();
+  applyHiddenCandidatesEverywhere();
+});
+$('#settingsCandidateList')?.addEventListener('change', e => {
+  const input = e.target.closest('[data-toggle-hidden]');
+  if (!input) return;
+  const cid = input.dataset.toggleHidden;
+  if (input.checked) hiddenCandidates.delete(cid);
+  else hiddenCandidates.add(cid);
+  saveHiddenCandidates();
+  renderSettingsList();
+  applyHiddenCandidatesEverywhere();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!$('#candidateSettingsModal')?.hidden) closeSettingsModal();
+    setMobileMenuOpen(false);
+  }
+});
+
+/* ===========================
    ROUTING & BOOTSTRAP
    =========================== */
 function tabFromUrl() {
@@ -2510,6 +2970,7 @@ document.addEventListener('click', e => {
 
   const v = e.target.closest('[data-view]');
   if (v) {
+    setMobileMenuOpen(false);
     changeView(v.dataset.view);
     if (v.closest('footer, #candidateProfile')) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -2589,9 +3050,27 @@ if (scrollTopBtn) {
   syncScrollTop();
 }
 
+function shuffleInPlace(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 loadDataset('core').then(d => {
   core = d;
-  $('#candidateTotal').textContent = core.candidates.length;
+  // Format candidate surnames in UPPERCASE and sort alphabetically by last name
+  for (const c of core.candidates) c.name = formatCandidateName(c.name);
+  core.candidates.sort((a, b) => candidateSortKey(a).localeCompare(candidateSortKey(b), 'fr'));
+  // Shuffle proposals once per page load for impartiality (respecting active & hidden candidate filters)
+  shuffleInPlace(core.proposals);
+  // Drop stale hidden candidate IDs if any
+  const validIds = new Set(core.candidates.map(c => c.id));
+  hiddenCandidates = new Set([...hiddenCandidates].filter(id => validIds.has(id)));
+  syncHiddenBadge();
+
+  $('#candidateTotal').textContent = visibleCandidates().length;
   $('#proposalTotal').textContent = core.proposals.length;
   $('#methodProposalTotal').textContent = core.proposals.length;
   $('#methodCandidateTotal').textContent = core.candidates.length;
@@ -2602,6 +3081,7 @@ loadDataset('core').then(d => {
 
   renderRosterNote();
   $('#workspace').addEventListener('error', hideFailedPortrait, true);
+  $('#candidateSettingsModal')?.addEventListener('error', hideFailedPortrait, true);
   $('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);
   renderProposalCandidates();
   render();

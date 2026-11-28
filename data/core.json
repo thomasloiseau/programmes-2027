@@ -17,7 +17,7 @@
   "candidates": [
     {
       "id": "lisnard",
-      "name": "David Lisnard",
+      "name": "David LISNARD",
       "party": "Nouvelle Énergie",
       "initials": "DL",
       "color": "#40617b",
@@ -37,7 +37,7 @@
     },
     {
       "id": "melenchon",
-      "name": "Jean-Luc Mélenchon",
+      "name": "Jean-Luc MÉLENCHON",
       "party": "La France insoumise",
       "initials": "JM",
       "color": "#9d4b47",
@@ -57,7 +57,7 @@
     },
     {
       "id": "lepen",
-      "name": "Marine Le Pen",
+      "name": "Marine LE PEN",
       "party": "Rassemblement national",
       "initials": "ML",
       "color": "#344d78",
@@ -77,7 +77,7 @@
     },
     {
       "id": "attal",
-      "name": "Gabriel Attal",
+      "name": "Gabriel ATTAL",
       "party": "Renaissance",
       "initials": "GA",
       "color": "#8a6841",
@@ -97,7 +97,7 @@
     },
     {
       "id": "philippe",
-      "name": "Édouard Philippe",
+      "name": "Édouard PHILIPPE",
       "party": "Horizons",
       "initials": "EP",
       "color": "#397b7c",
@@ -117,7 +117,7 @@
     },
     {
       "id": "riner",
-      "name": "Teddy Riner",
+      "name": "Teddy RINER",
       "party": "Sans étiquette",
       "initials": "TR",
       "color": "#725789",
@@ -137,7 +137,7 @@
     },
     {
       "id": "glucksmann",
-      "name": "Raphaël Glucksmann",
+      "name": "Raphaël GLUCKSMANN",
       "party": "Place publique",
       "initials": "RG",
       "color": "#a44f73",
@@ -157,7 +157,7 @@
     },
     {
       "id": "retailleau",
-      "name": "Bruno Retailleau",
+      "name": "Bruno RETAILLEAU",
       "party": "Les Républicains",
       "initials": "BR",
       "color": "#365b96",
@@ -177,7 +177,7 @@
     },
     {
       "id": "tondelier",
-      "name": "Marine Tondelier",
+      "name": "Marine TONDELIER",
       "party": "Les Écologistes",
       "initials": "MT",
       "color": "#56803e",
@@ -197,7 +197,7 @@
     },
     {
       "id": "nathalie-arthaud",
-      "name": "Nathalie Arthaud",
+      "name": "Nathalie ARTHAUD",
       "party": "Lutte ouvrière",
       "initials": "NA",
       "color": "#46675e",
@@ -216,7 +216,7 @@
     },
     {
       "id": "francois-asselineau",
-      "name": "François Asselineau",
+      "name": "François ASSELINEAU",
       "party": "Union populaire républicaine",
       "initials": "FA",
       "color": "#46675e",
@@ -235,7 +235,7 @@
     },
     {
       "id": "delphine-batho",
-      "name": "Delphine Batho",
+      "name": "Delphine BATHO",
       "party": "Génération Écologie",
       "initials": "DB",
       "color": "#46675e",
@@ -254,7 +254,7 @@
     },
     {
       "id": "olivier-becht",
-      "name": "Olivier Becht",
+      "name": "Olivier BECHT",
       "party": "Sans étiquette (centre)",
       "initials": "OB",
       "color": "#46675e",
@@ -273,7 +273,7 @@
     },
     {
       "id": "xavier-bertrand",
-      "name": "Xavier Bertrand",
+      "name": "Xavier BERTRAND",
       "party": "Nous France",
       "initials": "XB",
       "color": "#46675e",
@@ -292,7 +292,7 @@
     },
     {
       "id": "karim-bouamrane",
-      "name": "Karim Bouamrane",
+      "name": "Karim BOUAMRANE",
       "party": "La France Humaine et Forte",
       "initials": "KB",
       "color": "#46675e",
@@ -311,7 +311,7 @@
     },
     {
       "id": "juan-branco",
-      "name": "Juan Branco",
+      "name": "Juan BRANCO",
       "party": "Les Ruches",
       "initials": "JB",
       "color": "#46675e",
@@ -330,7 +330,7 @@
     },
     {
       "id": "bernard-cazeneuve",
-      "name": "Bernard Cazeneuve",
+      "name": "Bernard CAZENEUVE",
       "party": "La Convention",
       "initials": "BC",
       "color": "#46675e",
@@ -349,7 +349,7 @@
     },
     {
       "id": "dominique-de-villepin",
-      "name": "Dominique de Villepin",
+      "name": "Dominique de VILLEPIN",
       "party": "La France humaniste",
       "initials": "DV",
       "color": "#46675e",
@@ -368,7 +368,7 @@
     },
     {
       "id": "nicolas-dupont-aignan",
-      "name": "Nicolas Dupont-Aignan",
+      "name": "Nicolas DUPONT-AIGNAN",
       "party": "Debout la France",
       "initials": "ND",
       "color": "#46675e",
@@ -387,7 +387,7 @@
     },
     {
       "id": "sylvain-durif",
-      "name": "Sylvain Durif",
+      "name": "Sylvain DURIF",
       "party": "Sans étiquette",
       "initials": "SD",
       "color": "#46675e",
@@ -406,7 +406,7 @@
     },
     {
       "id": "clara-egger",
-      "name": "Clara Egger",
+      "name": "Clara EGGER",
       "party": "Solution démocratique",
       "initials": "CE",
       "color": "#46675e",
@@ -425,7 +425,7 @@
     },
     {
       "id": "anasse-kazib",
-      "name": "Anasse Kazib",
+      "name": "Anasse KAZIB",
       "party": "Révolution permanente",
       "initials": "AK",
       "color": "#46675e",
@@ -444,7 +444,7 @@
     },
     {
       "id": "selma-labib",
-      "name": "Selma Labib",
+      "name": "Selma LABIB",
       "party": "NPA-Révolutionnaires",
       "initials": "SL",
       "color": "#46675e",
@@ -461,7 +461,7 @@
     },
     {
       "id": "francis-lalanne",
-      "name": "Francis Lalanne",
+      "name": "Francis LALANNE",
       "party": "France Libre",
       "initials": "FL",
       "color": "#46675e",
@@ -480,7 +480,7 @@
     },
     {
       "id": "mira-markovic",
-      "name": "Mira Markovic",
+      "name": "Mira MARKOVIC",
       "party": "Parti animaliste",
       "initials": "MM",
       "color": "#46675e",
@@ -497,7 +497,7 @@
     },
     {
       "id": "benoit-mathieu",
-      "name": "Benoît Mathieu",
+      "name": "Benoît MATHIEU",
       "party": "Sans étiquette",
       "initials": "BM",
       "color": "#46675e",
@@ -514,7 +514,7 @@
     },
     {
       "id": "antoine-mikolajczak",
-      "name": "Antoine Mikolajczak",
+      "name": "Antoine MIKOLAJCZAK",
       "party": "Équinoxe",
       "initials": "AM",
       "color": "#46675e",
@@ -531,7 +531,7 @@
     },
     {
       "id": "manolo-mlekuz",
-      "name": "Manolo Mlekuz",
+      "name": "Manolo MLEKUZ",
       "party": "Trajectoire",
       "initials": "MM",
       "color": "#46675e",
@@ -548,7 +548,7 @@
     },
     {
       "id": "florian-philippot",
-      "name": "Florian Philippot",
+      "name": "Florian PHILIPPOT",
       "party": "Les Patriotes",
       "initials": "FP",
       "color": "#46675e",
@@ -567,7 +567,7 @@
     },
     {
       "id": "gilles-platret",
-      "name": "Gilles Platret",
+      "name": "Gilles PLATRET",
       "party": "Divers droite",
       "initials": "GP",
       "color": "#46675e",
@@ -586,7 +586,7 @@
     },
     {
       "id": "natacha-polony",
-      "name": "Natacha Polony",
+      "name": "Natacha POLONY",
       "party": "Nous sommes la France",
       "initials": "NP",
       "color": "#46675e",
@@ -605,7 +605,7 @@
     },
     {
       "id": "fabien-roussel",
-      "name": "Fabien Roussel",
+      "name": "Fabien ROUSSEL",
       "party": "Parti communiste français",
       "initials": "FR",
       "color": "#46675e",
@@ -624,7 +624,7 @@
     },
     {
       "id": "eric-zemmour",
-      "name": "Éric Zemmour",
+      "name": "Éric ZEMMOUR",
       "party": "Reconquête",
       "initials": "ÉZ",
       "color": "#46675e",

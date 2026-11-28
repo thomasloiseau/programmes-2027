@@ -2404,3 +2404,514 @@ header nav{flex-wrap:wrap}
   .election-step { grid-template-columns: 1fr; gap: 8px; }
   .election-step-state { margin-left: 0; }
 }
+
+/* ===========================
+   HEADER ACTIONS, ROUE CRANTÉE & MENU BURGER MOBILE
+   =========================== */
+body>header {
+  position: relative;
+  z-index: 30;
+  gap: 20px;
+}
+body>header nav {
+  gap: 18px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.settings-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #d5e1d8;
+  border-radius: 9px;
+  background: #f6faf7;
+  color: #2b4e40;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.settings-btn:hover {
+  background: #e7f1ea;
+  border-color: #aac5b5;
+  color: #153c2d;
+}
+.hidden-count-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #b85d24;
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #cddbd1;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.burger-lines {
+  display: grid;
+  gap: 4px;
+  width: 16px;
+}
+.burger-lines i {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform .2s ease, opacity .2s ease;
+}
+.mobile-menu-btn[aria-expanded="true"] .burger-lines i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.mobile-menu-btn[aria-expanded="true"] .burger-lines i:nth-child(2) { opacity: 0; }
+.mobile-menu-btn[aria-expanded="true"] .burger-lines i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: rgba(15, 34, 28, .35);
+  backdrop-filter: blur(2px);
+}
+body.modal-open, body.nav-open { overflow: hidden; }
+
+@media (max-width: 1080px) {
+  body>header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 64px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 0 4.2%;
+    gap: 10px;
+    background: #fff;
+  }
+  .edition { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+  .mobile-menu-backdrop { display: none !important; }
+  #mainNav {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
+    max-height: none;
+    z-index: 35;
+    order: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 6px;
+    margin: 0;
+    padding: 18px 5% 32px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #mainNav.is-open { display: flex; }
+  #mainNav button {
+    width: 100%;
+    text-align: left;
+    padding: 15px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #243e35;
+    background: transparent;
+    box-shadow: none;
+  }
+  #mainNav button:hover { background: #f2f7f4; }
+  #mainNav button.active {
+    background: #e5f2ea;
+    border-color: #b7d6c4;
+    color: #134a33;
+    font-weight: 750;
+    box-shadow: none;
+  }
+}
+@media (max-width: 640px) {
+  .brand { font-size: 17px; gap: 8px; }
+  .brand-icon { width: 32px; height: 32px; font-size: 21px; line-height: 29px; }
+  .saved-nav { font-size: 12px; padding: 6px 0; }
+  .saved-nav span { margin-left: 4px; padding: 2px 6px; }
+  .burger-label { display: none; }
+  .mobile-menu-btn { padding: 0 10px; }
+  .news-subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+  }
+  .news-subtabs button { white-space: nowrap; flex-shrink: 0; }
+  .profile-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .profile-tabs button { white-space: nowrap; flex-shrink: 0; }
+  .results-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ===========================
+   MODALE PRÉFÉRENCES CANDIDATS (⚙)
+   =========================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 34, 28, .48);
+  backdrop-filter: blur(2px);
+}
+.modal-dialog {
+  width: min(560px, 100%);
+  max-height: min(84vh, 720px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #d5e2da;
+  box-shadow: 0 24px 55px rgba(13, 35, 28, .28);
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid #e3ece6;
+}
+.modal-head h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.modal-head .aux-note { margin: 0; font-size: .84rem; line-height: 1.45; }
+.modal-close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d7e2da;
+  border-radius: 8px;
+  background: #f6faf7;
+  color: #2c4a3e;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.modal-close:hover { background: #e8f1eb; }
+.modal-toolbar {
+  padding: 12px 20px;
+  border-bottom: 1px solid #eaf1ec;
+  background: #f9fbf9;
+  display: grid;
+  gap: 8px;
+}
+.modal-toolbar input[type="search"] {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #c9d9ce;
+  border-radius: 8px;
+  background: #fff;
+  font-size: .92rem;
+}
+.modal-toolbar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .82rem;
+  font-weight: 700;
+  color: #3f5b51;
+}
+.settings-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 14px;
+  overflow-y: auto;
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+.settings-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.settings-item label:hover { background: #f2f7f3; border-color: #dce7df; }
+.settings-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  flex: none;
+}
+.settings-item .profile-photo { width: 34px; height: 34px; font-size: .74rem; }
+.settings-item-info { min-width: 0; flex: 1; }
+.settings-item-info strong { display: block; font-size: .92rem; color: var(--ink); }
+.settings-item-info small { display: block; font-size: .77rem; color: #5b7168; }
+.settings-item-state {
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e1f1e8;
+  color: #18583d;
+}
+.settings-item.is-hidden-cand label { opacity: .66; }
+.settings-item.is-hidden-cand .settings-item-state {
+  background: #f3ece2;
+  color: #7c4d1b;
+}
+.modal-foot {
+  padding: 12px 20px;
+  border-top: 1px solid #e3ece6;
+  display: flex;
+  justify-content: flex-end;
+  background: #f9fbf9;
+}
+
+/* ===========================
+   SECTION BILAN QUINQUENNAT (2017–2026)
+   =========================== */
+#bilan { padding: 34px 0 54px; }
+#bilan a { color: #18594e; text-underline-offset: 3px; }
+.bilan-toolbar { margin-bottom: 6px; }
+.bilan-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.bilan-timeline-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.bilan-tl-marker {
+  width: 36px;
+  height: 36px;
+  margin-top: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e5f0e9;
+  color: #194d38;
+  font: 800 .9rem/1 Manrope, 'DM Sans', sans-serif;
+}
+.bilan-item-current .bilan-tl-marker { background: #1d5d4a; color: #fff; }
+.bilan-tl-crisis { background: #fce9db; color: #853e19; }
+
+.bilan-card, .bilan-reform-card {
+  padding: 18px 20px;
+  border: 1px solid #dbe5df;
+  border-top: 3px solid #2b6f57;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px #1d413907;
+}
+.bilan-item-current .bilan-card {
+  border-color: #1d5d4a;
+  background: #f7fcf9;
+}
+.bilan-crisis-card { border-top-color: #b86a3f; }
+.bilan-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.bilan-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.bilan-year-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #1d5d4a;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 750;
+}
+.bilan-duration-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edf3ef;
+  color: #365247;
+  font-size: .74rem;
+  font-weight: 700;
+}
+.bilan-duration-live { background: #d6efe2; color: #145338; }
+.bilan-crisis-cat {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fce9db;
+  color: #853e19;
+  font-size: .74rem;
+  font-weight: 700;
+}
+.bilan-card h3, .bilan-reform-card h3 {
+  margin: 0;
+  font: 750 1.12rem/1.28 Manrope, 'DM Sans', sans-serif;
+  color: var(--ink);
+}
+.bilan-period {
+  margin: 3px 0 0;
+  font-size: .84rem;
+  font-weight: 700;
+  color: #215741;
+}
+.bilan-context {
+  margin: 8px 0 12px;
+  font-size: .91rem;
+  line-height: 1.54;
+  color: #2f473e;
+}
+
+.bilan-ministers-box {
+  margin: 10px 0;
+  padding: 11px 13px;
+  border: 1px solid #e1ebe4;
+  border-radius: 9px;
+  background: #f8fbf9;
+}
+.bilan-ministers-box summary {
+  font-size: .88rem;
+  font-weight: 700;
+  color: #1b543e;
+  cursor: pointer;
+}
+.bilan-rank-group {
+  margin-top: 12px;
+}
+.bilan-rank-heading {
+  margin: 0 0 6px;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #215741;
+}
+.bilan-rank-heading span {
+  font-weight: 600;
+  color: #5b7168;
+}
+.bilan-ministers-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+.bilan-ministers-grid li {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid #e4ede7;
+}
+.bilan-ministers-grid li.bilan-minister-hit {
+  background: #eaf6ef;
+  border-color: #2b7a57;
+}
+.bilan-minister-role {
+  display: block;
+  font-size: .73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: #5b7168;
+}
+.bilan-ministers-grid strong {
+  display: block;
+  margin-top: 2px;
+  font-size: .86rem;
+  color: var(--ink);
+}
+
+.bilan-reforms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.bilan-balance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+.bilan-bal-col {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f7faf8;
+  border: 1px solid #e2ebe5;
+}
+.bilan-bal-for { background: #f4faf6; border-color: #d4e8dc; }
+.bilan-bal-against { background: #fdf8f4; border-color: #eedbcc; }
+.bilan-bal-col span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: #496358;
+}
+.bilan-bal-against span { color: #7e4b1e; }
+.bilan-bal-col p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.46;
+  color: #2b4239;
+}
+.bilan-card .profile-record-source,
+.bilan-reform-card .profile-record-source {
+  margin: 6px 0 0;
+  font-size: .79rem;
+}
+
+@media (max-width: 960px) {
+  .bilan-reforms-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .bilan-timeline-item { grid-template-columns: 1fr; gap: 6px; }
+  .bilan-tl-marker { display: none; }
+  .bilan-ministers-grid, .bilan-balance { grid-template-columns: 1fr; }
+}
