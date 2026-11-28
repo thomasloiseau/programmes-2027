@@ -1,9 +1,9 @@
 'use strict';
 
-const DATA_VERSION = 'bilan-photos-2027';
+const DATA_VERSION = 'bilan-budget-missions-2027';
 const tabs = new Set(['explore', 'faq', 'candidats', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
-const bilanTabOrder = ['governments', 'reforms', 'crises'];
+const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
 
 const cache = {};
 let core, profilesData, faqData, quizData, mediaData, newsData, pollsData, bilanData;
@@ -2779,6 +2779,8 @@ function renderElectionGuide() {
 let activeBilanTab = 'governments';
 let bilanTerm = 'all';
 let bilanTheme = 'all';
+let financeBudgetYear = null;
+let financeSelectedMission = 'education';
 
 function ensureBilanLoaded() {
   if (bilanReady) {
@@ -2811,6 +2813,7 @@ function setBilanTab(tab, focus = false) {
   $('#bilanPanelGovernments').hidden = tab !== 'governments';
   $('#bilanPanelReforms').hidden = tab !== 'reforms';
   $('#bilanPanelCrises').hidden = tab !== 'crises';
+  $('#bilanPanelFinance').hidden = tab !== 'finance';
   $('#bilanThemeWrap').hidden = tab !== 'reforms';
   renderActiveBilanView();
 }
@@ -2820,6 +2823,8 @@ function setupBilan() {
   $('#bilanGovCount').textContent = String(bilanData.governments.length);
   $('#bilanReformCount').textContent = String(bilanData.reforms.length);
   $('#bilanCrisisCount').textContent = String(bilanData.crises.length);
+  const finCountEl = $('#bilanFinanceCount');
+  if (finCountEl) finCountEl.textContent = String(bilanData.finance?.cards?.length || 0);
 
   const themes = [...new Set(bilanData.reforms.map(r => r.theme))].sort((a, b) => a.localeCompare(b, 'fr'));
   $('#bilanThemeFilters').innerHTML = '<button type="button" class="news-chip" data-bilan-theme="all" aria-pressed="true">Toutes</button>' +
@@ -2874,6 +2879,18 @@ function setupBilan() {
 
   $('#bilan').addEventListener('error', hideFailedPortrait, true);
   $('#bilan').addEventListener('click', e => {
+    const yearBtn = e.target.closest('[data-finance-year]');
+    if (yearBtn) {
+      financeBudgetYear = Number(yearBtn.dataset.financeYear);
+      renderActiveBilanView();
+      return;
+    }
+    const missionBtn = e.target.closest('[data-finance-mission]');
+    if (missionBtn) {
+      financeSelectedMission = missionBtn.dataset.financeMission;
+      renderActiveBilanView();
+      return;
+    }
     const jump = e.target.closest('[data-open-candidate-profile]');
     if (!jump) return;
     const cid = jump.dataset.openCandidateProfile;
@@ -3016,7 +3033,7 @@ function renderActiveBilanView() {
         </div>
         <p class="profile-record-source">${profileLink(r.source.url, r.source.label)}</p>
       </article>`).join('') : '<div class="empty">Aucune réforme ne correspond à ces filtres.</div>';
-  } else {
+  } else if (activeBilanTab === 'crises') {
     const list = bilanData.crises.filter(c => {
       if (bilanTerm !== 'all' && c.term !== bilanTerm) return false;
       if (!words.length) return true;
@@ -3048,7 +3065,304 @@ function renderActiveBilanView() {
           <p class="profile-record-source">${profileLink(c.source.url, c.source.label)}</p>
         </article>
       </li>`).join('') : '<li class="empty">Aucune crise ne correspond à ces filtres.</li>';
+  } else {
+    renderBilanFinance(words);
   }
+}
+
+function renderBilanFinance(words) {
+  const fin = bilanData.finance;
+  if (!fin) return;
+  const allRows = fin.annual || [];
+  // For 2nd quinquennat, include 2022 as the starting baseline so deltas are exact (2022 -> 2026)
+  const rows = bilanTerm === 'all'
+    ? allRows
+    : bilanTerm === '2017-2022'
+      ? allRows.filter(r => r.year >= 2017 && r.year <= 2022)
+      : allRows.filter(r => r.year >= 2022);
+
+  const cards = (fin.cards || []).filter(c => {
+    if (bilanTerm !== 'all' && c.term !== 'all' && c.term !== bilanTerm) return false;
+    if (!words.length) return true;
+    const hay = normalize([c.period, c.category, c.headline, c.title, c.summary, c.argumentsFor, c.argumentsAgainst].join(' '));
+    return words.every(w => hay.includes(w));
+  });
+
+  const periodTitle = bilanTerm === 'all' ? '2017–2026 (deux quinquennats)' : bilanTerm === '2017-2022' ? '1er quinquennat (2017–2022)' : '2nd quinquennat (2022–2026)';
+  $('#bilanSummary').textContent = `Bilan financier · ${periodTitle} · ${cards.length} fiche${cards.length > 1 ? 's' : ''} thématique${cards.length > 1 ? 's' : ''}`;
+
+  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const first = rows[0];
+  const last = rows[rows.length - 1];
+  const debtDeltaBn = last.debtBn - first.debtBn;
+  const debtDeltaPts = last.debtGdp - first.debtGdp;
+  const defRows = bilanTerm === '2022-2027' ? rows.filter(r => r.year >= 2023) : rows;
+  const avgDef = defRows.reduce((s, r) => s + r.deficitGdp, 0) / Math.max(defRows.length, 1);
+  const peakDef = defRows.reduce((best, r) => r.deficitGdp > best.deficitGdp ? r : best, defRows[0]);
+  const intDelta = last.interestBn - first.interestBn;
+
+  // Debt SVG chart (% GDP + €B)
+  const maxDebtGdp = 125;
+  const minDebtGdp = 85;
+  const maxDef = 10;
+  const maastrichtBottomPct = (3 / maxDef) * 100;
+
+  const debtChartHtml = `<section class="vote-chart-card finance-chart-card" aria-label="Évolution de la dette publique">
+    <div class="finance-chart-head">
+      <h5>Dette publique (% du PIB &amp; Md€)</h5>
+      <span class="bilan-duration-pill">${first.year} – ${last.year}${last.provisional ? '*' : ''}</span>
+    </div>
+    <div class="finance-bars">
+      ${rows.map(r => {
+        const hPct = Math.max(14, Math.min(100, ((r.debtGdp - minDebtGdp) / (maxDebtGdp - minDebtGdp)) * 100));
+        const isHigh = r.debtGdp >= 110;
+        return `<div class="finance-col" title="${r.year} : ${fmt1.format(r.debtBn)} Md€ (${fmt1.format(r.debtGdp)} % du PIB) — ${esc(r.note)}">
+          <span class="finance-val">${fmt1.format(r.debtGdp)}%</span>
+          <span class="finance-bar-track">
+            <span class="finance-bar ${isHigh ? 'finance-bar-warn' : 'finance-bar-ok'}" style="height:${hPct.toFixed(1)}%"></span>
+          </span>
+          <span class="finance-year">${r.year}${r.provisional ? '*' : ''}</span>
+          <span class="finance-sub">${Math.round(r.debtBn).toLocaleString('fr-FR')} Md€</span>
+        </div>`;
+      }).join('')}
+    </div>
+  </section>`;
+
+  const deficitChartHtml = `<section class="vote-chart-card finance-chart-card" aria-label="Évolution du déficit public annuel">
+    <div class="finance-chart-head">
+      <h5>Déficit public annuel (% du PIB)</h5>
+      <span class="bilan-duration-pill">Seuil UE : 3 %</span>
+    </div>
+    <div class="finance-bars finance-bars-deficit">
+      <div class="finance-maastricht-line" style="bottom:calc(36px + ${(maastrichtBottomPct * 0.72).toFixed(1)}%)" aria-hidden="true"><span>3 % Maastricht</span></div>
+      ${rows.map(r => {
+        const hPct = Math.max(10, Math.min(100, (r.deficitGdp / maxDef) * 100));
+        const under = r.deficitGdp <= 3.0;
+        const severe = r.deficitGdp >= 5.5;
+        return `<div class="finance-col" title="${r.year} : −${fmt1.format(r.deficitGdp)} % du PIB — ${esc(r.note)}">
+          <span class="finance-val">−${fmt1.format(r.deficitGdp)}%</span>
+          <span class="finance-bar-track">
+            <span class="finance-bar ${under ? 'finance-bar-ok' : severe ? 'finance-bar-danger' : 'finance-bar-warn'}" style="height:${hPct.toFixed(1)}%"></span>
+          </span>
+          <span class="finance-year">${r.year}${r.provisional ? '*' : ''}</span>
+          <span class="finance-sub">${r.interestBn ? Math.round(r.interestBn) + ' Md€ int.' : ''}</span>
+        </div>`;
+      }).join('')}
+    </div>
+  </section>`;
+
+  $('#bilanFinanceContent').innerHTML = `
+    <p class="finance-intro">${esc(fin.intro)} ${last.provisional ? '<em>*2026 : dette au T2 2026 (INSEE), chômage au T3 2026, déficit prévisionnel PLF.</em>' : ''}</p>
+    <div class="votes-kpis finance-kpis">
+      <div class="vote-kpi">
+        <span>Variation de la dette (${first.year}–${last.year})</span>
+        <strong class="pos-contre-text">+${fmt1.format(debtDeltaBn)} Md€</strong>
+        <small>${fmt1.format(first.debtBn)} → ${fmt1.format(last.debtBn)} Md€</small>
+      </div>
+      <div class="vote-kpi">
+        <span>Dette / PIB (${last.year}${last.provisional ? '*' : ''})</span>
+        <strong>${fmt1.format(last.debtGdp)} %</strong>
+        <small>${debtDeltaPts >= 0 ? '+' : ''}${fmt1.format(debtDeltaPts)} pts depuis ${first.year} (${fmt1.format(first.debtGdp)} %)</small>
+      </div>
+      <div class="vote-kpi">
+        <span>Déficit annuel moyen</span>
+        <strong class="pos-contre-text">−${fmt1.format(avgDef)} %</strong>
+        <small>Pic : −${fmt1.format(peakDef.deficitGdp)} % du PIB (${peakDef.year})</small>
+      </div>
+      <div class="vote-kpi">
+        <span>Charge d’intérêts (${last.year}${last.provisional ? '*' : ''})</span>
+        <strong>~${fmt1.format(last.interestBn)} Md€</strong>
+        <small>${intDelta >= 0 ? '+' : ''}${fmt1.format(intDelta)} Md€/an vs ${first.year} (${fmt1.format(first.interestBn)} Md€)</small>
+      </div>
+    </div>
+
+    <div class="finance-charts-grid">
+      ${debtChartHtml}
+      ${deficitChartHtml}
+    </div>
+
+    ${renderStateBudgetSection(fin.stateBudget, rows, words)}
+
+    <div class="bilan-reforms-grid finance-cards-grid">
+      ${cards.length ? cards.map(c => `
+        <article class="bilan-reform-card finance-card">
+          <div class="bilan-badges">
+            <span class="bilan-year-badge">${esc(c.period)}</span>
+            <span class="news-tag">${esc(c.category)}</span>
+            <span class="bilan-duration-pill">${c.term === 'all' ? '2017–2026' : c.term === '2017-2022' ? '1er quinquennat' : '2nd quinquennat'}</span>
+          </div>
+          <div class="finance-card-head">
+            <h3>${esc(c.title)}</h3>
+            <strong class="finance-headline">${esc(c.headline)}</strong>
+          </div>
+          <p class="bilan-context">${esc(c.summary)}</p>
+          <div class="bilan-balance">
+            <div class="bilan-bal-col bilan-bal-for">
+              <span>Éléments de contexte &amp; points mis en avant</span>
+              <p>${esc(c.argumentsFor)}</p>
+            </div>
+            <div class="bilan-bal-col bilan-bal-against">
+              <span>Alertes &amp; critiques relevées</span>
+              <p>${esc(c.argumentsAgainst)}</p>
+            </div>
+          </div>
+          <p class="profile-record-source">${profileLink(c.source.url, c.source.label)}</p>
+        </article>`).join('') : '<div class="empty">Aucune fiche financière ne correspond à cette recherche.</div>'}
+    </div>`;
+}
+
+function renderStateBudgetSection(sb, periodRows, words) {
+  if (!sb || !sb.missions?.length) return '';
+  const years = periodRows.map(r => r.year);
+  if (!years.length) return '';
+  if (!financeBudgetYear || !years.includes(financeBudgetYear)) {
+    financeBudgetYear = years[years.length - 1];
+  }
+  const startYr = years[0];
+  const endYr = years[years.length - 1];
+  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  // Build full mission list including "Autres missions" so every year totals 100%
+  const otherValues = {};
+  for (const yr of years) {
+    const tot = sb.totals[String(yr)] || 0;
+    const sum = sb.missions.reduce((s, m) => s + (m.values[String(yr)] || 0), 0);
+    otherValues[String(yr)] = Math.max(0, Number((tot - sum).toFixed(1)));
+  }
+  const allMissions = [
+    ...sb.missions,
+    { id: 'autres', label: 'Autres missions (collectivités, agriculture, diplomatie, santé hors Sécu…)', color: '#7d8f88', values: otherValues }
+  ];
+
+  const visibleMissions = words.length
+    ? allMissions.filter(m => words.every(w => normalize(m.label).includes(w)))
+    : allMissions;
+
+  if (!allMissions.some(m => m.id === financeSelectedMission)) {
+    financeSelectedMission = allMissions[0].id;
+  }
+  const activeMission = allMissions.find(m => m.id === financeSelectedMission) || allMissions[0];
+
+  const activeYrKey = String(financeBudgetYear);
+  const activeTotal = sb.totals[activeYrKey] || 1;
+  const rankedForYear = [...(visibleMissions.length ? visibleMissions : allMissions)]
+    .sort((a, b) => (b.values[activeYrKey] || 0) - (a.values[activeYrKey] || 0));
+  const maxYearAmt = Math.max(...rankedForYear.map(m => m.values[activeYrKey] || 0), 1);
+
+  // Selected mission evolution mini-chart
+  const mMax = Math.max(...years.map(y => activeMission.values[String(y)] || 0), 1);
+  const mStartVal = activeMission.values[String(startYr)] || 0;
+  const mEndVal = activeMission.values[String(endYr)] || 0;
+  const mDeltaAmt = mEndVal - mStartVal;
+  const mDeltaPct = mStartVal ? ((mEndVal - mStartVal) / mStartVal) * 100 : 0;
+
+  return `<section class="polls-panel-card budget-missions-card" aria-label="Répartition et évolution du budget de l’État par mission">
+    <div class="budget-missions-head">
+      <div>
+        <h3>Budget de l’État par grande mission (montants et % du budget)</h3>
+        <p class="aux-note">Sélectionnez une année pour voir la répartition complète, ou cliquez sur un poste (ex. <strong>Éducation nationale</strong>, <strong>Défense</strong>, <strong>Justice</strong>) pour suivre son évolution de ${startYr} à ${endYr}.</p>
+      </div>
+      <div class="budget-year-pills" role="group" aria-label="Choisir une année budgétaire">
+        ${years.map(yr => `<button type="button" class="news-chip" data-finance-year="${yr}" aria-pressed="${yr === financeBudgetYear}">${yr}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="budget-split-grid">
+      <div class="budget-year-panel">
+        <div class="budget-subhead">
+          <h4>Répartition LFI ${financeBudgetYear}</h4>
+          <span class="bilan-duration-pill">Total budget général : <strong>${fmt1.format(activeTotal)} Md€</strong></span>
+        </div>
+        <ul class="budget-mission-list">
+          ${rankedForYear.map(m => {
+            const amt = m.values[activeYrKey] || 0;
+            const share = (amt / activeTotal) * 100;
+            const barW = Math.max(3, (amt / maxYearAmt) * 100);
+            const baseAmt = m.values[String(startYr)] || 0;
+            const deltaP = baseAmt ? ((amt - baseAmt) / baseAmt) * 100 : 0;
+            const isSel = m.id === activeMission.id;
+            return `<li>
+              <button type="button" class="budget-mission-row${isSel ? ' is-selected' : ''}" data-finance-mission="${esc(m.id)}" aria-pressed="${isSel}">
+                <span class="budget-mission-top">
+                  <span class="budget-mission-name"><i style="background:${esc(m.color)}"></i>${esc(m.label)}</span>
+                  <span class="budget-mission-nums">
+                    <strong>${fmt1.format(amt)} Md€</strong>
+                    <span class="budget-share-pill">${fmt1.format(share)} %</span>
+                    ${financeBudgetYear !== startYr ? `<small class="${deltaP >= 0 ? 'pos-pour-text' : 'pos-contre-text'}">${deltaP >= 0 ? '+' : ''}${fmt1.format(deltaP)} % vs ${startYr}</small>` : ''}
+                  </span>
+                </span>
+                <span class="budget-mission-track" aria-hidden="true">
+                  <span class="budget-mission-fill" style="width:${barW.toFixed(1)}%;background:${esc(m.color)}"></span>
+                </span>
+              </button>
+            </li>`;
+          }).join('')}
+        </ul>
+      </div>
+
+      <div class="budget-evo-panel">
+        <div class="budget-subhead">
+          <h4><span class="budget-evo-dot" style="background:${esc(activeMission.color)}"></span>${esc(activeMission.label)}</h4>
+          <span class="bilan-duration-pill">${mDeltaAmt >= 0 ? '+' : ''}${fmt1.format(mDeltaAmt)} Md€ (${mDeltaPct >= 0 ? '+' : ''}${fmt1.format(mDeltaPct)} %)</span>
+        </div>
+        <p class="aux-note">Évolution de ${startYr} (${fmt1.format(mStartVal)} Md€ · ${fmt1.format((mStartVal / (sb.totals[String(startYr)] || 1)) * 100)} %) à ${endYr} (${fmt1.format(mEndVal)} Md€ · ${fmt1.format((mEndVal / (sb.totals[String(endYr)] || 1)) * 100)} % du budget général).</p>
+        <div class="finance-bars budget-evo-bars">
+          ${years.map(yr => {
+            const val = activeMission.values[String(yr)] || 0;
+            const tot = sb.totals[String(yr)] || 1;
+            const share = (val / tot) * 100;
+            const hPct = Math.max(12, (val / (mMax * 1.08)) * 100);
+            const isCur = yr === financeBudgetYear;
+            return `<div class="finance-col${isCur ? ' is-active-year' : ''}" title="${yr} : ${fmt1.format(val)} Md€ (${fmt1.format(share)} % du budget)">
+              <span class="finance-val">${fmt1.format(val)}</span>
+              <span class="finance-bar-track">
+                <span class="finance-bar" style="height:${hPct.toFixed(1)}%;background:${esc(activeMission.color)};opacity:${isCur ? '1' : '.78'}"></span>
+              </span>
+              <span class="finance-year">${yr}</span>
+              <span class="finance-sub">${fmt1.format(share)}%</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <details class="bilan-ministers-box budget-table-details">
+      <summary>Tableau complet par année (${startYr}–${endYr} · montants en Md€ et part en %)</summary>
+      <div class="table-wrap budget-table-wrap">
+        <table class="budget-table">
+          <thead>
+            <tr>
+              <th>Mission du budget de l’État</th>
+              ${years.map(yr => `<th>${yr}</th>`).join('')}
+              <th>Évolution ${startYr}→${endYr}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${allMissions.map(m => {
+              const sVal = m.values[String(startYr)] || 0;
+              const eVal = m.values[String(endYr)] || 0;
+              const dPct = sVal ? ((eVal - sVal) / sVal) * 100 : 0;
+              return `<tr>
+                <td><span class="budget-mission-name"><i style="background:${esc(m.color)}"></i>${esc(m.label)}</span></td>
+                ${years.map(yr => {
+                  const v = m.values[String(yr)] || 0;
+                  const pct = (v / (sb.totals[String(yr)] || 1)) * 100;
+                  return `<td><strong>${fmt1.format(v)} Md€</strong><small>${fmt1.format(pct)} %</small></td>`;
+                }).join('')}
+                <td class="${dPct >= 0 ? 'pos-pour-text' : 'pos-contre-text'}"><strong>${dPct >= 0 ? '+' : ''}${fmt1.format(dPct)} %</strong><small>${eVal - sVal >= 0 ? '+' : ''}${fmt1.format(eVal - sVal)} Md€</small></td>
+              </tr>`;
+            }).join('')}
+            <tr class="budget-table-total">
+              <td><strong>Total budget général (hors R&amp;D)</strong></td>
+              ${years.map(yr => `<td><strong>${fmt1.format(sb.totals[String(yr)] || 0)} Md€</strong><small>100 %</small></td>`).join('')}
+              <td><strong>+${fmt1.format((((sb.totals[String(endYr)] || 0) - (sb.totals[String(startYr)] || 0)) / (sb.totals[String(startYr)] || 1)) * 100)} %</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="aux-note budget-method-note">${esc(sb.note)} · ${profileLink(sb.source.url, sb.source.label)}</p>
+  </section>`;
 }
 
 /* ===========================

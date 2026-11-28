@@ -3614,3 +3614,303 @@ body.modal-open, body.nav-open { overflow: hidden; }
   .welcome-grid { grid-template-columns: 1fr; }
   .welcome-cta { width: 100%; }
 }
+
+
+/* ===========================
+   BILAN FINANCIER (2017–2026)
+   =========================== */
+.finance-intro {
+  margin: 0 0 16px;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: #415a51;
+}
+.finance-kpis {
+  margin-bottom: 18px;
+}
+.finance-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.finance-chart-card {
+  padding: 16px 18px;
+}
+.finance-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.finance-chart-head h5 { margin: 0; font-size: .98rem; color: var(--ink); }
+.finance-bars {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(34px, 1fr);
+  gap: 6px;
+  align-items: end;
+  height: 200px;
+  padding-top: 8px;
+  overflow-x: auto;
+}
+.finance-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+.finance-val {
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+.finance-bar-track {
+  width: min(32px, 78%);
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 6px 6px 3px 3px;
+  background: #edf3ef;
+  overflow: hidden;
+}
+.finance-bar {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  transition: height .25s ease;
+}
+.finance-bar-ok { background: #297a58; }
+.finance-bar-warn { background: #c9822b; }
+.finance-bar-danger { background: #bf443d; }
+.finance-year {
+  margin-top: 6px;
+  font-size: .74rem;
+  font-weight: 800;
+  color: #365047;
+}
+.finance-sub {
+  font-size: .66rem;
+  color: #647b72;
+  white-space: nowrap;
+}
+.finance-maastricht-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed #b9443e;
+  pointer-events: none;
+  z-index: 2;
+}
+.finance-maastricht-line span {
+  position: absolute;
+  right: 2px;
+  top: -17px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fff5f4;
+  color: #a12d27;
+  font-size: .68rem;
+  font-weight: 800;
+}
+.finance-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.finance-headline {
+  font: 800 1.05rem/1.2 Manrope, 'DM Sans', sans-serif;
+  color: #19533c;
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .finance-charts-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Budget de l'État par mission (Bilan financier) */
+.budget-missions-card {
+  margin-bottom: 20px;
+}
+.budget-missions-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 18px;
+  margin-bottom: 16px;
+}
+.budget-missions-head h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.budget-missions-head .aux-note { margin: 0; max-width: 680px; }
+.budget-year-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.budget-year-pills .news-chip {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: .8rem;
+}
+.budget-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.budget-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.budget-subhead h4 {
+  margin: 0;
+  font-size: .98rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.budget-evo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.budget-mission-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.budget-mission-row {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e2ebe5;
+  border-radius: 9px;
+  background: #fbfdfb;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  transition: border-color .14s, background-color .14s;
+}
+.budget-mission-row:hover {
+  border-color: #a9cab8;
+  background: #f2f8f4;
+}
+.budget-mission-row.is-selected {
+  border-color: #1d5d4a;
+  background: #ebf5ef;
+  box-shadow: inset 0 0 0 1px #1d5d4a;
+}
+.budget-mission-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.budget-mission-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.budget-mission-name i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.budget-mission-nums {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: .84rem;
+}
+.budget-share-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e7f0ea;
+  color: #1a503a;
+  font-size: .75rem;
+  font-weight: 800;
+}
+.budget-mission-nums small {
+  font-size: .73rem;
+  font-weight: 700;
+}
+.budget-mission-track {
+  display: block;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #e7efe9;
+  overflow: hidden;
+}
+.budget-mission-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.budget-evo-panel {
+  padding: 14px 16px;
+  border: 1px solid #dbe6df;
+  border-radius: 12px;
+  background: #f8fbf9;
+}
+.budget-evo-panel .aux-note { margin: 0 0 12px; font-size: .83rem; }
+.budget-evo-bars { height: 220px; }
+.finance-col.is-active-year .finance-year {
+  color: #154d38;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.budget-table-details { margin-top: 16px; }
+.budget-table-wrap { margin-top: 10px; }
+.budget-table { min-width: 780px; font-size: .82rem; }
+.budget-table th, .budget-table td {
+  min-width: 78px;
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+.budget-table th:first-child, .budget-table td:first-child {
+  min-width: 240px;
+  white-space: normal;
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 1;
+}
+.budget-table thead th:first-child { background: #eaf0e8; z-index: 2; }
+.budget-table td small {
+  display: block;
+  font-size: .72rem;
+  color: #5b7168;
+  font-weight: 600;
+}
+.budget-table-total td {
+  background: #f3f8f4 !important;
+  border-top: 2px solid #c9dcd0;
+}
+.budget-method-note {
+  margin: 12px 0 0;
+  font-size: .79rem;
+  line-height: 1.5;
+}
+@media (max-width: 980px) {
+  .budget-split-grid { grid-template-columns: 1fr; }
+}

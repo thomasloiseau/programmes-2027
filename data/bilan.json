@@ -2207,5 +2207,190 @@
     "Sylvie GOULARD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Hearing_of_Sylvie_Goulard_%28France%29_%2C_candidate_commissioner_for_internal_market_%2848832160786%29_%28cropped%29.jpg/250px-Hearing_of_Sylvie_Goulard_%28France%29_%2C_candidate_commissioner_for_internal_market_%2848832160786%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "Richard FERRAND": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%C3%89changes_avec_Richard_Ferrand%2C_Pr%C3%A9sident_de_l%27Assembl%C3%A9e_nationale%2C_%C3%A0_la_Facult%C3%A9_de_droit_Paris-Est_01_%28cropped_2%29.jpg/250px-%C3%89changes_avec_Richard_Ferrand%2C_Pr%C3%A9sident_de_l%27Assembl%C3%A9e_nationale%2C_%C3%A0_la_Facult%C3%A9_de_droit_Paris-Est_01_%28cropped_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "Marielle de SARNEZ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Sarnez%2C_Marielle_de-1496.jpg/250px-Sarnez%2C_Marielle_de-1496.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "finance": {
+    "intro": "Évolution des comptes publics et des grands équilibres macroéconomiques français sur la période 2017–2026 (comptes nationaux INSEE en base 2020, Cour des comptes et lois de finances).",
+    "annual": [
+      { "year": 2017, "term": "2017-2022", "debtBn": 2257.0, "debtGdp": 98.1, "deficitGdp": 3.0, "interestBn": 41.8, "unemployment": 9.1, "note": "Retour sous les 3 % de déficit" },
+      { "year": 2018, "term": "2017-2022", "debtBn": 2320.7, "debtGdp": 98.6, "deficitGdp": 2.3, "interestBn": 41.5, "unemployment": 8.7, "note": "Déficit au plus bas du mandat" },
+      { "year": 2019, "term": "2017-2022", "debtBn": 2387.4, "debtGdp": 98.2, "deficitGdp": 2.4, "interestBn": 38.7, "unemployment": 8.1, "note": "Taux d’intérêt historiquement bas" },
+      { "year": 2020, "term": "2017-2022", "debtBn": 2663.9, "debtGdp": 114.9, "deficitGdp": 8.9, "interestBn": 36.2, "unemployment": 8.0, "note": "Choc Covid-19 & « quoi qu’il en coûte »" },
+      { "year": 2021, "term": "2017-2022", "debtBn": 2828.8, "debtGdp": 112.8, "deficitGdp": 6.6, "interestBn": 38.5, "unemployment": 7.9, "note": "Rebond économique & France Relance" },
+      { "year": 2022, "term": "2017-2022", "debtBn": 2955.6, "debtGdp": 111.4, "deficitGdp": 4.7, "interestBn": 53.2, "unemployment": 7.3, "note": "Inflation (+5,2 %) & boucliers énergie" },
+      { "year": 2023, "term": "2022-2027", "debtBn": 3103.2, "debtGdp": 109.8, "deficitGdp": 5.4, "interestBn": 54.0, "unemployment": 7.3, "note": "Remontée des taux & dérapage recettes" },
+      { "year": 2024, "term": "2022-2027", "debtBn": 3306.1, "debtGdp": 112.6, "deficitGdp": 5.8, "interestBn": 60.2, "unemployment": 7.4, "note": "Déficit record hors Covid & dissolution" },
+      { "year": 2025, "term": "2022-2027", "debtBn": 3460.1, "debtGdp": 115.6, "deficitGdp": 5.1, "interestBn": 64.8, "unemployment": 7.7, "note": "Début d’ajustement budgétaire" },
+      { "year": 2026, "term": "2022-2027", "debtBn": 3595.5, "debtGdp": 119.0, "deficitGdp": 5.2, "interestBn": 69.0, "unemployment": 8.2, "provisional": true, "note": "T2/T3 2026 INSEE · prévision déficit PLF" }
+    ],
+    "stateBudget": {
+      "note": "Périmètre : Budget général de l’État en Lois de finances initiales (crédits de paiement hors remboursements/dégrèvements et hors CAS Pensions ; sources budget.gouv.fr, Vie-publique, Sénat). Les dépenses d’Assurance maladie (~260 Md€) et de retraites relèvent du budget de la Sécurité sociale (PLFSS).",
+      "totals": {
+        "2017": 318.5,
+        "2018": 329.8,
+        "2019": 340.5,
+        "2020": 374.0,
+        "2021": 402.5,
+        "2022": 391.9,
+        "2023": 429.0,
+        "2024": 441.5,
+        "2025": 434.1,
+        "2026": 448.3
+      },
+      "missions": [
+        {
+          "id": "education",
+          "label": "Enseignement scolaire (Éducation nationale)",
+          "color": "#2b6cb0",
+          "values": { "2017": 51.5, "2018": 52.8, "2019": 53.7, "2020": 54.6, "2021": 55.2, "2022": 56.5, "2023": 60.0, "2024": 63.6, "2025": 64.4, "2026": 64.5 }
+        },
+        {
+          "id": "dette",
+          "label": "Charge de la dette de l’État",
+          "color": "#b8443d",
+          "values": { "2017": 41.8, "2018": 41.5, "2019": 38.7, "2020": 36.2, "2021": 38.5, "2022": 46.3, "2023": 51.7, "2024": 54.4, "2025": 53.5, "2026": 63.0 }
+        },
+        {
+          "id": "defense",
+          "label": "Défense (Armées, hors pensions)",
+          "color": "#206b4e",
+          "values": { "2017": 32.7, "2018": 34.2, "2019": 35.9, "2020": 37.5, "2021": 39.2, "2022": 40.9, "2023": 43.9, "2024": 47.2, "2025": 50.5, "2026": 57.1 }
+        },
+        {
+          "id": "recherche",
+          "label": "Recherche & Enseignement supérieur",
+          "color": "#5a67d8",
+          "values": { "2017": 26.0, "2018": 26.8, "2019": 27.4, "2020": 28.0, "2021": 28.7, "2022": 29.5, "2023": 30.2, "2024": 31.1, "2025": 31.3, "2026": 31.6 }
+        },
+        {
+          "id": "solidarite",
+          "label": "Solidarité, insertion & égalité",
+          "color": "#9f5f80",
+          "values": { "2017": 17.8, "2018": 19.6, "2019": 22.8, "2020": 25.4, "2021": 28.1, "2022": 30.2, "2023": 29.8, "2024": 29.9, "2025": 30.3, "2026": 31.3 }
+        },
+        {
+          "id": "securites",
+          "label": "Sécurités (Police, Gendarmerie)",
+          "color": "#3b5998",
+          "values": { "2017": 18.0, "2018": 18.6, "2019": 19.3, "2020": 20.1, "2021": 20.6, "2022": 21.3, "2023": 23.0, "2024": 24.3, "2025": 25.3, "2026": 25.9 }
+        },
+        {
+          "id": "ecologie",
+          "label": "Écologie, énergie & mobilités",
+          "color": "#3d8b5f",
+          "values": { "2017": 9.6, "2018": 10.4, "2019": 10.8, "2020": 15.6, "2021": 19.8, "2022": 36.0, "2023": 27.5, "2024": 26.8, "2025": 20.5, "2026": 22.8 }
+        },
+        {
+          "id": "territoires",
+          "label": "Cohésion des territoires (Logement & Ville)",
+          "color": "#c27838",
+          "values": { "2017": 18.3, "2018": 17.5, "2019": 16.4, "2020": 16.1, "2021": 16.5, "2022": 17.2, "2023": 20.4, "2024": 22.7, "2025": 23.8, "2026": 22.6 }
+        },
+        {
+          "id": "travail",
+          "label": "Travail, emploi & insertion",
+          "color": "#7c6a9c",
+          "values": { "2017": 15.5, "2018": 14.8, "2019": 13.9, "2020": 17.8, "2021": 24.5, "2022": 20.8, "2023": 22.4, "2024": 22.8, "2025": 21.6, "2026": 20.8 }
+        },
+        {
+          "id": "justice",
+          "label": "Justice",
+          "color": "#8b5a2b",
+          "values": { "2017": 6.7, "2018": 7.0, "2019": 7.3, "2020": 7.6, "2021": 8.2, "2022": 8.9, "2023": 9.6, "2024": 10.1, "2025": 10.4, "2026": 10.7 }
+        },
+        {
+          "id": "culture",
+          "label": "Culture",
+          "color": "#b05d7b",
+          "values": { "2017": 3.6, "2018": 3.6, "2019": 3.6, "2020": 3.7, "2021": 3.8, "2022": 4.0, "2023": 4.2, "2024": 4.1, "2025": 3.9, "2026": 3.7 }
+        }
+      ],
+      "source": { "label": "Budget.gouv.fr & Vie-publique · Lois de finances initiales 2017–2026", "url": "https://www.budget.gouv.fr/" }
+    },
+    "cards": [
+      {
+        "id": "fin-dette-trajectoire",
+        "term": "all",
+        "period": "2017 – T2 2026",
+        "category": "Dette publique",
+        "headline": "+1 338,5 Md€",
+        "title": "Trajectoire de la dette publique (Maastricht)",
+        "summary": "La dette publique brute est passée de 2 257 Md€ (98,1 % du PIB) fin 2017 à 2 955,6 Md€ (111,4 %) fin 2022, puis à 3 595,5 Md€ (119,0 % du PIB) au 2e trimestre 2026 selon l’INSEE.",
+        "argumentsFor": "Une part importante du saut d’endettement s’explique par la réponse contracyclique à la pandémie de Covid-19 (chômage partiel, PGE, France Relance) et aux boucliers tarifaires lors de la crise énergétique 2022–2023, évitant une vague de faillites.",
+        "argumentsAgainst": "Contrairement à plusieurs voisins européens (Espagne, Portugal, Italie) qui ont amorcé une décrue de leur ratio dette/PIB après 2021, la dette française a poursuivi sa hausse continue en 2024–2026 sous l’effet de déficits primaires élevés.",
+        "source": { "label": "INSEE · Dette publique au sens de Maastricht", "url": "https://www.insee.fr/fr/statistiques/2830192" }
+      },
+      {
+        "id": "fin-deficits-ue",
+        "term": "2022-2027",
+        "period": "2022 – 2026",
+        "category": "Déficit public",
+        "headline": "5,1 % à 5,8 % du PIB",
+        "title": "Déficits persistants et procédure de déficit excessif",
+        "summary": "Après être passé sous la barre des 3 % en 2018–2019 (2,3 % puis 2,4 %), le déficit public est resté durablement au-dessus de 4,7 % depuis 2022, atteignant 5,8 % du PIB en 2024 puis 5,1 % en 2025.",
+        "argumentsFor": "Le maintien de soutiens budgétaires et d’investissements (défense, transition énergétique, revalorisations salariales) a amorti le ralentissement conjoncturel européen.",
+        "argumentsAgainst": "L’Union européenne a ouvert une procédure de déficit excessif contre la France en 2024. La Cour des comptes souligne des prévisions de recettes fiscales trop optimistes en 2023–2024 et une instabilité parlementaire freinant le redressement.",
+        "source": { "label": "INSEE · Comptes des administrations publiques", "url": "https://www.insee.fr/fr/statistiques/2830166" }
+      },
+      {
+        "id": "fin-charge-interets",
+        "term": "all",
+        "period": "2017 – 2026",
+        "category": "Charge de la dette",
+        "headline": "~65 à 70 Md€/an",
+        "title": "Flambée de la charge des intérêts de la dette",
+        "summary": "Longtemps contenue autour de 36 à 42 Md€ grâce aux taux bas (2017–2021), la charge d’intérêts des administrations publiques a bondi à 53,2 Md€ en 2022, 60,2 Md€ en 2024, 64,8 Md€ en 2025 et près de 69 Md€ en 2026.",
+        "argumentsFor": "La maturité moyenne longue de la dette française (environ 8,5 ans) a amorti progressivement le choc de la remontée des taux directeurs de la BCE.",
+        "argumentsAgainst": "La charge de la dette devient l’un des tout premiers postes budgétaires de l’État (au niveau de l’Éducation nationale), réduisant mécaniquement les marges pour l’investissement, la santé ou l’écologie.",
+        "source": { "label": "Cour des comptes · Situation des finances publiques", "url": "https://www.ccomptes.fr/" }
+      },
+      {
+        "id": "fin-fiscalite-po",
+        "term": "2017-2022",
+        "period": "2017 – 2022",
+        "category": "Fiscalité & recettes",
+        "headline": "~45,4 % → ~43,6 % PIB",
+        "title": "Baisses d’impôts et taux de prélèvements obligatoires",
+        "summary": "Le premier quinquennat engage d’importantes baisses fiscales : suppression de la taxe d’habitation (résidences principales), baisse de l’impôt sur les sociétés (33 % à 25 %), transformation de l’ISF en IFI, PFU (30 %) et baisse des impôts de production.",
+        "argumentsFor": "Allègement de la fiscalité sur les ménages et les entreprises, amélioration de l’attractivité économique (France en tête des investissements étrangers en Europe selon EY) et recul modéré du taux de prélèvements obligatoires.",
+        "argumentsAgainst": "Selon la Cour des comptes et FIPECO, ces baisses d’impôts non compensées par des économies équivalentes sur la dépense publique ont contribué au creusement structurel du déficit (estimé à plusieurs dizaines de milliards par an).",
+        "source": { "label": "FIPECO · Les prélèvements obligatoires", "url": "https://www.fipeco.fr/" }
+      },
+      {
+        "id": "fin-plans-urgence",
+        "term": "2017-2022",
+        "period": "2020 – 2023",
+        "category": "Dépenses exceptionnelles",
+        "headline": ">250 Md€ mobilisés",
+        "title": "Coût du « quoi qu’il en coûte » et des boucliers tarifaires",
+        "summary": "Mobilisation budgétaire exceptionnelle pendant la pandémie (activité partielle, fonds de solidarité, plan France Relance de 100 Md€) puis boucliers tarifaires gaz/électricité et remises carburant face au choc ukrainien.",
+        "argumentsFor": "Préservation du tissu productif, rebond rapide du PIB en 2021 et inflation nettement plus contenue en France que dans la moyenne de la zone euro en 2022–2023.",
+        "argumentsAgainst": "Critiques sur le caractère peu ciblé de certaines aides universelles (remises carburant, boucliers sans condition de revenus) et sur la difficulté politique à refermer ensuite la dépense publique.",
+        "source": { "label": "Vie-publique · Finances publiques et plans de relance", "url": "https://www.vie-publique.fr/" }
+      },
+      {
+        "id": "fin-notes-souveraines",
+        "term": "2022-2027",
+        "period": "2024 – nov. 2026",
+        "category": "Marchés & notation",
+        "headline": "A+ (S&P, Fitch) · Aa3 (Moody’s)",
+        "title": "Dégradations de la note souveraine de la France",
+        "summary": "Face à la dérive des déficits et aux blocages parlementaires après la dissolution de 2024, S&P et Fitch ont abaissé la note française à A+ (perspectives négatives en oct.–nov. 2026), tandis que Moody’s maintient Aa3 sous perspective négative.",
+        "argumentsFor": "La signature de la France reste de qualité « investissement » (prime de risque maîtrisée grâce à la profondeur du marché des OAT et à la taille de l’économie française).",
+        "argumentsAgainst": "L’écart de taux (spread) avec l’Allemagne s’est élargi depuis juin 2024, renchérissant durablement le coût de chaque nouvelle émission obligataire de l’État.",
+        "source": { "label": "Ministère de l’Économie · Financement de l’État", "url": "https://www.economie.gouv.fr/" }
+      },
+      {
+        "id": "fin-emploi-pouvoir-achat",
+        "term": "all",
+        "period": "2017 – T3 2026",
+        "category": "Emploi & conjoncture",
+        "headline": "9,1 % → 7,3 % → 8,2 %",
+        "title": "Chômage, croissance et pouvoir d’achat en deux temps",
+        "summary": "Le taux de chômage (BIT, INSEE) recule nettement durant le 1er quinquennat (de 9,1 % en 2017 à 7,3 % en 2022–2023, créations d’emplois record), avant de remonter à 7,7 % en 2025 puis 8,2 % au T3 2026 sur fond de croissance atone.",
+        "argumentsFor": "Plus de deux millions d’emplois nets créés entre 2017 et 2023, essor historique de l’apprentissage et taux d’emploi au plus haut depuis les années 1970.",
+        "argumentsAgainst": "L’inflation cumulée (2022–2026), la hausse des taux immobiliers et le ralentissement de 2025–2026 pèsent sur le pouvoir d’achat ressenti et font repartir le chômage à la hausse à l’approche de 2027.",
+        "source": { "label": "INSEE · Taux de chômage au sens du BIT", "url": "https://www.insee.fr/fr/statistiques/4805248" }
+      }
+    ]
   }
 }
