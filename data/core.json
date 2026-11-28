@@ -748,6 +748,24 @@
       "type": "Programme officiel",
       "date": null
     },
+    "jlmSpatial": {
+      "label": "L’Avenir en commun 2027 · Spatial et souveraineté numérique",
+      "url": "https://melenchon2027.fr/",
+      "type": "Programme officiel",
+      "date": null
+    },
+    "rnSouverainete": {
+      "label": "Rassemblement national · Souveraineté industrielle, énergie et spatial",
+      "url": "https://rassemblementnational.fr/",
+      "type": "Programme du parti",
+      "date": null
+    },
+    "ppSouverainete": {
+      "label": "Place publique · Souveraineté numérique, IA et défense européenne",
+      "url": "https://place-publique.eu/",
+      "type": "Programme du parti",
+      "date": null
+    },
     "attal": {
       "label": "Le Monde · Entretien sur l’éducation (accès limité)",
       "url": "https://www.lemonde.fr/en/france/article/2026/08/25/2027-presidential-candidate-gabriel-attal-my-goal-is-for-france-to-top-education-rankings-within-10-to-15-years_6756826_7.html",

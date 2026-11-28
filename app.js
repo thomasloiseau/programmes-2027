@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'shuffle-proposals-2027';
+const DATA_VERSION = 'bilan-photos-2027';
 const tabs = new Set(['explore', 'faq', 'candidats', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises'];
@@ -962,10 +962,77 @@ const profilePanels = {
 };
 
 /* ===========================
-   LAZY LOAD: QUIZ
+   LAZY LOAD: QUIZ (QUESTIONNAIRES)
    =========================== */
 const quizScale = ['Tout à fait en désaccord', 'Plutôt en désaccord', 'Neutre ou sans opinion', 'Plutôt d’accord', 'Tout à fait d’accord'];
+const quizChoiceMeta = [
+  { val: 2, key: '1', label: 'Tout à fait d’accord', tone: 'strong-yes' },
+  { val: 1, key: '2', label: 'Plutôt d’accord', tone: 'yes' },
+  { val: 0, key: '3', label: 'Neutre ou sans opinion', tone: 'neutral' },
+  { val: -1, key: '4', label: 'Plutôt en désaccord', tone: 'no' },
+  { val: -2, key: '5', label: 'Tout à fait en désaccord', tone: 'strong-no' }
+];
 let quizRun;
+let quizKeyTimer = null;
+const QUIZ_STORAGE_KEY = 'comparateur-quiz-state';
+
+function loadSavedQuizState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveCurrentQuizRun() {
+  if (!quizRun) return;
+  const store = loadSavedQuizState();
+  const isDone = quizRun.index >= quizRun.questions.length;
+  store[quizRun.mode] = {
+    mode: quizRun.mode,
+    order: quizRun.questions.map(q => q.id),
+    index: quizRun.index,
+    answers: Object.fromEntries(quizRun.answers.entries()),
+    updatedAt: new Date().toISOString(),
+    completed: isDone
+  };
+  try { localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(store)); } catch {}
+}
+
+function restoreQuizRun(mode) {
+  const savedMode = loadSavedQuizState()[mode];
+  if (!savedMode || !Array.isArray(savedMode.order) || !savedMode.order.length) return null;
+  const pool = mode === '20' ? quizData.quiz.quick : quizData.quiz.questions;
+  const byId = new Map(pool.map(q => [q.id, q]));
+  const questions = savedMode.order.map(id => byId.get(id)).filter(Boolean);
+  if (questions.length !== pool.length) return null;
+  const answers = new Map();
+  for (const [k, v] of Object.entries(savedMode.answers || {})) {
+    answers.set(k, v === null ? null : Number(v));
+  }
+  const index = Math.max(0, Math.min(Number(savedMode.index) || 0, questions.length));
+  return { mode, questions, index, answers };
+}
+
+function clearQuizKeyTimer() {
+  if (quizKeyTimer) {
+    clearTimeout(quizKeyTimer);
+    quizKeyTimer = null;
+  }
+}
+
+function startFreshQuiz(mode) {
+  clearQuizKeyTimer();
+  const questions = mode === '20' ? quizData.quiz.quick : quizData.quiz.questions;
+  const shuffled = [...questions];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  quizRun = { mode, questions: shuffled, index: 0, answers: new Map() };
+  saveCurrentQuizRun();
+}
 
 function ensureQuizLoaded() {
   if (quizReady) return Promise.resolve();
@@ -983,31 +1050,95 @@ function ensureQuizLoaded() {
 
 function setupQuiz() {
   renderQuiz();
+  $('#quizContent').addEventListener('error', hideFailedPortrait, true);
   $('#quizContent').addEventListener('click', event => {
+    const profileJump = event.target.closest('[data-quiz-open-profile]');
+    if (profileJump) {
+      clearQuizKeyTimer();
+      const cid = profileJump.dataset.quizOpenProfile;
+      changeView('candidats');
+      ensureProfilesLoaded().then(() => {
+        showProfile(cid);
+        $('#candidats').scrollIntoView({ block: 'start' });
+      });
+      return;
+    }
+    const propJump = event.target.closest('[data-quiz-open-proposals]');
+    if (propJump) {
+      clearQuizKeyTimer();
+      const cid = propJump.dataset.quizOpenProposals;
+      selected.clear();
+      selected.add(cid);
+      proposalMode = 'cards';
+      proposalModeManual = false;
+      changeView('explore');
+      $('#workspace').scrollIntoView({ block: 'start' });
+      return;
+    }
+
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.dataset.start) {
-      const questions = button.dataset.start === '20' ? quizData.quiz.quick : quizData.quiz.questions;
-      const shuffled = [...questions];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      quizRun = { questions: shuffled, index: 0, answers: new Map() };
+    if (button.dataset.resume) {
+      clearQuizKeyTimer();
+      quizRun = restoreQuizRun(button.dataset.resume);
+      if (!quizRun) startFreshQuiz(button.dataset.resume);
+    } else if (button.dataset.start) {
+      startFreshQuiz(button.dataset.start);
     } else if (button.dataset.answer !== undefined) {
+      clearQuizKeyTimer();
       quizRun.answers.set(quizRun.questions[quizRun.index].id, button.dataset.answer === 'skip' ? null : Number(button.dataset.answer));
       quizRun.index++;
+      saveCurrentQuizRun();
     } else if ('back' in button.dataset) {
-      quizRun.index--;
+      clearQuizKeyTimer();
+      quizRun.index = Math.max(0, quizRun.index - 1);
+      saveCurrentQuizRun();
     } else if ('restart' in button.dataset) {
+      clearQuizKeyTimer();
       quizRun = undefined;
     } else return;
     renderQuiz(true);
   });
+
+  document.addEventListener('keydown', event => {
+    if (view !== 'quiz' || !quizRun) return;
+    if (!$('#welcomeModal')?.hidden || !$('#candidateSettingsModal')?.hidden) return;
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) return;
+    const question = quizRun.questions[quizRun.index];
+    if (!question) return;
+    const hit = quizChoiceMeta.find(c => c.key === event.key);
+    if (hit) {
+      event.preventDefault();
+      clearQuizKeyTimer();
+      quizRun.answers.set(question.id, hit.val);
+      saveCurrentQuizRun();
+
+      const buttons = $('#quizContent').querySelectorAll('.quiz-choice-btn');
+      for (const b of buttons) {
+        const isHit = Number(b.dataset.answer) === hit.val;
+        b.setAttribute('aria-pressed', String(isHit));
+        b.classList.remove('is-key-confirm');
+        if (isHit) {
+          void b.offsetWidth;
+          b.classList.add('is-key-confirm');
+        }
+      }
+
+      const targetIndex = quizRun.index;
+      const targetMode = quizRun.mode;
+      quizKeyTimer = setTimeout(() => {
+        quizKeyTimer = null;
+        if (!quizRun || quizRun.mode !== targetMode || quizRun.index !== targetIndex) return;
+        quizRun.index++;
+        saveCurrentQuizRun();
+        renderQuiz(true);
+      }, 900);
+    }
+  });
 }
 
-function scoreQuiz(person, answers) {
-  const positions = (quizRun.questions.length === 20 ? quizData.quiz.quickPositions : quizData.quiz.positions)[person.id] ?? {};
+function scoreQuiz(person, answers, mode = quizRun?.mode) {
+  const positions = (mode === '20' ? quizData.quiz.quickPositions : quizData.quiz.positions)[person.id] ?? {};
   const comparable = [...answers].filter(([id, answer]) => Number.isInteger(answer) && Number.isInteger(positions[id]));
   const score = comparable.length
     ? comparable.reduce((sum, [id, answer]) => sum + 1 - Math.abs(answer - positions[id]) / 4, 0) * 100 / comparable.length
@@ -1015,51 +1146,199 @@ function scoreQuiz(person, answers) {
   return { person, comparable, score, positions };
 }
 
-function quizResult({ person, comparable, score, positions }) {
+function quizMatchBadge(diff) {
+  if (diff === 0) return '<span class="quiz-diff quiz-diff-same">Accord</span>';
+  if (diff === 1) return '<span class="quiz-diff quiz-diff-close">Proche</span>';
+  if (diff === 2) return '<span class="quiz-diff quiz-diff-mid">Nuancé</span>';
+  return '<span class="quiz-diff quiz-diff-far">Écart</span>';
+}
+
+function quizResultRow({ person, comparable, score, positions }, idx) {
   const source = quizData.quiz.evidence[person.id];
-  return `<article class="aux-card quiz-result">
-    <h4>${avatar(person)} ${esc(person.name)}</h4>
-    <strong class="quiz-score">${score === null ? 'Score indisponible' : Math.round(score) + ' %'}</strong>
-    <p class="aux-note">${comparable.length} réponse${comparable.length === 1 ? '' : 's'} comparable${comparable.length === 1 ? '' : 's'}</p>
-    ${score === null ? '' : `<meter max="100" value="${score}" aria-label="Proximité avec ${esc(person.name)}"></meter>`}
-    ${source ? profileLink(source, 'Positions documentées · MonVote2027') : ''}
-    ${comparable.length ? `<details><summary>Détail des réponses</summary><ul>${comparable.map(([id, answer]) => {
-      const question = quizData.quiz.questions.find(q => q.id === id) ?? quizData.quiz.quick.find(q => q.id === id);
-      return `<li><strong>${esc(question.text)}</strong><p>Vous · ${quizScale[answer + 2]}<br>Candidat · ${quizScale[positions[id] + 2]}</p></li>`;
-    }).join('')}</ul></details>` : ''}
+  const rounded = score === null ? null : Math.round(score);
+  const pctWidth = rounded === null ? 0 : Math.max(3, rounded);
+  return `<li class="quiz-rank-card${idx === 0 ? ' is-top' : ''}">
+    <div class="quiz-rank-main">
+      <span class="quiz-rank-num">#${idx + 1}</span>
+      ${profilePortrait(person, true)}
+      <div class="quiz-rank-info">
+        <h4>${esc(person.name)}</h4>
+        <p class="quiz-rank-party">${esc(person.party)} · <span>${comparable.length} réponse${comparable.length === 1 ? '' : 's'} comparable${comparable.length === 1 ? '' : 's'}</span></p>
+        <div class="quiz-rank-track" aria-hidden="true">
+          <span class="quiz-rank-fill" style="width:${pctWidth}%;background:${esc(person.color)}"></span>
+        </div>
+      </div>
+      <div class="quiz-rank-right">
+        <strong class="quiz-rank-score">${rounded === null ? '—' : rounded + ' %'}</strong>
+        <div class="quiz-rank-links">
+          <button type="button" class="poll-profile-link" data-quiz-open-profile="${esc(person.id)}">Fiche →</button>
+          <button type="button" class="owner-jump-btn" data-quiz-open-proposals="${esc(person.id)}">Propositions</button>
+        </div>
+      </div>
+    </div>
+    <div class="quiz-rank-foot">
+      ${comparable.length ? `<details class="quiz-detail-box">
+        <summary>Comparer le détail des ${comparable.length} réponses</summary>
+        <ul class="quiz-compare-list">${comparable.map(([id, answer]) => {
+          const question = quizData.quiz.questions.find(q => q.id === id) ?? quizData.quiz.quick.find(q => q.id === id);
+          const diff = Math.abs(answer - positions[id]);
+          return `<li>
+            <div class="quiz-compare-q"><strong>${esc(question.text)}</strong>${quizMatchBadge(diff)}</div>
+            <p class="quiz-compare-ans"><span>Vous : <em>${quizScale[answer + 2]}</em></span> · <span>Candidat : <em>${quizScale[positions[id] + 2]}</em></span></p>
+          </li>`;
+        }).join('')}</ul>
+      </details>` : ''}
+      ${source ? `<span class="quiz-rank-src">${profileLink(source, 'Positions documentées · MonVote2027')}</span>` : ''}
+    </div>
+  </li>`;
+}
+
+function renderQuizFormatCard(mode, meta) {
+  const restored = restoreQuizRun(mode);
+  const total = mode === '20' ? quizData.quiz.quick.length : quizData.quiz.questions.length;
+  let savedBanner = '';
+  let actionsHtml = `<button type="button" class="${meta.featured ? 'aux-primary' : 'secondary quiz-start-secondary'} quiz-start-btn" data-start="${mode}">${esc(meta.startLabel)}</button>`;
+
+  if (restored) {
+    const answeredCount = [...restored.answers.values()].filter(Number.isInteger).length;
+    const isCompleted = restored.index >= restored.questions.length;
+    if (isCompleted && answeredCount > 0) {
+      const top = visibleCandidates()
+        .map(person => scoreQuiz(person, restored.answers, mode))
+        .filter(item => item.score !== null)
+        .sort((a, b) => b.score - a.score || b.comparable.length - a.comparable.length)[0];
+      savedBanner = `<div class="quiz-saved-banner quiz-saved-done">
+        <strong>✓ Terminé (${answeredCount}/${total} réponses)</strong>
+        ${top ? `<span>En tête : ${esc(top.person.name)} (${Math.round(top.score)} %)</span>` : ''}
+      </div>`;
+      actionsHtml = `<div class="quiz-format-actions">
+        <button type="button" class="aux-primary quiz-start-btn" data-resume="${mode}">Voir mes résultats →</button>
+        <button type="button" class="secondary quiz-restart-btn" data-start="${mode}">Recommencer</button>
+      </div>`;
+    } else if (restored.index > 0 || answeredCount > 0) {
+      savedBanner = `<div class="quiz-saved-banner quiz-saved-progress">
+        <strong>⏸ En cours · Question ${Math.min(restored.index + 1, total)}/${total}</strong>
+        <span>${answeredCount} réponse${answeredCount > 1 ? 's' : ''} enregistrée${answeredCount > 1 ? 's' : ''}</span>
+      </div>`;
+      actionsHtml = `<div class="quiz-format-actions">
+        <button type="button" class="aux-primary quiz-start-btn" data-resume="${mode}">Reprendre le questionnaire →</button>
+        <button type="button" class="secondary quiz-restart-btn" data-start="${mode}">Recommencer</button>
+      </div>`;
+    }
+  }
+
+  return `<article class="quiz-format-card${meta.featured ? ' quiz-format-featured' : ''}">
+    <div class="quiz-format-head">
+      <span class="quiz-format-badge${meta.featured ? ' quiz-format-badge-rec' : ''}">${esc(meta.badge)}</span>
+      <span class="quiz-format-num">${total}</span>
+    </div>
+    <h3>${esc(meta.title)}</h3>
+    <p>${esc(meta.desc)}</p>
+    <ul class="quiz-format-points">${meta.points.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
+    ${savedBanner}
+    ${actionsHtml}
   </article>`;
 }
 
 function renderQuiz(focus = false) {
   const root = $('#quizContent');
-  const credit = `<p class="aux-note quiz-credit">Questionnaires et positions de MonVote2027. Vos réponses restent dans cette page. ${profileLink('https://monvote2027.fr/donnees', 'Données ouvertes')} · ${profileLink('https://monvote2027.fr/methodologie', 'Méthode d’origine')}</p>`;
+  const credit = `<p class="aux-note quiz-credit">Questionnaires et positions documentées par MonVote2027. Vos réponses restent enregistrées localement dans votre navigateur. ${profileLink('https://monvote2027.fr/donnees', 'Données ouvertes')} · ${profileLink('https://monvote2027.fr/methodologie', 'Méthodologie')}</p>`;
   if (!quizRun) {
-    root.innerHTML = `<div class="aux-grid quiz-formats">
-      <article class="aux-card"><h3>20 questions</h3><p>Un premier aperçu sur les thèmes du parcours rapide.</p><button type="button" class="aux-primary" data-start="20">Commencer le parcours rapide</button></article>
-      <article class="aux-card"><h3>100 questions</h3><p>Un aperçu plus détaillé de vos points d’accord et de désaccord.</p><button type="button" class="aux-primary" data-start="100">Commencer le parcours complet</button></article>
-      </div>${credit}`;
+    root.innerHTML = `
+      <div class="quiz-intro-band">
+        <p class="quiz-intro-copy">Répondez à une série d’affirmations sur l’économie, la société, l’écologie, l’Europe et les institutions pour mesurer votre proximité avec les positions documentées des candidats.</p>
+        <div class="quiz-trust-pills">
+          <span>🔒 100 % anonyme</span>
+          <span>💾 Réponses sauvegardées en local</span>
+          <span>📚 Positions sourcées</span>
+        </div>
+      </div>
+      <div class="quiz-formats-grid">
+        ${renderQuizFormatCard('20', {
+          featured: true,
+          badge: 'Recommandé · ~3 min',
+          title: 'Parcours rapide',
+          desc: 'Les 20 grandes questions structurantes pour obtenir un premier classement clair de vos affinités politiques en quelques minutes.',
+          points: ['Économie, social, écologie, sécurité, Europe', 'Possibilité de reprendre ou revoir vos résultats à tout moment'],
+          startLabel: 'Démarrer le parcours rapide →'
+        })}
+        ${renderQuizFormatCard('100', {
+          featured: false,
+          badge: 'Approfondi · ~12 min',
+          title: 'Parcours complet',
+          desc: 'Une exploration détaillée sur 100 propositions précises pour nuancer vos points d’accord et de désaccord sur tous les sujets.',
+          points: ['Analyse fine thème par thème', 'Sauvegarde automatique à chaque question'],
+          startLabel: 'Démarrer le parcours complet →'
+        })}
+      </div>
+      ${credit}`;
   } else {
     const { questions, index, answers } = quizRun;
     const question = questions[index];
     if (question) {
-      root.innerHTML = `<div class="aux-card quiz-panel">
-        <p class="quiz-progress-label"><span>Question ${index + 1} sur ${questions.length}</span><span>${esc(question.theme)}</span></p>
-        <progress max="${questions.length}" value="${index + 1}" aria-label="Avancement"></progress>
-        <h3 data-quiz-focus tabindex="-1">${esc(question.text)}</h3>
-        <div class="quiz-choices" role="group" aria-label="Votre réponse">${quizScale.map((label, i) => `<button type="button" aria-pressed="${answers.get(question.id) === i - 2}" data-answer="${i - 2}">${label}</button>`).reverse().join('')}</div>
-        <div class="aux-actions"><button type="button" class="secondary" data-back ${index === 0 ? 'disabled' : ''}>Question précédente</button><button type="button" class="secondary" data-answer="skip">Passer</button></div>
-        </div>${credit}`;
+      const pct = Math.round(((index + 1) / questions.length) * 100);
+      const currentAnswer = answers.get(question.id);
+      root.innerHTML = `<div class="quiz-stage">
+        <div class="quiz-stage-top">
+          <span class="quiz-step-pill">Question <strong>${index + 1}</strong> / ${questions.length} · ${pct} %</span>
+          <span class="quiz-theme-pill">${esc(question.theme)}</span>
+        </div>
+        <div class="quiz-progress-track" role="progressbar" aria-valuenow="${index + 1}" aria-valuemin="1" aria-valuemax="${questions.length}" aria-label="Avancement du questionnaire">
+          <span class="quiz-progress-fill" style="width:${pct}%"></span>
+        </div>
+        <h3 class="quiz-question-text" data-quiz-focus tabindex="-1">${esc(question.text)}</h3>
+        <div class="quiz-choices" role="group" aria-label="Votre réponse">
+          ${quizChoiceMeta.map(c => `<button type="button" class="quiz-choice-btn quiz-choice-${c.tone}" aria-pressed="${currentAnswer === c.val}" data-answer="${c.val}">
+            <span class="quiz-choice-dot" aria-hidden="true"></span>
+            <span class="quiz-choice-label">${esc(c.label)}</span>
+            <span class="quiz-choice-check" aria-hidden="true">✓</span>
+            <kbd class="quiz-choice-key" aria-hidden="true">${c.key}</kbd>
+          </button>`).join('')}
+        </div>
+        <div class="quiz-stage-foot">
+          <div class="quiz-stage-nav">
+            <button type="button" class="secondary" data-back ${index === 0 ? 'disabled' : ''}>← Précédente</button>
+            <button type="button" class="secondary" data-answer="skip">Passer cette question →</button>
+          </div>
+          <button type="button" class="news-reset" data-restart>Tous les questionnaires</button>
+        </div>
+      </div>${credit}`;
     } else {
       const answered = [...answers.values()].filter(Number.isInteger).length;
-      const ranking = visibleCandidates().map(person => scoreQuiz(person, answers))
+      const ranking = visibleCandidates().map(person => scoreQuiz(person, answers, quizRun.mode))
         .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || b.comparable.length - a.comparable.length);
       const scored = ranking.filter(item => item.score !== null);
       const unscored = ranking.filter(item => item.score === null);
-      root.innerHTML = `<h3 data-quiz-focus tabindex="-1">Vos résultats</h3>
-        <p class="aux-note">${answered} réponse${answered === 1 ? '' : 's'} sur ${questions.length}. Le score porte sur vos réponses auxquelles correspond une position documentée par MonVote2027.</p>
-        ${answered ? `<div class="aux-grid">${scored.map(quizResult).join('')}</div>
-          ${unscored.length ? `<details class="quiz-unscored"><summary>${unscored.length} candidatures sans score comparable</summary><ul>${unscored.map(item => `<li>${esc(item.person.name)}</li>`).join('')}</ul></details>` : ''}` : '<p>Répondez à au moins une question pour comparer vos positions.</p>'}
-        <div class="aux-actions"><button type="button" class="secondary" data-back>Revenir aux réponses</button><button type="button" class="aux-primary" data-restart>Choisir un questionnaire</button></div>${credit}`;
+      const top3 = scored.slice(0, 3);
+
+      root.innerHTML = `
+        <div class="quiz-results-hero">
+          <div>
+            <p class="eyebrow">RÉSULTATS SAUVEGARDÉS · PARCOURS ${esc(quizRun.mode)} QUESTIONS</p>
+            <h3 data-quiz-focus tabindex="-1">Vos affinités avec les candidats</h3>
+            <p class="aux-note">Calculé à partir de <strong>${answered} réponse${answered === 1 ? '' : 's'}</strong> sur ${questions.length} (${scored.length} candidat${scored.length > 1 ? 's' : ''} comparé${scored.length > 1 ? 's' : ''}). Vos réponses sont conservées sur cet appareil.</p>
+          </div>
+          <div class="quiz-results-actions">
+            <button type="button" class="secondary" data-back>← Modifier mes réponses</button>
+            <button type="button" class="secondary" data-start="${esc(quizRun.mode)}">Refaire ce parcours</button>
+            <button type="button" class="aux-primary" data-restart>Tous les questionnaires</button>
+          </div>
+        </div>
+        ${answered && scored.length ? `
+          ${top3.length >= 2 ? `<div class="quiz-podium" aria-label="Podium des 3 plus fortes proximités">
+            ${top3.map((item, i) => `<article class="quiz-podium-card quiz-podium-${i + 1}">
+              <span class="quiz-podium-rank">#${i + 1}</span>
+              ${profilePortrait(item.person, true)}
+              <h4>${esc(item.person.name)}</h4>
+              <small>${esc(item.person.party)}</small>
+              <strong class="quiz-podium-score" style="color:${esc(item.person.color)}">${Math.round(item.score)} %</strong>
+              <button type="button" class="poll-profile-link" data-quiz-open-profile="${esc(item.person.id)}">Voir la fiche →</button>
+            </article>`).join('')}
+          </div>` : ''}
+          <ol class="quiz-results-list">${scored.map(quizResultRow).join('')}</ol>
+          ${unscored.length ? `<details class="quiz-unscored"><summary>${unscored.length} candidature${unscored.length > 1 ? 's' : ''} sans score comparable dans MonVote2027</summary><ul>${unscored.map(item => `<li>${esc(item.person.name)}</li>`).join('')}</ul></details>` : ''}
+        ` : '<div class="empty"><h3>Aucune réponse exploitable.</h3><p>Répondez à au moins une question pour afficher votre classement de proximité.</p></div>'}
+        ${credit}`;
     }
   }
   if (focus) (root.querySelector('[data-quiz-focus]') ?? root.querySelector('button'))?.focus();
@@ -2593,6 +2872,7 @@ function setupBilan() {
     renderActiveBilanView();
   });
 
+  $('#bilan').addEventListener('error', hideFailedPortrait, true);
   $('#bilan').addEventListener('click', e => {
     const jump = e.target.closest('[data-open-candidate-profile]');
     if (!jump) return;
@@ -2610,6 +2890,20 @@ function setupBilan() {
   });
 
   setBilanTab(activeBilanTab);
+}
+
+function bilanMinisterPortrait(rawName, candidateId = null, extraCls = '') {
+  const primary = String(rawName ?? '').split(/\s+puis\s+|\s*,\s*|\s*\/\s*|\s*\(/i)[0].trim();
+  const cand = candidateId ? candidate(candidateId) : null;
+  const photoUrl = cand?.photo?.url || bilanData?.ministerPhotos?.[primary] || null;
+  const color = cand?.color || '#3c6858';
+  const words = primary.split(/\s+/).filter(Boolean);
+  const initials = words.length >= 2
+    ? (words[0][0] + words[words.length - 1][0]).toLocaleUpperCase('fr-FR')
+    : primary.slice(0, 2).toLocaleUpperCase('fr-FR');
+  return `<span class="profile-photo bilan-minister-photo${extraCls ? ' ' + extraCls : ''}" style="--candidate:${esc(color)}" aria-hidden="true">
+    <span>${esc(initials)}</span>${photoUrl ? `<img src="${esc(photoUrl)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
+  </span>`;
 }
 
 function renderActiveBilanView() {
@@ -2654,8 +2948,11 @@ function renderActiveBilanView() {
               const displayName = m.candidateId ? (candidate(m.candidateId)?.name || m.name) : m.name;
               const isHit = words.length > 0 && words.every(w => normalize(m.role + ' ' + m.name + ' ' + displayName).includes(w));
               return `<li${isHit ? ' class="bilan-minister-hit"' : ''}>
-                <span class="bilan-minister-role">${esc(m.role)}</span>
-                <strong>${m.candidateId ? `<button type="button" class="owner-jump-btn" data-open-candidate-profile="${esc(m.candidateId)}">${esc(displayName)}</button>` : esc(displayName)}</strong>
+                ${bilanMinisterPortrait(m.name, m.candidateId)}
+                <div class="bilan-minister-body">
+                  <span class="bilan-minister-role">${esc(m.role)}</span>
+                  <strong>${m.candidateId ? `<button type="button" class="owner-jump-btn" data-open-candidate-profile="${esc(m.candidateId)}">${esc(displayName)}</button>` : esc(displayName)}</strong>
+                </div>
               </li>`;
             }).join('')}
           </ul>
@@ -2667,13 +2964,16 @@ function renderActiveBilanView() {
         <div class="bilan-tl-marker" aria-hidden="true">${list.length - idx}</div>
         <article class="bilan-card">
           <div class="bilan-card-head">
-            <div>
-              <div class="bilan-badges">
-                <span class="news-tag">${g.term === '2017-2022' ? '1er quinquennat' : '2nd quinquennat'}</span>
-                <span class="bilan-duration-pill${!g.end ? ' bilan-duration-live' : ''}">${esc(g.durationLabel)}</span>
+            <div class="bilan-card-head-main">
+              ${bilanMinisterPortrait(g.pm, g.pmCandidateId, 'bilan-pm-photo')}
+              <div>
+                <div class="bilan-badges">
+                  <span class="news-tag">${g.term === '2017-2022' ? '1er quinquennat' : '2nd quinquennat'}</span>
+                  <span class="bilan-duration-pill${!g.end ? ' bilan-duration-live' : ''}">${esc(g.durationLabel)}</span>
+                </div>
+                <h3>${esc(g.name)}</h3>
+                <p class="bilan-period">${esc(g.periodLabel)}</p>
               </div>
-              <h3>${esc(g.name)}</h3>
-              <p class="bilan-period">${esc(g.periodLabel)}</p>
             </div>
             ${g.pmCandidateId ? `<button type="button" class="poll-profile-link" data-open-candidate-profile="${esc(g.pmCandidateId)}">Fiche ${esc(candidate(g.pmCandidateId)?.name || g.pm)} →</button>` : ''}
           </div>
@@ -2842,8 +3142,41 @@ function openSettingsModal() {
 
 function closeSettingsModal() {
   $('#candidateSettingsModal').hidden = true;
-  document.body.classList.remove('modal-open');
+  if ($('#welcomeModal')?.hidden !== false) document.body.classList.remove('modal-open');
 }
+
+function openWelcomeModal() {
+  const modal = $('#welcomeModal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  $('#startExploringBtn')?.focus();
+}
+
+function closeWelcomeModal() {
+  const modal = $('#welcomeModal');
+  if (!modal) return;
+  modal.hidden = true;
+  try { localStorage.setItem('comparateur-welcome-seen', '1'); } catch {}
+  if ($('#candidateSettingsModal')?.hidden !== false) document.body.classList.remove('modal-open');
+}
+
+$('#openWelcomeFooter')?.addEventListener('click', openWelcomeModal);
+$('#closeWelcomeBtn')?.addEventListener('click', closeWelcomeModal);
+$('#startExploringBtn')?.addEventListener('click', closeWelcomeModal);
+$('#welcomeModal')?.addEventListener('click', e => {
+  if (e.target.id === 'welcomeModal') {
+    closeWelcomeModal();
+    return;
+  }
+  const jump = e.target.closest('[data-welcome-go]');
+  if (jump) {
+    const targetView = jump.dataset.welcomeGo;
+    closeWelcomeModal();
+    changeView(targetView);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
 
 function setMobileMenuOpen(open) {
   const nav = $('#mainNav');
@@ -2894,6 +3227,7 @@ $('#settingsCandidateList')?.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    if (!$('#welcomeModal')?.hidden) closeWelcomeModal();
     if (!$('#candidateSettingsModal')?.hidden) closeSettingsModal();
     setMobileMenuOpen(false);
   }
@@ -2920,10 +3254,12 @@ function changeView(tab) {
   const url = new URL(window.location.href);
   if (tab === 'explore') url.searchParams.delete('tab');
   else url.searchParams.set('tab', tab);
-  if (url.hash.startsWith('#tab=')) url.hash = '';
+  url.searchParams.delete('welcome');
+  const keepHash = url.hash && url.hash !== '#' && !url.hash.startsWith('#tab=') ? url.hash : '';
+  const cleanHref = url.pathname + url.search + keepHash;
 
   try {
-    window.history.pushState(null, '', url);
+    window.history.pushState(null, '', cleanHref);
   } catch (error) {
     if (error.name !== 'SecurityError') throw error;
     window.location.hash = 'tab=' + tab;
@@ -2946,6 +3282,15 @@ window.addEventListener('popstate', restoreViewFromUrl);
 window.addEventListener('hashchange', restoreViewFromUrl);
 
 document.addEventListener('click', e => {
+  const brandLink = e.target.closest('a.brand');
+  if (brandLink) {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    changeView('explore');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
   const newsJump = e.target.closest('[data-news-person]');
   if (newsJump) {
     const targetPerson = newsJump.dataset.newsPerson;
@@ -3085,6 +3430,12 @@ loadDataset('core').then(d => {
   $('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);
   renderProposalCandidates();
   render();
+
+  // First-visit welcome presentation (or ?welcome=1 preview)
+  let welcomeSeen = false;
+  try { welcomeSeen = Boolean(localStorage.getItem('comparateur-welcome-seen')); } catch {}
+  const forceWelcome = new URLSearchParams(window.location.search).get('welcome') === '1';
+  if (!welcomeSeen || forceWelcome) openWelcomeModal();
 }).catch(() => {
   const message = '<div class="empty">Les données n’ont pas pu être chargées. Rechargez la page.</div>';
   $('#content').innerHTML = message;

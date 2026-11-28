@@ -1144,6 +1144,151 @@
           ]
         }
       }
+    },
+    {
+      "id": "ia",
+      "label": "IA",
+      "title": "Que propose chaque candidat sur l’intelligence artificielle (IA) ?",
+      "answers": {
+        "attal": {
+          "text": "Mobiliser 200 milliards d’euros (public et privé) d’ici 2040 pour l’IA et le quantique, utiliser la commande publique comme levier industriel, rendre la formation à l’IA universelle dès le collège et soutenir son adoption par les entreprises via des incitations fiscales.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Doubler la capacité de calcul souveraine française en cinq ans, bâtir un pacte européen de puissance numérique autour d’acteurs européens (comme Mistral AI), former 100 000 ingénieurs par an et automatiser les démarches administratives.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Créer un ministère de plein exercice chargé de l’IA, lancer un plan d’investissement de 25 Md€, développer des data-centers souverains (1 GW en 2030, 4 GW en 2035), former massivement les actifs et déployer des outils souverains pour l’administration et la sécurité.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "lisnard": {
+          "text": "Intégrer l’IA et le quantique dans une stratégie de liberté d’entreprendre, d’allègement réglementaire et de modernisation de l’État, tout en protégeant les libertés individuelles et la compétitivité productive.",
+          "references": [
+            {
+              "source": "lisnard"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Instaurer un contrôle citoyen et un « protectorat humain » sur l’IA, développer des infrastructures publiques souveraines, encadrer la consommation énergétique des data-centers, partager les gains de productivité et porter à l’ONU une régulation internationale de l’IA.",
+          "references": [
+            {
+              "source": "jlmSpatial"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Créer une grande Agence industrielle européenne du numérique et de l’IA (financée par France 2030, la BPI et une taxe GAFAM renforcée) pour sortir de la dépendance aux géants américains, promouvoir un traité international sur l’IA à haut risque et développer une IA souveraine de défense.",
+          "references": [
+            {
+              "source": "ppSouverainete"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Appliquer strictement l’AI Act européen, imposer une obligation de proportionnalité afin de limiter la consommation d’eau et d’électricité des data-centers, interdire la reconnaissance faciale en temps réel dans l’espace public et garantir la transparence algorithmique.",
+          "references": [
+            {
+              "source": "tondelierProjet"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Protéger les données françaises et la souveraineté nationale, s’appuyer sur une électricité nucléaire abondante et compétitive pour accueillir les infrastructures technologiques d’avenir, et soutenir l’émergence d’acteurs français et européens.",
+          "references": [
+            {
+              "source": "rnSouverainete"
+            },
+            {
+              "source": "rnEnergie"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Défendre une appropriation publique et démocratique de l’IA (« L’IA sera avec nous si elle est à nous »), empêcher les suppressions d’emplois non concertées dans les services publics et promouvoir une gouvernance mondiale coopérative des infrastructures.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "espace",
+      "label": "Espace",
+      "title": "Quelle politique spatiale (lanceurs, CNES, défense orbitale) défend chaque candidat ?",
+      "answers": {
+        "melenchon": {
+          "text": "Redonner au CNES la maîtrise d’œuvre de la politique spatiale, nationaliser ArianeGroup et créer un pôle public du satellite, soutenir Ariane 6 et MaiaSpace, refuser la militarisation de l’espace, fermer le centre spatial de l’OTAN à Toulouse et développer un avion spatial souverain.",
+          "references": [
+            {
+              "source": "jlmSpatial"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Lancer de grands programmes conjoints européens mêlant spatial, drones et IA de défense, et intégrer les capacités spatiales militaires françaises dans un commandement européen unifié pour renforcer l’autonomie stratégique.",
+          "references": [
+            {
+              "source": "ppSouverainete"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Sanctuariser un accès indépendant à l’espace autour de la filière Ariane, protéger le Centre spatial guyanais de Kourou comme actif stratégique et économique de la Guyane, et appliquer une préférence européenne et nationale dans la commande publique spatiale.",
+          "references": [
+            {
+              "source": "rnSouverainete"
+            }
+          ]
+        },
+        "lisnard": {
+          "text": "Prôner en Europe des coalitions volontaires d’États autour de grands programmes industriels ciblés — citant explicitement l’espace aux côtés du numérique, de l’énergie décarbonée et de la recherche.",
+          "references": [
+            {
+              "source": "lisnard"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Inscrire la politique spatiale dans le renforcement de la défense et de la souveraineté industrielle française et européenne (renseignement, télécommunications souveraines et filières technologiques critiques).",
+          "references": [
+            {
+              "source": "ukrainePhilippe"
+            }
+          ]
+        },
+        "attal": {
+          "text": "S’appuyer sur la commande publique stratégique (sur le modèle des contrats spatiaux américains) et l’investissement technologique pour faire émerger des champions français et européens dans les filières d’avenir.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Privilégier la coopération spatiale civile et les programmes d’observation de la Terre dédiés au suivi climatique et environnemental, dans une logique de sobriété matérielle.",
+          "references": [
+            {
+              "source": "tondelierProjet"
+            }
+          ]
+        }
+      }
     }
   ]
 }

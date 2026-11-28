@@ -4,8 +4,8 @@
   "governments": [
     {
       "id": "lecornu-2",
-      "name": "Gouvernement Sébastien Lecornu II",
-      "pm": "Sébastien Lecornu",
+      "name": "Gouvernement Sébastien LECORNU II",
+      "pm": "Sébastien LECORNU",
       "term": "2022-2027",
       "start": "2025-10-10",
       "end": null,
@@ -13,46 +13,181 @@
       "durationLabel": "En fonction",
       "context": "Reconduit après la démission rapide du gouvernement Lecornu I. Gouverne sans majorité absolue à l’Assemblée nationale dans un contexte de tensions budgétaires persistantes. Ajustement ministériel en février 2026 (Catherine Pégard à la Culture, David Amiel aux Comptes publics).",
       "ministers": [
-        { "rank": "pm", "role": "Premier ministre, chargé de la Planification écologique et énergétique", "name": "Sébastien Lecornu" },
-        { "rank": "ministre", "role": "Intérieur", "name": "Laurent Nunez" },
-        { "rank": "ministre", "role": "Armées et Anciens combattants", "name": "Catherine Vautrin" },
-        { "rank": "ministre", "role": "Travail et Solidarités", "name": "Jean-Pierre Farandou" },
-        { "rank": "ministre", "role": "Transition écologique, Biodiversité et Négociations internationales sur le climat et la nature", "name": "Monique Barbut" },
-        { "rank": "ministre", "role": "Garde des Sceaux, Justice", "name": "Gérald Darmanin" },
-        { "rank": "ministre", "role": "Économie, Finances et Souveraineté industrielle, énergétique et numérique", "name": "Roland Lescure" },
-        { "rank": "ministre", "role": "PME, Commerce, Artisanat, Tourisme et Pouvoir d’achat", "name": "Serge Papin" },
-        { "rank": "ministre", "role": "Agriculture, Agro-alimentaire et Souveraineté alimentaire", "name": "Annie Genevard" },
-        { "rank": "ministre", "role": "Éducation nationale", "name": "Édouard Geffray" },
-        { "rank": "ministre", "role": "Europe et Affaires étrangères", "name": "Jean-Noël Barrot" },
-        { "rank": "ministre", "role": "Culture", "name": "Catherine Pégard (succède à Rachida Dati en fév. 2026)" },
-        { "rank": "ministre", "role": "Santé, Familles, Autonomie et Personnes handicapées", "name": "Stéphanie Rist" },
-        { "rank": "ministre", "role": "Outre-mer", "name": "Naïma Moutchou" },
-        { "rank": "ministre", "role": "Aménagement du territoire et Décentralisation", "name": "Françoise Gatel" },
-        { "rank": "ministre", "role": "Action et Comptes publics", "name": "David Amiel (succède à Amélie de Montchalin en fév. 2026)" },
-        { "rank": "ministre", "role": "Enseignement supérieur, Recherche et Espace", "name": "Philippe Baptiste" },
-        { "rank": "ministre", "role": "Sports, Jeunesse et Vie associative", "name": "Marina Ferrari" },
-        { "rank": "ministre", "role": "Transports", "name": "Philippe Tabarot" },
-        { "rank": "ministre", "role": "Ville et Logement", "name": "Vincent Jeanbrun" },
-        { "rank": "delegue", "role": "Relations avec le Parlement (auprès du PM)", "name": "Laurent Panifous" },
-        { "rank": "delegue", "role": "Porte-parole du Gouvernement et Énergie (auprès du PM)", "name": "Maud Bregeon" },
-        { "rank": "delegue", "role": "Égalité femmes-hommes et Lutte contre les discriminations (auprès du PM)", "name": "Aurore Bergé" },
-        { "rank": "delegue", "role": "Mer et Pêche (Transition écologique)", "name": "Catherine Chabaud" },
-        { "rank": "delegue", "role": "Transition écologique (Transition écologique)", "name": "Mathieu Lefèvre" },
-        { "rank": "delegue", "role": "Industrie (Économie et Finances)", "name": "Sébastien Martin" },
-        { "rank": "delegue", "role": "Intelligence artificielle et Numérique (Économie et Finances)", "name": "Anne Le Hénanff" },
-        { "rank": "delegue", "role": "Europe (Europe et Affaires étrangères)", "name": "Benjamin Haddad" },
-        { "rank": "delegue", "role": "Commerce extérieur et Attractivité (Europe et Affaires étrangères)", "name": "Nicolas Forissier" },
-        { "rank": "delegue", "role": "Francophonie, Partenariats internationaux et Français de l’étranger (Affaires étrangères)", "name": "Éléonore Caroit" },
-        { "rank": "delegue", "role": "Autonomie et Personnes handicapées (Santé et Familles)", "name": "Charlotte Parmentier-Lecocq" },
-        { "rank": "delegue", "role": "Ruralité (Aménagement du territoire)", "name": "Michel Fournier" },
-        { "rank": "delegue", "role": "Enseignement et Formation professionnels et Apprentissage", "name": "Sabrina Agresti-Roubache" }
+        {
+          "rank": "pm",
+          "role": "Premier ministre, chargé de la Planification écologique et énergétique",
+          "name": "Sébastien LECORNU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Intérieur",
+          "name": "Laurent NUNEZ"
+        },
+        {
+          "rank": "ministre",
+          "role": "Armées et Anciens combattants",
+          "name": "Catherine VAUTRIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail et Solidarités",
+          "name": "Jean-Pierre FARANDOU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transition écologique, Biodiversité et Négociations internationales sur le climat et la nature",
+          "name": "Monique BARBUT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Garde des Sceaux, Justice",
+          "name": "Gérald DARMANIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie, Finances et Souveraineté industrielle, énergétique et numérique",
+          "name": "Roland LESCURE"
+        },
+        {
+          "rank": "ministre",
+          "role": "PME, Commerce, Artisanat, Tourisme et Pouvoir d’achat",
+          "name": "Serge PAPIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture, Agro-alimentaire et Souveraineté alimentaire",
+          "name": "Annie GENEVARD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Éducation nationale",
+          "name": "Édouard GEFFRAY"
+        },
+        {
+          "rank": "ministre",
+          "role": "Europe et Affaires étrangères",
+          "name": "Jean-Noël BARROT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Catherine PÉGARD (succède à Rachida DATI en fév. 2026)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Santé, Familles, Autonomie et Personnes handicapées",
+          "name": "Stéphanie RIST"
+        },
+        {
+          "rank": "ministre",
+          "role": "Outre-mer",
+          "name": "Naïma MOUTCHOU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Aménagement du territoire et Décentralisation",
+          "name": "Françoise GATEL"
+        },
+        {
+          "rank": "ministre",
+          "role": "Action et Comptes publics",
+          "name": "David AMIEL (succède à Amélie de MONTCHALIN en fév. 2026)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Enseignement supérieur, Recherche et Espace",
+          "name": "Philippe BAPTISTE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Sports, Jeunesse et Vie associative",
+          "name": "Marina FERRARI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transports",
+          "name": "Philippe TABAROT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Ville et Logement",
+          "name": "Vincent JEANBRUN"
+        },
+        {
+          "rank": "delegue",
+          "role": "Relations avec le Parlement (auprès du PM)",
+          "name": "Laurent PANIFOUS"
+        },
+        {
+          "rank": "delegue",
+          "role": "Porte-parole du Gouvernement et Énergie (auprès du PM)",
+          "name": "Maud BREGEON"
+        },
+        {
+          "rank": "delegue",
+          "role": "Égalité femmes-hommes et Lutte contre les discriminations (auprès du PM)",
+          "name": "Aurore BERGÉ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Mer et Pêche (Transition écologique)",
+          "name": "Catherine CHABAUD"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transition écologique (Transition écologique)",
+          "name": "Mathieu LEFÈVRE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Industrie (Économie et Finances)",
+          "name": "Sébastien MARTIN"
+        },
+        {
+          "rank": "delegue",
+          "role": "Intelligence artificielle et Numérique (Économie et Finances)",
+          "name": "Anne LE HÉNANFF"
+        },
+        {
+          "rank": "delegue",
+          "role": "Europe (Europe et Affaires étrangères)",
+          "name": "Benjamin HADDAD"
+        },
+        {
+          "rank": "delegue",
+          "role": "Commerce extérieur et Attractivité (Europe et Affaires étrangères)",
+          "name": "Nicolas FORISSIER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Francophonie, Partenariats internationaux et Français de l’étranger (Affaires étrangères)",
+          "name": "Éléonore CAROIT"
+        },
+        {
+          "rank": "delegue",
+          "role": "Autonomie et Personnes handicapées (Santé et Familles)",
+          "name": "Charlotte PARMENTIER-LECOCQ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Ruralité (Aménagement du territoire)",
+          "name": "Michel FOURNIER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Enseignement et Formation professionnels et Apprentissage",
+          "name": "Sabrina AGRESTI-ROUBACHE"
+        }
       ],
-      "source": { "label": "Info.gouv.fr & Légifrance · Composition du Gouvernement Lecornu II", "url": "https://www.info.gouv.fr/composition-du-gouvernement" }
+      "source": {
+        "label": "Info.gouv.fr & Légifrance · Composition du Gouvernement Lecornu II",
+        "url": "https://www.info.gouv.fr/composition-du-gouvernement"
+      }
     },
     {
       "id": "lecornu-1",
-      "name": "Gouvernement Sébastien Lecornu I",
-      "pm": "Sébastien Lecornu",
+      "name": "Gouvernement Sébastien LECORNU I",
+      "pm": "Sébastien LECORNU",
       "term": "2022-2027",
       "start": "2025-09-09",
       "end": "2025-10-06",
@@ -60,32 +195,112 @@
       "durationLabel": "27 jours (14 heures après nomination)",
       "context": "Nommé au lendemain de la chute du gouvernement Bayrou. L’annonce de la composition le 5 octobre 2025 (marquée par le retour de Bruno Le Maire aux Armées) provoque une crise immédiate au sein du bloc gouvernemental et la démission de Sébastien Lecornu dès le 6 octobre au matin.",
       "ministers": [
-        { "rank": "pm", "role": "Premier ministre, chargé de la Planification écologique et énergétique", "name": "Sébastien Lecornu" },
-        { "rank": "etat", "role": "Éducation nationale, Enseignement supérieur et Recherche", "name": "Élisabeth Borne" },
-        { "rank": "etat", "role": "Outre-mer", "name": "Manuel Valls" },
-        { "rank": "etat", "role": "Garde des Sceaux, Justice", "name": "Gérald Darmanin" },
-        { "rank": "etat", "role": "Intérieur", "name": "Bruno Retailleau", "candidateId": "retailleau" },
-        { "rank": "etat", "role": "Armées et Anciens combattants", "name": "Bruno Le Maire" },
-        { "rank": "ministre", "role": "Travail, Santé, Solidarités, Familles, Autonomie et Personnes handicapées", "name": "Catherine Vautrin" },
-        { "rank": "ministre", "role": "Culture", "name": "Rachida Dati" },
-        { "rank": "ministre", "role": "Économie, Finances et Souveraineté industrielle et énergétique", "name": "Roland Lescure" },
-        { "rank": "ministre", "role": "Europe et Affaires étrangères", "name": "Jean-Noël Barrot" },
-        { "rank": "ministre", "role": "Aménagement du territoire, Décentralisation et Logement", "name": "Éric Woerth" },
-        { "rank": "ministre", "role": "Transition écologique, Biodiversité, Forêt, Mer et Pêche", "name": "Agnès Pannier-Runacher" },
-        { "rank": "ministre", "role": "Agriculture et Souveraineté alimentaire", "name": "Annie Genevard" },
-        { "rank": "ministre", "role": "Comptes publics", "name": "Amélie de Montchalin" },
-        { "rank": "ministre", "role": "Transformation et Fonction publiques, Intelligence artificielle et Numérique", "name": "Naïma Moutchou" },
-        { "rank": "ministre", "role": "Transports", "name": "Philippe Tabarot" },
-        { "rank": "ministre", "role": "Sports, Jeunesse et Vie associative", "name": "Marina Ferrari" },
-        { "rank": "delegue", "role": "Égalité femmes-hommes, Lutte contre les discriminations, porte-parole du Gouvernement (auprès du PM)", "name": "Aurore Bergé" },
-        { "rank": "delegue", "role": "Relations avec le Parlement (auprès du PM)", "name": "Mathieu Lefèvre" }
+        {
+          "rank": "pm",
+          "role": "Premier ministre, chargé de la Planification écologique et énergétique",
+          "name": "Sébastien LECORNU"
+        },
+        {
+          "rank": "etat",
+          "role": "Éducation nationale, Enseignement supérieur et Recherche",
+          "name": "Élisabeth BORNE"
+        },
+        {
+          "rank": "etat",
+          "role": "Outre-mer",
+          "name": "Manuel VALLS"
+        },
+        {
+          "rank": "etat",
+          "role": "Garde des Sceaux, Justice",
+          "name": "Gérald DARMANIN"
+        },
+        {
+          "rank": "etat",
+          "role": "Intérieur",
+          "name": "Bruno RETAILLEAU",
+          "candidateId": "retailleau"
+        },
+        {
+          "rank": "etat",
+          "role": "Armées et Anciens combattants",
+          "name": "Bruno LE MAIRE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail, Santé, Solidarités, Familles, Autonomie et Personnes handicapées",
+          "name": "Catherine VAUTRIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Rachida DATI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie, Finances et Souveraineté industrielle et énergétique",
+          "name": "Roland LESCURE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Europe et Affaires étrangères",
+          "name": "Jean-Noël BARROT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Aménagement du territoire, Décentralisation et Logement",
+          "name": "Éric WOERTH"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transition écologique, Biodiversité, Forêt, Mer et Pêche",
+          "name": "Agnès PANNIER-RUNACHER"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture et Souveraineté alimentaire",
+          "name": "Annie GENEVARD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Comptes publics",
+          "name": "Amélie de MONTCHALIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transformation et Fonction publiques, Intelligence artificielle et Numérique",
+          "name": "Naïma MOUTCHOU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transports",
+          "name": "Philippe TABAROT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Sports, Jeunesse et Vie associative",
+          "name": "Marina FERRARI"
+        },
+        {
+          "rank": "delegue",
+          "role": "Égalité femmes-hommes, Lutte contre les discriminations, porte-parole du Gouvernement (auprès du PM)",
+          "name": "Aurore BERGÉ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Relations avec le Parlement (auprès du PM)",
+          "name": "Mathieu LEFÈVRE"
+        }
       ],
-      "source": { "label": "Info.gouv.fr & Vie-publique · Décret du 5 octobre 2025", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Info.gouv.fr & Vie-publique · Décret du 5 octobre 2025",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "bayrou",
-      "name": "Gouvernement François Bayrou",
-      "pm": "François Bayrou",
+      "name": "Gouvernement François BAYROU",
+      "pm": "François BAYROU",
       "term": "2022-2027",
       "start": "2024-12-13",
       "end": "2025-09-09",
@@ -93,49 +308,197 @@
       "durationLabel": "8 mois et 27 jours",
       "context": "Gouvernement de coalition « socle commun » (bloc central et LR) sans majorité absolue, structuré autour de quatre ministres d’État. Renversé le 8 septembre 2025 lors d’un vote de confiance négatif à l’Assemblée nationale (démission le 9 septembre).",
       "ministers": [
-        { "rank": "pm", "role": "Premier ministre, chargé de la Planification écologique et énergétique", "name": "François Bayrou" },
-        { "rank": "etat", "role": "Éducation nationale, Enseignement supérieur et Recherche", "name": "Élisabeth Borne" },
-        { "rank": "etat", "role": "Outre-mer", "name": "Manuel Valls" },
-        { "rank": "etat", "role": "Garde des Sceaux, Justice", "name": "Gérald Darmanin" },
-        { "rank": "etat", "role": "Intérieur", "name": "Bruno Retailleau", "candidateId": "retailleau" },
-        { "rank": "ministre", "role": "Travail, Santé, Solidarités et Familles", "name": "Catherine Vautrin" },
-        { "rank": "ministre", "role": "Économie, Finances et Souveraineté industrielle et numérique", "name": "Éric Lombard" },
-        { "rank": "ministre", "role": "Armées", "name": "Sébastien Lecornu" },
-        { "rank": "ministre", "role": "Culture", "name": "Rachida Dati" },
-        { "rank": "ministre", "role": "Aménagement du territoire et Décentralisation", "name": "François Rebsamen" },
-        { "rank": "ministre", "role": "Europe et Affaires étrangères", "name": "Jean-Noël Barrot" },
-        { "rank": "ministre", "role": "Transition écologique, Biodiversité, Forêt, Mer et Pêche", "name": "Agnès Pannier-Runacher" },
-        { "rank": "ministre", "role": "Agriculture et Souveraineté alimentaire", "name": "Annie Genevard" },
-        { "rank": "ministre", "role": "Action publique, Fonction publique et Simplification", "name": "Laurent Marcangeli" },
-        { "rank": "ministre", "role": "Sports, Jeunesse et Vie associative", "name": "Marie Barsacq" },
-        { "rank": "delegue", "role": "Relations avec le Parlement (auprès du PM)", "name": "Patrick Mignola" },
-        { "rank": "delegue", "role": "Porte-parole du Gouvernement (auprès du PM)", "name": "Sophie Primas" },
-        { "rank": "delegue", "role": "Égalité femmes-hommes et Lutte contre les discriminations (auprès du PM)", "name": "Aurore Bergé" },
-        { "rank": "delegue", "role": "Enseignement supérieur et Recherche (Éducation nationale)", "name": "Philippe Baptiste" },
-        { "rank": "delegue", "role": "Auprès du ministre d’État, ministre de l’Intérieur", "name": "François-Noël Buffet" },
-        { "rank": "delegue", "role": "Travail et Emploi (Travail, Santé et Solidarités)", "name": "Astrid Panosyan-Bouvet" },
-        { "rank": "delegue", "role": "Santé et Accès aux soins (Travail, Santé et Solidarités)", "name": "Yannick Neuder" },
-        { "rank": "delegue", "role": "Autonomie et Handicap (Travail, Santé et Solidarités)", "name": "Charlotte Parmentier-Lecocq" },
-        { "rank": "delegue", "role": "Comptes publics (Économie et Finances)", "name": "Amélie de Montchalin" },
-        { "rank": "delegue", "role": "Industrie et Énergie (Économie et Finances)", "name": "Marc Ferracci" },
-        { "rank": "delegue", "role": "Commerce, Artisanat, PME et Économie sociale et solidaire (Économie)", "name": "Véronique Louwagie" },
-        { "rank": "delegue", "role": "Intelligence artificielle et Numérique (Économie)", "name": "Clara Chappaz" },
-        { "rank": "delegue", "role": "Tourisme (Économie)", "name": "Nathalie Delattre" },
-        { "rank": "delegue", "role": "Mémoire et Anciens combattants (Armées)", "name": "Patricia Mirallès" },
-        { "rank": "delegue", "role": "Logement (Aménagement du territoire)", "name": "Valérie Létard" },
-        { "rank": "delegue", "role": "Transports (Aménagement du territoire)", "name": "Philippe Tabarot" },
-        { "rank": "delegue", "role": "Ruralité (Aménagement du territoire)", "name": "Françoise Gatel" },
-        { "rank": "delegue", "role": "Ville (Aménagement du territoire)", "name": "Juliette Méadel" },
-        { "rank": "delegue", "role": "Europe (Europe et Affaires étrangères)", "name": "Benjamin Haddad" },
-        { "rank": "delegue", "role": "Commerce extérieur et Français de l’étranger (Affaires étrangères)", "name": "Laurent Saint-Martin" },
-        { "rank": "delegue", "role": "Francophonie et Partenariats internationaux (Affaires étrangères)", "name": "Thani Mohamed Soilihi" }
+        {
+          "rank": "pm",
+          "role": "Premier ministre, chargé de la Planification écologique et énergétique",
+          "name": "François BAYROU"
+        },
+        {
+          "rank": "etat",
+          "role": "Éducation nationale, Enseignement supérieur et Recherche",
+          "name": "Élisabeth BORNE"
+        },
+        {
+          "rank": "etat",
+          "role": "Outre-mer",
+          "name": "Manuel VALLS"
+        },
+        {
+          "rank": "etat",
+          "role": "Garde des Sceaux, Justice",
+          "name": "Gérald DARMANIN"
+        },
+        {
+          "rank": "etat",
+          "role": "Intérieur",
+          "name": "Bruno RETAILLEAU",
+          "candidateId": "retailleau"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail, Santé, Solidarités et Familles",
+          "name": "Catherine VAUTRIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie, Finances et Souveraineté industrielle et numérique",
+          "name": "Éric LOMBARD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Armées",
+          "name": "Sébastien LECORNU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Rachida DATI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Aménagement du territoire et Décentralisation",
+          "name": "François REBSAMEN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Europe et Affaires étrangères",
+          "name": "Jean-Noël BARROT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transition écologique, Biodiversité, Forêt, Mer et Pêche",
+          "name": "Agnès PANNIER-RUNACHER"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture et Souveraineté alimentaire",
+          "name": "Annie GENEVARD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Action publique, Fonction publique et Simplification",
+          "name": "Laurent MARCANGELI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Sports, Jeunesse et Vie associative",
+          "name": "Marie BARSACQ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Relations avec le Parlement (auprès du PM)",
+          "name": "Patrick MIGNOLA"
+        },
+        {
+          "rank": "delegue",
+          "role": "Porte-parole du Gouvernement (auprès du PM)",
+          "name": "Sophie PRIMAS"
+        },
+        {
+          "rank": "delegue",
+          "role": "Égalité femmes-hommes et Lutte contre les discriminations (auprès du PM)",
+          "name": "Aurore BERGÉ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Enseignement supérieur et Recherche (Éducation nationale)",
+          "name": "Philippe BAPTISTE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Auprès du ministre d’État, ministre de l’Intérieur",
+          "name": "François-Noël BUFFET"
+        },
+        {
+          "rank": "delegue",
+          "role": "Travail et Emploi (Travail, Santé et Solidarités)",
+          "name": "Astrid PANOSYAN-BOUVET"
+        },
+        {
+          "rank": "delegue",
+          "role": "Santé et Accès aux soins (Travail, Santé et Solidarités)",
+          "name": "Yannick NEUDER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Autonomie et Handicap (Travail, Santé et Solidarités)",
+          "name": "Charlotte PARMENTIER-LECOCQ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Comptes publics (Économie et Finances)",
+          "name": "Amélie de MONTCHALIN"
+        },
+        {
+          "rank": "delegue",
+          "role": "Industrie et Énergie (Économie et Finances)",
+          "name": "Marc FERRACCI"
+        },
+        {
+          "rank": "delegue",
+          "role": "Commerce, Artisanat, PME et Économie sociale et solidaire (Économie)",
+          "name": "Véronique LOUWAGIE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Intelligence artificielle et Numérique (Économie)",
+          "name": "Clara CHAPPAZ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Tourisme (Économie)",
+          "name": "Nathalie DELATTRE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Mémoire et Anciens combattants (Armées)",
+          "name": "Patricia MIRALLÈS"
+        },
+        {
+          "rank": "delegue",
+          "role": "Logement (Aménagement du territoire)",
+          "name": "Valérie LÉTARD"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transports (Aménagement du territoire)",
+          "name": "Philippe TABAROT"
+        },
+        {
+          "rank": "delegue",
+          "role": "Ruralité (Aménagement du territoire)",
+          "name": "Françoise GATEL"
+        },
+        {
+          "rank": "delegue",
+          "role": "Ville (Aménagement du territoire)",
+          "name": "Juliette MÉADEL"
+        },
+        {
+          "rank": "delegue",
+          "role": "Europe (Europe et Affaires étrangères)",
+          "name": "Benjamin HADDAD"
+        },
+        {
+          "rank": "delegue",
+          "role": "Commerce extérieur et Français de l’étranger (Affaires étrangères)",
+          "name": "Laurent SAINT-MARTIN"
+        },
+        {
+          "rank": "delegue",
+          "role": "Francophonie et Partenariats internationaux (Affaires étrangères)",
+          "name": "Thani MOHAMED SOILIHI"
+        }
       ],
-      "source": { "label": "Info.gouv.fr & Légifrance · Décret du 23 décembre 2024", "url": "https://www.info.gouv.fr/actualite/la-composition-du-gouvernement-de-francois-bayrou" }
+      "source": {
+        "label": "Info.gouv.fr & Légifrance · Décret du 23 décembre 2024",
+        "url": "https://www.info.gouv.fr/actualite/la-composition-du-gouvernement-de-francois-bayrou"
+      }
     },
     {
       "id": "barnier",
-      "name": "Gouvernement Michel Barnier",
-      "pm": "Michel Barnier",
+      "name": "Gouvernement Michel BARNIER",
+      "pm": "Michel BARNIER",
       "term": "2022-2027",
       "start": "2024-09-05",
       "end": "2024-12-13",
@@ -143,54 +506,222 @@
       "durationLabel": "3 mois et 8 jours",
       "context": "Nommé après les législatives anticipées de juillet 2024. Premier gouvernement renversé par une motion de censure depuis 1962 (adoptée le 4 décembre 2024 sur le PLFSS 2025).",
       "ministers": [
-        { "rank": "pm", "role": "Premier ministre, chargé de la Planification écologique et énergétique", "name": "Michel Barnier" },
-        { "rank": "ministre", "role": "Garde des Sceaux, Justice", "name": "Didier Migaud" },
-        { "rank": "ministre", "role": "Partenariat avec les territoires et Décentralisation", "name": "Catherine Vautrin" },
-        { "rank": "ministre", "role": "Intérieur", "name": "Bruno Retailleau", "candidateId": "retailleau" },
-        { "rank": "ministre", "role": "Éducation nationale", "name": "Anne Genetet" },
-        { "rank": "ministre", "role": "Europe et Affaires étrangères", "name": "Jean-Noël Barrot" },
-        { "rank": "ministre", "role": "Culture", "name": "Rachida Dati" },
-        { "rank": "ministre", "role": "Armées et Anciens combattants", "name": "Sébastien Lecornu" },
-        { "rank": "ministre", "role": "Transition écologique, Énergie, Climat et Prévention des risques", "name": "Agnès Pannier-Runacher" },
-        { "rank": "ministre", "role": "Économie, Finances et Industrie", "name": "Antoine Armand" },
-        { "rank": "ministre", "role": "Santé et Accès aux soins", "name": "Geneviève Darrieussecq" },
-        { "rank": "ministre", "role": "Solidarités, Autonomie et Égalité entre les femmes et les hommes", "name": "Paul Christophe" },
-        { "rank": "ministre", "role": "Logement et Rénovation urbaine", "name": "Valérie Létard" },
-        { "rank": "ministre", "role": "Agriculture, Souveraineté alimentaire et Forêt", "name": "Annie Genevard" },
-        { "rank": "ministre", "role": "Travail et Emploi", "name": "Astrid Panosyan-Bouvet" },
-        { "rank": "ministre", "role": "Sports, Jeunesse et Vie associative", "name": "Gil Avérous" },
-        { "rank": "ministre", "role": "Enseignement supérieur et Recherche", "name": "Patrick Hetzel" },
-        { "rank": "ministre", "role": "Fonction publique, Simplification et Transformation de l’action publique", "name": "Guillaume Kasbarian" },
-        { "rank": "ministre", "role": "Outre-mer (auprès du Premier ministre)", "name": "François-Noël Buffet" },
-        { "rank": "ministre", "role": "Budget et Comptes publics (auprès du Premier ministre)", "name": "Laurent Saint-Martin" },
-        { "rank": "delegue", "role": "Relations avec le Parlement (auprès du PM)", "name": "Nathalie Delattre" },
-        { "rank": "delegue", "role": "Porte-parole du Gouvernement (auprès du PM)", "name": "Maud Bregeon" },
-        { "rank": "delegue", "role": "Coordination de l’action gouvernementale (auprès du PM)", "name": "Marie-Claire Carrère-Gée" },
-        { "rank": "delegue", "role": "Europe (Affaires étrangères et PM)", "name": "Benjamin Haddad" },
-        { "rank": "delegue", "role": "Commerce extérieur et Français de l’étranger (Affaires étrangères)", "name": "Sophie Primas" },
-        { "rank": "delegue", "role": "Sécurité du quotidien (Intérieur)", "name": "Nicolas Daragon" },
-        { "rank": "delegue", "role": "Réussite scolaire et Enseignement professionnel (Éducation nationale)", "name": "Alexandre Portier" },
-        { "rank": "delegue", "role": "Auprès du ministre des Armées (nommé le 27 sept. 2024)", "name": "Jean-Louis Thiériot" },
-        { "rank": "delegue", "role": "Énergie (Transition écologique)", "name": "Olga Givernet" },
-        { "rank": "delegue", "role": "Industrie (Économie et Finances)", "name": "Marc Ferracci" },
-        { "rank": "delegue", "role": "Économie sociale et solidaire, Intéressement et Participation (Économie)", "name": "Marie-Agnès Poussier-Winsback" },
-        { "rank": "delegue", "role": "Économie du tourisme (Économie)", "name": "Marina Ferrari" },
-        { "rank": "delegue", "role": "Ruralité, Commerce et Artisanat (Territoires)", "name": "Françoise Gatel" },
-        { "rank": "delegue", "role": "Transports (Territoires)", "name": "François Durovray" },
-        { "rank": "delegue", "role": "Mer et Pêche (Territoires)", "name": "Fabrice Loher" },
-        { "rank": "delegue", "role": "Famille et Petite enfance (Solidarités)", "name": "Agnès Canayer" },
-        { "rank": "secretaire", "role": "Citoyenneté et Lutte contre les discriminations (Intérieur)", "name": "Othman Nasrou" },
-        { "rank": "secretaire", "role": "Francophonie et Partenariats internationaux (Affaires étrangères)", "name": "Thani Mohamed Soilihi" },
-        { "rank": "secretaire", "role": "Consommation (Économie)", "name": "Laurence Garnier" },
-        { "rank": "secretaire", "role": "Égalité entre les femmes et les hommes (Solidarités)", "name": "Salima Saa" },
-        { "rank": "secretaire", "role": "Intelligence artificielle et Numérique (Enseignement supérieur)", "name": "Clara Chappaz" }
+        {
+          "rank": "pm",
+          "role": "Premier ministre, chargé de la Planification écologique et énergétique",
+          "name": "Michel BARNIER"
+        },
+        {
+          "rank": "ministre",
+          "role": "Garde des Sceaux, Justice",
+          "name": "Didier MIGAUD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Partenariat avec les territoires et Décentralisation",
+          "name": "Catherine VAUTRIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Intérieur",
+          "name": "Bruno RETAILLEAU",
+          "candidateId": "retailleau"
+        },
+        {
+          "rank": "ministre",
+          "role": "Éducation nationale",
+          "name": "Anne GENETET"
+        },
+        {
+          "rank": "ministre",
+          "role": "Europe et Affaires étrangères",
+          "name": "Jean-Noël BARROT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Rachida DATI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Armées et Anciens combattants",
+          "name": "Sébastien LECORNU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transition écologique, Énergie, Climat et Prévention des risques",
+          "name": "Agnès PANNIER-RUNACHER"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie, Finances et Industrie",
+          "name": "Antoine ARMAND"
+        },
+        {
+          "rank": "ministre",
+          "role": "Santé et Accès aux soins",
+          "name": "Geneviève DARRIEUSSECQ"
+        },
+        {
+          "rank": "ministre",
+          "role": "Solidarités, Autonomie et Égalité entre les femmes et les hommes",
+          "name": "Paul CHRISTOPHE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Logement et Rénovation urbaine",
+          "name": "Valérie LÉTARD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture, Souveraineté alimentaire et Forêt",
+          "name": "Annie GENEVARD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail et Emploi",
+          "name": "Astrid PANOSYAN-BOUVET"
+        },
+        {
+          "rank": "ministre",
+          "role": "Sports, Jeunesse et Vie associative",
+          "name": "Gil AVÉROUS"
+        },
+        {
+          "rank": "ministre",
+          "role": "Enseignement supérieur et Recherche",
+          "name": "Patrick HETZEL"
+        },
+        {
+          "rank": "ministre",
+          "role": "Fonction publique, Simplification et Transformation de l’action publique",
+          "name": "Guillaume KASBARIAN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Outre-mer (auprès du Premier ministre)",
+          "name": "François-Noël BUFFET"
+        },
+        {
+          "rank": "ministre",
+          "role": "Budget et Comptes publics (auprès du Premier ministre)",
+          "name": "Laurent SAINT-MARTIN"
+        },
+        {
+          "rank": "delegue",
+          "role": "Relations avec le Parlement (auprès du PM)",
+          "name": "Nathalie DELATTRE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Porte-parole du Gouvernement (auprès du PM)",
+          "name": "Maud BREGEON"
+        },
+        {
+          "rank": "delegue",
+          "role": "Coordination de l’action gouvernementale (auprès du PM)",
+          "name": "Marie-Claire CARRÈRE-GÉE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Europe (Affaires étrangères et PM)",
+          "name": "Benjamin HADDAD"
+        },
+        {
+          "rank": "delegue",
+          "role": "Commerce extérieur et Français de l’étranger (Affaires étrangères)",
+          "name": "Sophie PRIMAS"
+        },
+        {
+          "rank": "delegue",
+          "role": "Sécurité du quotidien (Intérieur)",
+          "name": "Nicolas DARAGON"
+        },
+        {
+          "rank": "delegue",
+          "role": "Réussite scolaire et Enseignement professionnel (Éducation nationale)",
+          "name": "Alexandre PORTIER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Auprès du ministre des Armées (nommé le 27 sept. 2024)",
+          "name": "Jean-Louis THIÉRIOT"
+        },
+        {
+          "rank": "delegue",
+          "role": "Énergie (Transition écologique)",
+          "name": "Olga GIVERNET"
+        },
+        {
+          "rank": "delegue",
+          "role": "Industrie (Économie et Finances)",
+          "name": "Marc FERRACCI"
+        },
+        {
+          "rank": "delegue",
+          "role": "Économie sociale et solidaire, Intéressement et Participation (Économie)",
+          "name": "Marie-Agnès POUSSIER-WINSBACK"
+        },
+        {
+          "rank": "delegue",
+          "role": "Économie du tourisme (Économie)",
+          "name": "Marina FERRARI"
+        },
+        {
+          "rank": "delegue",
+          "role": "Ruralité, Commerce et Artisanat (Territoires)",
+          "name": "Françoise GATEL"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transports (Territoires)",
+          "name": "François DUROVRAY"
+        },
+        {
+          "rank": "delegue",
+          "role": "Mer et Pêche (Territoires)",
+          "name": "Fabrice LOHER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Famille et Petite enfance (Solidarités)",
+          "name": "Agnès CANAYER"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Citoyenneté et Lutte contre les discriminations (Intérieur)",
+          "name": "Othman NASROU"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Francophonie et Partenariats internationaux (Affaires étrangères)",
+          "name": "Thani MOHAMED SOILIHI"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Consommation (Économie)",
+          "name": "Laurence GARNIER"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Égalité entre les femmes et les hommes (Solidarités)",
+          "name": "Salima SAA"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Intelligence artificielle et Numérique (Enseignement supérieur)",
+          "name": "Clara CHAPPAZ"
+        }
       ],
-      "source": { "label": "Vie-publique & Légifrance · Décrets des 21 et 27 septembre 2024", "url": "https://www.vie-publique.fr/en-bref/295526-composition-du-gouvernement-de-michel-barnier" }
+      "source": {
+        "label": "Vie-publique & Légifrance · Décrets des 21 et 27 septembre 2024",
+        "url": "https://www.vie-publique.fr/en-bref/295526-composition-du-gouvernement-de-michel-barnier"
+      }
     },
     {
       "id": "attal",
-      "name": "Gouvernement Gabriel Attal",
-      "pm": "Gabriel Attal",
+      "name": "Gouvernement Gabriel ATTAL",
+      "pm": "Gabriel ATTAL",
       "pmCandidateId": "attal",
       "term": "2022-2027",
       "start": "2024-01-09",
@@ -199,48 +730,192 @@
       "durationLabel": "7 mois et 27 jours",
       "context": "Plus jeune Premier ministre de la Ve République. Formé en deux temps (11 janvier puis 8 février 2024). Marqué par la crise agricole, la crise en Nouvelle-Calédonie, la dissolution du 9 juin 2024 et les Jeux olympiques de Paris 2024.",
       "ministers": [
-        { "rank": "pm", "role": "Premier ministre, chargé de la Planification écologique et énergétique", "name": "Gabriel Attal", "candidateId": "attal" },
-        { "rank": "ministre", "role": "Économie, Finances et Souveraineté industrielle et numérique", "name": "Bruno Le Maire" },
-        { "rank": "ministre", "role": "Intérieur et Outre-mer", "name": "Gérald Darmanin" },
-        { "rank": "ministre", "role": "Travail, Santé et Solidarités", "name": "Catherine Vautrin" },
-        { "rank": "ministre", "role": "Éducation nationale et Jeunesse", "name": "Nicole Belloubet (succède à Amélie Oudéa-Castéra le 8 fév. 2024)" },
-        { "rank": "ministre", "role": "Agriculture et Souveraineté alimentaire", "name": "Marc Fesneau" },
-        { "rank": "ministre", "role": "Culture", "name": "Rachida Dati" },
-        { "rank": "ministre", "role": "Armées", "name": "Sébastien Lecornu" },
-        { "rank": "ministre", "role": "Garde des Sceaux, Justice", "name": "Éric Dupond-Moretti" },
-        { "rank": "ministre", "role": "Europe et Affaires étrangères", "name": "Stéphane Séjourné" },
-        { "rank": "ministre", "role": "Transition écologique et Cohésion des territoires", "name": "Christophe Béchu" },
-        { "rank": "ministre", "role": "Transformation et Fonction publiques", "name": "Stanislas Guerini" },
-        { "rank": "ministre", "role": "Sports et Jeux olympiques et paralympiques", "name": "Amélie Oudéa-Castéra" },
-        { "rank": "ministre", "role": "Enseignement supérieur et Recherche", "name": "Sylvie Retailleau" },
-        { "rank": "delegue", "role": "Renouveau démocratique, porte-parole du Gouvernement (auprès du PM)", "name": "Prisca Thevenot" },
-        { "rank": "delegue", "role": "Relations avec le Parlement (auprès du PM)", "name": "Marie Lebec" },
-        { "rank": "delegue", "role": "Égalité femmes-hommes et Lutte contre les discriminations (auprès du PM)", "name": "Aurore Bergé" },
-        { "rank": "delegue", "role": "Industrie et Énergie (Économie)", "name": "Roland Lescure" },
-        { "rank": "delegue", "role": "Entreprises, Tourisme et Consommation (Économie)", "name": "Olivia Grégoire" },
-        { "rank": "delegue", "role": "Comptes publics (Économie)", "name": "Thomas Cazenave" },
-        { "rank": "delegue", "role": "Collectivités territoriales et Ruralité (Intérieur et Transition écologique)", "name": "Dominique Faure" },
-        { "rank": "delegue", "role": "Outre-mer (Intérieur)", "name": "Marie Guévenoux" },
-        { "rank": "delegue", "role": "Enfance, Jeunesse et Familles (Travail, Éducation et Justice)", "name": "Sarah El Haïry" },
-        { "rank": "delegue", "role": "Personnes âgées et Personnes handicapées (Travail et Santé)", "name": "Fadila Khattabi" },
-        { "rank": "delegue", "role": "Santé et Prévention (Travail et Santé)", "name": "Frédéric Valletoux" },
-        { "rank": "delegue", "role": "Auprès du ministre de l’Agriculture", "name": "Agnès Pannier-Runacher" },
-        { "rank": "delegue", "role": "Commerce extérieur, Attractivité, Francophonie et Français de l’étranger", "name": "Franck Riester" },
-        { "rank": "delegue", "role": "Europe (Europe et Affaires étrangères)", "name": "Jean-Noël Barrot" },
-        { "rank": "delegue", "role": "Transports (Transition écologique)", "name": "Patrice Vergriete" },
-        { "rank": "delegue", "role": "Logement (Transition écologique)", "name": "Guillaume Kasbarian" },
-        { "rank": "secretaire", "role": "Numérique (Économie)", "name": "Marina Ferrari" },
-        { "rank": "secretaire", "role": "Citoyenneté et Ville (Intérieur et Transition écologique)", "name": "Sabrina Agresti-Roubache" },
-        { "rank": "secretaire", "role": "Anciens combattants et Mémoire (Armées)", "name": "Patricia Mirallès" },
-        { "rank": "secretaire", "role": "Développement et Partenariats internationaux (Affaires étrangères)", "name": "Chrysoula Zacharopoulou" },
-        { "rank": "secretaire", "role": "Mer et Biodiversité (Transition écologique)", "name": "Hervé Berville" }
+        {
+          "rank": "pm",
+          "role": "Premier ministre, chargé de la Planification écologique et énergétique",
+          "name": "Gabriel ATTAL",
+          "candidateId": "attal"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie, Finances et Souveraineté industrielle et numérique",
+          "name": "Bruno LE MAIRE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Intérieur et Outre-mer",
+          "name": "Gérald DARMANIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail, Santé et Solidarités",
+          "name": "Catherine VAUTRIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Éducation nationale et Jeunesse",
+          "name": "Nicole BELLOUBET (succède à Amélie Oudéa-Castéra le 8 fév. 2024)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture et Souveraineté alimentaire",
+          "name": "Marc FESNEAU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Rachida DATI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Armées",
+          "name": "Sébastien LECORNU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Garde des Sceaux, Justice",
+          "name": "Éric DUPOND-MORETTI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Europe et Affaires étrangères",
+          "name": "Stéphane SÉJOURNÉ"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transition écologique et Cohésion des territoires",
+          "name": "Christophe BÉCHU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transformation et Fonction publiques",
+          "name": "Stanislas GUERINI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Sports et Jeux olympiques et paralympiques",
+          "name": "Amélie OUDÉA-CASTÉRA"
+        },
+        {
+          "rank": "ministre",
+          "role": "Enseignement supérieur et Recherche",
+          "name": "Sylvie RETAILLEAU"
+        },
+        {
+          "rank": "delegue",
+          "role": "Renouveau démocratique, porte-parole du Gouvernement (auprès du PM)",
+          "name": "Prisca THEVENOT"
+        },
+        {
+          "rank": "delegue",
+          "role": "Relations avec le Parlement (auprès du PM)",
+          "name": "Marie LEBEC"
+        },
+        {
+          "rank": "delegue",
+          "role": "Égalité femmes-hommes et Lutte contre les discriminations (auprès du PM)",
+          "name": "Aurore BERGÉ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Industrie et Énergie (Économie)",
+          "name": "Roland LESCURE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Entreprises, Tourisme et Consommation (Économie)",
+          "name": "Olivia GRÉGOIRE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Comptes publics (Économie)",
+          "name": "Thomas CAZENAVE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Collectivités territoriales et Ruralité (Intérieur et Transition écologique)",
+          "name": "Dominique FAURE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Outre-mer (Intérieur)",
+          "name": "Marie GUÉVENOUX"
+        },
+        {
+          "rank": "delegue",
+          "role": "Enfance, Jeunesse et Familles (Travail, Éducation et Justice)",
+          "name": "Sarah EL HAÏRY"
+        },
+        {
+          "rank": "delegue",
+          "role": "Personnes âgées et Personnes handicapées (Travail et Santé)",
+          "name": "Fadila KHATTABI"
+        },
+        {
+          "rank": "delegue",
+          "role": "Santé et Prévention (Travail et Santé)",
+          "name": "Frédéric VALLETOUX"
+        },
+        {
+          "rank": "delegue",
+          "role": "Auprès du ministre de l’Agriculture",
+          "name": "Agnès PANNIER-RUNACHER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Commerce extérieur, Attractivité, Francophonie et Français de l’étranger",
+          "name": "Franck RIESTER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Europe (Europe et Affaires étrangères)",
+          "name": "Jean-Noël BARROT"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transports (Transition écologique)",
+          "name": "Patrice VERGRIETE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Logement (Transition écologique)",
+          "name": "Guillaume KASBARIAN"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Numérique (Économie)",
+          "name": "Marina FERRARI"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Citoyenneté et Ville (Intérieur et Transition écologique)",
+          "name": "Sabrina AGRESTI-ROUBACHE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Anciens combattants et Mémoire (Armées)",
+          "name": "Patricia MIRALLÈS"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Développement et Partenariats internationaux (Affaires étrangères)",
+          "name": "Chrysoula ZACHAROPOULOU"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Mer et Biodiversité (Transition écologique)",
+          "name": "Hervé BERVILLE"
+        }
       ],
-      "source": { "label": "Vie-publique & Légifrance · Décrets des 11 janv. et 8 fév. 2024", "url": "https://www.vie-publique.fr/en-bref/292954-gouvernement-gabriel-attal-qui-sont-les-ministres" }
+      "source": {
+        "label": "Vie-publique & Légifrance · Décrets des 11 janv. et 8 fév. 2024",
+        "url": "https://www.vie-publique.fr/en-bref/292954-gouvernement-gabriel-attal-qui-sont-les-ministres"
+      }
     },
     {
       "id": "borne",
-      "name": "Gouvernement Élisabeth Borne",
-      "pm": "Élisabeth Borne",
+      "name": "Gouvernement Élisabeth BORNE",
+      "pm": "Élisabeth BORNE",
       "term": "2022-2027",
       "start": "2022-05-16",
       "end": "2024-01-09",
@@ -248,55 +923,229 @@
       "durationLabel": "1 an et 7 mois",
       "context": "Premier gouvernement du second quinquennat, confronté à une majorité relative à l’Assemblée nationale (23 recours à l’article 49.3). Porte la réforme des retraites (64 ans) et la loi Immigration. Composition issue du remaniement post-législatives du 4 juillet 2022 (principaux ajustements de juillet 2023 signalés).",
       "ministers": [
-        { "rank": "pm", "role": "Première ministre, chargée de la Planification écologique et énergétique", "name": "Élisabeth Borne" },
-        { "rank": "ministre", "role": "Économie, Finances et Souveraineté industrielle et numérique", "name": "Bruno Le Maire" },
-        { "rank": "ministre", "role": "Intérieur et Outre-mer", "name": "Gérald Darmanin" },
-        { "rank": "ministre", "role": "Europe et Affaires étrangères", "name": "Catherine Colonna" },
-        { "rank": "ministre", "role": "Garde des Sceaux, Justice", "name": "Éric Dupond-Moretti" },
-        { "rank": "ministre", "role": "Armées", "name": "Sébastien Lecornu" },
-        { "rank": "ministre", "role": "Travail, Plein emploi et Insertion", "name": "Olivier Dussopt" },
-        { "rank": "ministre", "role": "Éducation nationale et Jeunesse", "name": "Pap Ndiaye puis Gabriel Attal (juil. 2023)", "candidateId": "attal" },
-        { "rank": "ministre", "role": "Enseignement supérieur et Recherche", "name": "Sylvie Retailleau" },
-        { "rank": "ministre", "role": "Agriculture et Souveraineté alimentaire", "name": "Marc Fesneau" },
-        { "rank": "ministre", "role": "Transition écologique et Cohésion des territoires", "name": "Christophe Béchu" },
-        { "rank": "ministre", "role": "Transition énergétique", "name": "Agnès Pannier-Runacher" },
-        { "rank": "ministre", "role": "Culture", "name": "Rima Abdul-Malak" },
-        { "rank": "ministre", "role": "Santé et Prévention", "name": "François Braun puis Aurélien Rousseau (juil. 2023)" },
-        { "rank": "ministre", "role": "Solidarités, Autonomie et Personnes handicapées", "name": "Jean-Christophe Combe puis Aurore Bergé (juil. 2023)" },
-        { "rank": "ministre", "role": "Transformation et Fonction publiques", "name": "Stanislas Guerini" },
-        { "rank": "ministre", "role": "Sports et Jeux olympiques et paralympiques", "name": "Amélie Oudéa-Castéra" },
-        { "rank": "delegue", "role": "Renouveau démocratique, porte-parole du Gouvernement (auprès de la PM)", "name": "Olivier Véran" },
-        { "rank": "delegue", "role": "Relations avec le Parlement (auprès de la PM)", "name": "Franck Riester" },
-        { "rank": "delegue", "role": "Égalité femmes-hommes, Diversité et Égalité des chances (auprès de la PM)", "name": "Isabelle Rome puis Bérangère Couillard (juil. 2023)" },
-        { "rank": "delegue", "role": "Comptes publics (Économie)", "name": "Gabriel Attal puis Thomas Cazenave (juil. 2023)", "candidateId": "attal" },
-        { "rank": "delegue", "role": "Industrie (Économie)", "name": "Roland Lescure" },
-        { "rank": "delegue", "role": "Transition numérique et Télécommunications (Économie)", "name": "Jean-Noël Barrot" },
-        { "rank": "delegue", "role": "PME, Commerce, Artisanat et Tourisme (Économie)", "name": "Olivia Grégoire" },
-        { "rank": "delegue", "role": "Collectivités territoriales (Intérieur)", "name": "Caroline Cayeux puis Dominique Faure (nov. 2022)" },
-        { "rank": "delegue", "role": "Outre-mer (Intérieur)", "name": "Jean-François Carenco puis Philippe Vigier (juil. 2023)" },
-        { "rank": "delegue", "role": "Commerce extérieur, Attractivité et Français de l’étranger (Affaires étrangères)", "name": "Olivier Becht", "candidateId": "olivier-becht" },
-        { "rank": "delegue", "role": "Transports (Transition écologique)", "name": "Clément Beaune" },
-        { "rank": "delegue", "role": "Ville et Logement (Transition écologique)", "name": "Olivier Klein puis Patrice Vergriete (juil. 2023)" },
-        { "rank": "delegue", "role": "Enseignement et Formation professionnels (Travail et Éducation)", "name": "Carole Grandjean" },
-        { "rank": "delegue", "role": "Organisation territoriale et Professions de santé (Santé)", "name": "Agnès Firmin Le Bodo" },
-        { "rank": "delegue", "role": "Personnes handicapées (Solidarités)", "name": "Geneviève Darrieussecq puis Fadila Khattabi (juil. 2023)" },
-        { "rank": "secretaire", "role": "Enfance (auprès de la PM)", "name": "Charlotte Caubel" },
-        { "rank": "secretaire", "role": "Mer (auprès de la PM)", "name": "Hervé Berville" },
-        { "rank": "secretaire", "role": "Économie sociale et solidaire et Vie associative (auprès de la PM)", "name": "Marlène Schiappa puis Prisca Thevenot / Fadila Khattabi" },
-        { "rank": "secretaire", "role": "Citoyenneté (Intérieur)", "name": "Sonia Backès puis Sabrina Agresti-Roubache (juil. 2023)" },
-        { "rank": "secretaire", "role": "Europe (Affaires étrangères)", "name": "Laurence Boone" },
-        { "rank": "secretaire", "role": "Développement, Francophonie et Partenariats internationaux", "name": "Chrysoula Zacharopoulou" },
-        { "rank": "secretaire", "role": "Jeunesse et Service national universel (Armées et Éducation)", "name": "Sarah El Haïry puis Prisca Thevenot (juil. 2023)" },
-        { "rank": "secretaire", "role": "Anciens combattants et Mémoire (Armées)", "name": "Patricia Mirallès" },
-        { "rank": "secretaire", "role": "Écologie (Transition écologique)", "name": "Bérangère Couillard puis Sarah El Haïry (juil. 2023)" },
-        { "rank": "secretaire", "role": "Ruralité (Transition écologique)", "name": "Dominique Faure" }
+        {
+          "rank": "pm",
+          "role": "Première ministre, chargée de la Planification écologique et énergétique",
+          "name": "Élisabeth BORNE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie, Finances et Souveraineté industrielle et numérique",
+          "name": "Bruno LE MAIRE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Intérieur et Outre-mer",
+          "name": "Gérald DARMANIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Europe et Affaires étrangères",
+          "name": "Catherine COLONNA"
+        },
+        {
+          "rank": "ministre",
+          "role": "Garde des Sceaux, Justice",
+          "name": "Éric DUPOND-MORETTI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Armées",
+          "name": "Sébastien LECORNU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail, Plein emploi et Insertion",
+          "name": "Olivier DUSSOPT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Éducation nationale et Jeunesse",
+          "name": "Pap NDIAYE puis Gabriel ATTAL (juil. 2023)",
+          "candidateId": "attal"
+        },
+        {
+          "rank": "ministre",
+          "role": "Enseignement supérieur et Recherche",
+          "name": "Sylvie RETAILLEAU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture et Souveraineté alimentaire",
+          "name": "Marc FESNEAU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transition écologique et Cohésion des territoires",
+          "name": "Christophe BÉCHU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transition énergétique",
+          "name": "Agnès PANNIER-RUNACHER"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Rima ABDUL-MALAK"
+        },
+        {
+          "rank": "ministre",
+          "role": "Santé et Prévention",
+          "name": "François BRAUN puis Aurélien ROUSSEAU (juil. 2023)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Solidarités, Autonomie et Personnes handicapées",
+          "name": "Jean-Christophe COMBE puis Aurore BERGÉ (juil. 2023)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transformation et Fonction publiques",
+          "name": "Stanislas GUERINI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Sports et Jeux olympiques et paralympiques",
+          "name": "Amélie OUDÉA-CASTÉRA"
+        },
+        {
+          "rank": "delegue",
+          "role": "Renouveau démocratique, porte-parole du Gouvernement (auprès de la PM)",
+          "name": "Olivier VÉRAN"
+        },
+        {
+          "rank": "delegue",
+          "role": "Relations avec le Parlement (auprès de la PM)",
+          "name": "Franck RIESTER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Égalité femmes-hommes, Diversité et Égalité des chances (auprès de la PM)",
+          "name": "Isabelle ROME puis Bérangère COUILLARD (juil. 2023)"
+        },
+        {
+          "rank": "delegue",
+          "role": "Comptes publics (Économie)",
+          "name": "Gabriel ATTAL puis Thomas CAZENAVE (juil. 2023)",
+          "candidateId": "attal"
+        },
+        {
+          "rank": "delegue",
+          "role": "Industrie (Économie)",
+          "name": "Roland LESCURE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transition numérique et Télécommunications (Économie)",
+          "name": "Jean-Noël BARROT"
+        },
+        {
+          "rank": "delegue",
+          "role": "PME, Commerce, Artisanat et Tourisme (Économie)",
+          "name": "Olivia GRÉGOIRE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Collectivités territoriales (Intérieur)",
+          "name": "Caroline CAYEUX puis Dominique FAURE (nov. 2022)"
+        },
+        {
+          "rank": "delegue",
+          "role": "Outre-mer (Intérieur)",
+          "name": "Jean-François CARENCO puis Philippe VIGIER (juil. 2023)"
+        },
+        {
+          "rank": "delegue",
+          "role": "Commerce extérieur, Attractivité et Français de l’étranger (Affaires étrangères)",
+          "name": "Olivier BECHT",
+          "candidateId": "olivier-becht"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transports (Transition écologique)",
+          "name": "Clément BEAUNE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Ville et Logement (Transition écologique)",
+          "name": "Olivier KLEIN puis Patrice VERGRIETE (juil. 2023)"
+        },
+        {
+          "rank": "delegue",
+          "role": "Enseignement et Formation professionnels (Travail et Éducation)",
+          "name": "Carole GRANDJEAN"
+        },
+        {
+          "rank": "delegue",
+          "role": "Organisation territoriale et Professions de santé (Santé)",
+          "name": "Agnès FIRMIN LE BODO"
+        },
+        {
+          "rank": "delegue",
+          "role": "Personnes handicapées (Solidarités)",
+          "name": "Geneviève DARRIEUSSECQ puis Fadila KHATTABI (juil. 2023)"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Enfance (auprès de la PM)",
+          "name": "Charlotte CAUBEL"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Mer (auprès de la PM)",
+          "name": "Hervé BERVILLE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Économie sociale et solidaire et Vie associative (auprès de la PM)",
+          "name": "Marlène SCHIAPPA puis Prisca THEVENOT / Fadila KHATTABI"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Citoyenneté (Intérieur)",
+          "name": "Sonia BACKÈS puis Sabrina AGRESTI-ROUBACHE (juil. 2023)"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Europe (Affaires étrangères)",
+          "name": "Laurence BOONE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Développement, Francophonie et Partenariats internationaux",
+          "name": "Chrysoula ZACHAROPOULOU"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Jeunesse et Service national universel (Armées et Éducation)",
+          "name": "Sarah EL HAÏRY puis Prisca THEVENOT (juil. 2023)"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Anciens combattants et Mémoire (Armées)",
+          "name": "Patricia MIRALLÈS"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Écologie (Transition écologique)",
+          "name": "Bérangère COUILLARD puis Sarah EL HAÏRY (juil. 2023)"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Ruralité (Transition écologique)",
+          "name": "Dominique FAURE"
+        }
       ],
-      "source": { "label": "Vie-publique & Légifrance · Décret du 4 juillet 2022", "url": "https://www.vie-publique.fr/en-bref/285617-composition-du-gouvernement-elisabeth-borne" }
+      "source": {
+        "label": "Vie-publique & Légifrance · Décret du 4 juillet 2022",
+        "url": "https://www.vie-publique.fr/en-bref/285617-composition-du-gouvernement-elisabeth-borne"
+      }
     },
     {
       "id": "castex",
-      "name": "Gouvernement Jean Castex",
-      "pm": "Jean Castex",
+      "name": "Gouvernement Jean CASTEX",
+      "pm": "Jean CASTEX",
       "term": "2017-2022",
       "start": "2020-07-03",
       "end": "2022-05-16",
@@ -304,56 +1153,232 @@
       "durationLabel": "1 an et 10 mois",
       "context": "Fin du premier quinquennat (majorité absolue LREM/MoDem). Centré sur la gestion de la pandémie de Covid-19 (campagne vaccinale, passe sanitaire), le plan France Relance (100 Md€), la loi Climat et Résilience et la réponse au déclenchement de la guerre en Ukraine.",
       "ministers": [
-        { "rank": "pm", "role": "Premier ministre", "name": "Jean Castex" },
-        { "rank": "ministre", "role": "Europe et Affaires étrangères", "name": "Jean-Yves Le Drian" },
-        { "rank": "ministre", "role": "Transition écologique", "name": "Barbara Pompili" },
-        { "rank": "ministre", "role": "Éducation nationale, Jeunesse et Sports", "name": "Jean-Michel Blanquer" },
-        { "rank": "ministre", "role": "Économie, Finances et Relance", "name": "Bruno Le Maire" },
-        { "rank": "ministre", "role": "Armées", "name": "Florence Parly" },
-        { "rank": "ministre", "role": "Intérieur", "name": "Gérald Darmanin" },
-        { "rank": "ministre", "role": "Travail, Emploi et Insertion", "name": "Élisabeth Borne" },
-        { "rank": "ministre", "role": "Outre-mer", "name": "Sébastien Lecornu" },
-        { "rank": "ministre", "role": "Cohésion des territoires et Relations avec les collectivités territoriales", "name": "Jacqueline Gourault puis Joël Giraud (mars 2022)" },
-        { "rank": "ministre", "role": "Garde des Sceaux, Justice", "name": "Éric Dupond-Moretti" },
-        { "rank": "ministre", "role": "Culture", "name": "Roselyne Bachelot" },
-        { "rank": "ministre", "role": "Solidarités et Santé", "name": "Olivier Véran" },
-        { "rank": "ministre", "role": "Mer", "name": "Annick Girardin" },
-        { "rank": "ministre", "role": "Enseignement supérieur, Recherche et Innovation", "name": "Frédérique Vidal" },
-        { "rank": "ministre", "role": "Agriculture et Alimentation", "name": "Julien Denormandie" },
-        { "rank": "ministre", "role": "Transformation et Fonction publiques", "name": "Amélie de Montchalin" },
-        { "rank": "delegue", "role": "Relations avec le Parlement et Participation citoyenne (auprès du PM)", "name": "Marc Fesneau" },
-        { "rank": "delegue", "role": "Égalité femmes-hommes, Diversité et Égalité des chances (auprès du PM)", "name": "Élisabeth Moreno" },
-        { "rank": "delegue", "role": "Commerce extérieur et Attractivité (Affaires étrangères)", "name": "Franck Riester" },
-        { "rank": "delegue", "role": "Logement (Transition écologique)", "name": "Emmanuelle Wargon" },
-        { "rank": "delegue", "role": "Transports (Transition écologique)", "name": "Jean-Baptiste Djebbari" },
-        { "rank": "delegue", "role": "Sports (Éducation nationale)", "name": "Roxana Maracineanu" },
-        { "rank": "delegue", "role": "Comptes publics (Économie et Finances)", "name": "Olivier Dussopt" },
-        { "rank": "delegue", "role": "Industrie (Économie et Finances)", "name": "Agnès Pannier-Runacher" },
-        { "rank": "delegue", "role": "Petites et moyennes entreprises (Économie et Finances)", "name": "Alain Griset puis Jean-Baptiste Lemoyne (déc. 2021)" },
-        { "rank": "delegue", "role": "Mémoire et Anciens combattants (Armées)", "name": "Geneviève Darrieussecq" },
-        { "rank": "delegue", "role": "Citoyenneté (Intérieur)", "name": "Marlène Schiappa" },
-        { "rank": "delegue", "role": "Insertion (Travail)", "name": "Brigitte Klinkert" },
-        { "rank": "delegue", "role": "Ville (Cohésion des territoires)", "name": "Nadia Hai" },
-        { "rank": "delegue", "role": "Autonomie (Solidarités et Santé)", "name": "Brigitte Bourguignon" },
-        { "rank": "secretaire", "role": "Porte-parole du Gouvernement (auprès du PM)", "name": "Gabriel Attal", "candidateId": "attal" },
-        { "rank": "secretaire", "role": "Personnes handicapées (auprès du PM)", "name": "Sophie Cluzel" },
-        { "rank": "secretaire", "role": "Tourisme, Français de l’étranger et Francophonie (Affaires étrangères)", "name": "Jean-Baptiste Lemoyne" },
-        { "rank": "secretaire", "role": "Affaires européennes (Affaires étrangères)", "name": "Clément Beaune" },
-        { "rank": "secretaire", "role": "Biodiversité (Transition écologique)", "name": "Bérangère Abba" },
-        { "rank": "secretaire", "role": "Éducation prioritaire (Éducation nationale)", "name": "Nathalie Elimas" },
-        { "rank": "secretaire", "role": "Jeunesse et Engagement (Éducation nationale)", "name": "Sarah El Haïry" },
-        { "rank": "secretaire", "role": "Transition numérique et Communications électroniques (Économie et Territoires)", "name": "Cédric O" },
-        { "rank": "secretaire", "role": "Économie sociale, solidaire et responsable (Économie)", "name": "Olivia Grégoire" },
-        { "rank": "secretaire", "role": "Retraites et Santé au travail (Travail)", "name": "Laurent Pietraszewski" },
-        { "rank": "secretaire", "role": "Ruralité (Cohésion des territoires)", "name": "Joël Giraud" },
-        { "rank": "secretaire", "role": "Enfance et Familles (Solidarités et Santé)", "name": "Adrien Taquet" }
+        {
+          "rank": "pm",
+          "role": "Premier ministre",
+          "name": "Jean CASTEX"
+        },
+        {
+          "rank": "ministre",
+          "role": "Europe et Affaires étrangères",
+          "name": "Jean-Yves LE DRIAN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transition écologique",
+          "name": "Barbara POMPILI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Éducation nationale, Jeunesse et Sports",
+          "name": "Jean-Michel BLANQUER"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie, Finances et Relance",
+          "name": "Bruno LE MAIRE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Armées",
+          "name": "Florence PARLY"
+        },
+        {
+          "rank": "ministre",
+          "role": "Intérieur",
+          "name": "Gérald DARMANIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail, Emploi et Insertion",
+          "name": "Élisabeth BORNE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Outre-mer",
+          "name": "Sébastien LECORNU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Cohésion des territoires et Relations avec les collectivités territoriales",
+          "name": "Jacqueline GOURAULT puis Joël GIRAUD (mars 2022)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Garde des Sceaux, Justice",
+          "name": "Éric DUPOND-MORETTI"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Roselyne BACHELOT"
+        },
+        {
+          "rank": "ministre",
+          "role": "Solidarités et Santé",
+          "name": "Olivier VÉRAN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Mer",
+          "name": "Annick GIRARDIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Enseignement supérieur, Recherche et Innovation",
+          "name": "Frédérique VIDAL"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture et Alimentation",
+          "name": "Julien DENORMANDIE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Transformation et Fonction publiques",
+          "name": "Amélie de MONTCHALIN"
+        },
+        {
+          "rank": "delegue",
+          "role": "Relations avec le Parlement et Participation citoyenne (auprès du PM)",
+          "name": "Marc FESNEAU"
+        },
+        {
+          "rank": "delegue",
+          "role": "Égalité femmes-hommes, Diversité et Égalité des chances (auprès du PM)",
+          "name": "Élisabeth MORENO"
+        },
+        {
+          "rank": "delegue",
+          "role": "Commerce extérieur et Attractivité (Affaires étrangères)",
+          "name": "Franck RIESTER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Logement (Transition écologique)",
+          "name": "Emmanuelle WARGON"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transports (Transition écologique)",
+          "name": "Jean-Baptiste DJEBBARI"
+        },
+        {
+          "rank": "delegue",
+          "role": "Sports (Éducation nationale)",
+          "name": "Roxana MARACINEANU"
+        },
+        {
+          "rank": "delegue",
+          "role": "Comptes publics (Économie et Finances)",
+          "name": "Olivier DUSSOPT"
+        },
+        {
+          "rank": "delegue",
+          "role": "Industrie (Économie et Finances)",
+          "name": "Agnès PANNIER-RUNACHER"
+        },
+        {
+          "rank": "delegue",
+          "role": "Petites et moyennes entreprises (Économie et Finances)",
+          "name": "Alain GRISET puis Jean-Baptiste LEMOYNE (déc. 2021)"
+        },
+        {
+          "rank": "delegue",
+          "role": "Mémoire et Anciens combattants (Armées)",
+          "name": "Geneviève DARRIEUSSECQ"
+        },
+        {
+          "rank": "delegue",
+          "role": "Citoyenneté (Intérieur)",
+          "name": "Marlène SCHIAPPA"
+        },
+        {
+          "rank": "delegue",
+          "role": "Insertion (Travail)",
+          "name": "Brigitte KLINKERT"
+        },
+        {
+          "rank": "delegue",
+          "role": "Ville (Cohésion des territoires)",
+          "name": "Nadia HAI"
+        },
+        {
+          "rank": "delegue",
+          "role": "Autonomie (Solidarités et Santé)",
+          "name": "Brigitte BOURGUIGNON"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Porte-parole du Gouvernement (auprès du PM)",
+          "name": "Gabriel ATTAL",
+          "candidateId": "attal"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Personnes handicapées (auprès du PM)",
+          "name": "Sophie CLUZEL"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Tourisme, Français de l’étranger et Francophonie (Affaires étrangères)",
+          "name": "Jean-Baptiste LEMOYNE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Affaires européennes (Affaires étrangères)",
+          "name": "Clément BEAUNE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Biodiversité (Transition écologique)",
+          "name": "Bérangère ABBA"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Éducation prioritaire (Éducation nationale)",
+          "name": "Nathalie ELIMAS"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Jeunesse et Engagement (Éducation nationale)",
+          "name": "Sarah EL HAÏRY"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Transition numérique et Communications électroniques (Économie et Territoires)",
+          "name": "Cédric O"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Économie sociale, solidaire et responsable (Économie)",
+          "name": "Olivia GRÉGOIRE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Retraites et Santé au travail (Travail)",
+          "name": "Laurent PIETRASZEWSKI"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Ruralité (Cohésion des territoires)",
+          "name": "Joël GIRAUD"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Enfance et Familles (Solidarités et Santé)",
+          "name": "Adrien TAQUET"
+        }
       ],
-      "source": { "label": "Vie-publique & Légifrance · Décrets des 6 et 26 juillet 2020", "url": "https://www.vie-publique.fr/en-bref/275077-gouvernement-jean-castex-la-liste-des-ministres" }
+      "source": {
+        "label": "Vie-publique & Légifrance · Décrets des 6 et 26 juillet 2020",
+        "url": "https://www.vie-publique.fr/en-bref/275077-gouvernement-jean-castex-la-liste-des-ministres"
+      }
     },
     {
       "id": "philippe-2",
-      "name": "Gouvernement Édouard Philippe II",
-      "pm": "Édouard Philippe",
+      "name": "Gouvernement Édouard PHILIPPE II",
+      "pm": "Édouard PHILIPPE",
       "pmCandidateId": "philippe",
       "term": "2017-2022",
       "start": "2017-06-21",
@@ -362,43 +1387,167 @@
       "durationLabel": "3 ans et 12 jours",
       "context": "Formé au lendemain des élections législatives offrant une large majorité absolue à LREM et au MoDem. Conduit les réformes structurelles du premier quinquennat (Code du travail, fiscalité du capital, SNCF, Parcoursup) et gère la crise des Gilets jaunes puis le premier confinement Covid-19. Principaux remaniements d’octobre 2018 à février 2020 mentionnés.",
       "ministers": [
-        { "rank": "pm", "role": "Premier ministre", "name": "Édouard Philippe", "candidateId": "philippe" },
-        { "rank": "etat", "role": "Intérieur", "name": "Gérard Collomb puis Christophe Castaner (oct. 2018)" },
-        { "rank": "etat", "role": "Transition écologique et solidaire", "name": "Nicolas Hulot, François de Rugy (sept. 2018) puis Élisabeth Borne (juil. 2019)" },
-        { "rank": "etat", "role": "Europe et Affaires étrangères", "name": "Jean-Yves Le Drian" },
-        { "rank": "ministre", "role": "Garde des Sceaux, Justice", "name": "Nicole Belloubet" },
-        { "rank": "ministre", "role": "Armées", "name": "Florence Parly" },
-        { "rank": "ministre", "role": "Cohésion des territoires", "name": "Jacques Mézard puis Jacqueline Gourault (oct. 2018)" },
-        { "rank": "ministre", "role": "Solidarités et Santé", "name": "Agnès Buzyn puis Olivier Véran (fév. 2020)" },
-        { "rank": "ministre", "role": "Économie et Finances", "name": "Bruno Le Maire" },
-        { "rank": "ministre", "role": "Culture", "name": "Françoise Nyssen puis Franck Riester (oct. 2018)" },
-        { "rank": "ministre", "role": "Travail", "name": "Muriel Pénicaud" },
-        { "rank": "ministre", "role": "Éducation nationale", "name": "Jean-Michel Blanquer" },
-        { "rank": "ministre", "role": "Agriculture et Alimentation", "name": "Stéphane Travert puis Didier Guillaume (oct. 2018)" },
-        { "rank": "ministre", "role": "Action et Comptes publics", "name": "Gérald Darmanin" },
-        { "rank": "ministre", "role": "Enseignement supérieur, Recherche et Innovation", "name": "Frédérique Vidal" },
-        { "rank": "ministre", "role": "Outre-mer", "name": "Annick Girardin" },
-        { "rank": "ministre", "role": "Sports", "name": "Laura Flessel puis Roxana Maracineanu (sept. 2018)" },
-        { "rank": "delegue", "role": "Auprès du ministre d’État, ministre de l’Intérieur", "name": "Jacqueline Gourault" },
-        { "rank": "delegue", "role": "Transports (Transition écologique)", "name": "Élisabeth Borne puis Jean-Baptiste Djebbari (sept. 2019)" },
-        { "rank": "delegue", "role": "Affaires européennes (Affaires étrangères)", "name": "Nathalie Loiseau puis Amélie de Montchalin (mars 2019)" },
-        { "rank": "secretaire", "role": "Relations avec le Parlement et porte-parole (auprès du PM)", "name": "Christophe Castaner puis Marc Fesneau / Sibeth Ndiaye" },
-        { "rank": "secretaire", "role": "Égalité entre les femmes et les hommes (auprès du PM)", "name": "Marlène Schiappa" },
-        { "rank": "secretaire", "role": "Personnes handicapées (auprès du PM)", "name": "Sophie Cluzel" },
-        { "rank": "secretaire", "role": "Numérique (auprès du PM puis Économie)", "name": "Mounir Mahjoubi puis Cédric O (mars 2019)" },
-        { "rank": "secretaire", "role": "Transition écologique et solidaire", "name": "Sébastien Lecornu puis Emmanuelle Wargon (oct. 2018)" },
-        { "rank": "secretaire", "role": "Transition écologique et solidaire", "name": "Brune Poirson" },
-        { "rank": "secretaire", "role": "Europe et Affaires étrangères", "name": "Jean-Baptiste Lemoyne" },
-        { "rank": "secretaire", "role": "Armées", "name": "Geneviève Darrieussecq" },
-        { "rank": "secretaire", "role": "Cohésion des territoires (puis Ville et Logement)", "name": "Julien Denormandie" },
-        { "rank": "secretaire", "role": "Économie et Finances", "name": "Benjamin Griveaux puis Delphine Gény-Stephann / Agnès Pannier-Runacher" }
+        {
+          "rank": "pm",
+          "role": "Premier ministre",
+          "name": "Édouard PHILIPPE",
+          "candidateId": "philippe"
+        },
+        {
+          "rank": "etat",
+          "role": "Intérieur",
+          "name": "Gérard COLLOMB puis Christophe CASTANER (oct. 2018)"
+        },
+        {
+          "rank": "etat",
+          "role": "Transition écologique et solidaire",
+          "name": "Nicolas HULOT, François de RUGY (sept. 2018) puis Élisabeth BORNE (juil. 2019)"
+        },
+        {
+          "rank": "etat",
+          "role": "Europe et Affaires étrangères",
+          "name": "Jean-Yves LE DRIAN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Garde des Sceaux, Justice",
+          "name": "Nicole BELLOUBET"
+        },
+        {
+          "rank": "ministre",
+          "role": "Armées",
+          "name": "Florence PARLY"
+        },
+        {
+          "rank": "ministre",
+          "role": "Cohésion des territoires",
+          "name": "Jacques MÉZARD puis Jacqueline GOURAULT (oct. 2018)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Solidarités et Santé",
+          "name": "Agnès BUZYN puis Olivier VÉRAN (fév. 2020)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie et Finances",
+          "name": "Bruno LE MAIRE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Françoise NYSSEN puis Franck RIESTER (oct. 2018)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail",
+          "name": "Muriel PÉNICAUD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Éducation nationale",
+          "name": "Jean-Michel BLANQUER"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture et Alimentation",
+          "name": "Stéphane TRAVERT puis Didier GUILLAUME (oct. 2018)"
+        },
+        {
+          "rank": "ministre",
+          "role": "Action et Comptes publics",
+          "name": "Gérald DARMANIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Enseignement supérieur, Recherche et Innovation",
+          "name": "Frédérique VIDAL"
+        },
+        {
+          "rank": "ministre",
+          "role": "Outre-mer",
+          "name": "Annick GIRARDIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Sports",
+          "name": "Laura FLESSEL puis Roxana MARACINEANU (sept. 2018)"
+        },
+        {
+          "rank": "delegue",
+          "role": "Auprès du ministre d’État, ministre de l’Intérieur",
+          "name": "Jacqueline GOURAULT"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transports (Transition écologique)",
+          "name": "Élisabeth BORNE puis Jean-Baptiste DJEBBARI (sept. 2019)"
+        },
+        {
+          "rank": "delegue",
+          "role": "Affaires européennes (Affaires étrangères)",
+          "name": "Nathalie LOISEAU puis Amélie de MONTCHALIN (mars 2019)"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Relations avec le Parlement et porte-parole (auprès du PM)",
+          "name": "Christophe CASTANER puis Marc FESNEAU / Sibeth NDIAYE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Égalité entre les femmes et les hommes (auprès du PM)",
+          "name": "Marlène SCHIAPPA"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Personnes handicapées (auprès du PM)",
+          "name": "Sophie CLUZEL"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Numérique (auprès du PM puis Économie)",
+          "name": "Mounir MAHJOUBI puis Cédric O (mars 2019)"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Transition écologique et solidaire",
+          "name": "Sébastien LECORNU puis Emmanuelle WARGON (oct. 2018)"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Transition écologique et solidaire",
+          "name": "Brune POIRSON"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Europe et Affaires étrangères",
+          "name": "Jean-Baptiste LEMOYNE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Armées",
+          "name": "Geneviève DARRIEUSSECQ"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Cohésion des territoires (puis Ville et Logement)",
+          "name": "Julien DENORMANDIE"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Économie et Finances",
+          "name": "Benjamin GRIVEAUX puis Delphine GÉNY-STEPHANN / Agnès PANNIER-RUNACHER"
+        }
       ],
-      "source": { "label": "Vie-publique & Légifrance · Décret du 21 juin 2017", "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000034995628" }
+      "source": {
+        "label": "Vie-publique & Légifrance · Décret du 21 juin 2017",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000034995628"
+      }
     },
     {
       "id": "philippe-1",
-      "name": "Gouvernement Édouard Philippe I",
-      "pm": "Édouard Philippe",
+      "name": "Gouvernement Édouard PHILIPPE I",
+      "pm": "Édouard PHILIPPE",
       "pmCandidateId": "philippe",
       "term": "2017-2022",
       "start": "2017-05-15",
@@ -407,31 +1556,127 @@
       "durationLabel": "1 mois et 4 jours",
       "context": "Premier gouvernement du premier quinquennat d’Emmanuel Macron, incarnant le rassemblement droite-gauche et société civile avant les élections législatives de juin 2017. Remanié dès le 21 juin suite aux départs de François Bayrou, Sylvie Goulard, Marielle de Sarnez et Richard Ferrand.",
       "ministers": [
-        { "rank": "pm", "role": "Premier ministre", "name": "Édouard Philippe", "candidateId": "philippe" },
-        { "rank": "etat", "role": "Intérieur", "name": "Gérard Collomb" },
-        { "rank": "etat", "role": "Transition écologique et solidaire", "name": "Nicolas Hulot" },
-        { "rank": "etat", "role": "Garde des Sceaux, Justice", "name": "François Bayrou" },
-        { "rank": "ministre", "role": "Armées", "name": "Sylvie Goulard" },
-        { "rank": "ministre", "role": "Europe et Affaires étrangères", "name": "Jean-Yves Le Drian" },
-        { "rank": "ministre", "role": "Cohésion des territoires", "name": "Richard Ferrand" },
-        { "rank": "ministre", "role": "Solidarités et Santé", "name": "Agnès Buzyn" },
-        { "rank": "ministre", "role": "Culture", "name": "Françoise Nyssen" },
-        { "rank": "ministre", "role": "Économie", "name": "Bruno Le Maire" },
-        { "rank": "ministre", "role": "Travail", "name": "Muriel Pénicaud" },
-        { "rank": "ministre", "role": "Éducation nationale", "name": "Jean-Michel Blanquer" },
-        { "rank": "ministre", "role": "Agriculture et Alimentation", "name": "Jacques Mézard" },
-        { "rank": "ministre", "role": "Action et Comptes publics", "name": "Gérald Darmanin" },
-        { "rank": "ministre", "role": "Enseignement supérieur, Recherche et Innovation", "name": "Frédérique Vidal" },
-        { "rank": "ministre", "role": "Outre-mer", "name": "Annick Girardin" },
-        { "rank": "ministre", "role": "Sports", "name": "Laura Flessel" },
-        { "rank": "delegue", "role": "Transports (auprès du ministre de la Transition écologique)", "name": "Élisabeth Borne" },
-        { "rank": "delegue", "role": "Affaires européennes (auprès du ministre des Affaires étrangères)", "name": "Marielle de Sarnez" },
-        { "rank": "secretaire", "role": "Relations avec le Parlement et porte-parole (auprès du PM)", "name": "Christophe Castaner" },
-        { "rank": "secretaire", "role": "Égalité entre les femmes et les hommes (auprès du PM)", "name": "Marlène Schiappa" },
-        { "rank": "secretaire", "role": "Personnes handicapées (auprès du PM)", "name": "Sophie Cluzel" },
-        { "rank": "secretaire", "role": "Numérique (auprès du PM)", "name": "Mounir Mahjoubi" }
+        {
+          "rank": "pm",
+          "role": "Premier ministre",
+          "name": "Édouard PHILIPPE",
+          "candidateId": "philippe"
+        },
+        {
+          "rank": "etat",
+          "role": "Intérieur",
+          "name": "Gérard COLLOMB"
+        },
+        {
+          "rank": "etat",
+          "role": "Transition écologique et solidaire",
+          "name": "Nicolas HULOT"
+        },
+        {
+          "rank": "etat",
+          "role": "Garde des Sceaux, Justice",
+          "name": "François BAYROU"
+        },
+        {
+          "rank": "ministre",
+          "role": "Armées",
+          "name": "Sylvie GOULARD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Europe et Affaires étrangères",
+          "name": "Jean-Yves LE DRIAN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Cohésion des territoires",
+          "name": "Richard FERRAND"
+        },
+        {
+          "rank": "ministre",
+          "role": "Solidarités et Santé",
+          "name": "Agnès BUZYN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Culture",
+          "name": "Françoise NYSSEN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Économie",
+          "name": "Bruno LE MAIRE"
+        },
+        {
+          "rank": "ministre",
+          "role": "Travail",
+          "name": "Muriel PÉNICAUD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Éducation nationale",
+          "name": "Jean-Michel BLANQUER"
+        },
+        {
+          "rank": "ministre",
+          "role": "Agriculture et Alimentation",
+          "name": "Jacques MÉZARD"
+        },
+        {
+          "rank": "ministre",
+          "role": "Action et Comptes publics",
+          "name": "Gérald DARMANIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Enseignement supérieur, Recherche et Innovation",
+          "name": "Frédérique VIDAL"
+        },
+        {
+          "rank": "ministre",
+          "role": "Outre-mer",
+          "name": "Annick GIRARDIN"
+        },
+        {
+          "rank": "ministre",
+          "role": "Sports",
+          "name": "Laura FLESSEL"
+        },
+        {
+          "rank": "delegue",
+          "role": "Transports (auprès du ministre de la Transition écologique)",
+          "name": "Élisabeth BORNE"
+        },
+        {
+          "rank": "delegue",
+          "role": "Affaires européennes (auprès du ministre des Affaires étrangères)",
+          "name": "Marielle de SARNEZ"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Relations avec le Parlement et porte-parole (auprès du PM)",
+          "name": "Christophe CASTANER"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Égalité entre les femmes et les hommes (auprès du PM)",
+          "name": "Marlène SCHIAPPA"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Personnes handicapées (auprès du PM)",
+          "name": "Sophie CLUZEL"
+        },
+        {
+          "rank": "secretaire",
+          "role": "Numérique (auprès du PM)",
+          "name": "Mounir MAHJOUBI"
+        }
       ],
-      "source": { "label": "Vie-publique & Légifrance · Décret du 17 mai 2017", "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000034753363" }
+      "source": {
+        "label": "Vie-publique & Légifrance · Décret du 17 mai 2017",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000034753363"
+      }
     }
   ],
   "reforms": [
@@ -444,7 +1689,10 @@
       "summary": "Interdiction des emplois familiaux pour les ministres et parlementaires, suppression de la réserve parlementaire et encadrement des frais de mandat.",
       "argumentsFor": "Renforcement de la transparence et alignement sur les attentes citoyennes de moralisation.",
       "argumentsAgainst": "Critiques sur l’absence de réforme plus large du cumul des mandats ou du statut pénal de l’exécutif.",
-      "source": { "label": "Vie-publique · Confiance dans la vie politique", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Confiance dans la vie politique",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "ordonnances-travail-2017",
@@ -455,7 +1703,10 @@
       "summary": "Primauté renforcée des accords d’entreprise, plafonnement des indemnités prud’homales (barème Macron), rupture conventionnelle collective et fusion des instances représentatives dans le CSE.",
       "argumentsFor": "Sécurisation des embauches pour les entreprises et flexibilisation du dialogue social.",
       "argumentsAgainst": "Syndicats et juristes soulignent un affaiblissement de la représentation du personnel et des recours prud’homaux.",
-      "source": { "label": "Vie-publique · Ordonnances Travail", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Ordonnances Travail",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "fiscalite-capital-2018",
@@ -466,7 +1717,10 @@
       "summary": "Recentration de l’impôt sur la fortune sur le seul patrimoine immobilier (IFI) et prélèvement forfaitaire unique de 30 % sur les revenus du capital (dividendes, plus-values), accompagnés de la baisse progressive de l’impôt sur les sociétés (de 33 % à 25 %).",
       "argumentsFor": "Attractivité économique de la France, hausse des investissements étrangers et soutien au financement des entreprises.",
       "argumentsAgainst": "Rapports (France Stratégie, Cour des comptes) soulignant un gain concentré sur les plus hauts patrimoines et un effet difficilement mesurable sur l’investissement productif.",
-      "source": { "label": "Vie-publique · Réformes fiscales", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Réformes fiscales",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "taxe-habitation-2018",
@@ -477,7 +1731,10 @@
       "summary": "Dégrèvement progressif à partir de 2018 puis suppression totale pour 100 % des ménages en 2023 (hors résidences secondaires), compensée aux communes par des transferts fiscaux.",
       "argumentsFor": "Gain direct de pouvoir d’achat pour l’ensemble des ménages résidents.",
       "argumentsAgainst": "Moindre autonomie fiscale des communes et hausses fréquentes de la taxe foncière observées ensuite.",
-      "source": { "label": "Service-Public · Taxe d’habitation", "url": "https://www.service-public.fr/" }
+      "source": {
+        "label": "Service-Public · Taxe d’habitation",
+        "url": "https://www.service-public.fr/"
+      }
     },
     {
       "id": "apprentissage-parcoursup-2018",
@@ -488,7 +1745,10 @@
       "summary": "Création de France Compétences et aides massives à l’apprentissage ; remplacement d’APB par Parcoursup ; réforme du lycée (fin des filières L/ES/S remplacées par des spécialités).",
       "argumentsFor": "Forte hausse du nombre d’apprentis (plus de 800 000 contrats/an) et meilleure adéquation aux débouchés.",
       "argumentsAgainst": "Coût budgétaire élevé des aides à l’apprentissage, anxiété liée à Parcoursup et inégalités sociales dans le choix des spécialités.",
-      "source": { "label": "Vie-publique · Formation & éducation", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Formation & éducation",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "sante-2019",
@@ -499,7 +1759,10 @@
       "summary": "Suppression du numerus clausus en médecine, déploiement du « 100 % Santé » (optique, dentaire, audiologie sans reste à charge) et revalorisations salariales hospitalières du Ségur (2020).",
       "argumentsFor": "Accès élargi aux soins optiques/dentaires/auditifs et hausses de rémunérations pour les soignants hospitaliers.",
       "argumentsAgainst": "Persistance des déserts médicaux, tensions chroniques aux urgences et effet différé (10 ans) sur le nombre de médecins.",
-      "source": { "label": "Vie-publique · Santé", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Santé",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "pacte-2019",
@@ -510,7 +1773,10 @@
       "summary": "Mise en œuvre du prélèvement à la source (janvier 2019), création du Plan d’épargne retraite (PER), allègement des seuils sociaux des PME et privatisation de la Française des Jeux.",
       "argumentsFor": "Modernisation du recouvrement de l’impôt et simplification administrative pour les entreprises.",
       "argumentsAgainst": "Critiques sur la cession d’actifs publics rentables (FDJ).",
-      "source": { "label": "Vie-publique · Loi PACTE", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Loi PACTE",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "chomage-2019",
@@ -521,7 +1787,10 @@
       "summary": "Durcissement de la durée minimale de travail pour ouvrir des droits, nouveau mode de calcul du salaire journalier de référence et réduction de 25 % de la durée d’indemnisation en période de conjoncture favorable (contracyclicité, 2023).",
       "argumentsFor": "Incitation au retour rapide vers l’emploi et recul du taux de chômage vers 7–7,5 %.",
       "argumentsAgainst": "Baisse du niveau d’indemnisation pour les travailleurs précaires en contrats courts.",
-      "source": { "label": "Vie-publique · Assurance chômage", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Assurance chômage",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "bioethique-separatisme-2021",
@@ -532,7 +1801,10 @@
       "summary": "Ouverture de la procréation médicalement assistée (PMA) aux couples de femmes et femmes célibataires ; renforcement du contrôle des associations, des lieux de culte et de l’instruction en famille.",
       "argumentsFor": "Égalité des droits familiaux (PMA) et outils accrus pour défendre la laïcité et prévenir le séparatisme.",
       "argumentsAgainst": "Débats sur les libertés associatives et l’encadrement strict de l’instruction en famille.",
-      "source": { "label": "Vie-publique · Bioéthique et laïcité", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Bioéthique et laïcité",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "climat-nucleaire-2021",
@@ -543,7 +1815,10 @@
       "summary": "Interdiction progressive de location des passoires thermiques (DPE), zones à faibles émissions (ZFE), objectif « zéro artificialisation nette » (ZAN), plan d’investissement France 2030 (54 Md€) et loi d’accélération du nucléaire (6 nouveaux EPR2, 2023).",
       "argumentsFor": "Trajectoire industrielle décarbonée alliant nucléaire, renouvelables et innovation verte.",
       "argumentsAgainst": "Critiques d’une partie des ONG jugeant la loi Climat insuffisante face aux objectifs de la Convention citoyenne, et tensions sociales autour des ZFE et du ZAN.",
-      "source": { "label": "Vie-publique · Loi Climat et Résilience", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Loi Climat et Résilience",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "retraites-2023",
@@ -554,7 +1829,10 @@
       "summary": "Adoptée via l’article 49.3 en mars 2023 (promulguée en avril) : relèvement progressif de l’âge légal de départ de 62 à 64 ans, accélération du passage à 43 annuités et revalorisation des petites pensions.",
       "argumentsFor": "Équilibre financier du système par répartition face au vieillissement démographique.",
       "argumentsAgainst": "Forte opposition syndicale et populaire, impact plus marqué sur les métiers pénibles et les carrières longues.",
-      "source": { "label": "Vie-publique · Réforme des retraites 2023", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Réforme des retraites 2023",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "lpm-justice-2023",
@@ -565,7 +1843,10 @@
       "summary": "Budget de défense porté à 413 milliards d’euros sur 2024–2030 (objectif ≥ 2 % du PIB atteint) ; recrutements programmés de magistrats, greffiers et construction de places de prison.",
       "argumentsFor": "Réarmement de la France face au retour de la haute intensité en Europe et rattrapage budgétaire de la justice.",
       "argumentsAgainst": "Surpopulation carcérale toujours record et délais judiciaires encore jugés trop longs par les professionnels.",
-      "source": { "label": "Vie-publique · LPM 2024–2030", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · LPM 2024–2030",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "immigration-2024",
@@ -576,7 +1857,10 @@
       "summary": "Promulguée en janvier 2024 après censure partielle par le Conseil constitutionnel : réforme des procédures d’asile et d’OQTF, condition de maîtrise du français pour les titres pluriannuels, et régularisation encadrée dans les métiers en tension.",
       "argumentsFor": "Simplification des contentieux, exigence d’intégration linguistique et prise en compte des besoins économiques.",
       "argumentsAgainst": "Jugée trop restrictive par la gauche et les associations, et insuffisante par la droite et le RN après la censure des mesures sociales.",
-      "source": { "label": "Vie-publique · Loi Immigration 2024", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Loi Immigration 2024",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "ivg-constitution-2024",
@@ -587,7 +1871,10 @@
       "summary": "Votée par le Parlement réuni en Congrès à Versailles le 4 mars 2024 (780 voix pour, 72 contre), faisant de la France le premier pays à inscrire l’IVG dans sa Constitution.",
       "argumentsFor": "Protection constitutionnelle durable d’un droit fondamental des femmes.",
       "argumentsAgainst": "Certains juristes ou opposants conservateurs ont débattu de la portée normative du terme « liberté garantie ».",
-      "source": { "label": "Vie-publique · Constitutionnalisation de l’IVG", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Constitutionnalisation de l’IVG",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "budgets-2025-2026",
@@ -598,10 +1885,27 @@
       "summary": "Après la censure de décembre 2024 et la chute du gouvernement Bayrou en septembre 2025, adoption laborieuse de mesures d’économies, contributions ciblées et trajectoire de réduction du déficit public sous surveillance européenne.",
       "argumentsFor": "Volonté de contenir la trajectoire de la dette publique et de rassurer les marchés financiers.",
       "argumentsAgainst": "Instabilité fiscale dénoncée par les entreprises, coupes contestées dans les collectivités et services publics, dette toujours en hausse.",
-      "source": { "label": "Public Sénat · Débats budgétaires", "url": "https://www.publicsenat.fr/" }
+      "source": {
+        "label": "Public Sénat · Débats budgétaires",
+        "url": "https://www.publicsenat.fr/"
+      }
     }
   ],
   "crises": [
+    {
+      "id": "lyceens-etudiants-2018",
+      "period": "Printemps & déc. 2018",
+      "term": "2017-2022",
+      "category": "Éducative & sociale",
+      "title": "Mobilisations étudiantes et lycéennes (loi ORE, Parcoursup et réforme du bac)",
+      "summary": "Blocages d’universités au printemps 2018 contre la loi ORE et la mise en place de Parcoursup, suivis de blocus lycéens fin 2018 contre la réforme du lycée et du baccalauréat, marqués par l’interpellation controversée de 151 lycéens à Mantes-la-Jolie (6 décembre 2018).",
+      "response": "Maintien de Parcoursup et de la réforme du lycée avec ajustements de calendrier et ouverture de places supplémentaires dans les filières universitaires en tension ; saisine du Défenseur des droits sur le maintien de l’ordre.",
+      "impact": "Anxiété durable autour de l’orientation post-bac et débats persistants sur la sélection à l’université et le maintien de l’ordre face aux mineurs.",
+      "source": {
+        "label": "Vie-publique · Orientation et loi ORE",
+        "url": "https://www.vie-publique.fr/"
+      }
+    },
     {
       "id": "gilets-jaunes",
       "period": "Nov. 2018 – 2019",
@@ -611,7 +1915,10 @@
       "summary": "Contestation populaire née contre la hausse de la taxe carbone sur les carburants, élargie au pouvoir d’achat, à la justice fiscale et à la démocratie directe (RIC). Nombreuses manifestations hebdomadaires et violences urbaines.",
       "response": "Annulation de la hausse des taxes carburants, plan d’urgence économique et social de 10 Md€ (prime d’activité, heures supplémentaires défiscalisées), Grand Débat national et création de la Convention citoyenne pour le climat.",
       "impact": "Débat durable sur la fracture territoriale, le pouvoir d’achat et les doctrines de maintien de l’ordre.",
-      "source": { "label": "Vie-publique · Gilets jaunes & Grand Débat", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Gilets jaunes & Grand Débat",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "covid-19",
@@ -622,7 +1929,10 @@
       "summary": "Crise sanitaire mondiale inédite entraînant trois confinements, couvre-feux, fermeture temporaire d’écoles et de commerces, puis campagne massive de vaccination et passe sanitaire/vaccinal.",
       "response": "Chômage partiel généralisé, fonds de solidarité, prêts garantis par l’État (PGE) et plan France Relance (100 Md€) permettant d’éviter une vague de faillites et un pic de chômage.",
       "impact": "Rebond économique rapide en 2021, mais creusement historique de la dette publique (passée d’environ 98 % à plus de 110 % du PIB) et tensions durables à l’hôpital.",
-      "source": { "label": "Vie-publique · Gestion de la crise Covid-19", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Gestion de la crise Covid-19",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "ukraine-energie",
@@ -633,7 +1943,10 @@
       "summary": "L’invasion russe de l’Ukraine le 24 février 2022 provoque une flambée des prix du gaz, de l’électricité et de l’alimentation, amplifiée en France par l’indisponibilité temporaire d’une partie du parc nucléaire d’EDF en 2022.",
       "response": "Soutien militaire, financier et diplomatique à l’Ukraine, boucliers tarifaires sur le gaz et l’électricité, remises carburant, plan de sobriété énergétique et nationalisation à 100 % d’EDF (2023).",
       "impact": "Inflation contenue par rapport à la moyenne européenne grâce aux boucliers, mais coût budgétaire de plusieurs dizaines de milliards d’euros et hausse durable des dépenses de défense.",
-      "source": { "label": "Vie-publique · Guerre en Ukraine et énergie", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Guerre en Ukraine et énergie",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "retraites-crise-2023",
@@ -644,7 +1957,10 @@
       "summary": "Front syndical uni (intersyndicale) organisant 14 journées nationales de grèves et manifestations rassemblant plusieurs millions de personnes contre le report de l’âge légal à 64 ans.",
       "response": "Maintien du texte par l’exécutif et adoption sans vote à l’Assemblée nationale via l’article 49.3 (motion de censure rejetée à 9 voix près en mars 2023).",
       "impact": "Rupture durable avec les syndicats et contestation politique récurrente qui reste au cœur du débat présidentiel 2027.",
-      "source": { "label": "Vie-publique · Réforme des retraites 2023", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Réforme des retraites 2023",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "emeutes-2023",
@@ -655,7 +1971,10 @@
       "summary": "À la suite de la mort d’un adolescent tué par un policier lors d’un contrôle routier à Nanterre le 27 juin 2023, plusieurs nuits d’émeutes frappent des centaines de communes (bâtiments publics, écoles, commerces, transports).",
       "response": "Déploiement massif des forces de l’ordre (jusqu’à 45 000 policiers et gendarmes), comparutions immédiates rapides et fonds d’aide à la reconstruction des communes et commerçants.",
       "impact": "Plus d’un milliard d’euros de dégâts estimés (assureurs) et relance des débats sur l’autorité, la politique de la ville et les relations police-population.",
-      "source": { "label": "Vie-publique · Émeutes de juin–juillet 2023", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Émeutes de juin–juillet 2023",
+        "url": "https://www.vie-publique.fr/"
+      }
     },
     {
       "id": "proche-orient-2023",
@@ -666,7 +1985,10 @@
       "summary": "À la suite des attaques du Hamas du 7 octobre 2023 et de l’offensive israélienne à Gaza, le conflit s’étend au Liban et avive les tensions régionales ainsi que les débats diplomatiques et sociétaux en France.",
       "response": "Défense de la solution à deux États, aide humanitaire, appels au cessez-le-feu et renforcement de la sécurité face à la hausse des actes antisémites et antimusulmans sur le territoire national.",
       "impact": "Forte polarisation politique en France et pression sécuritaire élevée (plan Vigipirate urgence attentat).",
-      "source": { "label": "Ministère de l’Europe et des Affaires étrangères", "url": "https://www.diplomatie.gouv.fr/" }
+      "source": {
+        "label": "Ministère de l’Europe et des Affaires étrangères",
+        "url": "https://www.diplomatie.gouv.fr/"
+      }
     },
     {
       "id": "crise-agricole-2024",
@@ -677,7 +1999,10 @@
       "summary": "Blocages d’autoroutes et mobilisations récurrentes des agriculteurs dénonçant la chute des revenus, les normes environnementales, les crises sanitaires animales et la concurrence liée à l’accord UE–Mercosur.",
       "response": "Abandon de la hausse de la fiscalité sur le GNR, mesures de simplification administrative, aides d’urgence, loi d’orientation agricole et opposition affichée de la France à l’accord Mercosur en l’état.",
       "impact": "Mécontentement rural persistant jusqu’en 2026 et remise en cause d’une partie des normes écologiques européennes.",
-      "source": { "label": "Assemblée nationale · Dossiers agricoles", "url": "https://www.assemblee-nationale.fr/" }
+      "source": {
+        "label": "Assemblée nationale · Dossiers agricoles",
+        "url": "https://www.assemblee-nationale.fr/"
+      }
     },
     {
       "id": "nouvelle-caledonie-2024",
@@ -688,7 +2013,10 @@
       "summary": "En mai 2024, le projet de révision constitutionnelle sur le dégel du corps électoral déclenche des émeutes meurtrières et des destructions économiques massives dans l’archipel.",
       "response": "Instauration temporaire de l’état d’urgence, déploiement de renforts sécuritaires, suspension de la réforme constitutionnelle après la dissolution de juin 2024 et relance de négociations institutionnelles.",
       "impact": "Récession économique profonde en Nouvelle-Calédonie et chantier institutionnel toujours sensible à l’approche de 2027.",
-      "source": { "label": "Légifrance · Textes relatifs à la Nouvelle-Calédonie", "url": "https://www.legifrance.gouv.fr/" }
+      "source": {
+        "label": "Légifrance · Textes relatifs à la Nouvelle-Calédonie",
+        "url": "https://www.legifrance.gouv.fr/"
+      }
     },
     {
       "id": "dissolution-budget-2024",
@@ -699,7 +2027,185 @@
       "summary": "Au soir des élections européennes du 9 juin 2024, Emmanuel Macron dissout l’Assemblée nationale. Les législatives anticipées aboutissent à une Assemblée divisée en trois blocs sans majorité, suivie de quatre gouvernements successifs (Barnier, Bayrou, Lecornu I & II).",
       "response": "Censure du gouvernement Barnier (déc. 2024), loi spéciale budgétaire, chute du gouvernement Bayrou sur vote de confiance (sept. 2025) et compromis parlementaires difficiles sous Sébastien Lecornu.",
       "impact": "Instabilité gouvernementale inédite sous la Ve République et surveillance accrue de la dette et du déficit français par l’UE et les marchés.",
-      "source": { "label": "Vie-publique · Dissolution et vie parlementaire", "url": "https://www.vie-publique.fr/" }
+      "source": {
+        "label": "Vie-publique · Dissolution et vie parlementaire",
+        "url": "https://www.vie-publique.fr/"
+      }
+    },
+    {
+      "id": "lyceens-etudiants-2026",
+      "period": "Depuis sept. 2026",
+      "term": "2022-2027",
+      "category": "Éducative & sociale",
+      "title": "Mouvement des lycéens et étudiants de l’automne 2026",
+      "summary": "Mobilisation nationale d’ampleur débutée en septembre 2026 (outre-mer, Seine-Saint-Denis, Créteil puis grandes métropoles) : blocus d’établissements et manifestations contre le manque d’enseignants et de remplaçants, les classes surchargées, la vétusté des locaux et Parcoursup.",
+      "response": "Annonces du gouvernement Lecornu (postes dans le second degré, places supplémentaires en licence, réflexion ouverte sur Parcoursup) combinées à une ligne de fermeté sur les débordements en marge des blocus.",
+      "impact": "Crise majeure de l’école et de l’université qui s’impose au cœur des débats de la campagne présidentielle 2027, accompagnée de vives discussions sur l’encadrement policier des blocus.",
+      "source": {
+        "label": "Public Sénat · Mobilisation lycéenne et étudiante 2026",
+        "url": "https://www.publicsenat.fr/"
+      }
     }
-  ]
+  ],
+  "ministerPhotos": {
+    "Sébastien LECORNU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_%28cropped_2%29.jpg/250px-Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_%28cropped_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Laurent NUNEZ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Nunez_Beauvau_%28cropped%29.jpg/250px-Nunez_Beauvau_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Catherine VAUTRIN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Portrait_officiel_de_Catherine_Vautrin_-_%C2%A9ECPAD_%28cropped%29.jpg/250px-Portrait_officiel_de_Catherine_Vautrin_-_%C2%A9ECPAD_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean-Pierre FARANDOU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Farandou_Portrait_officiel_%28cropped%29.jpg/250px-Farandou_Portrait_officiel_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Monique BARBUT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Monique_Barbut_Portrait_%28cropped%29.jpg/250px-Monique_Barbut_Portrait_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Gérald DARMANIN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/French_Justice_Minister_G%C3%A9rald_Darmanin_in_2025_%28cropped_2%29.jpg/250px-French_Justice_Minister_G%C3%A9rald_Darmanin_in_2025_%28cropped_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Roland LESCURE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Visit_of_Roland_Lescure%2C_Minister_attached_to_the_French_Minister_for_Economics%2C_to_the_European_Commission_-_2022_%28cropped%29.jpg/250px-Visit_of_Roland_Lescure%2C_Minister_attached_to_the_French_Minister_for_Economics%2C_to_the_European_Commission_-_2022_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Serge PAPIN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Visit_of_Serge_Papin%2C_French_Minister_for_Small_and_Medium-sized_Enterprises%2C_to_the_EC_-_2025_%28cropped%29.jpg/250px-Visit_of_Serge_Papin%2C_French_Minister_for_Small_and_Medium-sized_Enterprises%2C_to_the_EC_-_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Annie GENEVARD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Agriculture_and_Fisheries_Council._Bilateral_meeting%2C_FR-HR._2025-07-14_-_Annie_Genevard_%28cropped%29.jpg/250px-Agriculture_and_Fisheries_Council._Bilateral_meeting%2C_FR-HR._2025-07-14_-_Annie_Genevard_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Édouard GEFFRAY": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Portrait_Geffrey_%28cropped%29.jpg/250px-Portrait_Geffrey_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean-Noël BARROT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Jean-No%C3%ABl_Barrot_2023_cropped.jpg/250px-Jean-No%C3%ABl_Barrot_2023_cropped.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Catherine PÉGARD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%ED%95%9C%EB%B6%88%EB%AC%B8%ED%99%94%EC%9E%A5%EA%B4%80%ED%9A%8C%EB%8B%B4_2026%EB%85%84_4%EC%9B%94_3%EC%9D%BC_%2804%29_%28cropped%29.jpg/250px-%ED%95%9C%EB%B6%88%EB%AC%B8%ED%99%94%EC%9E%A5%EA%B4%80%ED%9A%8C%EB%8B%B4_2026%EB%85%84_4%EC%9B%94_3%EC%9D%BC_%2804%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Stéphanie RIST": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Rist_Minist%C3%A8re_Sant%C3%A9_%28cropped%29.jpg/250px-Rist_Minist%C3%A8re_Sant%C3%A9_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Naïma MOUTCHOU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Minist%C3%A8re_des_Outre-mer_-_DICOM_%28cropped%29.jpg/250px-Minist%C3%A8re_des_Outre-mer_-_DICOM_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Françoise GATEL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Fran%C3%A7oise_Gatel_2025_%28cropped%29.jpg/250px-Fran%C3%A7oise_Gatel_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "David AMIEL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/David-amiel_%28cropped%29.jpg/250px-David-amiel_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Philippe BAPTISTE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Space_Symposium_-_CNES_Bilateral_Meeting_%28NHQ202108250016%29_%28cropped%29.jpg/250px-Space_Symposium_-_CNES_Bilateral_Meeting_%28NHQ202108250016%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marina FERRARI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/20240221_Marina_Ferrari_Portrait_PhotoGezelinGree_131_%28cropped%29.jpg/250px-20240221_Marina_Ferrari_Portrait_PhotoGezelinGree_131_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Philippe TABAROT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Philippe_Tabarot%2C_2025_%28cropped%29.jpg/250px-Philippe_Tabarot%2C_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Vincent JEANBRUN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Vincent_Jeanbrun%2C_French_Minister_for_Urban_Affairs_and_Housing_-_2026_%28cropped%29.jpg/250px-Vincent_Jeanbrun%2C_French_Minister_for_Urban_Affairs_and_Housing_-_2026_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Laurent PANIFOUS": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Panifous_Matignon_%28cropped%29.jpg/250px-Panifous_Matignon_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Maud BREGEON": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Maud_Bregeon_%282023%29.jpg/250px-Maud_Bregeon_%282023%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Aurore BERGÉ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/AURORE_BERG%C3%89_04_%28cropped%29.jpg/250px-AURORE_BERG%C3%89_04_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Catherine CHABAUD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Chabaud_Portrait_officiel_%28cropped%29.jpg/250px-Chabaud_Portrait_officiel_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Mathieu LEFÈVRE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Mathieu_Lef%C3%A8vre_%28cropped%29.jpg/250px-Mathieu_Lef%C3%A8vre_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Anne LE HÉNANFF": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Anne_Le_H%C3%A9nanff_TTE_council_5Dec2025_%28cropped_2%29.jpg/250px-Anne_Le_H%C3%A9nanff_TTE_council_5Dec2025_%28cropped_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Benjamin HADDAD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Portrait_Haddad_2025_%28cropped%29.jpg/250px-Portrait_Haddad_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Nicolas FORISSIER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Portrait_Forissier_2025_%28cropped%29.jpg/250px-Portrait_Forissier_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Éléonore CAROIT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Visit_of_El%C3%A9onore_Caroit%2C_French_Minister_Delegate_to_the_Minister_for_Europe_and_Foreign_Affairs%2C_to_the_EC_-_2026_%2801%29_%28cropped%29.jpg/250px-Visit_of_El%C3%A9onore_Caroit%2C_French_Minister_Delegate_to_the_Minister_for_Europe_and_Foreign_Affairs%2C_to_the_EC_-_2026_%2801%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Charlotte PARMENTIER-LECOCQ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Charlotte_Parmentier-Lecocq_2017_%28crop%29.jpg/250px-Charlotte_Parmentier-Lecocq_2017_%28crop%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Michel FOURNIER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Fournier_Matignon_%28cropped%29.jpg/250px-Fournier_Matignon_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Sabrina AGRESTI-ROUBACHE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Portrait_de_Madame_Sabrina_Agresti-Roubache.jpg/250px-Portrait_de_Madame_Sabrina_Agresti-Roubache.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Élisabeth BORNE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/La_Premi%C3%A8re_ministre_fran%C3%A7aise_%C3%89lisabeth_Borne_%28cropped%29.jpg/250px-La_Premi%C3%A8re_ministre_fran%C3%A7aise_%C3%89lisabeth_Borne_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Manuel VALLS": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Manuel_Valls_2025_%28cropped%29.jpg/250px-Manuel_Valls_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Bruno RETAILLEAU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg/500px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg",
+    "Bruno LE MAIRE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/EU2024BE_240223_Informal_meeting_of_economic_and_financial_affairs_ministers_Gent_JNZT_0040_%2853545889372%29.jpg/250px-EU2024BE_240223_Informal_meeting_of_economic_and_financial_affairs_ministers_Gent_JNZT_0040_%2853545889372%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Rachida DATI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Rachida_Dati_portrait.jpg/250px-Rachida_Dati_portrait.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Éric WOERTH": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/%C3%89ric_Woerth_2.jpg/250px-%C3%89ric_Woerth_2.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Agnès PANNIER-RUNACHER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Agn%C3%A8s_Pannier-Runacher_-_2023_%28cropped%29.jpg/250px-Agn%C3%A8s_Pannier-Runacher_-_2023_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Amélie de MONTCHALIN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Montchalin_Portrait_2025_%28cropped%29.jpg/250px-Montchalin_Portrait_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "François BAYROU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Bayrou_Matignon_%28cropped%29.jpg/250px-Bayrou_Matignon_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Éric LOMBARD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/%C3%89ric_Lombard_2025_%28cropped%29.jpg/250px-%C3%89ric_Lombard_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "François REBSAMEN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Fran%C3%A7ois_Rebsamen_%C3%A0_Dijon_en_janvier_2023.jpg/250px-Fran%C3%A7ois_Rebsamen_%C3%A0_Dijon_en_janvier_2023.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Laurent MARCANGELI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Visit_of_Laurent_Marcangeli%2C_French_Minister_for_Public_Action%2C_the_Civil_Service%2C_and_Simplification%2C_to_the_EC_-_2025.jpg/250px-Visit_of_Laurent_Marcangeli%2C_French_Minister_for_Public_Action%2C_the_Civil_Service%2C_and_Simplification%2C_to_the_EC_-_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marie BARSACQ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Marie_Barsacq_12_May_2025_%28crop%29.jpg/250px-Marie_Barsacq_12_May_2025_%28crop%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Patrick MIGNOLA": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Patrick_Mignola%2C_en_2022.jpg/250px-Patrick_Mignola%2C_en_2022.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Sophie PRIMAS": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sophie_Primas_2024.jpg/250px-Sophie_Primas_2024.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "François-Noël BUFFET": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Fran%C3%A7ois-No%C3%ABl_Buffet_Etats_g%C3%A9n%C3%A9raux_de_la_d%C3%A9mocratie_territoriale_2012_%28crop%29.jpg/250px-Fran%C3%A7ois-No%C3%ABl_Buffet_Etats_g%C3%A9n%C3%A9raux_de_la_d%C3%A9mocratie_territoriale_2012_%28crop%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Astrid PANOSYAN-BOUVET": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/1102-DSC03661_%28cropped%29.jpg/250px-1102-DSC03661_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Yannick NEUDER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Yannick_Neuder_2021_%28crop%29.jpg/250px-Yannick_Neuder_2021_%28crop%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marc FERRACCI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Visit_of_Marc_Ferracci%2C_French_Minister_for_Industry_and_Energy%2C_to_the_EC_-_2025_%28cropped%29.jpg/250px-Visit_of_Marc_Ferracci%2C_French_Minister_for_Industry_and_Energy%2C_to_the_EC_-_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Véronique LOUWAGIE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/V%C3%A9ronique_Louwagie_%28cropped%29.jpg/250px-V%C3%A9ronique_Louwagie_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Clara CHAPPAZ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Clara_Chappaz_2025_%28cropped%29.jpg/250px-Clara_Chappaz_2025_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Nathalie DELATTRE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Discours_de_Nathalie_Delattre_%C3%A0_la_R%C3%A9sidence_de_l%27Ambassade_de_France_au_Japon_%2870512%29_%28cropped%29.jpg/250px-Discours_de_Nathalie_Delattre_%C3%A0_la_R%C3%A9sidence_de_l%27Ambassade_de_France_au_Japon_%2870512%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Patricia MIRALLÈS": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Patricia_Mirall%C3%A8s_-_Portrait_officiel_-_2022.jpg/250px-Patricia_Mirall%C3%A8s_-_Portrait_officiel_-_2022.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Valérie LÉTARD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Bayrou_Bercy_2007-04-18_n13.jpg/250px-Bayrou_Bercy_2007-04-18_n13.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Laurent SAINT-MARTIN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Laurent_Saint-Martin.jpg/250px-Laurent_Saint-Martin.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Thani MOHAMED SOILIHI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Jutta_Urpilainen_%26_Thani_Mohamed_Soilihi_-_2024_%28cropped%29.jpg/250px-Jutta_Urpilainen_%26_Thani_Mohamed_Soilihi_-_2024_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Michel BARNIER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Barnier_Portrait.jpg/250px-Barnier_Portrait.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Didier MIGAUD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Didier_Migaud_-_2023_%28cropped%29.jpg/250px-Didier_Migaud_-_2023_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Anne GENETET": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Anne_Genetet_%28cropped%29.jpg/250px-Anne_Genetet_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Antoine ARMAND": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Antoine_Armand_2024.jpg/250px-Antoine_Armand_2024.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Geneviève DARRIEUSSECQ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Genevi%C3%A8ve_Darrieussecq_-_2017.jpg/250px-Genevi%C3%A8ve_Darrieussecq_-_2017.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Gil AVÉROUS": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Gil_Averous.jpg/250px-Gil_Averous.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Patrick HETZEL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Patrick_Hetzel_par_Claude_Truong-Ngoc_septembre_2014.jpg/250px-Patrick_Hetzel_par_Claude_Truong-Ngoc_septembre_2014.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Guillaume KASBARIAN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Guillaume_Kasbarian_May_2025.jpg/250px-Guillaume_Kasbarian_May_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marie-Claire CARRÈRE-GÉE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Mccg.jpg/250px-Mccg.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Nicolas DARAGON": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Nicolas_DARAGON_2024_%28cropped%29.jpg/250px-Nicolas_DARAGON_2024_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Alexandre PORTIER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Alexandre_Portier_Ministre.jpg/250px-Alexandre_Portier_Ministre.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean-Louis THIÉRIOT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Jean-Louis_Thi%C3%A9riot.jpg/250px-Jean-Louis_Thi%C3%A9riot.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Olga GIVERNET": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Olga_Givernet_-_2017.jpg/250px-Olga_Givernet_-_2017.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marie-Agnès POUSSIER-WINSBACK": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Portrait_de_la_Madame_Marie-Agn%C3%A8s_Poussier-Winsback.jpg/250px-Portrait_de_la_Madame_Marie-Agn%C3%A8s_Poussier-Winsback.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "François DUROVRAY": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Fran%C3%A7ois_Durovray_au_Conseil_d%C3%A9partemental_de_l%27Essonne_-_2015.jpg/250px-Fran%C3%A7ois_Durovray_au_Conseil_d%C3%A9partemental_de_l%27Essonne_-_2015.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Fabrice LOHER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/FIL_2023_-_%27Old_Ireland_in_Colour%27_exhibition_inauguration_-_Fabrice_Loher_2.jpg/250px-FIL_2023_-_%27Old_Ireland_in_Colour%27_exhibition_inauguration_-_Fabrice_Loher_2.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Agnès CANAYER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/2020-0451-003-SK_%28cropped%29.jpg/250px-2020-0451-003-SK_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Othman NASROU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Othman_Nasrou_devant_le_conseil_r%C3%A9gional_Ile_de_France.jpg/250px-Othman_Nasrou_devant_le_conseil_r%C3%A9gional_Ile_de_France.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Laurence GARNIER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Laurence_Garnier.jpg/250px-Laurence_Garnier.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Gabriel ATTAL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/500px-Gabriel_Attal_2025_%28close_crop%29.jpg",
+    "Nicole BELLOUBET": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Nicole_Belloubet%2C_Ministre_de_la_Justice_%28cropped%29.jpg/250px-Nicole_Belloubet%2C_Ministre_de_la_Justice_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marc FESNEAU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Marc_Fesneau_2024_%28cropped%29.jpg/250px-Marc_Fesneau_2024_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Éric DUPOND-MORETTI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/%C3%89ric_Dupond-Moretti_%28cropped%29.jpg/250px-%C3%89ric_Dupond-Moretti_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Stéphane SÉJOURNÉ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/S%C3%A9journ%C3%A9_EC_Portrait_2024.jpg/250px-S%C3%A9journ%C3%A9_EC_Portrait_2024.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Christophe BÉCHU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Christophe_B%C3%89CHU.jpg/250px-Christophe_B%C3%89CHU.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Stanislas GUERINI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Stanislas_guerini_AN_16475.JPG/250px-Stanislas_guerini_AN_16475.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Amélie OUDÉA-CASTÉRA": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Belgian_Presidency_of_the_Council_of_the_European_Union_-_Education%2C_Youth%2C_Culture_and_Sport_Council_on_13_May_2024_-_EU2024BE_240513_EYCS_European_Council_-_82.jpg/250px-thumbnail.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Sylvie RETAILLEAU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sylvie_Retailleau_2018_%28crop%29.jpg/250px-Sylvie_Retailleau_2018_%28crop%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Prisca THEVENOT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Prisca_Thevenot_2023_%28cropped%29.jpg/250px-Prisca_Thevenot_2023_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marie LEBEC": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Marie_Lebec_%28cropped%29.jpg/250px-Marie_Lebec_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Olivia GRÉGOIRE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/20200730_Portrait_officiel_Olivia_Gr%C3%A9goire_G%C3%A9zelin_Gr%C3%A9e_MINEFI.jpg/250px-20200730_Portrait_officiel_Olivia_Gr%C3%A9goire_G%C3%A9zelin_Gr%C3%A9e_MINEFI.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Thomas CAZENAVE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Thomas_Cazenave_%28cropped%29.jpg/250px-Thomas_Cazenave_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Dominique FAURE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Portrait_officiel_-_Dominique_Faure.jpg/250px-Portrait_officiel_-_Dominique_Faure.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marie GUÉVENOUX": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Gu%C3%A9venoux_-_Evry_-_2018-10-09_-_IMG_9319.jpg/250px-Gu%C3%A9venoux_-_Evry_-_2018-10-09_-_IMG_9319.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Sarah EL HAÏRY": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Sarah_El_Ha%C3%AFry_2023_%28cropped%29.jpg/250px-Sarah_El_Ha%C3%AFry_2023_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Fadila KHATTABI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Fadila_Khattabi_%28cropped%29.jpg/250px-Fadila_Khattabi_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Frédéric VALLETOUX": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2022-10-22_17-50-50_-_Fontainebleau_-_Inauguration_de_la_place_de_l%27%C3%89tape.jpg/250px-2022-10-22_17-50-50_-_Fontainebleau_-_Inauguration_de_la_place_de_l%27%C3%89tape.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Franck RIESTER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Franck_Riester_2019_%28cropped%29.jpg/250px-Franck_Riester_2019_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Patrice VERGRIETE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Patrice_Vergriete.jpg/250px-Patrice_Vergriete.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Chrysoula ZACHAROPOULOU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Chrysoula_Zacharopoulou_-_2023_%28cropped%29.jpg/250px-Chrysoula_Zacharopoulou_-_2023_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Hervé BERVILLE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Berville_2023.jpg/250px-Berville_2023.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Catherine COLONNA": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Catherine_Colonna_-_2023_%28cropped%29.jpg/250px-Catherine_Colonna_-_2023_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Olivier DUSSOPT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Olivier_Dussopt_%28cropped%29.jpg/250px-Olivier_Dussopt_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Rima ABDUL-MALAK": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Rima_Abdul-Malak_portrait.jpg/250px-Rima_Abdul-Malak_portrait.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "François BRAUN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Fran%C3%A7ois_Braun_%2816-06-2023%29.jpg/250px-Fran%C3%A7ois_Braun_%2816-06-2023%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean-Christophe COMBE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Jean-Christophe_Combe.png/250px-Jean-Christophe_Combe.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Olivier VÉRAN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Olivier_V%C3%A9ran_en_2022_lors_d%27un_d%C3%A9placement_en_Is%C3%A8re.png/250px-Olivier_V%C3%A9ran_en_2022_lors_d%27un_d%C3%A9placement_en_Is%C3%A8re.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Caroline CAYEUX": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Caroline_Cayeux.jpg/250px-Caroline_Cayeux.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean-François CARENCO": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Jean-Fran%C3%A7ois_Carenco%2C_2023.png/250px-Jean-Fran%C3%A7ois_Carenco%2C_2023.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Olivier BECHT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/330px-Olivier_Becht_2023_%28cropped%29.jpg",
+    "Clément BEAUNE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Cl%C3%A9ment_Beaune_-_2023_%28cropped%29.jpg/250px-Cl%C3%A9ment_Beaune_-_2023_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Olivier KLEIN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Olivier_Klein.jpg/250px-Olivier_Klein.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Carole GRANDJEAN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Carole_Grandjean%2C_2017_%28cropped%29.jpg/250px-Carole_Grandjean%2C_2017_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Agnès FIRMIN LE BODO": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Agn%C3%A8s_Firmin_Le_Bodo_%28cropped%29.jpg/250px-Agn%C3%A8s_Firmin_Le_Bodo_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Charlotte CAUBEL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Visit_of_Charlotte_Caubel%2C_French_Secretary_of_State_for_Childhood%2C_to_the_EC_-_2022_%28cropped%29.jpg/250px-Visit_of_Charlotte_Caubel%2C_French_Secretary_of_State_for_Childhood%2C_to_the_EC_-_2022_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marlène SCHIAPPA": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Marl%C3%A8ne_Schiappa.png/250px-Marl%C3%A8ne_Schiappa.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Sonia BACKÈS": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Sonia_backes_2022.jpg/250px-Sonia_backes_2022.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Laurence BOONE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Laurence_Boone_-_2023_-_P061292-117064_%28cropped%29.jpg/250px-Laurence_Boone_-_2023_-_P061292-117064_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Bérangère COUILLARD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/BerangereCouillardMinistrePortrait2023_%28cropped%29.png/250px-BerangereCouillardMinistrePortrait2023_%28cropped%29.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean CASTEX": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Castex_Matignon.jpg/250px-Castex_Matignon.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean-Yves LE DRIAN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Cop26_1287_%2851654235983%29_%28cropped%29.jpg/250px-Cop26_1287_%2851654235983%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Barbara POMPILI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Barbara_Pompili_-_img_42140_%28cropped%29.jpg/250px-Barbara_Pompili_-_img_42140_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean-Michel BLANQUER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Blanquer_2022_%28cropped%29.jpg/250px-Blanquer_2022_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Florence PARLY": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Florence_Parly_190907-D-BN624-0170_%2848694393657%29_%28cropped%29.jpg/250px-Florence_Parly_190907-D-BN624-0170_%2848694393657%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jacqueline GOURAULT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Informal_meeting_of_justice_and_home_affairs_ministers.Arrivals_%28Home_Affairs%29_Jacqueline_Gourault_%2834910260564%29_%28cropped%29.jpg/250px-Informal_meeting_of_justice_and_home_affairs_ministers.Arrivals_%28Home_Affairs%29_Jacqueline_Gourault_%2834910260564%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Roselyne BACHELOT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Roselyne_Bachelot_%281%29_%28cropped%29.JPG/250px-Roselyne_Bachelot_%281%29_%28cropped%29.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Annick GIRARDIN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Portrait_d%27Annick_Girardin.jpg/250px-Portrait_d%27Annick_Girardin.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Frédérique VIDAL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Fr%C3%A9d%C3%A9rique_Vidal_INRIA.jpg/250px-Fr%C3%A9d%C3%A9rique_Vidal_INRIA.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Julien DENORMANDIE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Julien_Denormandie_2021_%28cropped%29.jpg/250px-Julien_Denormandie_2021_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Élisabeth MORENO": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/%C3%89lisabeth_Moreno_FranceAfrica_summit_2021_%28cropped%29.jpg/250px-%C3%89lisabeth_Moreno_FranceAfrica_summit_2021_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Emmanuelle WARGON": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Visit_of_Emmanuelle_Wargon_to_the_European_Commission_-_P061987-347408_%28cropped%29.jpg/250px-Visit_of_Emmanuelle_Wargon_to_the_European_Commission_-_P061987-347408_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jean-Baptiste DJEBBARI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Djebbari_2021_%28cropped%29.jpg/250px-Djebbari_2021_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Roxana MARACINEANU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Roxana_Maracineanu_-_2018_%28cropped%29.jpg/250px-Roxana_Maracineanu_-_2018_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Alain GRISET": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Alain_Griset_%28cropped%29.jpg/250px-Alain_Griset_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Brigitte KLINKERT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Brigitte_Klinkert_en_2021.jpg/250px-Brigitte_Klinkert_en_2021.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Nadia HAI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Nadia_Hai.jpg/250px-Nadia_Hai.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Brigitte BOURGUIGNON": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Brigitte_Bourguignon.jpg/250px-Brigitte_Bourguignon.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Sophie CLUZEL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Sophie_Cluzel_2018-04-06_lancement_strat%C3%A9gie_autisme_2018-2022_%283%29.jpg/250px-Sophie_Cluzel_2018-04-06_lancement_strat%C3%A9gie_autisme_2018-2022_%283%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Bérangère ABBA": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Fete_des_Drapeaux_30839.jpg/250px-Fete_des_Drapeaux_30839.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Nathalie ELIMAS": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/NathalieAvyElimas.jpg/250px-NathalieAvyElimas.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Cédric O": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/20190401_Cedric_O_Portraits_PhotoG%C3%A9zelinGr%C3%A9e_02.jpg/250px-20190401_Cedric_O_Portraits_PhotoG%C3%A9zelinGr%C3%A9e_02.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Laurent PIETRASZEWSKI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Laurent_Pietraszewski_2019_%28cropped%29.png/250px-Laurent_Pietraszewski_2019_%28cropped%29.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Joël GIRAUD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Jo%C3%ABl_Giraud.jpg/250px-Jo%C3%ABl_Giraud.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Adrien TAQUET": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Adrien_taquet_16467.jpg/250px-Adrien_taquet_16467.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Édouard PHILIPPE": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edouard_Philippe_en_2025.png/500px-Edouard_Philippe_en_2025.png",
+    "Gérard COLLOMB": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/G%C3%A9rard_Collomb_%C3%A0_La_Confluence_%28Lyon%29_%28cropped%29.jpg/250px-G%C3%A9rard_Collomb_%C3%A0_La_Confluence_%28Lyon%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Nicolas HULOT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Nicolas_Hulot_2015_%28cropped%29.jpg/250px-Nicolas_Hulot_2015_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Jacques MÉZARD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Jacques_M%C3%A9zard_ministre.jpg/250px-Jacques_M%C3%A9zard_ministre.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Agnès BUZYN": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Agn%C3%A8s_Buzyn_2018-04-06_lancement_strat%C3%A9gie_autisme_2018-2022_%28cropped%29.jpg/250px-Agn%C3%A8s_Buzyn_2018-04-06_lancement_strat%C3%A9gie_autisme_2018-2022_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Françoise NYSSEN": "https://upload.wikimedia.org/wikipedia/commons/8/87/Francoise_Nyssen_2017.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "Muriel PÉNICAUD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Portrait_Muriel_P%C3%A9nicaud_%28cropped%29.jpg/250px-Portrait_Muriel_P%C3%A9nicaud_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Stéphane TRAVERT": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/St%C3%A9phane_Travert_19056_salle_4_colonnes.jpg/250px-St%C3%A9phane_Travert_19056_salle_4_colonnes.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Laura FLESSEL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Team_trophy_presentation_Challenge_international_de_Saint-Maur_2013_t161423.jpg/250px-Team_trophy_presentation_Challenge_international_de_Saint-Maur_2013_t161423.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Nathalie LOISEAU": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/1718798747666_20240618_LOISEAU_Nathalie_FR_006.jpg/250px-1718798747666_20240618_LOISEAU_Nathalie_FR_006.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Christophe CASTANER": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Christophe_Castaner_en_2019_%28cropped_2%29.jpg/250px-Christophe_Castaner_en_2019_%28cropped_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Mounir MAHJOUBI": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Mounir_Mahjoubi_2017_%283%29_%28cropped%29.jpg/250px-Mounir_Mahjoubi_2017_%283%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Brune POIRSON": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Brune_Poirson_02_%28cropped%29.jpg/250px-Brune_Poirson_02_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Benjamin GRIVEAUX": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Benjamin_Griveaux_%2840581872673%29_%28cropped%29.jpg/250px-Benjamin_Griveaux_%2840581872673%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Sylvie GOULARD": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Hearing_of_Sylvie_Goulard_%28France%29_%2C_candidate_commissioner_for_internal_market_%2848832160786%29_%28cropped%29.jpg/250px-Hearing_of_Sylvie_Goulard_%28France%29_%2C_candidate_commissioner_for_internal_market_%2848832160786%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Richard FERRAND": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%C3%89changes_avec_Richard_Ferrand%2C_Pr%C3%A9sident_de_l%27Assembl%C3%A9e_nationale%2C_%C3%A0_la_Facult%C3%A9_de_droit_Paris-Est_01_%28cropped_2%29.jpg/250px-%C3%89changes_avec_Richard_Ferrand%2C_Pr%C3%A9sident_de_l%27Assembl%C3%A9e_nationale%2C_%C3%A0_la_Facult%C3%A9_de_droit_Paris-Est_01_%28cropped_2%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "Marielle de SARNEZ": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Sarnez%2C_Marielle_de-1496.jpg/250px-Sarnez%2C_Marielle_de-1496.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
 }
