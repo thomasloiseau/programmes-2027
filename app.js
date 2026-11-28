@@ -1,7 +1,7 @@
 'use strict';
 
-const DATA_VERSION = 'bilan-budget-missions-2027';
-const tabs = new Set(['explore', 'faq', 'candidats', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
+const DATA_VERSION = 'lot2-duel-search-2027';
+const tabs = new Set(['explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
 
@@ -123,9 +123,38 @@ function card(p) {
   return '<article class="card"><div class="card-top"><span class="pill">' + esc(topic(p.theme)) + '</span><button class="bookmark" data-save="' + esc(p.id) + '" aria-pressed="' + isSaved + '" aria-label="' + (isSaved ? 'Retirer des' : 'Ajouter aux') + ' favoris : ' + esc(p.title) + '">' + (isSaved ? '★' : '☆') + '</button></div><h3>' + esc(p.title) + '</h3>' + (p.detail ? '<p class="detail">' + esc(p.detail) + '</p>' : '') + '<div class="candidate-line">' + profilePortrait(c, true) + '<strong>' + esc(c.name) + '</strong></div><div class="kind">' + esc(s.type) + '</div><div class="card-source">' + sourceLink(p) + '<span>Vérifié le ' + fmt(p.checked) + '</span></div><details class="source-details"><summary>Contexte de la source</summary><p>' + esc(s.label) + '<br>Publication : ' + esc(s.dateLabel || fmt(s.date)) + '<br>' + esc(s.context || 'Campagne 2027') + (p.page ? '<br>Page ' + p.page : '') + '<br>Résumé reformulé</p></details></article>';
 }
 
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = 'none'; toastTimer = null; }, 2600);
+}
+
+function copyText(text, okMsg = 'Copié dans le presse-papiers') {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopyText(text, okMsg));
+  } else {
+    fallbackCopyText(text, okMsg);
+  }
+}
+function fallbackCopyText(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(okMsg); } catch { showToast('Impossible de copier automatiquement.'); }
+  ta.remove();
+}
+
 function renderNavigation() {
-  $('.hero').hidden = ['candidats', 'quiz', 'actualites', 'sondages', 'election', 'bilan'].includes(view);
+  $('.hero').hidden = ['candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan'].includes(view);
   $('#quiz').hidden = view !== 'quiz';
+  $('#duel').hidden = view !== 'duel';
   $('#actualites').hidden = view !== 'actualites';
   $('#sondages').hidden = view !== 'sondages';
   $('#election').hidden = view !== 'election';
@@ -139,12 +168,59 @@ function renderNavigation() {
   }
 }
 
+function renderSavedSummary(savedProps) {
+  if (!savedProps.length) return '';
+  const counts = new Map();
+  for (const p of savedProps) counts.set(p.candidate, (counts.get(p.candidate) || 0) + 1);
+  const ranked = [...counts.entries()]
+    .map(([cid, count]) => ({ person: candidate(cid), count }))
+    .filter(x => x.person)
+    .sort((a, b) => b.count - a.count || a.person.name.localeCompare(b.person.name, 'fr'));
+  const total = savedProps.length;
+  const duelBtn = ranked.length >= 2
+    ? `<button type="button" class="aux-primary" data-open-duel="${esc(ranked[0].person.id)},${esc(ranked[1].person.id)}">Duel ${esc(candidateLastName(ranked[0].person))} vs ${esc(candidateLastName(ranked[1].person))} →</button>`
+    : '';
+  return `<section class="polls-panel-card saved-summary-card" aria-label="Synthèse de vos propositions favorites">
+    <div class="saved-summary-head">
+      <div>
+        <h4>Votre synthèse personnelle (${total} proposition${total > 1 ? 's' : ''} · ${ranked.length} candidat${ranked.length > 1 ? 's' : ''})</h4>
+        <p class="aux-note">Répartition de vos favoris par personnalité. Cliquez sur un nom pour filtrer ou lancez un duel direct.</p>
+      </div>
+      <div class="saved-summary-actions">
+        ${duelBtn}
+        <button type="button" class="secondary" data-print-saved>Imprimer / PDF</button>
+      </div>
+    </div>
+    <div class="saved-summary-bars">
+      ${ranked.map(({ person, count }) => {
+        const pct = Math.round((count / total) * 100);
+        return `<button type="button" class="saved-cand-chip" data-candidate="${esc(person.id)}" aria-pressed="${selected.has(person.id)}">
+          <span class="saved-cand-dot" style="background:${esc(person.color)}"></span>
+          <strong>${esc(person.name)}</strong>
+          <span class="saved-cand-count">${count} (${pct} %)</span>
+        </button>`;
+      }).join('')}
+    </div>
+  </section>`;
+}
+
 function render() {
   renderNavigation();
-  $('#savedCount').textContent = saved.size;
+  const savedBadge = $('#savedCount');
+  if (savedBadge) {
+    savedBadge.textContent = String(saved.size);
+    savedBadge.hidden = saved.size === 0;
+  }
+  const savedNavBtn = $('#savedNav');
+  if (savedNavBtn) {
+    const label = saved.size ? `Mes favoris (${saved.size})` : 'Mes favoris';
+    savedNavBtn.title = label;
+    savedNavBtn.setAttribute('aria-label', label);
+  }
   if (view === 'faq') { ensureFaqLoaded(); return; }
   if (view === 'quiz') { ensureQuizLoaded(); return; }
   if (view === 'candidats') { ensureProfilesLoaded(); return; }
+  if (view === 'duel') { ensureDuelLoaded(); return; }
   if (view === 'actualites') { ensureNewsLoaded(); return; }
   if (view === 'sondages') { ensurePollsLoaded(); return; }
   if (view === 'election') { renderElectionGuide(); return; }
@@ -174,9 +250,10 @@ function render() {
     renderCompare(results);
     return;
   }
+  const savedHeader = view === 'saved' ? renderSavedSummary(core.proposals.filter(p => saved.has(p.id) && !hiddenCandidates.has(p.candidate))) : '';
   $('#content').innerHTML = results.length
-    ? '<div class="cards">' + results.map(card).join('') + '</div>'
-    : '<div class="empty"><h3>' + (view === 'saved' ? 'Votre sélection commence ici.' : 'Aucune proposition dans cette sélection.') + '</h3><p>' + (view === 'saved' ? 'Utilisez l’étoile sur une proposition pour la retrouver ici.' : 'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.') + '</p></div>';
+    ? savedHeader + '<div class="cards">' + results.map(card).join('') + '</div>'
+    : savedHeader + '<div class="empty"><h3>' + (view === 'saved' ? 'Votre sélection commence ici.' : 'Aucune proposition dans cette sélection.') + '</h3><p>' + (view === 'saved' ? 'Utilisez l’étoile sur une proposition pour la retrouver ici.' : 'Essayez un autre thème ou réinitialisez les filtres.<br>Ce corpus est partiel : une donnée absente ne vaut pas absence de position.') + '</p></div>';
 }
 
 function renderCompare(results) {
@@ -1094,6 +1171,24 @@ function setupQuiz() {
       return;
     }
 
+    if (event.target.closest('[data-quiz-copy-podium]')) {
+      const top = lastQuizTop3 || [];
+      if (!top.length) return;
+      const lines = [
+        `Mon podium — Le Comparateur Présidentielle 2027 (parcours ${quizRun?.mode || '20'} questions) :`,
+        ...top.map((item, i) => `${i + 1}. ${item.person.name} (${item.person.party}) — ${Math.round(item.score)} %`),
+        '',
+        'Faites le test (100 % anonyme) : https://thomasloiseau.github.io/programmes-2027/?tab=quiz'
+      ];
+      copyText(lines.join('\n'), 'Podium copié dans le presse-papiers !');
+      return;
+    }
+
+    if (event.target.closest('[data-quiz-download-podium]')) {
+      downloadQuizPodiumPng(lastQuizTop3 || [], quizRun?.mode || '20');
+      return;
+    }
+
     const button = event.target.closest('button');
     if (!button) return;
     if (button.dataset.resume) {
@@ -1120,7 +1215,7 @@ function setupQuiz() {
 
   document.addEventListener('keydown', event => {
     if (view !== 'quiz' || !quizRun) return;
-    if (!$('#welcomeModal')?.hidden || !$('#candidateSettingsModal')?.hidden) return;
+    if (!$('#welcomeModal')?.hidden || !$('#candidateSettingsModal')?.hidden || !$('#globalSearchModal')?.hidden) return;
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) return;
     const question = quizRun.questions[quizRun.index];
     if (!question) return;
@@ -1258,6 +1353,129 @@ function renderQuizFormatCard(mode, meta) {
   </article>`;
 }
 
+let lastQuizTop3 = [];
+
+function downloadQuizPodiumPng(top3, mode) {
+  if (!top3.length) return;
+  const W = 1200, H = 630;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  // Soft background gradient
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#f5faf7');
+  grad.addColorStop(1, '#e2f0e8');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Top accent bar
+  ctx.fillStyle = '#1d5d4a';
+  ctx.fillRect(0, 0, W, 10);
+
+  // Brand badge
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#1d5d4a';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(56, 42, 54, 54, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#0f251e';
+  ctx.font = '800 28px Manrope, "Segoe UI", Arial, sans-serif';
+  ctx.fillText('lc', 67, 79);
+  ctx.fillStyle = '#2a7b5f';
+  ctx.beginPath();
+  ctx.arc(100, 75, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#0f251e';
+  ctx.font = '800 24px Manrope, "Segoe UI", Arial, sans-serif';
+  ctx.fillText('le comparateur · PRÉSIDENTIELLE 2027', 126, 77);
+
+  // Title
+  ctx.fillStyle = '#0f251e';
+  ctx.font = '800 42px Manrope, "Segoe UI", Arial, sans-serif';
+  ctx.fillText('Mon podium d’affinités politiques', 56, 152);
+  ctx.fillStyle = '#476359';
+  ctx.font = '600 20px "DM Sans", "Segoe UI", Arial, sans-serif';
+  ctx.fillText(`Parcours ${mode} questions · 100 % anonyme · thomasloiseau.github.io/programmes-2027`, 56, 186);
+
+  // Top 3 cards
+  const cardW = 340, cardH = 325, gap = 34, startX = 56, startY = 224;
+  top3.slice(0, 3).forEach((item, idx) => {
+    const x = startX + idx * (cardW + gap);
+    const y = startY + (idx === 0 ? 0 : 14);
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = idx === 0 ? '#1d5d4a' : '#cde0d4';
+    ctx.lineWidth = idx === 0 ? 3 : 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, cardW, cardH - (idx === 0 ? 0 : 14), 18);
+    ctx.fill();
+    ctx.stroke();
+
+    // Rank pill
+    ctx.fillStyle = idx === 0 ? '#1d5d4a' : '#e7f2ec';
+    ctx.beginPath();
+    ctx.roundRect(x + 22, y + 22, 58, 32, 16);
+    ctx.fill();
+    ctx.fillStyle = idx === 0 ? '#ffffff' : '#1d5d4a';
+    ctx.font = '800 18px Manrope, "Segoe UI", Arial, sans-serif';
+    ctx.fillText(`#${idx + 1}`, x + 39, y + 44);
+
+    // Initials circle
+    ctx.fillStyle = item.person.color || '#2a7b5f';
+    ctx.beginPath();
+    ctx.arc(x + cardW - 50, y + 44, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 18px Manrope, "Segoe UI", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(item.person.initials || '', x + cardW - 50, y + 51);
+    ctx.textAlign = 'left';
+
+    // Candidate name & party
+    ctx.fillStyle = '#0f251e';
+    ctx.font = '800 24px Manrope, "Segoe UI", Arial, sans-serif';
+    const nameStr = item.person.name.length > 22 ? item.person.name.slice(0, 21) + '…' : item.person.name;
+    ctx.fillText(nameStr, x + 22, y + 124);
+    ctx.fillStyle = '#536d64';
+    ctx.font = '600 16px "DM Sans", "Segoe UI", Arial, sans-serif';
+    const partyStr = item.person.party.length > 34 ? item.person.party.slice(0, 33) + '…' : item.person.party;
+    ctx.fillText(partyStr, x + 22, y + 152);
+
+    // Score big
+    const pct = Math.round(item.score);
+    ctx.fillStyle = item.person.color || '#1d5d4a';
+    ctx.font = '800 58px Manrope, "Segoe UI", Arial, sans-serif';
+    ctx.fillText(`${pct} %`, x + 22, y + 234);
+
+    // Progress bar
+    ctx.fillStyle = '#e7efe9';
+    ctx.beginPath();
+    ctx.roundRect(x + 22, y + 258, cardW - 44, 14, 7);
+    ctx.fill();
+    ctx.fillStyle = item.person.color || '#1d5d4a';
+    ctx.beginPath();
+    ctx.roundRect(x + 22, y + 258, Math.max(18, ((cardW - 44) * pct) / 100), 14, 7);
+    ctx.fill();
+  });
+
+  // Footer
+  ctx.fillStyle = '#4f6a60';
+  ctx.font = '600 15px "DM Sans", "Segoe UI", Arial, sans-serif';
+  ctx.fillText('Sources documentées · MonVote2027 · Généré localement sur votre appareil (aucune donnée transmise)', 56, 596);
+
+  const link = document.createElement('a');
+  link.download = 'mon-podium-presidentielle-2027.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('Carte podium téléchargée (PNG) !');
+}
+
 function renderQuiz(focus = false) {
   const root = $('#quizContent');
   const credit = `<p class="aux-note quiz-credit">Questionnaires et positions documentées par MonVote2027. Vos réponses restent enregistrées localement dans votre navigateur. ${profileLink('https://monvote2027.fr/donnees', 'Données ouvertes')} · ${profileLink('https://monvote2027.fr/methodologie', 'Méthodologie')}</p>`;
@@ -1328,6 +1546,7 @@ function renderQuiz(focus = false) {
       const scored = ranking.filter(item => item.score !== null);
       const unscored = ranking.filter(item => item.score === null);
       const top3 = scored.slice(0, 3);
+      lastQuizTop3 = top3;
 
       root.innerHTML = `
         <div class="quiz-results-hero">
@@ -1343,6 +1562,11 @@ function renderQuiz(focus = false) {
           </div>
         </div>
         ${answered && scored.length ? `
+          <div class="quiz-share-bar" aria-label="Partager ou approfondir vos résultats">
+            <button type="button" class="secondary" data-quiz-copy-podium>📋 Copier mon podium</button>
+            <button type="button" class="secondary" data-quiz-download-podium>🖼 Télécharger ma carte (PNG)</button>
+            ${top3.length >= 2 ? `<button type="button" class="aux-primary" data-open-duel="${esc(top3[0].person.id)},${esc(top3[1].person.id)}">⚔️ Duel #1 vs #2 (${esc(candidateLastName(top3[0].person))} vs ${esc(candidateLastName(top3[1].person))})</button>` : ''}
+          </div>
           ${top3.length >= 2 ? `<div class="quiz-podium" aria-label="Podium des 3 plus fortes proximités">
             ${top3.map((item, i) => `<article class="quiz-podium-card quiz-podium-${i + 1}">
               <span class="quiz-podium-rank">#${i + 1}</span>
@@ -3621,6 +3845,501 @@ function renderPublicPowersSection(pp, cpi) {
 }
 
 /* ===========================
+   MODE DUEL (1 CONTRE 1) & RECHERCHE GLOBALE (CTRL+K)
+   =========================== */
+let duelA = '', duelB = '', duelReady = false, duelWired = false;
+
+function syncDuelUrl() {
+  if (view !== 'duel' || !duelA || !duelB) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('tab', 'duel');
+  url.searchParams.set('a', duelA);
+  url.searchParams.set('b', duelB);
+  const keepHash = url.hash && url.hash !== '#' && !url.hash.startsWith('#tab=') ? url.hash : '';
+  try { window.history.replaceState(null, '', url.pathname + url.search + keepHash); } catch {}
+}
+
+function openDuel(idA, idB) {
+  for (const cid of [idA, idB]) {
+    if (cid && hiddenCandidates.has(cid)) {
+      hiddenCandidates.delete(cid);
+      saveHiddenCandidates();
+      applyHiddenCandidatesEverywhere();
+    }
+  }
+  duelA = idA;
+  duelB = idB;
+  if (view === 'duel') {
+    syncDuelUrl();
+    ensureDuelLoaded();
+  } else {
+    changeView('duel');
+    syncDuelUrl();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function ensureDuelLoaded() {
+  if (!core) return Promise.resolve();
+  if (!duelWired) {
+    duelWired = true;
+    $('#duelSelectA')?.addEventListener('change', e => {
+      duelA = e.target.value;
+      if (duelA === duelB) {
+        const alt = visibleCandidates().find(c => c.id !== duelA);
+        if (alt) duelB = alt.id;
+      }
+      syncDuelUrl();
+      renderDuel();
+    });
+    $('#duelSelectB')?.addEventListener('change', e => {
+      duelB = e.target.value;
+      if (duelB === duelA) {
+        const alt = visibleCandidates().find(c => c.id !== duelB);
+        if (alt) duelA = alt.id;
+      }
+      syncDuelUrl();
+      renderDuel();
+    });
+    $('#duelSwapBtn')?.addEventListener('click', () => {
+      [duelA, duelB] = [duelB, duelA];
+      syncDuelUrl();
+      renderDuel();
+    });
+    $('#duelRandomBtn')?.addEventListener('click', () => {
+      const pool = visibleCandidates().filter(c => core.proposals.some(p => p.candidate === c.id));
+      const list = pool.length >= 2 ? pool : visibleCandidates();
+      if (list.length < 2) return;
+      const i = Math.floor(Math.random() * list.length);
+      let j = Math.floor(Math.random() * (list.length - 1));
+      if (j >= i) j++;
+      duelA = list[i].id;
+      duelB = list[j].id;
+      syncDuelUrl();
+      renderDuel();
+    });
+    $('#duelCopyLinkBtn')?.addEventListener('click', () => {
+      syncDuelUrl();
+      const base = location.protocol.startsWith('http')
+        ? `${location.origin}${location.pathname}?tab=duel&a=${encodeURIComponent(duelA)}&b=${encodeURIComponent(duelB)}`
+        : `https://thomasloiseau.github.io/programmes-2027/?tab=duel&a=${encodeURIComponent(duelA)}&b=${encodeURIComponent(duelB)}`;
+      copyText(base, 'Lien du duel copié !');
+    });
+    $('#duel')?.addEventListener('error', hideFailedPortrait, true);
+  }
+
+  if (duelReady) {
+    renderDuel();
+    return Promise.resolve();
+  }
+  $('#duelContent').innerHTML = '<div class="empty">Chargement des données comparatives…</div>';
+  return Promise.all([
+    profilesData ? Promise.resolve(profilesData) : loadDataset('profiles'),
+    faqData ? Promise.resolve(faqData) : loadDataset('faq'),
+    pollsData ? Promise.resolve(pollsData) : loadDataset('polls')
+  ]).then(([pr, fq, pl]) => {
+    profilesData = pr;
+    faqData = fq;
+    pollsData = pl;
+    duelReady = true;
+    renderDuel();
+  }).catch(() => {
+    $('#duelContent').innerHTML = '<div class="empty">Impossible de charger le mode duel. Rechargez la page.</div>';
+  });
+}
+
+function latestPollAvg(cid) {
+  if (!pollsData?.polls?.length) return null;
+  const vals = [];
+  for (const poll of pollsData.polls.slice(0, 6)) {
+    const scores = [];
+    for (const sc of (poll.scenarios || [])) {
+      const hit = (sc.scores || []).find(s => s.candidate === cid);
+      if (hit && typeof hit.pct === 'number') scores.push(hit.pct);
+    }
+    if (scores.length) vals.push(scores.reduce((a, b) => a + b, 0) / scores.length);
+  }
+  if (!vals.length) return null;
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+
+function renderDuel() {
+  if (!core || !duelReady) return;
+  const vis = visibleCandidates();
+  if (vis.length < 2) {
+    $('#duelContent').innerHTML = '<div class="empty">Affichez au moins 2 candidats dans les préférences (⚙) pour utiliser le mode Duel.</div>';
+    return;
+  }
+
+  const sp = new URLSearchParams(window.location.search);
+  if (!duelA || !vis.some(c => c.id === duelA)) {
+    const reqA = sp.get('a');
+    duelA = vis.some(c => c.id === reqA) ? reqA : (vis.find(c => c.id === 'bardella')?.id || vis[0].id);
+  }
+  if (!duelB || !vis.some(c => c.id === duelB) || duelB === duelA) {
+    const reqB = sp.get('b');
+    duelB = (vis.some(c => c.id === reqB) && reqB !== duelA)
+      ? reqB
+      : (vis.find(c => c.id === 'melenchon' && c.id !== duelA)?.id || vis.find(c => c.id !== duelA).id);
+  }
+
+  const optsHtml = sel => vis.map(c => `<option value="${esc(c.id)}"${c.id === sel ? ' selected' : ''}>${esc(c.name)} (${esc(c.party)})</option>`).join('');
+  $('#duelSelectA').innerHTML = optsHtml(duelA);
+  $('#duelSelectB').innerHTML = optsHtml(duelB);
+  syncDuelUrl();
+
+  const cA = candidate(duelA), cB = candidate(duelB);
+  const pA = profilesData?.profiles?.[duelA] || {};
+  const pB = profilesData?.profiles?.[duelB] || {};
+  const pollA = latestPollAvg(duelA), pollB = latestPollAvg(duelB);
+  const propsA = core.proposals.filter(p => p.candidate === duelA);
+  const propsB = core.proposals.filter(p => p.candidate === duelB);
+
+  const heroCard = (c, prof, pollVal, propCount) => `<article class="duel-hero-card" style="--candidate:${esc(c.color)}">
+    <div class="duel-hero-top">
+      ${profilePortrait(c, false)}
+      <div>
+        <h3>${esc(c.name)}</h3>
+        <p class="duel-party">${esc(c.party)}</p>
+        <span class="bilan-duration-pill">${esc(candidacyLabels[c.candidacy?.status] || 'Candidature suivie')}</span>
+      </div>
+    </div>
+    <div class="duel-mini-kpis">
+      <div><span>Propositions</span><strong>${propCount}</strong></div>
+      <div><span>Sondages récents</span><strong>${pollVal != null ? '~' + pollVal.toFixed(1).replace('.', ',') + ' %' : 'Non testé'}</strong></div>
+      <div><span>Mandats</span><strong>${(prof.mandates || []).length}</strong></div>
+      <div><span>Dossiers justice</span><strong>${(prof.justice || []).length}</strong></div>
+    </div>
+    <div class="duel-hero-links">
+      <button type="button" class="poll-profile-link" data-open-candidate-profile="${esc(c.id)}">Voir la fiche complète →</button>
+    </div>
+  </article>`;
+
+  // 1. FAQ side-by-side
+  const faqList = (faqData?.faq || []).filter(q => q.answers?.[duelA] || q.answers?.[duelB]);
+  const faqHtml = `<section class="polls-panel-card duel-section">
+    <div class="budget-subhead">
+      <h3>Positions sur les questions fréquentes (FAQ)</h3>
+      <span class="bilan-duration-pill">${faqList.length} thème${faqList.length > 1 ? 's' : ''} documenté${faqList.length > 1 ? 's' : ''}</span>
+    </div>
+    ${faqList.length ? `<div class="duel-rows">${faqList.map(q => {
+      const a1 = q.answers?.[duelA], a2 = q.answers?.[duelB];
+      const cell = (c, ans) => `<div class="duel-cell${ans ? '' : ' is-missing'}">
+        <span class="duel-cell-who" style="color:${esc(c.color)}">${esc(c.name)}</span>
+        <p>${esc(ans?.text || 'Position non documentée dans le corpus FAQ.')}</p>
+        ${ans?.references?.length ? `<div class="duel-cell-src">${ans.references.map(r => {
+          const s = core.sources[r.source];
+          return s ? profileLink(s.url + (r.page ? '#page=' + r.page : ''), s.label) : '';
+        }).join(' · ')}</div>` : ''}
+      </div>`;
+      return `<article class="duel-row-card">
+        <h4>${esc(q.title)}</h4>
+        <div class="duel-two-col">${cell(cA, a1)}${cell(cB, a2)}</div>
+      </article>`;
+    }).join('')}</div>` : '<p class="aux-note">Aucune question FAQ documentée pour ce duo pour le moment.</p>'}
+  </section>`;
+
+  // 2. Proposals by theme side-by-side
+  const activeThemes = core.themes.filter(t => t[0] !== 'all' && (propsA.some(p => p.theme === t[0]) || propsB.some(p => p.theme === t[0])));
+  const propHtml = `<section class="polls-panel-card duel-section">
+    <div class="budget-subhead">
+      <h3>Propositions sourcées, thème par thème</h3>
+      <span class="bilan-duration-pill">${propsA.length} vs ${propsB.length} mesures recensées</span>
+    </div>
+    ${activeThemes.length ? `<div class="duel-rows">${activeThemes.map(t => {
+      const listA = propsA.filter(p => p.theme === t[0]);
+      const listB = propsB.filter(p => p.theme === t[0]);
+      const col = (c, list) => `<div class="duel-cell${list.length ? '' : ' is-missing'}">
+        <span class="duel-cell-who" style="color:${esc(c.color)}">${esc(c.name)} (${list.length})</span>
+        ${list.length ? `<ul class="duel-prop-list">${list.map(p => {
+          const isSaved = saved.has(p.id);
+          return `<li>
+            <div class="duel-prop-head">
+              <strong>${esc(p.title)}</strong>
+              <button type="button" class="bookmark" data-save="${esc(p.id)}" aria-pressed="${isSaved}" aria-label="Favori">${isSaved ? '★' : '☆'}</button>
+            </div>
+            ${p.detail ? `<p>${esc(p.detail)}</p>` : ''}
+            <div class="duel-cell-src">${sourceLink(p)}</div>
+          </li>`;
+        }).join('')}</ul>` : '<p>Aucune mesure recensée sur ce thème dans le corpus actuel.</p>'}
+      </div>`;
+      return `<article class="duel-row-card">
+        <h4><span aria-hidden="true">${esc(t[2])}</span> ${esc(t[1])}</h4>
+        <div class="duel-two-col">${col(cA, listA)}${col(cB, listB)}</div>
+      </article>`;
+    }).join('')}</div>` : '<p class="aux-note">Aucune proposition recensée pour ce duo.</p>'}
+  </section>`;
+
+  // 3. Common Assembly votes (if both have parliamentary votes)
+  const vA = pA.votes?.ballots || [];
+  const vB = pB.votes?.ballots || [];
+  let votesHtml = '';
+  if (vA.length || vB.length) {
+    const mapB = new Map(vB.map(b => [b.id || b.num || (b.date + '|' + b.title), b]));
+    const common = [];
+    for (const bA of vA) {
+      const key = bA.id || bA.num || (bA.date + '|' + bA.title);
+      const bB = mapB.get(key);
+      if (bB) common.push({ ballot: bA, posA: bA.position, posB: bB.position });
+    }
+    const validCommon = common.filter(x => ['Pour', 'Contre', 'Abstention'].includes(x.posA) && ['Pour', 'Contre', 'Abstention'].includes(x.posB));
+    const sameCount = validCommon.filter(x => x.posA === x.posB).length;
+    const agreePct = validCommon.length ? Math.round((sameCount / validCommon.length) * 100) : null;
+    votesHtml = `<section class="polls-panel-card duel-section">
+      <div class="budget-subhead">
+        <h3>Votes à l’Assemblée nationale</h3>
+        <span class="bilan-duration-pill">${vA.length} vs ${vB.length} scrutins recensés</span>
+      </div>
+      ${validCommon.length ? `
+        <div class="duel-votes-banner">
+          <strong>${agreePct} % de votes identiques</strong>
+          <span>sur ${validCommon.length} scrutin${validCommon.length > 1 ? 's' : ''} exprimé${validCommon.length > 1 ? 's' : ''} en commun (${sameCount} accords · ${validCommon.length - sameCount} divergences)</span>
+        </div>
+        <details class="bilan-ministers-box">
+          <summary>Voir les ${Math.min(validCommon.length, 40)} scrutins communs les plus récents</summary>
+          <ul class="duel-votes-list">
+            ${validCommon.slice(0, 40).map(x => `<li class="${x.posA === x.posB ? 'is-agree' : 'is-diff'}">
+              <div class="duel-vote-meta">
+                <small>${esc(fmt(x.ballot.date))}</small>
+                <span class="quiz-diff ${x.posA === x.posB ? 'quiz-diff-same' : 'quiz-diff-far'}">${x.posA === x.posB ? 'Même vote' : 'Opposés'}</span>
+              </div>
+              <strong>${esc(x.ballot.title)}</strong>
+              <p>${esc(candidateLastName(cA))} : <em>${esc(x.posA)}</em> · ${esc(candidateLastName(cB))} : <em>${esc(x.posB)}</em></p>
+            </li>`).join('')}
+          </ul>
+        </details>` : `<p class="aux-note">${vA.length && vB.length ? 'Aucun scrutin exprimé en commun sur la même législature.' : 'Un seul des deux candidats dispose d’un historique de scrutins à l’Assemblée nationale dans ce corpus.'}</p>`}
+    </section>`;
+  }
+
+  $('#duelContent').innerHTML = `
+    <div class="duel-hero-grid">
+      ${heroCard(cA, pA, pollA, propsA.length)}
+      ${heroCard(cB, pB, pollB, propsB.length)}
+    </div>
+    ${faqHtml}
+    ${propHtml}
+    ${votesHtml}`;
+}
+
+/* ===========================
+   RECHERCHE GLOBALE (CTRL+K)
+   =========================== */
+let globalSearchPreloading = false;
+
+function openGlobalSearch() {
+  const modal = $('#globalSearchModal');
+  if (!modal) return;
+  setMobileMenuOpen(false);
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  const inp = $('#globalSearchInput');
+  inp?.focus();
+  inp?.select();
+  if (!globalSearchPreloading) {
+    globalSearchPreloading = true;
+    Promise.allSettled([
+      faqData ? Promise.resolve(faqData) : loadDataset('faq').then(d => { faqData = d; }),
+      bilanData ? Promise.resolve(bilanData) : loadDataset('bilan').then(d => { bilanData = d; }),
+      newsData ? Promise.resolve(newsData) : loadDataset('news').then(d => { newsData = d; })
+    ]).then(() => {
+      if (!$('#globalSearchModal')?.hidden) renderGlobalSearch();
+    });
+  }
+  renderGlobalSearch();
+}
+
+function closeGlobalSearch() {
+  const modal = $('#globalSearchModal');
+  if (!modal) return;
+  modal.hidden = true;
+  if ($('#welcomeModal')?.hidden !== false && $('#candidateSettingsModal')?.hidden !== false) {
+    document.body.classList.remove('modal-open');
+  }
+}
+
+function renderGlobalSearch() {
+  const resEl = $('#globalSearchResults');
+  const metaEl = $('#globalSearchMeta');
+  if (!resEl || !core) return;
+  const raw = ($('#globalSearchInput')?.value ?? '').trim();
+  const qNorm = normalize(raw);
+  const words = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
+  if (qNorm.length < 2) {
+    metaEl.textContent = 'Tapez au moins 2 caractères · Exemples : retraite, nucléaire, Bardella, budget, Élysée, IA…';
+    resEl.innerHTML = `<div class="gs-quick-suggestions">
+      <span>Suggestions rapides :</span>
+      ${['retraite', 'pouvoir d’achat', 'IA', 'défense', 'dette', 'nucléaire'].map(s => `<button type="button" class="news-chip" data-gs-suggest="${esc(s)}">${esc(s)}</button>`).join('')}
+    </div>`;
+    return;
+  }
+
+  const matchAll = hay => {
+    const n = normalize(hay);
+    return words.every(w => n.includes(w));
+  };
+
+  const candHits = visibleCandidates().filter(c => matchAll(c.name + ' ' + c.party)).slice(0, 6);
+  const propHits = core.proposals.filter(p => !hiddenCandidates.has(p.candidate) && matchAll(p.title + ' ' + (p.detail || '') + ' ' + (candidate(p.candidate)?.name || '') + ' ' + topic(p.theme))).slice(0, 6);
+  const faqHits = (faqData?.faq || []).filter(q => matchAll(q.title + ' ' + q.label + ' ' + Object.values(q.answers || {}).map(a => a.text).join(' '))).slice(0, 5);
+  const bilanHits = [];
+  if (bilanData) {
+    for (const g of (bilanData.governments || [])) {
+      if (matchAll(g.name + ' ' + g.pm + ' ' + (g.ministers || []).map(m => m.name + ' ' + m.role).join(' '))) {
+        bilanHits.push({ tab: 'governments', title: g.name, sub: g.periodLabel + ' · Gouvernement', q: raw });
+      }
+    }
+    for (const r of (bilanData.reforms || [])) {
+      if (matchAll(r.title + ' ' + r.theme + ' ' + r.summary)) {
+        bilanHits.push({ tab: 'reforms', title: r.title, sub: r.year + ' · Réforme · ' + r.theme, q: raw });
+      }
+    }
+    for (const c of (bilanData.crises || [])) {
+      if (matchAll(c.title + ' ' + c.category + ' ' + c.summary)) {
+        bilanHits.push({ tab: 'crises', title: c.title, sub: c.period + ' · Crise majeure', q: raw });
+      }
+    }
+    for (const f of (bilanData.finance?.cards || [])) {
+      if (matchAll(f.title + ' ' + f.category + ' ' + f.summary)) {
+        bilanHits.push({ tab: 'finance', title: f.title, sub: f.period + ' · Bilan financier', q: raw });
+      }
+    }
+    for (const m of (bilanData.finance?.stateBudget?.missions || [])) {
+      if (matchAll(m.label + ' budget mission')) {
+        bilanHits.push({ tab: 'finance', title: 'Budget : ' + m.label, sub: '2017–2026 · Budget de l’État par mission', q: m.label.split(' ')[0] });
+      }
+    }
+  }
+  const newsHits = (newsData?.articles || []).filter(a => matchAll(a.title + ' ' + (a.summary || '') + ' ' + (a.candidates || []).map(id => candidate(id)?.name || '').join(' '))).slice(0, 5);
+
+  const totalHits = candHits.length + propHits.length + faqHits.length + Math.min(bilanHits.length, 6) + newsHits.length;
+  metaEl.textContent = totalHits
+    ? `${totalHits} résultat${totalHits > 1 ? 's' : ''} affiché${totalHits > 1 ? 's' : ''} pour « ${raw} »`
+    : `Aucun résultat pour « ${raw} »`;
+
+  if (!totalHits) {
+    resEl.innerHTML = '<div class="empty" style="margin:12px">Aucun résultat trouvé. Essayez un autre mot-clé ou un nom de candidat.</div>';
+    return;
+  }
+
+  const sections = [];
+  if (candHits.length) {
+    sections.push(`<div class="gs-group"><h4>Candidats (${candHits.length})</h4><ul>${candHits.map(c => `<li>
+      <button type="button" class="gs-item" data-gs-cand="${esc(c.id)}">
+        ${profilePortrait(c, true)}
+        <span class="gs-item-body"><strong>${esc(c.name)}</strong><small>${esc(c.party)} · Fiche complète</small></span>
+        <span class="gs-item-arrow">→</span>
+      </button>
+    </li>`).join('')}</ul></div>`);
+  }
+  if (propHits.length) {
+    sections.push(`<div class="gs-group"><h4>Propositions (${propHits.length})</h4><ul>${propHits.map(p => {
+      const c = candidate(p.candidate);
+      return `<li>
+        <button type="button" class="gs-item" data-gs-prop-cand="${esc(p.candidate)}" data-gs-prop-q="${esc(raw)}">
+          <span class="gs-badge">${esc(topic(p.theme))}</span>
+          <span class="gs-item-body"><strong>${esc(p.title)}</strong><small>${esc(c?.name || '')}</small></span>
+          <span class="gs-item-arrow">→</span>
+        </button>
+      </li>`;
+    }).join('')}</ul></div>`);
+  }
+  if (faqHits.length) {
+    sections.push(`<div class="gs-group"><h4>Questions fréquentes (${faqHits.length})</h4><ul>${faqHits.map(q => `<li>
+      <button type="button" class="gs-item" data-gs-faq="${esc(q.id)}">
+        <span class="gs-badge">FAQ</span>
+        <span class="gs-item-body"><strong>${esc(q.title)}</strong><small>${Object.keys(q.answers || {}).length} réponses documentées</small></span>
+        <span class="gs-item-arrow">→</span>
+      </button>
+    </li>`).join('')}</ul></div>`);
+  }
+  if (bilanHits.length) {
+    sections.push(`<div class="gs-group"><h4>Bilan des quinquennats (${Math.min(bilanHits.length, 6)})</h4><ul>${bilanHits.slice(0, 6).map(h => `<li>
+      <button type="button" class="gs-item" data-gs-bilan-tab="${esc(h.tab)}" data-gs-bilan-q="${esc(h.q)}">
+        <span class="gs-badge">Bilan</span>
+        <span class="gs-item-body"><strong>${esc(h.title)}</strong><small>${esc(h.sub)}</small></span>
+        <span class="gs-item-arrow">→</span>
+      </button>
+    </li>`).join('')}</ul></div>`);
+  }
+  if (newsHits.length) {
+    sections.push(`<div class="gs-group"><h4>Actualités &amp; Interviews (${newsHits.length})</h4><ul>${newsHits.map(a => `<li>
+      <button type="button" class="gs-item" data-gs-news-q="${esc(raw)}">
+        <span class="gs-badge">${esc(a.format || 'Presse')}</span>
+        <span class="gs-item-body"><strong>${esc(a.title)}</strong><small>${esc(a.date ? fmt(a.date) : (a.dateLabel || ''))}</small></span>
+        <span class="gs-item-arrow">→</span>
+      </button>
+    </li>`).join('')}</ul></div>`);
+  }
+  resEl.innerHTML = sections.join('');
+}
+
+$('#globalSearchBtn')?.addEventListener('click', openGlobalSearch);
+$('#closeGlobalSearchBtn')?.addEventListener('click', closeGlobalSearch);
+$('#globalSearchModal')?.addEventListener('click', e => {
+  if (e.target.id === 'globalSearchModal') { closeGlobalSearch(); return; }
+  const sug = e.target.closest('[data-gs-suggest]');
+  if (sug) {
+    $('#globalSearchInput').value = sug.dataset.gsSuggest;
+    $('#globalSearchInput').focus();
+    renderGlobalSearch();
+    return;
+  }
+  const candBtn = e.target.closest('[data-gs-cand]');
+  if (candBtn) {
+    closeGlobalSearch();
+    changeView('candidats');
+    ensureProfilesLoaded().then(() => { showProfile(candBtn.dataset.gsCand); $('#candidats').scrollIntoView({ block: 'start' }); });
+    return;
+  }
+  const propBtn = e.target.closest('[data-gs-prop-cand]');
+  if (propBtn) {
+    closeGlobalSearch();
+    selected.clear();
+    selected.add(propBtn.dataset.gsPropCand);
+    theme = 'all';
+    query = propBtn.dataset.gsPropQ;
+    if ($('#search')) $('#search').value = query;
+    proposalMode = 'cards';
+    proposalModeManual = false;
+    changeView('explore');
+    render();
+    $('#workspace').scrollIntoView({ block: 'start' });
+    return;
+  }
+  const faqBtn = e.target.closest('[data-gs-faq]');
+  if (faqBtn) {
+    closeGlobalSearch();
+    changeView('faq');
+    ensureFaqLoaded().then(() => { showFaqQuestion(faqBtn.dataset.gsFaq); $('#faq').scrollIntoView({ block: 'start' }); });
+    return;
+  }
+  const bilanBtn = e.target.closest('[data-gs-bilan-tab]');
+  if (bilanBtn) {
+    closeGlobalSearch();
+    activeBilanTab = bilanBtn.dataset.gsBilanTab;
+    changeView('bilan');
+    ensureBilanLoaded().then(() => {
+      if ($('#bilanSearch')) $('#bilanSearch').value = bilanBtn.dataset.gsBilanQ || '';
+      setBilanTab(activeBilanTab);
+      $('#bilan').scrollIntoView({ block: 'start' });
+    });
+    return;
+  }
+  const newsBtn = e.target.closest('[data-gs-news-q]');
+  if (newsBtn) {
+    closeGlobalSearch();
+    activeNewsTab = 'feed';
+    changeView('actualites');
+    ensureNewsLoaded().then(() => {
+      if ($('#newsSearch')) $('#newsSearch').value = newsBtn.dataset.gsNewsQ || '';
+      setNewsTab('feed');
+      $('#actualites').scrollIntoView({ block: 'start' });
+    });
+  }
+});
+$('#globalSearchInput')?.addEventListener('input', renderGlobalSearch);
+
+/* ===========================
    PREFERENCES : MASQUER DES CANDIDATS (⚙) & MENU BURGER MOBILE
    =========================== */
 function syncHiddenBadge() {
@@ -3697,6 +4416,7 @@ function applyHiddenCandidatesEverywhere() {
   }
   if (faqReady && activeFaqId) showFaqQuestion(activeFaqId);
   if (pollsReady) renderPolls();
+  if (duelReady && view === 'duel') renderDuel();
   if (quizReady && quizRun && !quizRun.questions[quizRun.index]) renderQuiz();
   render();
 }
@@ -3765,7 +4485,7 @@ $('#mobileMenuBtn')?.addEventListener('click', () => {
 });
 $('#mobileMenuBackdrop')?.addEventListener('click', () => setMobileMenuOpen(false));
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 1080) setMobileMenuOpen(false);
+  if (window.innerWidth > 1120) setMobileMenuOpen(false);
 });
 
 $('#settingsBtn')?.addEventListener('click', () => {
@@ -3795,7 +4515,22 @@ $('#settingsCandidateList')?.addEventListener('change', e => {
   applyHiddenCandidatesEverywhere();
 });
 document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if ($('#globalSearchModal')?.hidden) openGlobalSearch();
+    else closeGlobalSearch();
+    return;
+  }
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
+    if ($('#welcomeModal')?.hidden !== false && $('#candidateSettingsModal')?.hidden !== false && $('#globalSearchModal')?.hidden !== false) {
+      e.preventDefault();
+      openGlobalSearch();
+      return;
+    }
+  }
   if (e.key === 'Escape') {
+    if (!$('#globalSearchModal')?.hidden) closeGlobalSearch();
     if (!$('#welcomeModal')?.hidden) closeWelcomeModal();
     if (!$('#candidateSettingsModal')?.hidden) closeSettingsModal();
     setMobileMenuOpen(false);
@@ -3823,6 +4558,10 @@ function changeView(tab) {
   const url = new URL(window.location.href);
   if (tab === 'explore') url.searchParams.delete('tab');
   else url.searchParams.set('tab', tab);
+  if (tab !== 'duel') {
+    url.searchParams.delete('a');
+    url.searchParams.delete('b');
+  }
   url.searchParams.delete('welcome');
   const keepHash = url.hash && url.hash !== '#' && !url.hash.startsWith('#tab=') ? url.hash : '';
   const cleanHref = url.pathname + url.search + keepHash;
@@ -3857,6 +4596,26 @@ document.addEventListener('click', e => {
     setMobileMenuOpen(false);
     changeView('explore');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  const duelTrigger = e.target.closest('[data-open-duel]');
+  if (duelTrigger) {
+    const [a, b] = duelTrigger.dataset.openDuel.split(',');
+    if (a && b) openDuel(a, b);
+    return;
+  }
+
+  const profJump = e.target.closest('#duel [data-open-candidate-profile]');
+  if (profJump) {
+    const cid = profJump.dataset.openCandidateProfile;
+    changeView('candidats');
+    ensureProfilesLoaded().then(() => { showProfile(cid); $('#candidats').scrollIntoView({ block: 'start' }); });
+    return;
+  }
+
+  if (e.target.closest('[data-print-saved]')) {
+    window.print();
     return;
   }
 
@@ -3901,6 +4660,7 @@ document.addEventListener('click', e => {
     if (!proposalModeManual) {
       proposalMode = selected.size >= 2 ? 'table' : 'cards';
     }
+    renderProposalCandidates();
     render();
   }
   const t = e.target.closest('[data-theme]');
