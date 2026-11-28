@@ -5364,3 +5364,23 @@ html[data-theme="dark"] .settings-item-state { background: #193d2e; color: #8bea
 html[data-theme="dark"] .settings-item.is-hidden-cand .settings-item-state { background: #3f2b19; color: #f5c795; }
 html[data-theme="dark"] .faq-q-count { background: #22382f; color: #9de6c5; }
 html[data-theme="dark"] .faq-questions button[aria-pressed="true"] .faq-q-count { background: #2b6e53; color: #fff; }
+
+/* Icônes SVG vectorielles des thématiques */
+.theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.theme-svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+.duel-theme-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

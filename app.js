@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'lot4-dark-macro-facts-2027';
+const DATA_VERSION = 'lot5-theme-icons-2027';
 const tabs = new Set(['explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
@@ -81,6 +81,28 @@ function loadDataset(name) {
 
 const candidate = id => core.candidates.find(c => c.id === id);
 const topic = id => core.themes.find(t => t[0] === id)?.[1] || id;
+
+const THEME_ICONS = {
+  all: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  economie: '<path d="M17.5 6.5A6.5 6.5 0 1 0 17.5 17.5"/><line x1="4" y1="10" x2="14" y2="10"/><line x1="4" y1="14" x2="13" y2="14"/>',
+  education: '<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"/>',
+  sante: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>',
+  ecologie: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  retraites: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',
+  securite: '<line x1="12" y1="3" x2="12" y2="20"/><line x1="5" y1="7" x2="19" y2="7"/><path d="M5 7 2.5 13a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/><line x1="8" y1="20" x2="16" y2="20"/>',
+  institutions: '<polygon points="12 3 3 8 21 8 12 3"/><line x1="5" y1="10" x2="5" y2="18"/><line x1="9.5" y1="10" x2="9.5" y2="18"/><line x1="14.5" y1="10" x2="14.5" y2="18"/><line x1="19" y1="10" x2="19" y2="18"/><line x1="3" y1="20" x2="21" y2="20"/>',
+  immigration: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10.5" r="3.5"/><path d="M8.5 10.5h7"/><path d="M12 7a5 5 0 0 1 0 7"/><line x1="9" y1="17.5" x2="15" y2="17.5"/>',
+  logement: '<circle cx="6.5" cy="7" r="2.2"/><path d="M3 19v-3.2a3.3 3.3 0 0 1 6.5-.8"/><circle cx="17.5" cy="7" r="2.2"/><path d="M21 19v-3.2a3.3 3.3 0 0 0-6.5-.8"/><circle cx="12" cy="11.2" r="1.7"/><path d="M9.3 19v-2a2.7 2.7 0 0 1 5.4 0v2"/>',
+  europe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/>',
+  defense: '<path d="M12 2.5 4.5 6v5.5c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10V6L12 2.5z"/>',
+  agriculture: '<path d="M12 21V5"/><path d="M12 17c-3 0-5-2-5-4.5 2.5 0 5 1.5 5 4.5z"/><path d="M12 17c3 0 5-2 5-4.5-2.5 0-5 1.5-5 4.5z"/><path d="M12 11.5c-2.7 0-4.5-1.8-4.5-4.2 2.2 0 4.5 1.4 4.5 4.2z"/><path d="M12 11.5c2.7 0 4.5-1.8 4.5-4.2-2.2 0-4.5 1.4-4.5 4.2z"/><path d="M12 5.5c-1.5-1-1.5-2.5 0-3.5 1.5 1 1.5 2.5 0 3.5z"/>',
+  numerique: '<rect x="7" y="7" width="10" height="10" rx="1.8"/><rect x="10" y="10" width="4" height="4" rx=".6"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/><line x1="9" y1="17" x2="9" y2="21"/><line x1="15" y1="17" x2="15" y2="21"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="3" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="21" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/>'
+};
+
+function themeIconSvg(id) {
+  const inner = THEME_ICONS[id] || THEME_ICONS.all;
+  return `<svg class="theme-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
 
 function avatar(c) {
   return '<span class="avatar" style="--candidate:' + esc(c.color) + '">' + esc(c.initials) + '</span>';
@@ -241,7 +263,7 @@ function render() {
   for (const button of $('#candidateFilters').querySelectorAll('[data-candidate]')) {
     button.setAttribute('aria-pressed', String(selected.has(button.dataset.candidate)));
   }
-  $('#themeFilters').innerHTML = core.themes.map(t => '<button class="theme-button" data-theme="' + esc(t[0]) + '" aria-pressed="' + (theme === t[0]) + '"><span class="theme-icon" aria-hidden="true">' + esc(t[2]) + '</span>' + esc(t[1]) + '<span class="num">' + inScope.filter(p => t[0] === 'all' || p.theme === t[0]).length + '</span></button>').join('');
+  $('#themeFilters').innerHTML = core.themes.map(t => '<button class="theme-button" data-theme="' + esc(t[0]) + '" aria-pressed="' + (theme === t[0]) + '"><span class="theme-icon" aria-hidden="true">' + themeIconSvg(t[0]) + '</span>' + esc(t[1]) + '<span class="num">' + inScope.filter(p => t[0] === 'all' || p.theme === t[0]).length + '</span></button>').join('');
   $('#sectionTitle').textContent = isCompare ? 'Comparer les propositions' : view === 'saved' ? 'Vos propositions favorites' : 'Les propositions, par thématique';
   $('#sectionKicker').textContent = isCompare ? 'METTRE LES IDÉES EN REGARD' : view === 'saved' ? 'VOTRE SÉLECTION PERSONNELLE' : 'EXPLORER LES PROGRAMMES';
   $('#resultCount').textContent = results.length + ' proposition' + (results.length !== 1 ? 's' : '') + ' dans cette sélection' + (isCompare && selected.size >= 2 ? ` · ${selected.size} candidats comparés` : '');
@@ -4187,7 +4209,7 @@ function renderDuel() {
         }).join('')}</ul>` : '<p>Aucune mesure recensée sur ce thème dans le corpus actuel.</p>'}
       </div>`;
       return `<article class="duel-row-card">
-        <h4><span aria-hidden="true">${esc(t[2])}</span> ${esc(t[1])}</h4>
+        <h4 class="duel-theme-heading"><span class="theme-icon" aria-hidden="true">${themeIconSvg(t[0])}</span> ${esc(t[1])}</h4>
         <div class="duel-two-col">${col(cA, listA)}${col(cB, listB)}</div>
       </article>`;
     }).join('')}</div>` : '<p class="aux-note">Aucune proposition recensée pour ce duo.</p>'}

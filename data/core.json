@@ -694,9 +694,14 @@
       "⌂"
     ],
     [
+      "europe",
+      "Europe & international",
+      "🌐"
+    ],
+    [
       "defense",
-      "Europe & défense",
-      "⊕"
+      "Défense & armées",
+      "🛡"
     ],
     [
       "agriculture",
@@ -2363,7 +2368,7 @@
     {
       "id": "m-juan-branco-ruchesProjet27-5",
       "candidate": "juan-branco",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Soumettre la sortie de l’Union européenne et de l’euro à référendum",
       "detail": "Cette possibilité figure parmi les orientations de politique étrangère à trancher par un vote populaire.",
       "source": "ruchesProjet27",
@@ -2568,7 +2573,7 @@
     {
       "id": "m-francis-lalanne-lalanneCommunique-1",
       "candidate": "francis-lalanne",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Retirer la France de l’Union européenne et de l’OTAN",
       "detail": "Il inscrit ces deux retraits dans son objectif de reprise de la souveraineté.",
       "source": "lalanneCommunique",
@@ -2689,7 +2694,7 @@
     {
       "id": "m-florian-philippot-patriotesProjet-1",
       "candidate": "florian-philippot",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Quitter l’Union européenne et la zone euro",
       "detail": "Les Patriotes lient la sortie de l’Union au rétablissement d’une monnaie nationale.",
       "source": "patriotesProjet",
@@ -3351,7 +3356,7 @@
     {
       "id": "fa-frexit-otan",
       "candidate": "francois-asselineau",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Sortir de l’Union européenne, de la zone euro et de l’OTAN (Frexit)",
       "detail": "Condition présentée par l’UPR pour rétablir la souveraineté monétaire, budgétaire et diplomatique.",
       "source": "uprFondamentaux",
@@ -3891,7 +3896,7 @@
     {
       "id": "rg-defense-europeenne-emprunt",
       "candidate": "glucksmann",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Construire une défense européenne commune et lancer un grand emprunt européen de souveraineté",
       "detail": "Renforcer l’industrie européenne de défense, soutenir l’adhésion de l’Ukraine à l’UE et bâtir une Europe géopolitique.",
       "source": "glucksmann",
@@ -3909,7 +3914,7 @@
     {
       "id": "mlp-europe-nations-primaute",
       "candidate": "lepen",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Affirmer la primauté du droit national sur les règles européennes sans proposer de sortie de l’euro",
       "detail": "S’affranchir des règles européennes sur le marché de l’électricité et l’immigration tout en préservant la dissuasion nucléaire française.",
       "source": "psMarcheElec",
@@ -3927,7 +3932,7 @@
     {
       "id": "attal-cooperation-ue-defense",
       "candidate": "attal",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Renforcer la coopération européenne en matière de défense, d’industrie stratégique et de recherche",
       "detail": "Mutualiser les grands projets européens (défense, fusion nucléaire) pour accroître l’indépendance du continent.",
       "source": "gaCampagne",
@@ -3936,7 +3941,7 @@
     {
       "id": "ez-primaute-droit-pacte-vert",
       "candidate": "eric-zemmour",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Rétablir la primauté du droit français sur le droit européen et abroger le Pacte vert",
       "detail": "Sanctuariser la défense nationale et refuser toute intégration fédérale ou fiscalité européenne directe.",
       "source": "zemmourBfM26",
@@ -3945,7 +3950,7 @@
     {
       "id": "fr-diplomatie-independante-paix",
       "candidate": "fabien-roussel",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Défendre une diplomatie française indépendante pour la paix et la souveraineté industrielle en Europe",
       "detail": "Promouvoir des coopérations européennes respectueuses des services publics et des souverainetés nationales.",
       "source": "pcfPacte",
@@ -3954,7 +3959,7 @@
     {
       "id": "ddv-diplomatie-multilaterale",
       "candidate": "dominique-de-villepin",
-      "theme": "defense",
+      "theme": "europe",
       "title": "Relancer une diplomatie française indépendante, multilatérale et porteuse d’une Europe équilibrée",
       "detail": "Défendre la voix singulière de la France au Conseil de sécurité de l’ONU et dans la prévention des conflits.",
       "source": "villepinInstitutions",
@@ -4039,6 +4044,24 @@
       "title": "Embaucher massivement des enseignants et personnels éducatifs et augmenter fortement les salaires",
       "detail": "Dégager des moyens publics massifs pour réduire le nombre d’élèves par classe dans tous les établissements (LO).",
       "source": "loCampagne2027",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "mt-europe-ecologique-solidaire",
+      "candidate": "tondelier",
+      "theme": "europe",
+      "title": "Défendre une Europe écologique et solidaire et soutenir la perspective d’adhésion de l’Ukraine",
+      "detail": "Renforcer les politiques climatiques et sociales communes à l’échelle de l’Union européenne (programme des Écologistes).",
+      "source": "tondelier",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "dl-europe-coalitions-volontaires",
+      "candidate": "lisnard",
+      "theme": "europe",
+      "title": "Réformer l’Europe par des coalitions volontaires d’États sur des projets ciblés",
+      "detail": "Privilégier des coopérations concrètes (espace, énergie décarbonée, recherche, défense) plutôt que l’extension des normes fédérales.",
+      "source": "lisnard",
       "checked": "2026-11-28"
     }
   ]
