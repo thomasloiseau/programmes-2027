@@ -2647,7 +2647,7 @@ body.modal-open, body.nav-open { overflow: hidden; }
 @media (max-width: 640px) {
   .brand { font-size: 17px; gap: 8px; }
   .brand-icon { width: 32px; height: 32px; font-size: 21px; line-height: 29px; }
-  .global-search-btn, .saved-nav, .settings-btn { width: 35px; height: 35px; }
+  .global-search-btn, .saved-nav, .theme-toggle-btn, .settings-btn { width: 34px; height: 34px; }
   .burger-label { display: none; }
   .mobile-menu-btn { padding: 0 10px; }
   .news-subtabs {
@@ -3192,7 +3192,7 @@ body.modal-open, body.nav-open { overflow: hidden; }
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #2a7c5f, #1a5743);
+  background: linear-gradient(90deg, #c99214, #e3b432);
   transition: width .28s ease;
 }
 .quiz-question-text {
@@ -4607,3 +4607,760 @@ body.modal-open, body.nav-open { overflow: hidden; }
   .cards { grid-template-columns: 1fr !important; }
   .card, .duel-row-card, .duel-hero-card { break-inside: avoid; box-shadow: none !important; }
 }
+
+/* ===========================
+   LOT 4 : BOUTON THÈME & MODE SOMBRE (DARK MODE)
+   =========================== */
+.theme-toggle-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #d5e1d8;
+  border-radius: 9px;
+  background: #f6faf7;
+  color: #2b4e40;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.theme-toggle-btn:hover {
+  background: #e7f1ea;
+  border-color: #aac5b5;
+  color: #153c2d;
+}
+.theme-icon-sun { display: none; }
+html[data-theme="dark"] .theme-icon-moon { display: none; }
+html[data-theme="dark"] .theme-icon-sun { display: block; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e7f1ed;
+  --green: #4ec493;
+  --muted: #9eb5ac;
+  --line: #283c34;
+  --bg: #0e1613;
+}
+html[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-theme="dark"] body > header {
+  background: rgba(18, 28, 24, .97);
+  border-bottom-color: var(--line);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .35);
+}
+html[data-theme="dark"] .brand-icon {
+  border-color: #4ec493;
+  background: #172520;
+  color: #e7f1ed;
+}
+html[data-theme="dark"] .global-search-btn,
+html[data-theme="dark"] .saved-nav,
+html[data-theme="dark"] .theme-toggle-btn,
+html[data-theme="dark"] .settings-btn,
+html[data-theme="dark"] .mobile-menu-btn,
+html[data-theme="dark"] .modal-close {
+  background: #192823;
+  border-color: #2d443b;
+  color: #cfe3da;
+}
+html[data-theme="dark"] .global-search-btn:hover,
+html[data-theme="dark"] .saved-nav:hover,
+html[data-theme="dark"] .theme-toggle-btn:hover,
+html[data-theme="dark"] .settings-btn:hover,
+html[data-theme="dark"] .modal-close:hover {
+  background: #22372f;
+  border-color: #42695b;
+  color: #fff;
+}
+html[data-theme="dark"] .saved-nav.active {
+  background: #1c4435;
+  border-color: #4ec493;
+  color: #7ee3b8;
+}
+html[data-theme="dark"] .burger-lines i { background: #dcebe4; }
+html[data-theme="dark"] body > header #mainNav {
+  background: transparent;
+}
+@media (max-width: 1120px) {
+  html[data-theme="dark"] body > header #mainNav { background: #121c18; }
+  html[data-theme="dark"] body > header #mainNav button { color: #d5e6df; }
+  html[data-theme="dark"] body > header #mainNav button:hover { background: #1c2c26; }
+  html[data-theme="dark"] body > header #mainNav button.active {
+    background: #1c3d30;
+    border-color: #356e58;
+    color: #82e5bb;
+  }
+}
+
+/* Cartes & surfaces principales */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .faq-card,
+html[data-theme="dark"] .profile,
+html[data-theme="dark"] .profile-chooser button,
+html[data-theme="dark"] .candidate-button,
+html[data-theme="dark"] .secondary,
+html[data-theme="dark"] .polls-panel-card,
+html[data-theme="dark"] .vote-chart-card,
+html[data-theme="dark"] .vote-kpi,
+html[data-theme="dark"] .bilan-card,
+html[data-theme="dark"] .bilan-reform-card,
+html[data-theme="dark"] .channel-card,
+html[data-theme="dark"] .press-card,
+html[data-theme="dark"] .owner-card,
+html[data-theme="dark"] .news-card,
+html[data-theme="dark"] .check-card,
+html[data-theme="dark"] .quiz-format-card,
+html[data-theme="dark"] .quiz-stage,
+html[data-theme="dark"] .quiz-results-hero,
+html[data-theme="dark"] .quiz-podium-card,
+html[data-theme="dark"] .quiz-rank-card,
+html[data-theme="dark"] .duel-hero-card,
+html[data-theme="dark"] .duel-cell,
+html[data-theme="dark"] .modal-dialog,
+html[data-theme="dark"] .coverage article,
+html[data-theme="dark"] .source-row,
+html[data-theme="dark"] .election-card,
+html[data-theme="dark"] .election-step,
+html[data-theme="dark"] .paper.p-front,
+html[data-theme="dark"] .news-controls,
+html[data-theme="dark"] .news-cand-panel,
+html[data-theme="dark"] .news-subtabs button,
+html[data-theme="dark"] .faq-questions button,
+html[data-theme="dark"] .candidate-expand-btn,
+html[data-theme="dark"] .saved-cand-chip,
+html[data-theme="dark"] .gs-item,
+html[data-theme="dark"] table {
+  background: #15211d;
+  border-color: #273c34;
+  color: var(--ink);
+}
+html[data-theme="dark"] .p-back { background: #1e322a; border-color: #2c463c; }
+html[data-theme="dark"] .art-stamp { background: #162b23; border-color: #4ec493; color: #7be2b7; }
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] .compare-prompt,
+html[data-theme="dark"] .finance-subnav-bar,
+html[data-theme="dark"] .budget-evo-panel,
+html[data-theme="dark"] .powers-chart-box,
+html[data-theme="dark"] .powers-term-card,
+html[data-theme="dark"] .duel-picker-bar,
+html[data-theme="dark"] .duel-row-card,
+html[data-theme="dark"] .duel-mini-kpis div,
+html[data-theme="dark"] .bilan-ministers-box,
+html[data-theme="dark"] .bilan-bal-col,
+html[data-theme="dark"] .bilan-ministers-grid li,
+html[data-theme="dark"] .budget-mission-row,
+html[data-theme="dark"] .show-item,
+html[data-theme="dark"] .appearance-row,
+html[data-theme="dark"] .modal-toolbar,
+html[data-theme="dark"] .modal-foot,
+html[data-theme="dark"] .gs-meta-bar,
+html[data-theme="dark"] .welcome-card,
+html[data-theme="dark"] .welcome-foot,
+html[data-theme="dark"] .quiz-intro-band,
+html[data-theme="dark"] .duel-votes-list li {
+  background: #1b2b25;
+  border-color: #2a4138;
+  color: var(--ink);
+}
+html[data-theme="dark"] .bilan-item-current .bilan-card,
+html[data-theme="dark"] .budget-mission-row.is-selected,
+html[data-theme="dark"] .finance-const-banner,
+html[data-theme="dark"] .duel-votes-banner,
+html[data-theme="dark"] .candidate-button[aria-pressed="true"],
+html[data-theme="dark"] .profile-chooser button[aria-pressed="true"],
+html[data-theme="dark"] .theme-button[aria-pressed="true"],
+html[data-theme="dark"] .faq-questions button[aria-pressed="true"] {
+  background: #1c3b2f;
+  border-color: #3f9370;
+  color: #eaf7f2;
+}
+html[data-theme="dark"] .faq-card-missing,
+html[data-theme="dark"] .duel-cell.is-missing {
+  background: #121c19;
+  border-color: #22342d;
+  color: #879f96;
+}
+html[data-theme="dark"] .candidate-filters.is-collapsed::after {
+  background: linear-gradient(to bottom, rgba(14, 22, 19, 0), rgba(14, 22, 19, .97) 85%);
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .searchbar label,
+html[data-theme="dark"] .news-toolbar input[type="search"],
+html[data-theme="dark"] .news-toggle {
+  background: #101a17;
+  border-color: #2d443b;
+  color: #e7f1ed;
+}
+html[data-theme="dark"] th,
+html[data-theme="dark"] .budget-table thead th:first-child {
+  background: #1d3129;
+  color: #dff0e9;
+}
+html[data-theme="dark"] .budget-table td:first-child {
+  background: #15211d;
+}
+html[data-theme="dark"] .budget-table-total td {
+  background: #1c3028 !important;
+  border-top-color: #35584a;
+}
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .bilan-duration-pill,
+html[data-theme="dark"] .budget-share-pill,
+html[data-theme="dark"] .news-tab-badge,
+html[data-theme="dark"] .gs-badge,
+html[data-theme="dark"] .news-tag {
+  background: #20372e;
+  color: #9ae5c4;
+}
+html[data-theme="dark"] .news-chip {
+  background: #182621;
+  border-color: #2c433a;
+  color: #cbe0d7;
+}
+html[data-theme="dark"] .news-chip:hover,
+html[data-theme="dark"] .news-subtabs button:hover,
+html[data-theme="dark"] .budget-mission-row:hover,
+html[data-theme="dark"] .gs-item:hover,
+html[data-theme="dark"] .settings-item label:hover,
+html[data-theme="dark"] .welcome-card:hover {
+  background: #21362e;
+  border-color: #41695a;
+}
+html[data-theme="dark"] .news-chip[aria-pressed="true"],
+html[data-theme="dark"] .news-subtabs button[aria-selected="true"],
+html[data-theme="dark"] .aux-primary {
+  background: #237455;
+  border-color: #349670;
+  color: #fff;
+}
+html[data-theme="dark"] .quiz-choice-btn {
+  background: #172520;
+  border-color: #2a4238;
+  color: #e7f1ed;
+}
+html[data-theme="dark"] .quiz-choice-key,
+html[data-theme="dark"] .gs-kbd-hint kbd {
+  background: #101a17;
+  border-color: #304940;
+  color: #a9c1b7;
+}
+html[data-theme="dark"] .finance-bar-track,
+html[data-theme="dark"] .budget-mission-track,
+html[data-theme="dark"] .quiz-progress-track,
+html[data-theme="dark"] .quiz-rank-track {
+  background: #22352e;
+}
+html[data-theme="dark"] .finance-maastricht-line span {
+  background: #361c1c;
+  color: #f49b94;
+}
+html[data-theme="dark"] a,
+html[data-theme="dark"] #bilan a,
+html[data-theme="dark"] #duel a,
+html[data-theme="dark"] #actualites a,
+html[data-theme="dark"] .card-source a,
+html[data-theme="dark"] .faq-sources a,
+html[data-theme="dark"] .poll-profile-link,
+html[data-theme="dark"] .owner-jump-btn {
+  color: #69d6a9;
+}
+html[data-theme="dark"] .aux-note,
+html[data-theme="dark"] .bilan-context,
+html[data-theme="dark"] .bilan-minister-role,
+html[data-theme="dark"] .powers-term-note,
+html[data-theme="dark"] .powers-salary-table td.powers-allowance-cell,
+html[data-theme="dark"] .powers-annual-table td.powers-note-cell,
+html[data-theme="dark"] .finance-year,
+html[data-theme="dark"] .finance-sub,
+html[data-theme="dark"] .budget-table td small,
+html[data-theme="dark"] .duel-party,
+html[data-theme="dark"] .gs-item-body small,
+html[data-theme="dark"] .settings-item-info small,
+html[data-theme="dark"] .profile-chooser small {
+  color: #9cb3aa;
+}
+html[data-theme="dark"] .finance-headline,
+html[data-theme="dark"] .pos-pour-text { color: #67d9a8; }
+html[data-theme="dark"] .pos-contre-text { color: #f28e85; }
+html[data-theme="dark"] .scroll-top-btn {
+  background: #1f6b4e;
+  border-color: #36936f;
+  color: #fff;
+}
+@media (max-width: 780px) {
+  html[data-theme="dark"] .table-wrap::before {
+    background: #1b2c25;
+    border-bottom-color: #2a4238;
+    color: #9cb6ac;
+  }
+}
+
+/* Dark mode — Couverture exhaustive de toutes les pages & composants */
+/* 1. Hero art (lisibilité & relief) */
+html[data-theme="dark"] .p-back {
+  background: #233b32;
+  border-color: #3a6051;
+}
+html[data-theme="dark"] .p-front {
+  background: #1a2c25;
+  border-color: #3f6a58;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .48);
+  color: #edf7f2;
+}
+html[data-theme="dark"] .paper-head { border-bottom-color: #3a5d4e; color: #d5eae1; }
+html[data-theme="dark"] .paper-head > span:first-child { color: #fff; }
+html[data-theme="dark"] .paper-lines {
+  background: repeating-linear-gradient(to bottom, #4e7364 0 3px, transparent 3px 9px);
+}
+html[data-theme="dark"] .ballot { border-color: #416657; background: #14221c; }
+html[data-theme="dark"] .ballot span { background: #2c8f69; color: #fff; }
+html[data-theme="dark"] .paper-foot { color: #b9d4c9; }
+html[data-theme="dark"] .art-stamp {
+  background: #19372b;
+  border-color: #5cd4a2;
+  color: #a4f0d0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+html[data-theme="dark"] .hero-meta,
+html[data-theme="dark"] .candidate-filter-hint,
+html[data-theme="dark"] .aside-note,
+html[data-theme="dark"] .source-details,
+html[data-theme="dark"] .kind,
+html[data-theme="dark"] .card-source,
+html[data-theme="dark"] .candidate-search-row small {
+  color: #a6bdb4;
+}
+html[data-theme="dark"] .aside-note strong { color: #d7ece3; }
+
+/* 2. Propositions — Toggle Cartes / Tableau comparatif & filtres */
+html[data-theme="dark"] .view-toggle {
+  background: #172620;
+  border-color: #2d463c;
+}
+html[data-theme="dark"] .view-toggle button {
+  color: #a9c2b8;
+  background: transparent;
+}
+html[data-theme="dark"] .view-toggle button[aria-pressed="true"] {
+  background: #237455;
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+html[data-theme="dark"] .theme-button { color: #b4cbc1; }
+html[data-theme="dark"] .theme-button:hover { background: #1a2b24; }
+html[data-theme="dark"] .bookmark[aria-pressed="true"] { color: #e5b832; }
+
+/* 3. Candidats — Bandeau statut, onglets, parcours, élections, parrainages, justice, soutiens, votes, actualités */
+html[data-theme="dark"] .roster-status {
+  background: #182722;
+  border-color: #2d463c;
+  color: #cde0d8;
+}
+html[data-theme="dark"] .roster-status strong { color: #f2faf6; }
+html[data-theme="dark"] .roster-status a { color: #74dfa8; }
+
+html[data-theme="dark"] .profile-tabs {
+  background: #131f1b;
+  border-bottom-color: #283e35;
+}
+html[data-theme="dark"] .profile-tabs button {
+  color: #aec7bd;
+  background: transparent;
+}
+html[data-theme="dark"] .profile-tabs button:hover,
+html[data-theme="dark"] .profile-tabs button[aria-selected="true"] {
+  background: #1e4234;
+  border-color: #3f9170;
+  color: #f2faf6;
+}
+html[data-theme="dark"] .profile-programme-note,
+html[data-theme="dark"] .mandate-list > li {
+  background: #192923;
+  border-color: #2b4239;
+  color: #dcece5;
+}
+html[data-theme="dark"] .mandate-list p,
+html[data-theme="dark"] .profile-note,
+html[data-theme="dark"] .profile-record-source,
+html[data-theme="dark"] .profile-panel summary {
+  color: #b4cbc1;
+}
+html[data-theme="dark"] .profile-topic > h5 { color: #e8f4ef; }
+html[data-theme="dark"] .profile-topic > h5 span { background: #20372e; color: #9ae5c4; }
+html[data-theme="dark"] .career-bar { background: #22352e; }
+html[data-theme="dark"] .career-pill-private { background: #2b2919; color: #f0d47e; border-color: #5c5328; }
+html[data-theme="dark"] .career-pill-public { background: #1a2d3d; color: #99cef5; border-color: #2e5575; }
+html[data-theme="dark"] .career-pill-gov { background: #3b1f27; color: #f5a6b8; border-color: #6b3545; }
+html[data-theme="dark"] .career-pill-mandate { background: #1a372c; color: #8ce5bc; border-color: #316953; }
+
+/* Parrainages & Élections (fiche candidat) */
+html[data-theme="dark"] .parrainages-box,
+html[data-theme="dark"] .election-first-box {
+  background: #1a2923;
+  border-color: #3a5448;
+  color: #dcece5;
+}
+html[data-theme="dark"] .parrainages-box h5,
+html[data-theme="dark"] .election-first-box strong { color: #f3fbf8; }
+html[data-theme="dark"] .parrainages-note,
+html[data-theme="dark"] .election-first-box p,
+html[data-theme="dark"] .election-party,
+html[data-theme="dark"] .election-votes { color: #b2cabf; }
+html[data-theme="dark"] .parrainages-track,
+html[data-theme="dark"] .election-bar-track { background: #263b33; }
+html[data-theme="dark"] .election-card-finalist { background: #192d25; border-color: #3c7c61; }
+html[data-theme="dark"] .election-year,
+html[data-theme="dark"] .election-round-label { background: #21372f; color: #a7ebcd; }
+
+/* Justice (fiche candidat) */
+html[data-theme="dark"] .justice-disclaimer,
+html[data-theme="dark"] .justice-clean-box {
+  background: #192822;
+  border-color: #2d453b;
+  color: #d4e6de;
+}
+html[data-theme="dark"] .justice-clean-box strong { color: #8ce9be; }
+html[data-theme="dark"] .justice-clean-box p { color: #b8cfc5; }
+html[data-theme="dark"] .justice-card,
+html[data-theme="dark"] .justice-card-cleared {
+  background: #172520;
+  border-color: #2b4239;
+  color: #e4f1ec;
+}
+html[data-theme="dark"] .justice-card h5 { color: #f2faf6; }
+html[data-theme="dark"] .justice-card p { color: #c4d9d0; }
+html[data-theme="dark"] .justice-date { color: #9db6ac; }
+html[data-theme="dark"] .justice-badge-definitive { background: #471d21; color: #ffb3ba; }
+html[data-theme="dark"] .justice-badge-appeal { background: #452e16; color: #ffd099; }
+html[data-theme="dark"] .justice-badge-inquiry { background: #1a3047; color: #9ecbff; }
+html[data-theme="dark"] .justice-badge-cleared { background: #183d2c; color: #8ee8be; }
+
+/* Soutiens (fiche candidat) */
+html[data-theme="dark"] .supports-toolbar {
+  background: #182721;
+  border-color: #2b433a;
+  color: #d4e6de;
+}
+html[data-theme="dark"] .supports-total-badge,
+html[data-theme="dark"] .support-badge-cat { background: #20372e; color: #9ae5c4; }
+html[data-theme="dark"] .support-badge-current { background: #1c4434; color: #8df0c4; }
+html[data-theme="dark"] .support-badge-prev { background: #342c1a; color: #ebd08c; }
+html[data-theme="dark"] .supports-count { color: #aac2b8; }
+
+/* Votes (fiche candidat) */
+html[data-theme="dark"] .votes-note,
+html[data-theme="dark"] .vote-kpi span,
+html[data-theme="dark"] .vote-kpi small,
+html[data-theme="dark"] .year-count,
+html[data-theme="dark"] .year-label,
+html[data-theme="dark"] .theme-bar-head span,
+html[data-theme="dark"] .votes-status { color: #aac2b8; }
+html[data-theme="dark"] .donut-legend-btn {
+  background: #1b2c25;
+  border-color: #2d463c;
+  color: #e7f2ed;
+}
+html[data-theme="dark"] .donut-legend-btn:hover { background: #233830; }
+html[data-theme="dark"] .donut-legend-btn small { color: #a7bfb5; }
+html[data-theme="dark"] .year-col:hover { background: #1d3028; }
+html[data-theme="dark"] .theme-bar-btn {
+  background: #192822;
+  border-color: #2b433a;
+  color: #e8f3ee;
+}
+html[data-theme="dark"] .theme-bar-btn:hover { background: #21362e; border-color: #416d5c; }
+html[data-theme="dark"] .theme-bar-head strong { color: #f1faf6; }
+html[data-theme="dark"] .theme-stack-bar { background: #253a32; }
+html[data-theme="dark"] .votes-detail-box {
+  background: #16241f;
+  border-color: #2b4239;
+  color: #e5f2ec;
+}
+html[data-theme="dark"] .votes-detail-box summary { color: #f0faf6; }
+html[data-theme="dark"] .votes-detail-box label,
+html[data-theme="dark"] .votes-detail-box .aux-note { color: #adc4ba; }
+html[data-theme="dark"] .votes-detail-box li { border-bottom-color: #253a32; color: #dcece5; }
+html[data-theme="dark"] .votes-detail-box li strong,
+html[data-theme="dark"] .votes-detail-box li p { color: #e8f4ef; }
+html[data-theme="dark"] .vote-badge.pos-pour { background: #173f2d; color: #83e8ba; }
+html[data-theme="dark"] .vote-badge.pos-contre { background: #451e22; color: #ffaaa8; }
+html[data-theme="dark"] .vote-badge.pos-abstention { background: #423015; color: #ffd485; }
+html[data-theme="dark"] .vote-badge.pos-nonvotant { background: #23312c; color: #b5c9c1; }
+html[data-theme="dark"] .vote-theme-tag { color: #9eb6ac; }
+
+/* 4. Boutons liens fiche (Duel, Questionnaires, Sondages) */
+html[data-theme="dark"] .poll-profile-link {
+  background: #1c352b;
+  border-color: #356954;
+  color: #8eeac2;
+}
+html[data-theme="dark"] .poll-profile-link:hover {
+  background: #25483a;
+  border-color: #4eb88b;
+  color: #fff;
+}
+
+/* 5. Questionnaires — Intro, trust chips, cartes, podium, résultats & jaune moutarde */
+html[data-theme="dark"] .quiz-intro-copy { color: #d5e8e0; }
+html[data-theme="dark"] .quiz-trust-pills span {
+  background: #1c3129;
+  border-color: #315446;
+  color: #d6ebe2;
+}
+html[data-theme="dark"] .quiz-format-featured {
+  background: linear-gradient(180deg, #1b3128 0%, #15211d 100%);
+  border-color: #3a7c60;
+}
+html[data-theme="dark"] .quiz-format-badge { background: #21372e; color: #a3e6c8; }
+html[data-theme="dark"] .quiz-format-badge-rec { background: #237455; color: #fff; }
+html[data-theme="dark"] .quiz-format-num { color: #78d9af; }
+html[data-theme="dark"] .quiz-format-card > p,
+html[data-theme="dark"] .quiz-format-points { color: #c4dad1; }
+html[data-theme="dark"] .quiz-saved-done { background: #193c2e; border-color: #2f6c53; color: #b8f1d7; }
+html[data-theme="dark"] .quiz-saved-progress { background: #362a16; border-color: #6b5328; color: #f5d896; }
+html[data-theme="dark"] .quiz-step-pill,
+html[data-theme="dark"] .quiz-theme-pill { background: #1e332b; color: #a4e8ca; }
+html[data-theme="dark"] .quiz-results-hero {
+  background: linear-gradient(135deg, #192c24, #14201c);
+  border-color: #2e4a3f;
+}
+html[data-theme="dark"] .quiz-podium-1 {
+  background: linear-gradient(180deg, #1c3329 0%, #15211d 70%);
+  border-color: #3e8567;
+}
+html[data-theme="dark"] .quiz-podium-rank { background: #21382f; color: #a7ebcd; }
+html[data-theme="dark"] .quiz-podium-1 .quiz-podium-rank { background: #237455; color: #fff; }
+html[data-theme="dark"] .quiz-podium-card small,
+html[data-theme="dark"] .quiz-rank-num,
+html[data-theme="dark"] .quiz-rank-party,
+html[data-theme="dark"] .quiz-rank-src,
+html[data-theme="dark"] .quiz-compare-ans,
+html[data-theme="dark"] .quiz-unscored summary,
+html[data-theme="dark"] .quiz-unscored ul { color: #acc4ba; }
+html[data-theme="dark"] .quiz-rank-card.is-top { background: #192c24; border-color: #3a7c60; }
+html[data-theme="dark"] .quiz-rank-foot,
+html[data-theme="dark"] .quiz-stage-foot { border-top-color: #253b32; }
+html[data-theme="dark"] .quiz-detail-box summary { color: #7ee3b8; }
+html[data-theme="dark"] .quiz-compare-list li { background: #192822; border-color: #2a4138; }
+html[data-theme="dark"] .quiz-diff-same { background: #173f2d; color: #83e8ba; }
+html[data-theme="dark"] .quiz-diff-close { background: #1c3a3a; color: #8be0dc; }
+html[data-theme="dark"] .quiz-diff-mid { background: #3f3016; color: #f6d186; }
+html[data-theme="dark"] .quiz-diff-far { background: #451e22; color: #ffaaa8; }
+html[data-theme="dark"] .quiz-rank-fill.is-mustard-fill { background: #e5b832 !important; }
+html[data-theme="dark"] .quiz-podium-score.is-mustard-text { color: #e5b832 !important; }
+
+/* 6. Actualités, Chaînes, Presse, Fil & Qui contrôle les médias */
+html[data-theme="dark"] .news-candidate-box,
+html[data-theme="dark"] .news-filters,
+html[data-theme="dark"] .owners-intro {
+  background: #15221e;
+  border-color: #283e35;
+  color: #dcece5;
+}
+html[data-theme="dark"] .news-candidate-head input {
+  background: #0f1916;
+  border-color: #2e463d;
+  color: #eaf5f0;
+}
+html[data-theme="dark"] .news-person { color: #d5e6df; }
+html[data-theme="dark"] .news-person:hover { background: #1e3129; }
+html[data-theme="dark"] .news-person[aria-pressed="true"] {
+  background: #1d3f31;
+  border-color: #419471;
+  color: #fff;
+}
+html[data-theme="dark"] .news-filter-label,
+html[data-theme="dark"] .news-results-bar,
+html[data-theme="dark"] .news-reset,
+html[data-theme="dark"] .news-card-top,
+html[data-theme="dark"] .show-meta,
+html[data-theme="dark"] .appearance-top,
+html[data-theme="dark"] .owners-intro p,
+html[data-theme="dark"] .owner-group-sub,
+html[data-theme="dark"] .owner-sub-label,
+html[data-theme="dark"] .owner-sources { color: #aac2b8; }
+html[data-theme="dark"] .news-card-copy,
+html[data-theme="dark"] .news-statement { color: #cde0d8; }
+html[data-theme="dark"] #actualites .news-card h3 a,
+html[data-theme="dark"] #actualites .appearance-title { color: #edf8f3; }
+html[data-theme="dark"] .news-card-people li,
+html[data-theme="dark"] .mini-person {
+  background: #1e322a;
+  border-color: #304d42;
+  color: #dfefe8;
+}
+html[data-theme="dark"] .news-media {
+  background: #1d3129;
+  color: #8ee8c0;
+}
+html[data-theme="dark"] .media-ownership-bar {
+  background: #1b2c25;
+  border-color: #2e483e;
+  color: #cfe3da;
+}
+html[data-theme="dark"] .media-ownership-bar strong { color: #f2faf6; }
+html[data-theme="dark"] #actualites .yt-channel-link {
+  background: #3d1c20;
+  border-color: #7a343d;
+  color: #ffa6ae;
+}
+html[data-theme="dark"] #actualites .yt-channel-link:hover {
+  background: #54242a;
+  border-color: #b04b57;
+  color: #fff;
+}
+html[data-theme="dark"] #actualites .yt-btn,
+html[data-theme="dark"] .profile-news-grid .yt-btn,
+html[data-theme="dark"] .yt-btn {
+  background: #b9312b;
+  border: 1px solid #d44a43;
+  color: #fff;
+}
+html[data-theme="dark"] #actualites .yt-btn:hover,
+html[data-theme="dark"] .profile-news-grid .yt-btn:hover,
+html[data-theme="dark"] .yt-btn:hover {
+  background: #cf3b34;
+  color: #fff;
+}
+html[data-theme="dark"] .press-rank {
+  background: #1f352c;
+  color: #9ae5c4;
+}
+html[data-theme="dark"] #actualites .source-btn {
+  background: #1b3128;
+  border-color: #325a4a;
+  color: #8ce8c0;
+}
+html[data-theme="dark"] #actualites .source-btn:hover {
+  background: #234235;
+  color: #fff;
+}
+html[data-theme="dark"] .show-item-active { background: #1c3129; border-color: #356753; }
+html[data-theme="dark"] .status-yes { background: #183d2c; color: #83e8ba; }
+html[data-theme="dark"] .status-no { background: #1e2c27; color: #a4bcb2; }
+html[data-theme="dark"] .appearance-format { background: #20372e; color: #9ae5c4; }
+html[data-theme="dark"] .appearance-format[data-tone="interview"] { background: #312142; color: #d8b5f5; }
+html[data-theme="dark"] .appearance-format[data-tone="video"] { background: #3f2617; color: #f7be94; }
+html[data-theme="dark"] .appearance-format[data-tone="article"] { background: #1b2c45; color: #a4c8f8; }
+html[data-theme="dark"] .appearance-format[data-tone="check"] { background: #173a34; color: #87e4d4; }
+
+/* Qui contrôle les médias */
+html[data-theme="dark"] .owner-card-highlight { background: #192d25; border-color: #3e8a6b; }
+html[data-theme="dark"] .owner-meta-dl { background: #1a2a24; border-color: #2b4239; }
+html[data-theme="dark"] .owner-meta-dl dt { color: #9eb6ac; }
+html[data-theme="dark"] .owner-meta-dl dd { color: #eaf5f0; }
+html[data-theme="dark"] .owner-media-chip,
+html[data-theme="dark"] .owner-media-chip-press {
+  background: #1d3129;
+  border-color: #315044;
+  color: #e4f2ec;
+}
+html[data-theme="dark"] .owner-media-chip:hover,
+html[data-theme="dark"] .owner-media-chip-press:hover { background: #264136; }
+html[data-theme="dark"] .owner-media-chip small { color: #9eb7ad; }
+html[data-theme="dark"] .owner-pol-badge { background: #20362d; color: #9ee5c5; }
+html[data-theme="dark"] .owner-pol-badge-flagged,
+html[data-theme="dark"] .owner-flag-mini { background: #422b16; color: #ffd099; }
+html[data-theme="dark"] .owner-pol-box,
+html[data-theme="dark"] .owner-pol-box-flagged {
+  background: #292017;
+  border-color: #664928;
+  color: #f0d7ba;
+}
+html[data-theme="dark"] .owner-pol-box p:last-child { color: #e8cfa9; }
+
+/* 7. Sondages */
+html[data-theme="dark"] .aux-card {
+  background: #16231e;
+  border-color: #294037;
+  color: #d6e8e0;
+}
+html[data-theme="dark"] .polls-period-pill,
+html[data-theme="dark"] .poll-scenario-badge,
+html[data-theme="dark"] .poll-card-date {
+  background: #1f352c;
+  color: #9be5c4;
+}
+html[data-theme="dark"] .poll-rank-item {
+  background: #192822;
+  border-color: #2a4238;
+  color: #e9f4ef;
+}
+html[data-theme="dark"] .poll-rank-item:hover { background: #20332c; border-color: #3c6555; }
+html[data-theme="dark"] .poll-rank-item.is-highlighted { background: #1c3d30; border-color: #429974; }
+html[data-theme="dark"] .poll-rank-num,
+html[data-theme="dark"] .poll-rank-info small,
+html[data-theme="dark"] .poll-rank-meta,
+html[data-theme="dark"] .polls-cutoff,
+html[data-theme="dark"] .poll-card-meta,
+html[data-theme="dark"] .poll-card-sources { color: #aac2b8; }
+html[data-theme="dark"] .poll-rank-info strong,
+html[data-theme="dark"] .poll-rank-val { color: #f3fbf8; }
+html[data-theme="dark"] .poll-rank-track,
+html[data-theme="dark"] .poll-score-bar { background: #243931; }
+html[data-theme="dark"] .poll-legend-chip {
+  background: #182721;
+  border-color: #2c453b;
+  color: #d5e7df;
+}
+html[data-theme="dark"] .poll-legend-chip[aria-pressed="true"] {
+  background: #1e4234;
+  border-color: #449c77;
+  color: #fff;
+}
+html[data-theme="dark"] .poll-card {
+  background: #16231e;
+  border-color: #294037;
+  color: #e6f2ed;
+}
+html[data-theme="dark"] #pollsChart svg text { fill: #b4cbc1; }
+html[data-theme="dark"] #pollsChart svg line { stroke: #294037; }
+
+/* 8. Élection, Bilan, Modales & Divers */
+html[data-theme="dark"] .election-step-current { background: #192f26; border-color: #3c8667; }
+html[data-theme="dark"] .election-step-num { background: #21372e; color: #9de6c5; }
+html[data-theme="dark"] .election-step-phase { background: #1e322a; color: #a7e8cb; }
+html[data-theme="dark"] .election-step-date,
+html[data-theme="dark"] .election-step-body p,
+html[data-theme="dark"] .election-rule-card p,
+html[data-theme="dark"] .election-rule-card ul { color: #c0d6cd; }
+html[data-theme="dark"] .election-state-current { background: #1b4434; color: #8af0c3; }
+html[data-theme="dark"] .election-state-upcoming { background: #1f303e; color: #a4d0f5; }
+html[data-theme="dark"] .election-state-done { background: #20312b; color: #a6bdb4; }
+html[data-theme="dark"] .election-rule-card,
+html[data-theme="dark"] .election-official-links {
+  background: #16241f;
+  border-color: #2a4138;
+  color: #d6e8e0;
+}
+
+html[data-theme="dark"] .bilan-tl-marker { background: #20372e; color: #9ee6c6; }
+html[data-theme="dark"] .bilan-tl-crisis { background: #452819; color: #f6bd96; }
+html[data-theme="dark"] .bilan-duration-live { background: #1c4434; color: #8df0c4; }
+html[data-theme="dark"] .bilan-crisis-cat { background: #422819; color: #f7c19c; }
+html[data-theme="dark"] .bilan-ministers-grid li.bilan-minister-hit { background: #214033; border-color: #429873; }
+html[data-theme="dark"] .bilan-bal-for { background: #172d24; border-color: #2a5342; }
+html[data-theme="dark"] .bilan-bal-against { background: #2d1f1d; border-color: #5b3833; }
+html[data-theme="dark"] .bilan-bal-col span { color: #b5cdc3; }
+html[data-theme="dark"] .bilan-bal-col p,
+html[data-theme="dark"] .bilan-period,
+html[data-theme="dark"] .bilan-rank-heading,
+html[data-theme="dark"] .bilan-ministers-box summary { color: #d2e5dd; }
+
+html[data-theme="dark"] .welcome-head {
+  background: linear-gradient(135deg, #172b23 0%, #13211c 100%);
+  border-bottom-color: #283f36;
+}
+html[data-theme="dark"] .welcome-brand-pill { background: #1e352c; border-color: #345c4c; color: #a8ebcd; }
+html[data-theme="dark"] .welcome-lead,
+html[data-theme="dark"] .welcome-card span:last-child,
+html[data-theme="dark"] .welcome-foot-note,
+html[data-theme="dark"] .modal-toolbar-meta { color: #b0c7bd; }
+html[data-theme="dark"] .welcome-icon { background: #213930; color: #8deac1; }
+html[data-theme="dark"] .welcome-tip { background: #1b2f27; border-color: #2e5042; color: #cce2d9; }
+html[data-theme="dark"] .settings-item-state { background: #193d2e; color: #8beac0; }
+html[data-theme="dark"] .settings-item.is-hidden-cand .settings-item-state { background: #3f2b19; color: #f5c795; }
+html[data-theme="dark"] .faq-q-count { background: #22382f; color: #9de6c5; }
+html[data-theme="dark"] .faq-questions button[aria-pressed="true"] .faq-q-count { background: #2b6e53; color: #fff; }

@@ -2222,6 +2222,28 @@
       { "year": 2025, "term": "2022-2027", "debtBn": 3460.1, "debtGdp": 115.6, "deficitGdp": 5.1, "interestBn": 64.8, "unemployment": 7.7, "note": "Début d’ajustement budgétaire" },
       { "year": 2026, "term": "2022-2027", "debtBn": 3595.5, "debtGdp": 119.0, "deficitGdp": 5.2, "interestBn": 69.0, "unemployment": 8.2, "provisional": true, "note": "T2/T3 2026 INSEE · prévision déficit PLF" }
     ],
+    "macroHistory": [
+      { "year": 2007, "term": "sarkozy", "debtBn": 1248.9, "debtGdp": 64.2, "deficitGdp": 2.7, "unemployment": 7.7, "note": "Avant la crise financière mondiale de 2008" },
+      { "year": 2008, "term": "sarkozy", "debtBn": 1354.2, "debtGdp": 67.8, "deficitGdp": 3.3, "unemployment": 7.1, "note": "Début de la crise des subprimes (chômage au plus bas du mandat)" },
+      { "year": 2009, "term": "sarkozy", "debtBn": 1527.1, "debtGdp": 78.8, "deficitGdp": 7.5, "unemployment": 8.8, "note": "Récession mondiale et plan de relance" },
+      { "year": 2010, "term": "sarkozy", "debtBn": 1627.8, "debtGdp": 81.5, "deficitGdp": 6.8, "unemployment": 8.9, "note": "Crise des dettes souveraines en zone euro" },
+      { "year": 2011, "term": "sarkozy", "debtBn": 1749.4, "debtGdp": 85.0, "deficitGdp": 5.1, "unemployment": 8.8, "note": "Début de l’ajustement budgétaire" },
+      { "year": 2012, "term": "hollande", "debtBn": 1865.8, "debtGdp": 89.2, "deficitGdp": 4.9, "unemployment": 9.4, "note": "Alternance et hausses d’impôts de redressement" },
+      { "year": 2013, "term": "hollande", "debtBn": 1949.5, "debtGdp": 92.2, "deficitGdp": 4.1, "unemployment": 9.9, "note": "Stagnation en zone euro et hausse du chômage" },
+      { "year": 2014, "term": "hollande", "debtBn": 2040.3, "debtGdp": 95.3, "deficitGdp": 4.0, "unemployment": 9.9, "note": "Mise en place du CICE et du Pacte de responsabilité" },
+      { "year": 2015, "term": "hollande", "debtBn": 2097.4, "debtGdp": 96.2, "deficitGdp": 3.6, "unemployment": 10.0, "note": "Pic du chômage (10,0 %) ; réduction progressive du déficit" },
+      { "year": 2016, "term": "hollande", "debtBn": 2147.4, "debtGdp": 96.3, "deficitGdp": 3.4, "unemployment": 9.8, "note": "Amorce de décrue du chômage et stabilisation dette/PIB" },
+      { "year": 2017, "term": "macron1", "debtBn": 2257.0, "debtGdp": 98.1, "deficitGdp": 3.0, "unemployment": 9.1, "note": "Retour au seuil de 3 % de déficit" },
+      { "year": 2018, "term": "macron1", "debtBn": 2320.7, "debtGdp": 98.6, "deficitGdp": 2.3, "unemployment": 8.7, "note": "Déficit au plus bas depuis 2007 (2,3 %)" },
+      { "year": 2019, "term": "macron1", "debtBn": 2387.4, "debtGdp": 98.2, "deficitGdp": 2.4, "unemployment": 8.1, "note": "Taux bas et recul continu du chômage" },
+      { "year": 2020, "term": "macron1", "debtBn": 2663.9, "debtGdp": 114.9, "deficitGdp": 8.9, "unemployment": 8.0, "note": "Choc Covid-19 et « quoi qu’il en coûte »" },
+      { "year": 2021, "term": "macron1", "debtBn": 2828.8, "debtGdp": 112.8, "deficitGdp": 6.6, "unemployment": 7.9, "note": "Rebond post-Covid et plan France Relance" },
+      { "year": 2022, "term": "macron2", "debtBn": 2955.6, "debtGdp": 111.4, "deficitGdp": 4.7, "unemployment": 7.3, "note": "Inflation (+5,2 %), boucliers énergie et chômage au plus bas" },
+      { "year": 2023, "term": "macron2", "debtBn": 3103.2, "debtGdp": 109.8, "deficitGdp": 5.4, "unemployment": 7.3, "note": "Remontée des taux directeurs et recettes en recul" },
+      { "year": 2024, "term": "macron2", "debtBn": 3306.1, "debtGdp": 112.6, "deficitGdp": 5.8, "unemployment": 7.4, "note": "Déficit de 5,8 % et procédure européenne de déficit excessif" },
+      { "year": 2025, "term": "macron2", "debtBn": 3460.1, "debtGdp": 115.6, "deficitGdp": 5.1, "unemployment": 7.7, "note": "Effort d’ajustement budgétaire et ralentissement de l’emploi" },
+      { "year": 2026, "term": "macron2", "debtBn": 3595.5, "debtGdp": 119.0, "deficitGdp": 5.2, "unemployment": 8.2, "provisional": true, "note": "T2/T3 2026 INSEE · prévision déficit PLF" }
+    ],
     "stateBudget": {
       "note": "Périmètre : Budget général de l’État en Lois de finances initiales (crédits de paiement hors remboursements/dégrèvements et hors CAS Pensions ; sources budget.gouv.fr, Vie-publique, Sénat). Les dépenses d’Assurance maladie (~260 Md€) et de retraites relèvent du budget de la Sécurité sociale (PLFSS).",
       "totals": {

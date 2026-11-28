@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'lot3-themes-proposals-2027';
+const DATA_VERSION = 'lot4-dark-macro-facts-2027';
 const tabs = new Set(['explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
@@ -1270,6 +1270,7 @@ function quizResultRow({ person, comparable, score, positions }, idx) {
   const source = quizData.quiz.evidence[person.id];
   const rounded = score === null ? null : Math.round(score);
   const pctWidth = rounded === null ? 0 : Math.max(3, rounded);
+  const isNeutralCol = person.color === '#46675e';
   return `<li class="quiz-rank-card${idx === 0 ? ' is-top' : ''}">
     <div class="quiz-rank-main">
       <span class="quiz-rank-num">#${idx + 1}</span>
@@ -1278,7 +1279,7 @@ function quizResultRow({ person, comparable, score, positions }, idx) {
         <h4>${esc(person.name)}</h4>
         <p class="quiz-rank-party">${esc(person.party)} · <span>${comparable.length} réponse${comparable.length === 1 ? '' : 's'} comparable${comparable.length === 1 ? '' : 's'}</span></p>
         <div class="quiz-rank-track" aria-hidden="true">
-          <span class="quiz-rank-fill" style="width:${pctWidth}%;background:${esc(person.color)}"></span>
+          <span class="quiz-rank-fill${isNeutralCol ? ' is-mustard-fill' : ''}" style="width:${pctWidth}%;background:${esc(isNeutralCol ? '#d4a017' : person.color)}"></span>
         </div>
       </div>
       <div class="quiz-rank-right">
@@ -1310,7 +1311,7 @@ function renderQuizFormatCard(mode, meta) {
   const restored = restoreQuizRun(mode);
   const total = mode === '20' ? quizData.quiz.quick.length : quizData.quiz.questions.length;
   let savedBanner = '';
-  let actionsHtml = `<button type="button" class="${meta.featured ? 'aux-primary' : 'secondary quiz-start-secondary'} quiz-start-btn" data-start="${mode}">${esc(meta.startLabel)}</button>`;
+  let actionsHtml = `<button type="button" class="aux-primary quiz-start-btn" data-start="${mode}">${esc(meta.startLabel)}</button>`;
 
   if (restored) {
     const answeredCount = [...restored.answers.values()].filter(Number.isInteger).length;
@@ -1573,7 +1574,7 @@ function renderQuiz(focus = false) {
               ${profilePortrait(item.person, true)}
               <h4>${esc(item.person.name)}</h4>
               <small>${esc(item.person.party)}</small>
-              <strong class="quiz-podium-score" style="color:${esc(item.person.color)}">${Math.round(item.score)} %</strong>
+              <strong class="quiz-podium-score${item.person.color === '#46675e' ? ' is-mustard-text' : ''}" style="color:${esc(item.person.color === '#46675e' ? '#c99214' : item.person.color)}">${Math.round(item.score)} %</strong>
               <button type="button" class="poll-profile-link" data-quiz-open-profile="${esc(item.person.id)}">Voir la fiche →</button>
             </article>`).join('')}
           </div>` : ''}
@@ -3025,6 +3026,7 @@ let financeBudgetYear = null;
 let financeSelectedMission = 'education';
 let financePowerMetric = 'total';
 let financeEuroMode = 'current';
+let financeMacroMetric = 'debtGdp';
 
 function ensureBilanLoaded() {
   if (bilanReady) {
@@ -3138,6 +3140,12 @@ function setupBilan() {
     const powerBtn = e.target.closest('[data-finance-power]');
     if (powerBtn) {
       financePowerMetric = powerBtn.dataset.financePower;
+      renderActiveBilanView();
+      return;
+    }
+    const macroBtn = e.target.closest('[data-finance-macro]');
+    if (macroBtn) {
+      financeMacroMetric = macroBtn.dataset.financeMacro;
       renderActiveBilanView();
       return;
     }
@@ -3432,6 +3440,7 @@ function renderBilanFinance(words) {
     <div class="finance-subnav-bar" aria-label="Navigation et mode d’affichage du bilan financier">
       <div class="finance-jumps" role="group" aria-label="Accès rapide aux sections financières">
         <button type="button" class="news-chip" data-finance-jump="finSectionMacro">Dette &amp; Déficit</button>
+        <button type="button" class="news-chip" data-finance-jump="finSectionMacro4">4 quinquennats (2007–2026)</button>
         <button type="button" class="news-chip" data-finance-jump="finSectionBudget">Budget par mission</button>
         <button type="button" class="news-chip" data-finance-jump="finSectionPowers">Institutions (2007–2026)</button>
         <button type="button" class="news-chip" data-finance-jump="finSectionCards">Fiches clés</button>
@@ -3470,6 +3479,8 @@ function renderBilanFinance(words) {
       ${deficitChartHtml}
     </div>
 
+    ${renderMacroHistorySection(fin)}
+
     ${renderStateBudgetSection(fin.stateBudget, rows, words, cpi)}
 
     ${renderPublicPowersSection(fin.publicPowers, cpi)}
@@ -3500,6 +3511,120 @@ function renderBilanFinance(words) {
           <p class="profile-record-source">${profileLink(c.source.url, c.source.label)}</p>
         </article>`).join('') : '<div class="empty">Aucune fiche financière ne correspond à cette recherche.</div>'}
     </div>`;
+}
+
+function renderMacroHistorySection(fin) {
+  const hist = fin?.macroHistory;
+  const terms = fin?.publicPowers?.terms || [];
+  if (!hist?.length || !terms.length) return '';
+  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const metrics = [
+    { id: 'debtGdp', label: 'Dette publique (% PIB & Md€)', desc: 'Ratio dette publique au sens de Maastricht (% du PIB, INSEE base 2020) et encours en milliards d’euros (2007–T2 2026).' },
+    { id: 'deficitGdp', label: 'Déficit annuel (% PIB)', desc: 'Besoin de financement des administrations publiques en % du PIB (seuil européen de Maastricht : 3 %).' },
+    { id: 'unemployment', label: 'Taux de chômage BIT (%)', desc: 'Taux de chômage annuel moyen au sens du BIT en France métropolitaine (INSEE · 2026 : T3 provisoire).' }
+  ];
+  if (!metrics.some(m => m.id === financeMacroMetric)) financeMacroMetric = 'debtGdp';
+  const active = metrics.find(m => m.id === financeMacroMetric) || metrics[0];
+  const termColor = Object.fromEntries(terms.map(t => [t.id, t.color]));
+
+  const vals = hist.map(r => r[active.id]);
+  const maxVal = active.id === 'debtGdp' ? 125 : active.id === 'deficitGdp' ? 9.5 : 11;
+  const minVal = active.id === 'debtGdp' ? 50 : active.id === 'deficitGdp' ? 0 : 5;
+  const maastrichtBottomPct = (3 / maxVal) * 100;
+
+  const termCards = terms.map((t, idx) => {
+    const tRows = hist.filter(r => r.term === t.id);
+    if (!tRows.length) return '';
+    const prevEnd = idx > 0 ? hist.filter(r => r.term === terms[idx - 1].id).slice(-1)[0] : tRows[0];
+    const last = tRows[tRows.length - 1];
+    let headline = '', sub = '', delta = '', isGood = true;
+    if (active.id === 'debtGdp') {
+      const dPts = last.debtGdp - prevEnd.debtGdp;
+      const dBn = last.debtBn - prevEnd.debtBn;
+      headline = `${fmt1.format(last.debtGdp)} % PIB`;
+      sub = `${Math.round(last.debtBn).toLocaleString('fr-FR')} Md€ fin ${last.year}${last.provisional ? '*' : ''}`;
+      delta = idx === 0
+        ? `+${fmt1.format(last.debtGdp - tRows[0].debtGdp)} pts (+${Math.round(last.debtBn - tRows[0].debtBn)} Md€) sur 2007–2011`
+        : `${dPts >= 0 ? '+' : ''}${fmt1.format(dPts)} pts (${dBn >= 0 ? '+' : ''}${Math.round(dBn).toLocaleString('fr-FR')} Md€)`;
+      isGood = dPts <= 0;
+    } else if (active.id === 'deficitGdp') {
+      const avg = tRows.reduce((s, r) => s + r.deficitGdp, 0) / tRows.length;
+      const peak = tRows.reduce((b, r) => r.deficitGdp > b.deficitGdp ? r : b, tRows[0]);
+      headline = `−${fmt1.format(avg)} % / an`;
+      sub = `moyenne (${t.yearsLabel})`;
+      delta = `Pic à −${fmt1.format(peak.deficitGdp)} % (${peak.year})`;
+      isGood = avg <= 3.5;
+    } else {
+      const dPts = last.unemployment - prevEnd.unemployment;
+      const avg = tRows.reduce((s, r) => s + r.unemployment, 0) / tRows.length;
+      headline = `${fmt1.format(last.unemployment)} %`;
+      sub = `fin ${last.year}${last.provisional ? '*' : ''} (moy. ${fmt1.format(avg)} %)`;
+      delta = idx === 0
+        ? `${last.unemployment - tRows[0].unemployment >= 0 ? '+' : ''}${fmt1.format(last.unemployment - tRows[0].unemployment)} pt sur 2007–2011`
+        : `${dPts >= 0 ? '+' : ''}${fmt1.format(dPts)} pt vs fin mandat préc.`;
+      isGood = dPts <= 0;
+    }
+    return `<article class="powers-term-card" style="--term-color:${esc(t.color)}">
+      <div class="powers-term-top">
+        <span class="powers-term-dot" aria-hidden="true"></span>
+        <strong>${esc(t.label)}</strong>
+        <span class="bilan-duration-pill">${esc(t.period)}</span>
+      </div>
+      <div class="powers-term-stat">
+        <strong>${headline}</strong>
+        <small>${sub}</small>
+      </div>
+      <span class="powers-term-delta ${isGood ? 'pos-pour-text' : 'pos-contre-text'}">${delta}</span>
+    </article>`;
+  }).join('');
+
+  return `<section id="finSectionMacro4" class="polls-panel-card powers-card" aria-label="Comparatif macroéconomique sur 4 quinquennats (2007–2026)">
+    <div class="budget-missions-head">
+      <div>
+        <h3>Dette, Déficit et Chômage sur 4 quinquennats (2007–2026)</h3>
+        <p class="aux-note">Mise en perspective longue sur vingt ans selon les séries officielles de l’INSEE (comptes nationaux et enquête Emploi BIT).</p>
+      </div>
+    </div>
+    <div class="powers-metric-pills" role="group" aria-label="Choisir l’indicateur macroéconomique">
+      ${metrics.map(m => `<button type="button" class="news-chip" data-finance-macro="${esc(m.id)}" aria-pressed="${m.id === active.id}">${esc(m.label)}</button>`).join('')}
+    </div>
+    <div class="powers-terms-grid">${termCards}</div>
+    <div class="powers-chart-box">
+      <div class="budget-subhead">
+        <h4>Trajectoire annuelle 2007–2026 · ${esc(active.label)}</h4>
+        <div class="powers-legend">
+          ${terms.map(t => `<span><i style="background:${esc(t.color)}"></i>${esc(t.period)}</span>`).join('')}
+        </div>
+      </div>
+      <p class="aux-note">${esc(active.desc)}</p>
+      <div class="powers-bars-scroll">
+        <div class="finance-bars powers-bars${active.id === 'deficitGdp' ? ' finance-bars-deficit' : ''}">
+          ${active.id === 'deficitGdp' ? `<div class="finance-maastricht-line" style="bottom:calc(32px + ${(maastrichtBottomPct * 0.72).toFixed(1)}%)" aria-hidden="true"><span>3 % Maastricht</span></div>` : ''}
+          ${hist.map(r => {
+            const v = r[active.id];
+            const col = termColor[r.term] || '#2a7b5f';
+            const hPct = Math.max(12, Math.min(100, ((v - minVal) / (maxVal - minVal)) * 100));
+            const labelVal = active.id === 'deficitGdp' ? `−${fmt1.format(v)}` : fmt1.format(v);
+            const subTxt = active.id === 'debtGdp' ? `${Math.round(r.debtBn)} Md` : '';
+            const tip = active.id === 'debtGdp'
+              ? `${r.year} : ${fmt1.format(r.debtGdp)} % PIB (${fmt1.format(r.debtBn)} Md€) — ${r.note}`
+              : active.id === 'deficitGdp'
+                ? `${r.year} : −${fmt1.format(r.deficitGdp)} % PIB — ${r.note}`
+                : `${r.year} : ${fmt1.format(r.unemployment)} % de chômage BIT — ${r.note}`;
+            return `<div class="finance-col" title="${esc(tip)}">
+              <span class="finance-val">${labelVal}%</span>
+              <span class="finance-bar-track">
+                <span class="finance-bar" style="height:${hPct.toFixed(1)}%;background:${esc(col)}"></span>
+              </span>
+              <span class="finance-year">${r.year}${r.provisional ? '*' : ''}</span>
+              ${subTxt ? `<span class="finance-sub">${subTxt}</span>` : ''}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+    <p class="aux-note budget-method-note">Sources : ${profileLink('https://www.insee.fr/fr/statistiques/2830192', 'INSEE · Dette publique Maastricht')} · ${profileLink('https://www.insee.fr/fr/statistiques/2830166', 'INSEE · Déficit public')} · ${profileLink('https://www.insee.fr/fr/statistiques/4805248', 'INSEE · Taux de chômage BIT')}</p>
+  </section>`;
 }
 
 function renderStateBudgetSection(sb, periodRows, words, cpi) {
@@ -3847,7 +3972,7 @@ function renderPublicPowersSection(pp, cpi) {
 /* ===========================
    MODE DUEL (1 CONTRE 1) & RECHERCHE GLOBALE (CTRL+K)
    =========================== */
-let duelA = '', duelB = '', duelReady = false, duelWired = false;
+let duelA = '', duelB = '', duelReady = false, duelWired = false, duelVotesData = null;
 
 function syncDuelUrl() {
   if (view !== 'duel' || !duelA || !duelB) return;
@@ -3936,11 +4061,13 @@ function ensureDuelLoaded() {
   return Promise.all([
     profilesData ? Promise.resolve(profilesData) : loadDataset('profiles'),
     faqData ? Promise.resolve(faqData) : loadDataset('faq'),
-    pollsData ? Promise.resolve(pollsData) : loadDataset('polls')
-  ]).then(([pr, fq, pl]) => {
+    pollsData ? Promise.resolve(pollsData) : loadDataset('polls'),
+    duelVotesData ? Promise.resolve(duelVotesData) : loadDataset('votes').catch(() => [])
+  ]).then(([pr, fq, pl, vt]) => {
     profilesData = pr;
     faqData = fq;
     pollsData = pl;
+    duelVotesData = Array.isArray(vt) ? vt : [];
     duelReady = true;
     renderDuel();
   }).catch(() => {
@@ -3951,13 +4078,9 @@ function ensureDuelLoaded() {
 function latestPollAvg(cid) {
   if (!pollsData?.polls?.length) return null;
   const vals = [];
-  for (const poll of pollsData.polls.slice(0, 6)) {
-    const scores = [];
-    for (const sc of (poll.scenarios || [])) {
-      const hit = (sc.scores || []).find(s => s.candidate === cid);
-      if (hit && typeof hit.pct === 'number') scores.push(hit.pct);
-    }
-    if (scores.length) vals.push(scores.reduce((a, b) => a + b, 0) / scores.length);
+  for (const poll of pollsData.polls) {
+    const sc = poll.scores?.[cid];
+    if (typeof sc === 'number') vals.push(sc);
   }
   if (!vals.length) return null;
   return vals.reduce((a, b) => a + b, 0) / vals.length;
@@ -4007,8 +4130,8 @@ function renderDuel() {
     <div class="duel-mini-kpis">
       <div><span>Propositions</span><strong>${propCount}</strong></div>
       <div><span>Sondages récents</span><strong>${pollVal != null ? '~' + pollVal.toFixed(1).replace('.', ',') + ' %' : 'Non testé'}</strong></div>
-      <div><span>Mandats</span><strong>${(prof.mandates || []).length}</strong></div>
-      <div><span>Dossiers justice</span><strong>${(prof.justice || []).length}</strong></div>
+      <div><span>Étapes parcours</span><strong>${(prof.timeline || []).length}</strong></div>
+      <div><span>Dossiers justice</span><strong>${(prof.justice?.items || []).length}</strong></div>
     </div>
     <div class="duel-hero-links">
       <button type="button" class="poll-profile-link" data-open-candidate-profile="${esc(c.id)}">Voir la fiche complète →</button>
@@ -4070,44 +4193,48 @@ function renderDuel() {
     }).join('')}</div>` : '<p class="aux-note">Aucune proposition recensée pour ce duo.</p>'}
   </section>`;
 
-  // 3. Common Assembly votes (if both have parliamentary votes)
-  const vA = pA.votes?.ballots || [];
-  const vB = pB.votes?.ballots || [];
-  let votesHtml = '';
-  if (vA.length || vB.length) {
-    const mapB = new Map(vB.map(b => [b.id || b.num || (b.date + '|' + b.title), b]));
-    const common = [];
-    for (const bA of vA) {
-      const key = bA.id || bA.num || (bA.date + '|' + bA.title);
-      const bB = mapB.get(key);
-      if (bB) common.push({ ballot: bA, posA: bA.position, posB: bB.position });
+  // 3. Common Assembly votes from votes.json (tuples: [leg, num, date, title, { cid: position }])
+  const allBallots = duelVotesData || [];
+  let countA = 0, countB = 0;
+  const common = [];
+  for (const row of allBallots) {
+    const map = row[4];
+    if (!map) continue;
+    const posA = map[duelA];
+    const posB = map[duelB];
+    if (posA) countA++;
+    if (posB) countB++;
+    if (['Pour', 'Contre', 'Abstention'].includes(posA) && ['Pour', 'Contre', 'Abstention'].includes(posB)) {
+      common.push({ leg: row[0], num: row[1], date: row[2], title: row[3], posA, posB });
     }
-    const validCommon = common.filter(x => ['Pour', 'Contre', 'Abstention'].includes(x.posA) && ['Pour', 'Contre', 'Abstention'].includes(x.posB));
-    const sameCount = validCommon.filter(x => x.posA === x.posB).length;
-    const agreePct = validCommon.length ? Math.round((sameCount / validCommon.length) * 100) : null;
+  }
+  let votesHtml = '';
+  if (countA || countB) {
+    const sameCount = common.filter(x => x.posA === x.posB).length;
+    const agreePct = common.length ? Math.round((sameCount / common.length) * 100) : null;
     votesHtml = `<section class="polls-panel-card duel-section">
       <div class="budget-subhead">
         <h3>Votes à l’Assemblée nationale</h3>
-        <span class="bilan-duration-pill">${vA.length} vs ${vB.length} scrutins recensés</span>
+        <span class="bilan-duration-pill">${countA} vs ${countB} scrutins recensés</span>
       </div>
-      ${validCommon.length ? `
+      ${common.length ? `
         <div class="duel-votes-banner">
           <strong>${agreePct} % de votes identiques</strong>
-          <span>sur ${validCommon.length} scrutin${validCommon.length > 1 ? 's' : ''} exprimé${validCommon.length > 1 ? 's' : ''} en commun (${sameCount} accords · ${validCommon.length - sameCount} divergences)</span>
+          <span>sur ${common.length} scrutin${common.length > 1 ? 's' : ''} exprimé${common.length > 1 ? 's' : ''} en commun (${sameCount} accords · ${common.length - sameCount} divergences)</span>
         </div>
         <details class="bilan-ministers-box">
-          <summary>Voir les ${Math.min(validCommon.length, 40)} scrutins communs les plus récents</summary>
+          <summary>Voir les ${Math.min(common.length, 40)} scrutins communs les plus récents</summary>
           <ul class="duel-votes-list">
-            ${validCommon.slice(0, 40).map(x => `<li class="${x.posA === x.posB ? 'is-agree' : 'is-diff'}">
+            ${common.slice(0, 40).map(x => `<li class="${x.posA === x.posB ? 'is-agree' : 'is-diff'}">
               <div class="duel-vote-meta">
-                <small>${esc(fmt(x.ballot.date))}</small>
+                <small>${esc(fmt(x.date))} · ${x.leg}e lég. n°${x.num}</small>
                 <span class="quiz-diff ${x.posA === x.posB ? 'quiz-diff-same' : 'quiz-diff-far'}">${x.posA === x.posB ? 'Même vote' : 'Opposés'}</span>
               </div>
-              <strong>${esc(x.ballot.title)}</strong>
+              <strong>${esc(x.title)}</strong>
               <p>${esc(candidateLastName(cA))} : <em>${esc(x.posA)}</em> · ${esc(candidateLastName(cB))} : <em>${esc(x.posB)}</em></p>
             </li>`).join('')}
           </ul>
-        </details>` : `<p class="aux-note">${vA.length && vB.length ? 'Aucun scrutin exprimé en commun sur la même législature.' : 'Un seul des deux candidats dispose d’un historique de scrutins à l’Assemblée nationale dans ce corpus.'}</p>`}
+        </details>` : `<p class="aux-note">${countA && countB ? 'Aucun scrutin exprimé en commun sur la même législature.' : 'Un seul des deux candidats dispose d’un historique de scrutins à l’Assemblée nationale dans ce corpus.'}</p>`}
     </section>`;
   }
 
@@ -4663,7 +4790,7 @@ document.addEventListener('click', e => {
     renderProposalCandidates();
     render();
   }
-  const t = e.target.closest('[data-theme]');
+  const t = e.target.closest('#themeFilters [data-theme]');
   if (t) {
     theme = t.dataset.theme;
     render();
@@ -4698,6 +4825,27 @@ $('#export').addEventListener('click', () => {
   $('#toast').style.display = 'block';
   setTimeout(() => $('#toast').style.display = 'none', 2500);
 });
+
+function syncThemeButton() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const btn = $('#themeToggleBtn');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(isDark));
+    const lbl = isDark ? 'Passer en mode clair' : 'Activer le mode sombre';
+    btn.setAttribute('aria-label', lbl);
+    btn.title = lbl;
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', isDark ? '#14201c' : '#1d5d4a');
+}
+$('#themeToggleBtn')?.addEventListener('click', () => {
+  const nextDark = document.documentElement.dataset.theme !== 'dark';
+  if (nextDark) document.documentElement.dataset.theme = 'dark';
+  else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem('comparateur-theme', nextDark ? 'dark' : 'light'); } catch {}
+  syncThemeButton();
+});
+syncThemeButton();
 
 renderNavigation();
 
