@@ -1,6 +1,197 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "articles": [
+    {
+      "id": "lemonde-melenchon-berlin-20261128",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lm",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Présidentielle 2027 : Jean-Luc Mélenchon, en visite à Berlin, se défend de germanophobie",
+      "summary": "En déplacement à Berlin pour présenter son ouvrage, le candidat LFI rejette les accusations d’anti-germanisme tout en critiquant le réarmement allemand et le modèle ordolibéral.",
+      "url": "https://www.lemonde.fr/international/article/2026/11/28/a-berlin-jean-luc-melenchon-se-defend-de-germanophobie-souvent-nous-sommes-jaloux-mais-nous-ne-le-disons-pas_6816060_3210.html"
+    },
+    {
+      "id": "lefigaro-lepen-fonction-publique-20261128",
+      "people": [
+        "lepen"
+      ],
+      "media": "lf",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Comment l’appareil d’État anticipe une éventuelle élection de Marine Le Pen en 2027",
+      "summary": "Enquête du Figaro sur la préparation de la haute fonction publique et les interrogations autour de la capacité du RN à gouverner en cas de victoire en 2027.",
+      "url": "https://www.lefigaro.fr/elections/presidentielles/la-haute-fonction-publique-est-totalement-resignee-comment-l-appareil-d-etat-anticipe-une-election-de-marine-le-pen-en-2027-20261128"
+    },
+    {
+      "id": "liberation-lepen-capitalisation-20261128",
+      "people": [
+        "lepen"
+      ],
+      "media": "libe",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Retraite par capitalisation : derrière les promesses présidentielles, des rendements pas garantis et un problème de financement",
+      "summary": "Décryptage dans Libération des pistes de retraite par capitalisation évoquées pour 2027, notamment par Marine Le Pen, et de leurs défis financiers.",
+      "url": "https://www.liberation.fr/economie/social/retraite-par-capitalisation-derriere-les-promesses-presidentielles-des-rendements-pas-garantis-et-un-probleme-de-financement-20261128_SUG54RR4VRCZFPITIPR7HD3THU/"
+    },
+    {
+      "id": "mediapart-philippe-saint-lo-20261128",
+      "people": [
+        "philippe"
+      ],
+      "media": "mediapart",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "À Saint-Lô, Édouard Philippe maintient le cap malgré une campagne qui patine",
+      "summary": "Reportage de Mediapart dans la Manche où le candidat d’Horizons défend sa stratégie de réunions publiques de proximité face aux critiques internes.",
+      "url": "https://www.mediapart.fr/journal/politique/281126/saint-lo-edouard-philippe-maintient-le-cap-malgre-une-campagne-qui-patine"
+    },
+    {
+      "id": "lacroix-rn-jeunesse-20261128",
+      "people": [
+        "lepen"
+      ],
+      "media": "lacroix",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Présidentielle 2027 : comment le Rassemblement national tente de séduire la jeunesse",
+      "summary": "La Croix revient sur la première convention nationale des jeunes organisée autour de Marine Le Pen pour élargir son électorat chez les moins de 30 ans.",
+      "url": "https://www.la-croix.com/politique/presidentielle-2027-comment-le-rassemblement-national-tente-de-seduire-la-jeunesse-20261127"
+    },
+    {
+      "id": "nouvelobs-ukraine-haski-20261128",
+      "people": [
+        "melenchon",
+        "lepen",
+        "riner"
+      ],
+      "media": "nouvelobs",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "« L’Ukraine n’est pas notre guerre »… Le soutien à Kiev devient un enjeu de la présidentielle 2027",
+      "summary": "Analyse du Nouvel Obs sur les prises de position de Teddy Riner, Jean-Luc Mélenchon et Marine Le Pen autour de la guerre en Ukraine et de la sécurité européenne.",
+      "url": "https://www.nouvelobs.com/le-grand-desordre-mondial/20261128.OBS121404/l-ukraine-n-est-pas-notre-guerre-si-poutine-gagne-que-risque-vraiment-l-europe-pierre-haski-repond.html"
+    },
+    {
+      "id": "bfmtv-dates-election-20261128",
+      "people": [
+        "lisnard",
+        "glucksmann",
+        "retailleau"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "18 avril et 2 mai 2027 : les dates de l’élection présidentielle peuvent-elles encore être changées ?",
+      "summary": "BFMTV revient sur les demandes de décalage du calendrier électoral formulées par plusieurs candidats, dont Raphaël Glucksmann, Bruno Retailleau et David Lisnard.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/les-francais-appeles-a-voter-le-18-avril-et-le-2-mai-2027-les-dates-de-l-election-presidentielle-peuvent-elles-encore-etre-changees_AV-202611280080.html"
+    },
+    {
+      "id": "bfmtv-primaire-philippe-lisnard-20261128",
+      "people": [
+        "lisnard",
+        "philippe",
+        "nicolas-dupont-aignan",
+        "eric-zemmour"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "Primaire à droite et au centre : le camp d’Édouard Philippe rejette l’élargissement à Éric Zemmour évoqué par David Lisnard",
+      "summary": "Sur BFMTV, la porte-parole d’Édouard Philippe juge « morte-née » la perspective d’une primaire élargie incluant Éric Zemmour ou Nicolas Dupont-Aignan.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-cette-primaire-est-morte-nee-reagit-julie-boillot-porte-parole-d-edouard-philippe-a-la-proposition-d-elargir-la-primaire-de-la-droite-a-eric-zemmour_VN-202611280230.html"
+    },
+    {
+      "id": "bfmtv-attal-primaire-20261128",
+      "people": [
+        "attal"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "Présidentielle 2027 : l’équipe de Gabriel Attal plaide pour l’organisation d’une primaire",
+      "summary": "Sur BFMTV, le porte-parole de campagne de Gabriel Attal appelle le bloc central et la droite à s’unir autour d’une primaire pour éviter la dispersion.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-ceux-qui-refusent-la-primaire-aujourd-hui-sont-irresponsables-denonce-jad-zahab-porte-parole-de-la-campagne-de-gabriel-attal_VN-202611280244.html"
+    },
+    {
+      "id": "info-outremer-candidats-20261128",
+      "people": [
+        "lepen",
+        "melenchon",
+        "glucksmann"
+      ],
+      "media": "info",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "Les outre-mer, passage obligé à quelques mois du premier tour de la présidentielle",
+      "summary": "Chronique radio franceinfo sur les déplacements et propositions annoncés dans les territoires ultramarins par Marine Le Pen, Jean-Luc Mélenchon et Raphaël Glucksmann.",
+      "url": "https://www.franceinfo.fr/replay-radio/le-brief-politique/les-outre-mer-passage-oblige-a-quelques-mois-du-premier-tour-de-la-presidentielle_8281889.html"
+    },
+    {
+      "id": "rmc-mlekuz-constituante-20261128",
+      "people": [
+        "manolo-mlekuz"
+      ],
+      "media": "rmc",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "Présidentielle 2027 : Manolo Mlekuz, le benjamin qui veut « rebattre les cartes démocratiques » par le tirage au sort",
+      "summary": "Portrait et entretien sur RMC consacrés à Manolo Mlekuz (20 ans, mouvement Trajectoire) et à sa proposition d’assemblée constituante tirée au sort.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/presidentielle-2027-manolo-mlekuz-le-benjamin-qui-veut-rebattre-les-cartes-democratiques-par-le-tirage-au-sort_AV-202611280222.html"
+    },
+    {
+      "id": "cnews-lisnarun-20261128",
+      "people": [
+        "lisnard"
+      ],
+      "media": "cnews",
+      "date": "2026-11-28",
+      "format": "Interview",
+      "title": "« LisnaRun » : près de 500 soutiens de David Lisnard mobilisés sur les quais de Seine",
+      "summary": "CNews relate la mobilisation de terrain organisée à Paris par Nouvelle Énergie en soutien à la campagne présidentielle de David Lisnard.",
+      "url": "https://www.cnews.fr/france/2026-11-28/lisnarun-pres-de-500-soutiens-de-david-lisnard-trottent-sur-les-quais-de-seine"
+    },
+    {
+      "id": "liberation-zemmour-temoin-assiste-20261127",
+      "people": [
+        "eric-zemmour"
+      ],
+      "media": "libe",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Prêts consentis au parti Reconquête : Éric Zemmour placé sous le statut de témoin assisté",
+      "summary": "Libération rapporte le placement d’Éric Zemmour sous le statut de témoin assisté (sans poursuite pénale à ce stade) dans l’enquête sur des prêts de particuliers à Reconquête (2021–2023).",
+      "url": "https://www.liberation.fr/politique/prets-consentis-au-parti-reconquete-eric-zemmour-place-sous-le-statut-de-temoin-assiste-20261127_QLJIEHRDZFEU3CPDABPUOLK25Y/"
+    },
+    {
+      "id": "liberation-glucksmann-tondelier-20261127",
+      "people": [
+        "melenchon",
+        "glucksmann",
+        "tondelier"
+      ],
+      "media": "libe",
+      "date": "2026-11-27",
+      "format": "Article",
+      "title": "Négociations à gauche : tensions entre les équipes de Raphaël Glucksmann, Marine Tondelier et LFI",
+      "summary": "Libération revient sur les discussions de coalition chez Les Écologistes et l’ouverture évoquée par Marine Tondelier envers Jean-Luc Mélenchon.",
+      "url": "https://www.liberation.fr/politique/comment-lequipe-glucksmann-sest-retrouvee-dans-un-traquenard-chez-les-ecolos-20261127_4K22M4RV3VAGLE7QCH7RAF3PIA/"
+    },
+    {
+      "id": "rmc-villepin-vote-obligatoire-20261125",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "rmc",
+      "date": "2026-11-25",
+      "format": "Interview",
+      "title": "Présidentielle : Dominique de Villepin veut rendre le vote obligatoire et reconnaître le vote blanc",
+      "summary": "Sur RMC, le candidat de La France humaniste propose le vote obligatoire sans sanction ainsi que la prise en compte du vote blanc dans les suffrages exprimés.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/presidentielle-dominique-de-villepin-veut-rendre-le-vote-obligatoire-et-reconnaitre-le-vote-blanc_AV-202611250710.html"
+    },
     {
       "id": "lacroix-lepen-enquetes",
       "people": [
