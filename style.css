@@ -4041,3 +4041,89 @@ body.modal-open, body.nav-open { overflow: hidden; }
 @media (max-width: 600px) {
   .powers-terms-grid { grid-template-columns: 1fr; }
 }
+
+/* Pack finition : barre candidats repliable, ancres Bilan financier, Euros constants & indice mobile tableaux */
+.candidate-filters.is-collapsed {
+  position: relative;
+  max-height: 126px;
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+.candidate-filters.is-collapsed::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  background: linear-gradient(to bottom, rgba(247, 250, 248, 0), rgba(247, 250, 248, .96) 85%);
+  pointer-events: none;
+}
+.candidate-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 7px 14px;
+  border: 1px solid #c9dcd0;
+  border-radius: 999px;
+  background: #fff;
+  color: #19533c;
+  font-size: .83rem;
+  font-weight: 750;
+  box-shadow: 0 2px 6px rgba(17, 52, 39, .05);
+  transition: background-color .14s, border-color .14s;
+}
+.candidate-expand-btn:hover {
+  background: #edf6f0;
+  border-color: #9dc2ae;
+}
+.finance-subnav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid #dbe6df;
+  border-radius: 12px;
+  background: #f6faf7;
+}
+.finance-jumps,
+.finance-euro-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.finance-jumps .news-chip,
+.finance-euro-toggle .news-chip {
+  min-height: 32px;
+  padding: 4px 11px;
+  font-size: .79rem;
+}
+.finance-const-banner {
+  margin: -4px 0 16px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: #e9f5ee;
+  border: 1px solid #bddac8;
+  color: #164938;
+  font-size: .82rem;
+}
+[id^="finSection"] {
+  scroll-margin-top: 84px;
+}
+@media (max-width: 780px) {
+  .table-wrap::before {
+    content: '← Faire glisser le tableau horizontalement →';
+    display: block;
+    padding: 5px 10px;
+    background: #eef5f0;
+    border-bottom: 1px solid #dbe6df;
+    color: #3f5d52;
+    font-size: .72rem;
+    font-weight: 700;
+    text-align: center;
+  }
+}

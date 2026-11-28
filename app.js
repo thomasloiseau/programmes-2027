@@ -306,13 +306,31 @@ function candidateChoices(input) {
   });
 }
 
+let proposalCandidatesExpanded = false;
+
 function renderProposalCandidates() {
+  const q = ($('#proposalCandidateSearch')?.value ?? '').trim();
   const choices = candidateChoices($('#proposalCandidateSearch'));
-  $('#candidateFilters').innerHTML = choices.length ? choices.map(person => `
+  const container = $('#candidateFilters');
+  container.innerHTML = choices.length ? choices.map(person => `
     <button type="button" class="candidate-button" data-candidate="${esc(person.id)}" aria-pressed="${selected.has(person.id)}">
       ${profilePortrait(person, true)}
       <span><b>${esc(person.name)}</b><small>${esc(person.party)}</small></span>
     </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>';
+
+  const collapsible = !q && choices.length > 10;
+  container.classList.toggle('is-collapsed', collapsible && !proposalCandidatesExpanded);
+  const toggleBtn = $('#toggleCandidatesMore');
+  if (toggleBtn) {
+    toggleBtn.hidden = !collapsible;
+    if (collapsible) {
+      const selNote = selected.size ? ` · ${selected.size} sélectionné${selected.size > 1 ? 's' : ''}` : '';
+      toggleBtn.setAttribute('aria-expanded', String(proposalCandidatesExpanded));
+      toggleBtn.textContent = proposalCandidatesExpanded
+        ? 'Réduire la liste des candidats ▴'
+        : `Afficher les ${choices.length} candidats ▾${selNote}`;
+    }
+  }
 }
 
 let activeProfile;
@@ -2782,6 +2800,7 @@ let bilanTheme = 'all';
 let financeBudgetYear = null;
 let financeSelectedMission = 'education';
 let financePowerMetric = 'total';
+let financeEuroMode = 'current';
 
 function ensureBilanLoaded() {
   if (bilanReady) {
@@ -2896,6 +2915,21 @@ function setupBilan() {
     if (powerBtn) {
       financePowerMetric = powerBtn.dataset.financePower;
       renderActiveBilanView();
+      return;
+    }
+    const euroBtn = e.target.closest('[data-finance-euros]');
+    if (euroBtn) {
+      financeEuroMode = euroBtn.dataset.financeEuros;
+      renderActiveBilanView();
+      return;
+    }
+    const jumpFin = e.target.closest('[data-finance-jump]');
+    if (jumpFin) {
+      const target = document.getElementById(jumpFin.dataset.financeJump);
+      if (target) {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      }
       return;
     }
     const jump = e.target.closest('[data-open-candidate-profile]');
@@ -3077,9 +3111,20 @@ function renderActiveBilanView() {
   }
 }
 
+function financeConvert(val, year, cpi) {
+  if (val == null || financeEuroMode !== 'constant' || !cpi?.values) return val;
+  const baseKey = String(cpi.baseYear || 2026);
+  const yIdx = cpi.values[String(year)];
+  const bIdx = cpi.values[baseKey];
+  if (!yIdx || !bIdx) return val;
+  return val * (bIdx / yIdx);
+}
+
 function renderBilanFinance(words) {
   const fin = bilanData.finance;
   if (!fin) return;
+  const cpi = fin.cpiIndex;
+  const isConst = financeEuroMode === 'constant';
   const allRows = fin.annual || [];
   // For 2nd quinquennat, include 2022 as the starting baseline so deltas are exact (2022 -> 2026)
   const rows = bilanTerm === 'all'
@@ -3160,7 +3205,20 @@ function renderBilanFinance(words) {
 
   $('#bilanFinanceContent').innerHTML = `
     <p class="finance-intro">${esc(fin.intro)} ${last.provisional ? '<em>*2026 : dette au T2 2026 (INSEE), chômage au T3 2026, déficit prévisionnel PLF.</em>' : ''}</p>
-    <div class="votes-kpis finance-kpis">
+    <div class="finance-subnav-bar" aria-label="Navigation et mode d’affichage du bilan financier">
+      <div class="finance-jumps" role="group" aria-label="Accès rapide aux sections financières">
+        <button type="button" class="news-chip" data-finance-jump="finSectionMacro">Dette &amp; Déficit</button>
+        <button type="button" class="news-chip" data-finance-jump="finSectionBudget">Budget par mission</button>
+        <button type="button" class="news-chip" data-finance-jump="finSectionPowers">Institutions (2007–2026)</button>
+        <button type="button" class="news-chip" data-finance-jump="finSectionCards">Fiches clés</button>
+      </div>
+      <div class="finance-euro-toggle" role="group" aria-label="Unité monétaire des budgets">
+        <button type="button" class="news-chip" data-finance-euros="current" aria-pressed="${!isConst}">Euros courants</button>
+        <button type="button" class="news-chip" data-finance-euros="constant" aria-pressed="${isConst}">Euros constants 2026 (hors inflation)</button>
+      </div>
+    </div>
+    ${isConst && cpi ? `<p class="aux-note finance-const-banner"><strong>Mode euros constants 2026 actif :</strong> les montants des budgets par mission et des institutions sont corrigés de l’inflation INSEE (base 2026) pour comparer le pouvoir d’achat budgétaire réel. ${profileLink(cpi.source.url, cpi.source.label)}</p>` : ''}
+    <div id="finSectionMacro" class="votes-kpis finance-kpis">
       <div class="vote-kpi">
         <span>Variation de la dette (${first.year}–${last.year})</span>
         <strong class="pos-contre-text">+${fmt1.format(debtDeltaBn)} Md€</strong>
@@ -3188,11 +3246,11 @@ function renderBilanFinance(words) {
       ${deficitChartHtml}
     </div>
 
-    ${renderStateBudgetSection(fin.stateBudget, rows, words)}
+    ${renderStateBudgetSection(fin.stateBudget, rows, words, cpi)}
 
-    ${renderPublicPowersSection(fin.publicPowers)}
+    ${renderPublicPowersSection(fin.publicPowers, cpi)}
 
-    <div class="bilan-reforms-grid finance-cards-grid">
+    <div id="finSectionCards" class="bilan-reforms-grid finance-cards-grid">
       ${cards.length ? cards.map(c => `
         <article class="bilan-reform-card finance-card">
           <div class="bilan-badges">
@@ -3220,7 +3278,7 @@ function renderBilanFinance(words) {
     </div>`;
 }
 
-function renderStateBudgetSection(sb, periodRows, words) {
+function renderStateBudgetSection(sb, periodRows, words, cpi) {
   if (!sb || !sb.missions?.length) return '';
   const years = periodRows.map(r => r.year);
   if (!years.length) return '';
@@ -3230,16 +3288,27 @@ function renderStateBudgetSection(sb, periodRows, words) {
   const startYr = years[0];
   const endYr = years[years.length - 1];
   const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const isConst = financeEuroMode === 'constant';
+  const unitNote = isConst ? ' (euros constants 2026)' : '';
+  const conv = (v, yr) => financeConvert(v, yr, cpi);
 
   // Build full mission list including "Autres missions" so every year totals 100%
+  const totalsByYr = {};
   const otherValues = {};
   for (const yr of years) {
-    const tot = sb.totals[String(yr)] || 0;
-    const sum = sb.missions.reduce((s, m) => s + (m.values[String(yr)] || 0), 0);
-    otherValues[String(yr)] = Math.max(0, Number((tot - sum).toFixed(1)));
+    const k = String(yr);
+    const rawTot = sb.totals[k] || 0;
+    const rawSum = sb.missions.reduce((s, m) => s + (m.values[k] || 0), 0);
+    const rawOther = Math.max(0, Number((rawTot - rawSum).toFixed(1)));
+    totalsByYr[k] = conv(rawTot, yr);
+    otherValues[k] = conv(rawOther, yr);
   }
   const allMissions = [
-    ...sb.missions,
+    ...sb.missions.map(m => {
+      const vals = {};
+      for (const yr of years) vals[String(yr)] = conv(m.values[String(yr)] || 0, yr);
+      return { ...m, values: vals };
+    }),
     { id: 'autres', label: 'Autres missions (collectivités, agriculture, diplomatie, santé hors Sécu…)', color: '#7d8f88', values: otherValues }
   ];
 
@@ -3253,7 +3322,7 @@ function renderStateBudgetSection(sb, periodRows, words) {
   const activeMission = allMissions.find(m => m.id === financeSelectedMission) || allMissions[0];
 
   const activeYrKey = String(financeBudgetYear);
-  const activeTotal = sb.totals[activeYrKey] || 1;
+  const activeTotal = totalsByYr[activeYrKey] || 1;
   const rankedForYear = [...(visibleMissions.length ? visibleMissions : allMissions)]
     .sort((a, b) => (b.values[activeYrKey] || 0) - (a.values[activeYrKey] || 0));
   const maxYearAmt = Math.max(...rankedForYear.map(m => m.values[activeYrKey] || 0), 1);
@@ -3265,10 +3334,10 @@ function renderStateBudgetSection(sb, periodRows, words) {
   const mDeltaAmt = mEndVal - mStartVal;
   const mDeltaPct = mStartVal ? ((mEndVal - mStartVal) / mStartVal) * 100 : 0;
 
-  return `<section class="polls-panel-card budget-missions-card" aria-label="Répartition et évolution du budget de l’État par mission">
+  return `<section id="finSectionBudget" class="polls-panel-card budget-missions-card" aria-label="Répartition et évolution du budget de l’État par mission">
     <div class="budget-missions-head">
       <div>
-        <h3>Budget de l’État par grande mission (montants et % du budget)</h3>
+        <h3>Budget de l’État par grande mission (montants et % du budget)${unitNote}</h3>
         <p class="aux-note">Sélectionnez une année pour voir la répartition complète, ou cliquez sur un poste (ex. <strong>Éducation nationale</strong>, <strong>Défense</strong>, <strong>Justice</strong>) pour suivre son évolution de ${startYr} à ${endYr}.</p>
       </div>
       <div class="budget-year-pills" role="group" aria-label="Choisir une année budgétaire">
@@ -3314,15 +3383,15 @@ function renderStateBudgetSection(sb, periodRows, words) {
           <h4><span class="budget-evo-dot" style="background:${esc(activeMission.color)}"></span>${esc(activeMission.label)}</h4>
           <span class="bilan-duration-pill">${mDeltaAmt >= 0 ? '+' : ''}${fmt1.format(mDeltaAmt)} Md€ (${mDeltaPct >= 0 ? '+' : ''}${fmt1.format(mDeltaPct)} %)</span>
         </div>
-        <p class="aux-note">Évolution de ${startYr} (${fmt1.format(mStartVal)} Md€ · ${fmt1.format((mStartVal / (sb.totals[String(startYr)] || 1)) * 100)} %) à ${endYr} (${fmt1.format(mEndVal)} Md€ · ${fmt1.format((mEndVal / (sb.totals[String(endYr)] || 1)) * 100)} % du budget général).</p>
+        <p class="aux-note">Évolution de ${startYr} (${fmt1.format(mStartVal)} Md€ · ${fmt1.format((mStartVal / (totalsByYr[String(startYr)] || 1)) * 100)} %) à ${endYr} (${fmt1.format(mEndVal)} Md€ · ${fmt1.format((mEndVal / (totalsByYr[String(endYr)] || 1)) * 100)} % du budget général)${isConst ? ' en euros constants 2026' : ''}.</p>
         <div class="finance-bars budget-evo-bars">
           ${years.map(yr => {
             const val = activeMission.values[String(yr)] || 0;
-            const tot = sb.totals[String(yr)] || 1;
+            const tot = totalsByYr[String(yr)] || 1;
             const share = (val / tot) * 100;
             const hPct = Math.max(12, (val / (mMax * 1.08)) * 100);
             const isCur = yr === financeBudgetYear;
-            return `<div class="finance-col${isCur ? ' is-active-year' : ''}" title="${yr} : ${fmt1.format(val)} Md€ (${fmt1.format(share)} % du budget)">
+            return `<div class="finance-col${isCur ? ' is-active-year' : ''}" title="${yr} : ${fmt1.format(val)} Md€${unitNote} (${fmt1.format(share)} % du budget)">
               <span class="finance-val">${fmt1.format(val)}</span>
               <span class="finance-bar-track">
                 <span class="finance-bar" style="height:${hPct.toFixed(1)}%;background:${esc(activeMission.color)};opacity:${isCur ? '1' : '.78'}"></span>
@@ -3336,7 +3405,7 @@ function renderStateBudgetSection(sb, periodRows, words) {
     </div>
 
     <details class="bilan-ministers-box budget-table-details">
-      <summary>Tableau complet par année (${startYr}–${endYr} · montants en Md€ et part en %)</summary>
+      <summary>Tableau complet par année (${startYr}–${endYr} · montants en Md€${unitNote} et part en %)</summary>
       <div class="table-wrap budget-table-wrap">
         <table class="budget-table">
           <thead>
@@ -3355,7 +3424,7 @@ function renderStateBudgetSection(sb, periodRows, words) {
                 <td><span class="budget-mission-name"><i style="background:${esc(m.color)}"></i>${esc(m.label)}</span></td>
                 ${years.map(yr => {
                   const v = m.values[String(yr)] || 0;
-                  const pct = (v / (sb.totals[String(yr)] || 1)) * 100;
+                  const pct = (v / (totalsByYr[String(yr)] || 1)) * 100;
                   return `<td><strong>${fmt1.format(v)} Md€</strong><small>${fmt1.format(pct)} %</small></td>`;
                 }).join('')}
                 <td class="${dPct >= 0 ? 'pos-pour-text' : 'pos-contre-text'}"><strong>${dPct >= 0 ? '+' : ''}${fmt1.format(dPct)} %</strong><small>${eVal - sVal >= 0 ? '+' : ''}${fmt1.format(eVal - sVal)} Md€</small></td>
@@ -3363,8 +3432,8 @@ function renderStateBudgetSection(sb, periodRows, words) {
             }).join('')}
             <tr class="budget-table-total">
               <td><strong>Total budget général (hors R&amp;D)</strong></td>
-              ${years.map(yr => `<td><strong>${fmt1.format(sb.totals[String(yr)] || 0)} Md€</strong><small>100 %</small></td>`).join('')}
-              <td><strong>+${fmt1.format((((sb.totals[String(endYr)] || 0) - (sb.totals[String(startYr)] || 0)) / (sb.totals[String(startYr)] || 1)) * 100)} %</strong></td>
+              ${years.map(yr => `<td><strong>${fmt1.format(totalsByYr[String(yr)] || 0)} Md€</strong><small>100 %</small></td>`).join('')}
+              <td><strong>${(((totalsByYr[String(endYr)] || 0) - (totalsByYr[String(startYr)] || 0)) / (totalsByYr[String(startYr)] || 1)) * 100 >= 0 ? '+' : ''}${fmt1.format((((totalsByYr[String(endYr)] || 0) - (totalsByYr[String(startYr)] || 0)) / (totalsByYr[String(startYr)] || 1)) * 100)} %</strong></td>
             </tr>
           </tbody>
         </table>
@@ -3374,10 +3443,13 @@ function renderStateBudgetSection(sb, periodRows, words) {
   </section>`;
 }
 
-function renderPublicPowersSection(pp) {
+function renderPublicPowersSection(pp, cpi) {
   if (!pp || !pp.annual?.length) return '';
   const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const fmt0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+  const isConst = financeEuroMode === 'constant';
+  const conv = (v, yr) => financeConvert(v, yr, cpi);
+  const euroSuffix = isConst ? ' · € 2026' : '';
   const metrics = [
     { id: 'total', label: 'Total 3 institutions (M€)', unit: 'M€', desc: 'Élysée + Assemblée nationale + Sénat (périmètre comparable dès 2008)' },
     { id: 'elysee', label: 'Présidence · Élysée (M€)', unit: 'M€', desc: 'Dépenses exécutées certifiées par la Cour des comptes (budget unifié dès 2008 ; dotation LFI gelée en 2026)' },
@@ -3392,9 +3464,11 @@ function renderPublicPowersSection(pp) {
   const getVal = row => {
     if (activeMetric.id === 'total') {
       if (row.elysee == null) return null;
-      return Number((row.elysee + row.assemblee + row.senat).toFixed(1));
+      return Number(conv(row.elysee + row.assemblee + row.senat, row.year).toFixed(1));
     }
-    return row[activeMetric.id] ?? null;
+    const raw = row[activeMetric.id] ?? null;
+    if (raw == null || isCount) return raw;
+    return Number(conv(raw, row.year).toFixed(1));
   };
   const fmtVal = v => isCount ? fmt0.format(v) : fmt1.format(v);
 
@@ -3420,17 +3494,17 @@ function renderPublicPowersSection(pp) {
       </div>
       <div class="powers-term-stat">
         <strong>${avg != null ? `${fmtVal(avg)} ${activeMetric.unit}` : '—'}</strong>
-        <small>moyenne annuelle (${esc(t.yearsLabel)})</small>
+        <small>moyenne annuelle (${esc(t.yearsLabel)}${!isCount && isConst ? ' · € 2026' : ''})</small>
       </div>
       ${deltaPct != null ? `<span class="powers-term-delta ${deltaPct <= 0.5 ? 'pos-pour-text' : 'pos-contre-text'}">${deltaPct >= 0 ? '+' : ''}${fmt1.format(deltaPct)} % vs quinquennat précédent</span>` : '<span class="powers-term-delta powers-term-base">Quinquennat de référence (2007–2012)</span>'}
       <p class="powers-term-note">${esc(t.highlight)}</p>
     </article>`;
   }).join('');
 
-  return `<section class="polls-panel-card powers-card" aria-label="Coût des institutions et des élus sur 4 quinquennats (2007–2026)">
+  return `<section id="finSectionPowers" class="polls-panel-card powers-card" aria-label="Coût des institutions et des élus sur 4 quinquennats (2007–2026)">
     <div class="budget-missions-head">
       <div>
-        <h3>Coût des institutions &amp; des élus sur 4 quinquennats (2007–2026)</h3>
+        <h3>Coût des institutions &amp; des élus sur 4 quinquennats (2007–2026)${!isCount && isConst ? ' (euros constants 2026)' : ''}</h3>
         <p class="aux-note">${esc(pp.intro)}</p>
       </div>
     </div>
@@ -3443,7 +3517,7 @@ function renderPublicPowersSection(pp) {
 
     <div class="powers-chart-box">
       <div class="budget-subhead">
-        <h4>Évolution annuelle 2007–2026 · ${esc(activeMetric.label)}</h4>
+        <h4>Évolution annuelle 2007–2026 · ${esc(activeMetric.label)}${!isCount ? euroSuffix : ''}</h4>
         <div class="powers-legend">
           ${(pp.terms || []).map(t => `<span><i style="background:${esc(t.color)}"></i>${esc(t.period)}</span>`).join('')}
         </div>
@@ -3463,7 +3537,7 @@ function renderPublicPowersSection(pp) {
             }
             const denom = Math.max(maxVal - minVal, 1);
             const hPct = Math.max(14, Math.min(100, ((v - minVal) / denom) * 100));
-            return `<div class="finance-col" title="${r.year} : ${fmtVal(v)} ${activeMetric.unit} — ${esc(r.note)}">
+            return `<div class="finance-col" title="${r.year} : ${fmtVal(v)} ${activeMetric.unit}${!isCount ? euroSuffix : ''} — ${esc(r.note)}">
               <span class="finance-val">${isCount ? fmt0.format(v) : Math.round(v)}</span>
               <span class="finance-bar-track">
                 <span class="finance-bar" style="height:${hPct.toFixed(1)}%;background:${esc(col)}"></span>
@@ -3507,7 +3581,7 @@ function renderPublicPowersSection(pp) {
     </div>
 
     <details class="bilan-ministers-box budget-table-details">
-      <summary>Tableau annuel détaillé 2007–2026 (Élysée, Assemblée nationale, Sénat, Cabinets)</summary>
+      <summary>Tableau annuel détaillé 2007–2026 (Élysée, Assemblée nationale, Sénat, Cabinets${euroSuffix})</summary>
       <div class="table-wrap budget-table-wrap">
         <table class="budget-table powers-annual-table">
           <thead>
@@ -3523,13 +3597,16 @@ function renderPublicPowersSection(pp) {
           </thead>
           <tbody>
             ${rows.map(r => {
-              const tot = r.elysee != null ? r.elysee + r.assemblee + r.senat : null;
+              const elV = r.elysee != null ? conv(r.elysee, r.year) : null;
+              const anV = conv(r.assemblee, r.year);
+              const snV = conv(r.senat, r.year);
+              const tot = elV != null ? elV + anV + snV : null;
               const tObj = (pp.terms || []).find(t => t.id === r.term);
               return `<tr>
                 <td><span class="budget-mission-name"><i style="background:${esc(tObj?.color || '#2a7b5f')}"></i><strong>${r.year}${r.provisional ? '*' : ''}</strong> <small style="display:inline;margin-left:4px">${esc(tObj?.label || '')}</small></span></td>
-                <td>${r.elysee != null ? `<strong>${fmt1.format(r.elysee)} M€</strong>` : '<small>Non unifié</small>'}</td>
-                <td><strong>${fmt1.format(r.assemblee)} M€</strong></td>
-                <td><strong>${fmt1.format(r.senat)} M€</strong></td>
+                <td>${elV != null ? `<strong>${fmt1.format(elV)} M€</strong>` : '<small>Non unifié</small>'}</td>
+                <td><strong>${fmt1.format(anV)} M€</strong></td>
+                <td><strong>${fmt1.format(snV)} M€</strong></td>
                 <td>${tot != null ? `<strong>${fmt1.format(tot)} M€</strong>` : '<small>—</small>'}</td>
                 <td>${r.cabinets != null ? `<strong>${fmt0.format(r.cabinets)}</strong>` : '<small>—</small>'}</td>
                 <td class="powers-note-cell">${esc(r.note)}</td>
@@ -3909,6 +3986,8 @@ loadDataset('core').then(d => {
 
   $('#candidateTotal').textContent = visibleCandidates().length;
   $('#proposalTotal').textContent = core.proposals.length;
+  const heroUpd = $('#heroUpdated');
+  if (heroUpd && core.updated) heroUpd.textContent = 'Mis à jour · ' + fmt(core.updated);
   $('#methodProposalTotal').textContent = core.proposals.length;
   $('#methodCandidateTotal').textContent = core.candidates.length;
   saved = new Set([...saved].filter(id => core.proposals.some(p => p.id === id)));
@@ -3920,6 +3999,10 @@ loadDataset('core').then(d => {
   $('#workspace').addEventListener('error', hideFailedPortrait, true);
   $('#candidateSettingsModal')?.addEventListener('error', hideFailedPortrait, true);
   $('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);
+  $('#toggleCandidatesMore')?.addEventListener('click', () => {
+    proposalCandidatesExpanded = !proposalCandidatesExpanded;
+    renderProposalCandidates();
+  });
   renderProposalCandidates();
   render();
 

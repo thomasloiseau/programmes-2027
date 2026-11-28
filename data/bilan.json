@@ -2306,6 +2306,33 @@
       ],
       "source": { "label": "Budget.gouv.fr & Vie-publique · Lois de finances initiales 2017–2026", "url": "https://www.budget.gouv.fr/" }
     },
+    "cpiIndex": {
+      "baseYear": 2026,
+      "values": {
+        "2007": 100.00,
+        "2008": 102.80,
+        "2009": 102.90,
+        "2010": 104.45,
+        "2011": 106.64,
+        "2012": 108.77,
+        "2013": 109.75,
+        "2014": 110.30,
+        "2015": 110.30,
+        "2016": 110.52,
+        "2017": 111.63,
+        "2018": 113.64,
+        "2019": 114.89,
+        "2020": 115.46,
+        "2021": 117.31,
+        "2022": 123.41,
+        "2023": 129.46,
+        "2024": 132.04,
+        "2025": 133.23,
+        "2026": 135.63
+      },
+      "note": "Indice des prix à la consommation (IPC, ensemble des ménages, moyenne annuelle INSEE 2007–2025 ; estimation provisoire ~+1,8 % pour 2026).",
+      "source": { "label": "INSEE · Indice des prix à la consommation", "url": "https://www.insee.fr/fr/statistiques/serie/001763852" }
+    },
     "publicPowers": {
       "intro": "Comparaison sur quatre quinquennats (2007–2026) des budgets annuels des grandes institutions (Présidence de la République, Assemblée nationale, Sénat), des effectifs des cabinets ministériels et des indemnités mensuelles officielles. Cumulés, la mission « Pouvoirs publics » (~1,15 Md€) et les cabinets ministériels (~0,16 Md€ estimés) représentent environ 0,3 % du budget général de l’État.",
       "terms": [
