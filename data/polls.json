@@ -1,0 +1,302 @@
+{
+  "updated": "2026-11-27",
+  "methodNote": "Intentions de vote au 1er tour de la présidentielle 2027, exprimées en pourcentage des suffrages exprimés (électeurs inscrits certains d’aller voter). Chaque enquête comporte une marge d’erreur statistique (généralement ±1,5 à ±3,1 points selon l’échantillon et le score) et dépend des hypothèses de candidatures testées. Les sondages mesurent un rapport de force à un instant donné et ne constituent pas une prévision.",
+  "polls": [
+    {
+      "id": "opinionway-2026-11-26",
+      "institute": "OpinionWay",
+      "sponsor": "CNews",
+      "date": "2026-11-26",
+      "fieldwork": "25–26 nov. 2026",
+      "sample": 912,
+      "margin": "± 1,5 à 3,1 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse large (avec Philippe, Attal et Lisnard)",
+      "source": {
+        "label": "OpinionWay · Rapport PDF (26 nov. 2026)",
+        "url": "https://www.opinion-way.com/wp-content/uploads/2026/11/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-26-novembre-2026.pdf"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 33,
+        "melenchon": 16,
+        "lisnard": 12,
+        "glucksmann": 10,
+        "philippe": 8,
+        "attal": 4
+      }
+    },
+    {
+      "id": "harris-2026-11-19",
+      "institute": "Toluna Harris Interactive",
+      "sponsor": "M6, RTL & L’Express",
+      "date": "2026-11-19",
+      "fieldwork": "18–19 nov. 2026 (Vague 10)",
+      "sample": 2088,
+      "margin": "± 1,1 à 2,1 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse principale vague 10 (avec Lisnard, Philippe, Attal, Retailleau & Riner)",
+      "source": {
+        "label": "Toluna Harris Interactive · Vague 10",
+        "url": "https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-10/"
+      },
+      "notice": {
+        "label": "Notice Commission des sondages (n°10393)",
+        "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf"
+      },
+      "scores": {
+        "lepen": 30.5,
+        "melenchon": 18.5,
+        "glucksmann": 11.5,
+        "lisnard": 11.5,
+        "philippe": 9.5,
+        "attal": 4.5,
+        "retailleau": 4,
+        "riner": 4,
+        "eric-zemmour": 3.5,
+        "tondelier": 2
+      }
+    },
+    {
+      "id": "ifop-2026-11-16",
+      "institute": "Ifop",
+      "sponsor": "TF1-LCI, Le Figaro & Fiducial",
+      "date": "2026-11-16",
+      "fieldwork": "13–16 nov. 2026",
+      "sample": 1690,
+      "margin": "± 1,2 à 2,4 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse 1 (ensemble des personnalités testées)",
+      "source": {
+        "label": "Ifop · Intentions de vote nov. 2026",
+        "url": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-2027/"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 32,
+        "melenchon": 17,
+        "philippe": 10,
+        "glucksmann": 8,
+        "lisnard": 8,
+        "attal": 4.5,
+        "retailleau": 4.5,
+        "riner": 4,
+        "eric-zemmour": 3,
+        "tondelier": 2.5,
+        "fabien-roussel": 2,
+        "dominique-de-villepin": 1.5
+      }
+    },
+    {
+      "id": "elabe-2026-11-13",
+      "institute": "Elabe",
+      "sponsor": "BFMTV & La Tribune Dimanche",
+      "date": "2026-11-13",
+      "fieldwork": "12–13 nov. 2026",
+      "sample": 1391,
+      "margin": "± 1,3 à 2,6 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse complète (14 candidats testés)",
+      "source": {
+        "label": "Elabe · Présidentielle 2027 (nov. 2026)",
+        "url": "https://elabe.fr/presidentielle-2027-novembre/"
+      },
+      "notice": {
+        "label": "Notice Commission des sondages (n°10375)",
+        "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf"
+      },
+      "scores": {
+        "lepen": 31,
+        "melenchon": 17,
+        "glucksmann": 10.5,
+        "philippe": 9.5,
+        "lisnard": 8,
+        "riner": 4.5,
+        "attal": 4,
+        "retailleau": 4,
+        "tondelier": 3,
+        "eric-zemmour": 3,
+        "nicolas-dupont-aignan": 2,
+        "fabien-roussel": 1.5,
+        "natacha-polony": 1.5,
+        "nathalie-arthaud": 0.5
+      }
+    },
+    {
+      "id": "opinionway-2026-11-12",
+      "institute": "OpinionWay",
+      "sponsor": "CNews",
+      "date": "2026-11-12",
+      "fieldwork": "10–12 nov. 2026",
+      "sample": 964,
+      "margin": "± 1,4 à 3,0 pts",
+      "scenario": "resserre",
+      "hypothesis": "Configuration resserrée (Philippe sans Attal)",
+      "source": {
+        "label": "Notice Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2393"
+      },
+      "notice": {
+        "label": "Notice Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2393"
+      },
+      "scores": {
+        "lepen": 34,
+        "melenchon": 16,
+        "glucksmann": 12,
+        "philippe": 12,
+        "lisnard": 11
+      }
+    },
+    {
+      "id": "cluster17-2026-11-10",
+      "institute": "Cluster17",
+      "sponsor": "Politico",
+      "date": "2026-11-10",
+      "fieldwork": "9–10 nov. 2026",
+      "sample": 1164,
+      "margin": "± 1,4 à 2,8 pts",
+      "scenario": "resserre",
+      "hypothesis": "Scénario à 11 candidats (Philippe représentant central)",
+      "source": {
+        "label": "Cluster17 · Rapport PDF Politico",
+        "url": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-Politico.pdf"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 30.5,
+        "melenchon": 20,
+        "philippe": 13.5,
+        "glucksmann": 11,
+        "lisnard": 10,
+        "retailleau": 5,
+        "nicolas-dupont-aignan": 3,
+        "eric-zemmour": 2.5
+      }
+    },
+    {
+      "id": "ifop-2026-10-29",
+      "institute": "Ifop",
+      "sponsor": "LCI & Le Figaro",
+      "date": "2026-10-29",
+      "fieldwork": "27–29 oct. 2026",
+      "sample": 1501,
+      "margin": "± 1,2 à 2,5 pts",
+      "scenario": "resserre",
+      "hypothesis": "Configuration avec Édouard Philippe seul au centre",
+      "source": {
+        "label": "Notice Commission des sondages (n°10352)",
+        "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf"
+      },
+      "notice": {
+        "label": "Notice Commission des sondages (n°10352)",
+        "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf"
+      },
+      "scores": {
+        "lepen": 35.5,
+        "melenchon": 17.5,
+        "philippe": 15,
+        "glucksmann": 11.5,
+        "lisnard": 8,
+        "retailleau": 5.5,
+        "eric-zemmour": 3.5,
+        "tondelier": 3,
+        "fabien-roussel": 1.5
+      }
+    },
+    {
+      "id": "opinionway-2026-10-22",
+      "institute": "OpinionWay",
+      "sponsor": "CNews",
+      "date": "2026-10-22",
+      "fieldwork": "21–22 oct. 2026",
+      "sample": 1000,
+      "margin": "± 1,5 à 3,0 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse large (avec Philippe, Attal, Lisnard & Retailleau)",
+      "source": {
+        "label": "Wikipédia · Liste des sondages présidentielle 2027",
+        "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 35,
+        "melenchon": 18,
+        "glucksmann": 10,
+        "philippe": 9.5,
+        "lisnard": 7,
+        "attal": 5,
+        "eric-zemmour": 4.5,
+        "retailleau": 4
+      }
+    },
+    {
+      "id": "elabe-2026-10-16",
+      "institute": "Elabe",
+      "sponsor": "BFMTV & La Tribune Dimanche",
+      "date": "2026-10-16",
+      "fieldwork": "14–16 oct. 2026",
+      "sample": 1553,
+      "margin": "± 1,2 à 2,5 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse avec concurrence au centre (Philippe & Attal)",
+      "source": {
+        "label": "Elabe · Intentions de vote (oct. 2026)",
+        "url": "https://elabe.fr/tag/intentions-de-vote/"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 32,
+        "glucksmann": 15.5,
+        "melenchon": 15.5,
+        "philippe": 13,
+        "retailleau": 7.5,
+        "lisnard": 6,
+        "attal": 4.5,
+        "eric-zemmour": 3,
+        "tondelier": 2,
+        "fabien-roussel": 1
+      }
+    },
+    {
+      "id": "opinionway-2026-09-10",
+      "institute": "OpinionWay",
+      "sponsor": "CNews",
+      "date": "2026-09-10",
+      "fieldwork": "9–10 sept. 2026",
+      "sample": 1000,
+      "margin": "± 1,5 à 3,0 pts",
+      "scenario": "resserre",
+      "hypothesis": "Rentrée politique (Philippe & Attal testés avant primaire PS)",
+      "source": {
+        "label": "Wikipédia · Liste des sondages présidentielle 2027",
+        "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 32,
+        "melenchon": 16,
+        "philippe": 16,
+        "attal": 8
+      }
+    }
+  ]
+}

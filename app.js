@@ -1,14 +1,15 @@
 'use strict';
 
-const DATA_VERSION = 'soutiens-medias-2027';
-const tabs = new Set(['explore', 'compare', 'faq', 'candidats', 'quiz', 'actualites', 'sources', 'saved']);
+const DATA_VERSION = 'sondages-compare-2027';
+const tabs = new Set(['explore', 'faq', 'candidats', 'quiz', 'actualites', 'sondages', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 
 const cache = {};
-let core, profilesData, faqData, quizData, mediaData, newsData;
+let core, profilesData, faqData, quizData, mediaData, newsData, pollsData;
 let mediaById = new Map(), showById = new Map(), ownerById = new Map();
-let faqReady = false, quizReady = false, profilesReady = false, newsReady = false;
+let faqReady = false, quizReady = false, profilesReady = false, newsReady = false, pollsReady = false;
 
+let proposalMode = 'cards', proposalModeManual = false;
 let view = tabFromUrl();
 let selected = new Set(), theme = 'all', query = '', sourceType = 'all', saved = new Set();
 
@@ -82,10 +83,11 @@ function card(p) {
 }
 
 function renderNavigation() {
-  $('.hero').hidden = ['candidats', 'quiz', 'actualites'].includes(view);
+  $('.hero').hidden = ['candidats', 'quiz', 'actualites', 'sondages'].includes(view);
   $('#quiz').hidden = view !== 'quiz';
   $('#actualites').hidden = view !== 'actualites';
-  $('#workspace').hidden = !['explore', 'compare', 'saved'].includes(view);
+  $('#sondages').hidden = view !== 'sondages';
+  $('#workspace').hidden = !['explore', 'saved'].includes(view);
   $('#faq').hidden = view !== 'faq';
   $('#candidats').hidden = view !== 'candidats';
   $('#method').hidden = view !== 'sources';
@@ -101,7 +103,17 @@ function render() {
   if (view === 'quiz') { ensureQuizLoaded(); return; }
   if (view === 'candidats') { ensureProfilesLoaded(); return; }
   if (view === 'actualites') { ensureNewsLoaded(); return; }
-  if (!['explore', 'compare', 'saved'].includes(view)) return;
+  if (view === 'sondages') { ensurePollsLoaded(); return; }
+  if (!['explore', 'saved'].includes(view)) return;
+
+  const isCompare = view === 'explore' && proposalMode === 'table';
+  const toggleEl = $('#proposalViewToggle');
+  if (toggleEl) {
+    toggleEl.hidden = view === 'saved';
+    for (const btn of toggleEl.querySelectorAll('[data-proposal-mode]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.proposalMode === proposalMode));
+    }
+  }
 
   const inScope = core.proposals.filter(matchesSelection);
   const results = inScope.filter(p => theme === 'all' || p.theme === theme);
@@ -109,11 +121,11 @@ function render() {
     button.setAttribute('aria-pressed', String(selected.has(button.dataset.candidate)));
   }
   $('#themeFilters').innerHTML = core.themes.map(t => '<button class="theme-button" data-theme="' + esc(t[0]) + '" aria-pressed="' + (theme === t[0]) + '"><span class="theme-icon" aria-hidden="true">' + esc(t[2]) + '</span>' + esc(t[1]) + '<span class="num">' + inScope.filter(p => t[0] === 'all' || p.theme === t[0]).length + '</span></button>').join('');
-  $('#sectionTitle').textContent = view === 'compare' ? 'Comparer les propositions' : view === 'saved' ? 'Vos propositions favorites' : 'Les propositions, par thématique';
-  $('#sectionKicker').textContent = view === 'compare' ? 'METTRE LES IDÉES EN REGARD' : view === 'saved' ? 'VOTRE SÉLECTION PERSONNELLE' : 'EXPLORER LES PROGRAMMES';
-  $('#resultCount').textContent = results.length + ' proposition' + (results.length !== 1 ? 's' : '') + ' dans cette sélection';
+  $('#sectionTitle').textContent = isCompare ? 'Comparer les propositions' : view === 'saved' ? 'Vos propositions favorites' : 'Les propositions, par thématique';
+  $('#sectionKicker').textContent = isCompare ? 'METTRE LES IDÉES EN REGARD' : view === 'saved' ? 'VOTRE SÉLECTION PERSONNELLE' : 'EXPLORER LES PROGRAMMES';
+  $('#resultCount').textContent = results.length + ' proposition' + (results.length !== 1 ? 's' : '') + ' dans cette sélection' + (isCompare && selected.size >= 2 ? ` · ${selected.size} candidats comparés` : '');
 
-  if (view === 'compare') {
+  if (isCompare) {
     renderCompare(results);
     return;
   }
@@ -260,6 +272,8 @@ const profileTabs = [
   ['parcours', 'Parcours'],
   ['propositions', 'Propositions'],
   ['mandats', 'Mandats'],
+  ['elections', 'Élections'],
+  ['justice', 'Justice'],
   ['budget', 'Budget'],
   ['soutiens', 'Soutiens'],
   ['votes', 'Votes'],
@@ -377,46 +391,73 @@ function careerBreakdown(periods, checked) {
   const activeMonths = new Map();
   const lastMonth = monthNumber(checked);
   for (const period of periods) {
-    const flag = period.type === 'mandate' ? 2 : 1;
+    let flag = 1;
+    if (period.type === 'government') flag = 8;
+    else if (period.type === 'mandate') flag = 4;
+    else if (period.type === 'work' && period.sector === 'public') flag = 2;
+    else flag = 1; // work private (default)
+
     const end = period.end ? Math.min(monthNumber(period.end), lastMonth) : lastMonth;
     for (let month = monthNumber(period.start); month < end; month++) {
       activeMonths.set(month, (activeMonths.get(month) ?? 0) | flag);
     }
   }
-  const monthsByActivity = [0, 0, 0, 0];
-  for (const activity of activeMonths.values()) monthsByActivity[activity]++;
-  return { monthsByActivity, total: activeMonths.size };
+  const buckets = {
+    workPrivate: 0,
+    workPublic: 0,
+    government: 0,
+    mandate: 0,
+    overlap: 0
+  };
+  for (const flags of activeMonths.values()) {
+    if (flags & 8) buckets.government++;
+    else if ((flags & 4) && (flags & 3)) buckets.overlap++;
+    else if (flags & 4) buckets.mandate++;
+    else if (flags & 1) buckets.workPrivate++;
+    else if (flags & 2) buckets.workPublic++;
+  }
+  return { buckets, total: activeMonths.size };
 }
 
 function periodDate(date) {
   return date.length === 4 ? date : careerMonth.format(new Date(date + '-01T00:00:00Z'));
 }
 
+function periodKindBadge(period) {
+  if (period.type === 'government') return '<span class="career-pill career-pill-gov">Gouvernement</span>';
+  if (period.type === 'mandate') return '<span class="career-pill career-pill-mandate">Mandat électif</span>';
+  if (period.sector === 'public') return '<span class="career-pill career-pill-public">Travail · secteur public</span>';
+  if (period.sector === 'private') return '<span class="career-pill career-pill-private">Travail · secteur privé</span>';
+  return '<span class="career-pill career-pill-private">Travail</span>';
+}
+
 function renderCareerChart(periods = [], checked) {
   if (!periods.length) return '';
-  const { monthsByActivity, total } = careerBreakdown(periods, checked);
+  const { buckets, total } = careerBreakdown(periods, checked);
   if (!total) return '';
   const segments = [
-    { key: 'work', label: 'Travail', months: monthsByActivity[1] },
-    { key: 'mandate', label: 'Mandats électifs', months: monthsByActivity[2] },
-    { key: 'overlap', label: 'Travail et mandat en parallèle', months: monthsByActivity[3] }
-  ];
+    { key: 'work-private', label: 'Travail · secteur privé', months: buckets.workPrivate },
+    { key: 'work-public', label: 'Travail · secteur public', months: buckets.workPublic },
+    { key: 'government', label: 'Gouvernement', months: buckets.government },
+    { key: 'mandate', label: 'Mandats électifs', months: buckets.mandate },
+    { key: 'overlap', label: 'Travail et mandat en parallèle', months: buckets.overlap }
+  ].filter(seg => seg.months > 0);
   return `<section class="profile-module" aria-label="Répartition du parcours">
     <h4>Répartition du parcours</h4>
     <div class="career-bar" aria-hidden="true">
-      ${segments.map(segment => `<span class="career-${segment.key}" style="flex-grow:${segment.months}"></span>`).join('')}
+      ${segments.map(segment => `<span class="career-${segment.key}" style="flex-grow:${segment.months}" title="${esc(segment.label)} : ${percent.format(segment.months / total)}"></span>`).join('')}
     </div>
     <ul class="career-legend">
       ${segments.map(segment => `<li><span class="career-swatch career-${segment.key}" aria-hidden="true"></span>
         <span>${segment.label}</span> <strong>${percent.format(segment.months / total)}</strong></li>`).join('')}
     </ul>
-    <p class="profile-note">Part des ${total} mois documentés au ${esc(fmt(checked))}. Le calcul porte sur la durée calendaire des périodes.</p>
+    <p class="profile-note">Part des ${total} mois documentés au ${esc(fmt(checked))}. Le calcul distingue le travail en secteur privé, en secteur public, les fonctions gouvernementales et les mandats électifs.</p>
     <details class="career-method">
       <summary>Voir les périodes et le calcul</summary>
-      <p>Chaque mois est compté une seule fois. Le travail couvre les activités professionnelles et sportives documentées. Les mandats électifs incluent les fonctions locales et parlementaires. Les fonctions ministérielles, les fonctions de parti sans emploi documenté et les périodes sans dates exploitables sont exclues du calcul. La durée est estimée quand seule l’année est connue.</p>
+      <p>Chaque mois est compté une seule fois. Les fonctions gouvernementales (Premier ministre, ministre, secrétaire d’État) apparaissent dans une catégorie dédiée et priment lorsqu’un mandat local était conservé en parallèle. Le travail distingue le secteur privé (entreprises, professions libérales, presse, sport, culture) du secteur public (fonction publique, enseignement public, cabinets, entreprises publiques). Les fonctions de parti sans emploi documenté sont exclues.</p>
       <ul>
         ${[...periods].sort((a, b) => b.start.localeCompare(a.start)).map(period => `
-          <li><strong>${esc(period.title)}</strong>
+          <li>${periodKindBadge(period)} <strong>${esc(period.title)}</strong>
             <span>${esc(periodDate(period.start))} – ${esc(period.end ? periodDate(period.end) : 'en cours à la date du relevé')} · ${profileLink(period.source.url, period.source.label)}</span></li>`).join('')}
       </ul>
     </details>
@@ -427,12 +468,26 @@ function showProfile(id) {
   activeProfile = id;
   const person = candidate(id);
   const profile = profilesData.profiles[id] ?? {};
-  const { birthDate, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo } = profile;
+  const { birthDate, birthYear, birthNote, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo } = profile;
   for (const button of $('#profileChooser').querySelectorAll('[data-profile]')) {
     button.setAttribute('aria-pressed', String(button.dataset.profile === id));
   }
 
   const birth = birthDate ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(birthDate + 'T12:00:00')) : '';
+  const approxAge = !birthDate && birthYear ? (new Date().getFullYear() - birthYear) : null;
+  const birthBlock = birth
+    ? `<div class="profile-birth">
+        <strong>${ageInYears(birthDate)} ans</strong>
+        <span><time datetime="${esc(birthDate)}">${esc(birth)}</time>${birthPlace ? ' · ' + esc(birthPlace) : ''}</span>
+        ${birthSource ? profileLink(birthSource.url, 'Source biographique · ' + birthSource.label) : ''}
+      </div>`
+    : (birthYear || birthPlace || birthNote)
+      ? `<div class="profile-birth">
+          <strong>${approxAge ? `~${approxAge} ans (né(e) en ${birthYear})` : 'Repères biographiques'}</strong>
+          <span>${esc([birthPlace, birthNote].filter(Boolean).join(' · '))}</span>
+          ${birthSource ? profileLink(birthSource.url, 'Source biographique · ' + birthSource.label) : ''}
+        </div>`
+      : '';
   $('#candidateProfile').innerHTML = `
     <div class="profile-identity">
       <div class="profile-portrait">
@@ -444,11 +499,7 @@ function showProfile(id) {
         <p class="profile-party">${esc(affiliationLabel ?? person.party)}</p>
         ${affiliationUrl ? `<p class="profile-affiliation">${profileLink(affiliationUrl, affiliationLinkLabel ?? 'Site officiel du parti')}</p>` : ''}
         ${renderCandidacy(person.candidacy)}
-        ${birth ? `<div class="profile-birth">
-          <strong>${ageInYears(birthDate)} ans</strong>
-          <span><time datetime="${esc(birthDate)}">${esc(birth)}</time>${birthPlace ? ' · ' + esc(birthPlace) : ''}</span>
-          ${birthSource ? profileLink(birthSource.url, 'Source biographique · ' + birthSource.label) : ''}
-        </div>` : ''}
+        ${birthBlock}
       </div>
     </div>
     <div class="profile-workspace">
@@ -490,7 +541,8 @@ function handleProfileTabKey(event) {
 
 function renderProfileCareer(person, profile) {
   const { bio, timeline = [], careerPeriods } = profile;
-  return `<h4>Parcours professionnel et politique</h4>
+  return `${careerPeriods ? renderCareerChart(careerPeriods, profilesData.profilesChecked ?? core.profilesChecked) : ''}
+    <h4>Parcours professionnel et politique</h4>
     ${bio ? `<div class="profile-biography"><p>${esc(bio.text)}</p>${profileLink(bio.source.url, bio.source.label)}</div>` : ''}
     ${timeline.length ? `<ol class="profile-timeline">
       ${timeline.map(step => `<li>
@@ -499,8 +551,7 @@ function renderProfileCareer(person, profile) {
         ${step.detail ? `<p>${esc(step.detail)}</p>` : ''}
         ${profileLink(step.source.url, step.source.label)}
       </li>`).join('')}
-    </ol>` : ''}
-    ${careerPeriods ? renderCareerChart(careerPeriods, profilesData.profilesChecked ?? core.profilesChecked) : ''}`;
+    </ol>` : ''}`;
 }
 
 function renderProfileProposals(person, profile) {
@@ -539,11 +590,177 @@ function renderProfileMandates(person, profile) {
     : '<h4>Mandats et indemnités</h4><p>Aucun mandat détaillé dans cette fiche.</p>';
 }
 
+function renderProfileElections(person, profile) {
+  const history = profile.presidentialHistory ?? { runs: [] };
+  const runs = [...(history.runs ?? [])].sort((a, b) => b.year - a.year);
+  const attempts = [...(history.attempts ?? [])].sort((a, b) => b.year - a.year);
+  const fmtInt = new Intl.NumberFormat('fr-FR');
+  const fmtPct = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  if (!runs.length) {
+    return `<h4>Participations aux élections présidentielles</h4>
+      <div class="election-first-box">
+        <strong>Première candidature présidentielle officielle envisagée</strong>
+        <p>${esc(person.name)} n’a encore jamais figuré parmi les candidats officiels au premier tour d’une élection présidentielle française (avant 2027).</p>
+      </div>
+      ${attempts.length ? `<section class="election-attempts">
+        <h5>Tentatives précédentes (hors qualification au 1er tour)</h5>
+        <ul class="record-list">${attempts.map(a => `<li>
+          <p class="aux-meta">Présidentielle ${esc(a.year)} · Non qualifié(e) au 1er tour</p>
+          <p>${esc(a.detail)}</p>
+          ${profileLink(a.source.url, a.source.label)}
+        </li>`).join('')}</ul>
+      </section>` : ''}`;
+  }
+
+  const bestR1 = runs.reduce((best, r) => r.round1.percent > best.round1.percent ? r : best, runs[0]);
+  const r2Runs = runs.filter(r => r.round2);
+  const bestR2 = r2Runs.length ? r2Runs.reduce((best, r) => r.round2.percent > best.round2.percent ? r : best, r2Runs[0]) : null;
+  const oldest = runs[runs.length - 1];
+  const latest = runs[0];
+  const delta = runs.length > 1 ? latest.round1.percent - oldest.round1.percent : null;
+
+  return `<h4>Participations aux élections présidentielles</h4>
+    <div class="election-kpis">
+      <div class="vote-kpi">
+        <span>Candidatures officielles</span>
+        <strong>${runs.length} fois</strong>
+        <small>${runs.map(r => r.year).reverse().join(', ')}</small>
+      </div>
+      <div class="vote-kpi">
+        <span>Meilleur score (1er tour)</span>
+        <strong>${fmtPct.format(bestR1.round1.percent)} %</strong>
+        <small>En ${bestR1.year} (${bestR1.round1.rank}${bestR1.round1.rank === 1 ? 'er' : 'e'} / ${bestR1.round1.candidates})</small>
+      </div>
+      <div class="vote-kpi">
+        <span>Qualification au 2nd tour</span>
+        <strong>${r2Runs.length ? `${r2Runs.length} fois` : 'Aucune'}</strong>
+        <small>${bestR2 ? `Record : ${fmtPct.format(bestR2.round2.percent)} % (${bestR2.year})` : 'Éliminé(e) au 1er tour'}</small>
+      </div>
+      ${delta !== null ? `<div class="vote-kpi">
+        <span>Évolution 1er tour</span>
+        <strong class="${delta >= 0 ? 'pos-pour-text' : 'pos-contre-text'}">${delta >= 0 ? '+' : ''}${fmtPct.format(delta)} pt${Math.abs(delta) >= 2 ? 's' : ''}</strong>
+        <small>De ${oldest.year} à ${latest.year}</small>
+      </div>` : ''}
+    </div>
+
+    <ul class="election-list">
+      ${runs.map(run => {
+        const isFinalist = Boolean(run.round2);
+        const r1Width = Math.max(2, Math.min(100, run.round1.percent));
+        const r2Width = run.round2 ? Math.max(2, Math.min(100, run.round2.percent)) : 0;
+        return `<li class="election-card${isFinalist ? ' election-card-finalist' : ''}">
+          <div class="election-card-head">
+            <div class="election-year-wrap">
+              <span class="election-year">${esc(run.year)}</span>
+              <div>
+                <h5>Présidentielle ${esc(run.year)}</h5>
+                <p class="election-party">${esc(run.label)}</p>
+              </div>
+            </div>
+            <span class="support-badge ${isFinalist ? 'support-badge-current' : 'support-badge-cat'}">${esc(run.outcome)}</span>
+          </div>
+
+          <div class="election-round">
+            <div class="election-round-top">
+              <span class="election-round-label">1er tour</span>
+              <strong class="election-score">${fmtPct.format(run.round1.percent)} %</strong>
+              <span class="election-votes">${fmtInt.format(run.round1.votes)} voix · ${run.round1.rank}${run.round1.rank === 1 ? 'er' : 'e'} sur ${run.round1.candidates}</span>
+            </div>
+            <div class="election-bar-track" aria-hidden="true">
+              <span class="election-bar-fill" style="width:${r1Width}%;background:${esc(person.color)}"></span>
+            </div>
+          </div>
+
+          ${run.round2 ? `<div class="election-round election-round-two">
+            <div class="election-round-top">
+              <span class="election-round-label">2nd tour</span>
+              <strong class="election-score">${fmtPct.format(run.round2.percent)} %</strong>
+              <span class="election-votes">${fmtInt.format(run.round2.votes)} voix · ${esc(run.round2.result)}</span>
+            </div>
+            <div class="election-bar-track" aria-hidden="true">
+              <span class="election-bar-fill" style="width:${r2Width}%;background:${esc(person.color)}"></span>
+            </div>
+          </div>` : ''}
+
+          <p class="profile-record-source">
+            ${profileLink(run.source.url, run.source.label)}
+            ${run.sourceRound2 ? ` · ${profileLink(run.sourceRound2.url, run.sourceRound2.label)}` : ''}
+          </p>
+        </li>`;
+      }).join('')}
+    </ul>
+
+    ${attempts.length ? `<section class="election-attempts">
+      <h5>Autre tentative (hors qualification au 1er tour)</h5>
+      <ul class="record-list">${attempts.map(a => `<li>
+        <p class="aux-meta">Présidentielle ${esc(a.year)} · Non qualifié(e) au 1er tour</p>
+        <p>${esc(a.detail)}</p>
+        ${profileLink(a.source.url, a.source.label)}
+      </li>`).join('')}</ul>
+    </section>` : ''}
+    <p class="profile-note">Scores exprimés en pourcentage des suffrages exprimés, issus des résultats officiels proclamés par le Conseil constitutionnel et le ministère de l’Intérieur.</p>`;
+}
+
 function renderProfileBudget(person, profile) {
   const budget = profile.budget ?? [];
   return `<h4>Budget et mesures chiffrées</h4>
     ${budget.length ? `<p class="aux-note">Les montants correspondent aux périodes et périmètres indiqués par les sources.</p>
     <ul class="record-list">${budget.map(b => `<li><p class="aux-meta">${esc(b.kind)} · ${esc(b.period)}</p><h5>${esc(b.amount)}</h5><p>${esc(b.detail)}</p>${profileLink(b.source.url, b.source.label)}</li>`).join('')}</ul>` : '<p>Aucun chiffrage budgétaire documenté dans cette fiche.</p>'}`;
+}
+
+function renderProfileJustice(person, profile) {
+  const justice = profile.justice ?? { checked: '2026-11-27', items: [] };
+  const items = justice.items ?? [];
+  const checkedStr = justice.checked ? fmt(justice.checked) : '27/11/2026';
+
+  const statusTone = {
+    condamnation_definitive: 'definitive',
+    condamnation_recours: 'appeal',
+    enquete: 'inquiry',
+    classe: 'cleared'
+  };
+
+  const counts = {
+    definitive: items.filter(i => i.status === 'condamnation_definitive').length,
+    appeal: items.filter(i => i.status === 'condamnation_recours').length,
+    inquiry: items.filter(i => i.status === 'enquete').length,
+    cleared: items.filter(i => i.status === 'classe').length
+  };
+
+  const disclaimer = `<p class="justice-disclaimer"><strong>Présomption d’innocence :</strong> toute personne visée par une enquête, placée sous statut de témoin assisté, mise en examen ou ayant formé un appel ou un pourvoi en cassation demeure présumée innocente jusqu’à décision définitive. Relevé documentaire au ${esc(checkedStr)}.</p>`;
+
+  if (!items.length) {
+    return `<h4>Justice : condamnations et procédures</h4>
+      ${disclaimer}
+      <div class="justice-clean-box">
+        <strong>Aucune condamnation ni enquête pénale personnelle recensée</strong>
+        <p>À la date du ${esc(checkedStr)}, aucune condamnation pénale définitive ni enquête judiciaire personnelle notable n’est recensée dans les sources publiques pour ${esc(person.name)}.</p>
+      </div>`;
+  }
+
+  return `<h4>Justice : condamnations et procédures</h4>
+    ${disclaimer}
+    <div class="justice-summary-chips">
+      ${counts.definitive ? `<span class="justice-badge justice-badge-definitive">${counts.definitive} condamnation${counts.definitive > 1 ? 's' : ''} définitive${counts.definitive > 1 ? 's' : ''}</span>` : ''}
+      ${counts.appeal ? `<span class="justice-badge justice-badge-appeal">${counts.appeal} décision${counts.appeal > 1 ? 's' : ''} non définitive${counts.appeal > 1 ? 's' : ''} / recours</span>` : ''}
+      ${counts.inquiry ? `<span class="justice-badge justice-badge-inquiry">${counts.inquiry} enquête${counts.inquiry > 1 ? 's' : ''} / procédure${counts.inquiry > 1 ? 's' : ''} en cours</span>` : ''}
+      ${counts.cleared ? `<span class="justice-badge justice-badge-cleared">${counts.cleared} relaxe / non-lieu / clôture</span>` : ''}
+    </div>
+    <ul class="justice-list">
+      ${items.map(item => {
+        const tone = statusTone[item.status] ?? 'inquiry';
+        return `<li class="justice-card justice-card-${tone}">
+          <div class="justice-card-head">
+            <span class="justice-badge justice-badge-${tone}">${esc(item.statusLabel)}</span>
+            <span class="justice-date">${esc(item.date)}${item.court ? ' · ' + esc(item.court) : ''}</span>
+          </div>
+          <h5>${esc(item.title)}</h5>
+          <p>${esc(item.summary)}</p>
+          <p class="profile-record-source">${profileLink(item.source.url, item.source.label)}</p>
+        </li>`;
+      }).join('')}
+    </ul>`;
 }
 
 function supportStatusTone(status = '') {
@@ -653,6 +870,8 @@ const profilePanels = {
   parcours: renderProfileCareer,
   propositions: renderProfileProposals,
   mandats: renderProfileMandates,
+  elections: renderProfileElections,
+  justice: renderProfileJustice,
   budget: renderProfileBudget,
   soutiens: renderProfileSupports,
   votes: renderProfileVotes,
@@ -1733,12 +1952,339 @@ function wireVotes(person, profile) {
 }
 
 /* ===========================
+   LAZY LOAD: SONDAGES 2027
+   =========================== */
+let pollsPeriod = 'all';
+let pollsInstitute = 'all';
+let pollsScenario = 'all';
+let pollsHighlightCandidate = '';
+const pollsVisibleInChart = new Set(['lepen', 'melenchon', 'glucksmann', 'philippe', 'lisnard', 'attal']);
+
+function ensurePollsLoaded() {
+  if (pollsReady) {
+    renderPolls();
+    return Promise.resolve();
+  }
+  $('#pollsRanking').innerHTML = '<div class="empty">Chargement des sondages présidentielle 2027…</div>';
+  return loadDataset('polls').then(d => {
+    pollsData = d;
+    if (!pollsReady) {
+      pollsReady = true;
+      setupPolls();
+    } else {
+      renderPolls();
+    }
+  }).catch(() => {
+    $('#pollsRanking').innerHTML = '<div class="empty">Les sondages n’ont pas pu être chargés. Rechargez la page.</div>';
+  });
+}
+
+function setupPolls() {
+  $('#pollsMethodText').textContent = pollsData.methodNote || '';
+  const institutes = [...new Set(pollsData.polls.map(p => p.institute))].sort((a, b) => a.localeCompare(b, 'fr'));
+  $('#pollsInstituteFilters').innerHTML = '<button type="button" class="news-chip" data-polls-inst="all" aria-pressed="true">Tous (' + institutes.length + ')</button>' +
+    institutes.map(inst => `<button type="button" class="news-chip" data-polls-inst="${esc(inst)}" aria-pressed="false">${esc(inst)}</button>`).join('');
+
+  $('#pollsPeriodFilters').addEventListener('click', e => {
+    const btn = e.target.closest('[data-polls-period]');
+    if (!btn) return;
+    pollsPeriod = btn.dataset.pollsPeriod;
+    for (const b of $('#pollsPeriodFilters').querySelectorAll('[data-polls-period]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.pollsPeriod === pollsPeriod));
+    }
+    renderPolls();
+  });
+
+  $('#pollsInstituteFilters').addEventListener('click', e => {
+    const btn = e.target.closest('[data-polls-inst]');
+    if (!btn) return;
+    pollsInstitute = btn.dataset.pollsInst;
+    for (const b of $('#pollsInstituteFilters').querySelectorAll('[data-polls-inst]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.pollsInst === pollsInstitute));
+    }
+    renderPolls();
+  });
+
+  $('#pollsScenarioFilters').addEventListener('click', e => {
+    const btn = e.target.closest('[data-polls-scenario]');
+    if (!btn) return;
+    pollsScenario = btn.dataset.pollsScenario;
+    for (const b of $('#pollsScenarioFilters').querySelectorAll('[data-polls-scenario]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.pollsScenario === pollsScenario));
+    }
+    renderPolls();
+  });
+
+  $('#resetPolls').addEventListener('click', () => {
+    pollsPeriod = 'all';
+    pollsInstitute = 'all';
+    pollsScenario = 'all';
+    pollsHighlightCandidate = '';
+    for (const b of $('#pollsPeriodFilters').querySelectorAll('[data-polls-period]')) b.setAttribute('aria-pressed', String(b.dataset.pollsPeriod === 'all'));
+    for (const b of $('#pollsInstituteFilters').querySelectorAll('[data-polls-inst]')) b.setAttribute('aria-pressed', String(b.dataset.pollsInst === 'all'));
+    for (const b of $('#pollsScenarioFilters').querySelectorAll('[data-polls-scenario]')) b.setAttribute('aria-pressed', String(b.dataset.pollsScenario === 'all'));
+    renderPolls();
+  });
+
+  $('#sondages').addEventListener('click', e => {
+    const openProfile = e.target.closest('[data-open-candidate-profile]');
+    if (openProfile) {
+      const cid = openProfile.dataset.openCandidateProfile;
+      changeView('candidats');
+      ensureProfilesLoaded().then(() => {
+        showProfile(cid);
+        $('#candidats').scrollIntoView({ block: 'start' });
+      });
+      return;
+    }
+    const toggleChart = e.target.closest('[data-poll-chart-toggle]');
+    if (toggleChart) {
+      const cid = toggleChart.dataset.pollChartToggle;
+      if (pollsVisibleInChart.has(cid)) {
+        if (pollsVisibleInChart.size > 1) pollsVisibleInChart.delete(cid);
+      } else {
+        pollsVisibleInChart.add(cid);
+      }
+      renderPolls();
+      return;
+    }
+    const hlBtn = e.target.closest('[data-poll-highlight]');
+    if (hlBtn) {
+      const cid = hlBtn.dataset.pollHighlight;
+      pollsHighlightCandidate = pollsHighlightCandidate === cid ? '' : cid;
+      if (pollsHighlightCandidate) pollsVisibleInChart.add(cid);
+      renderPolls();
+    }
+  });
+
+  renderPolls();
+}
+
+function renderPolls() {
+  const allPolls = [...pollsData.polls].sort((a, b) => b.date.localeCompare(a.date));
+  const latestMs = allPolls.length ? Date.parse(allPolls[0].date) : Date.now();
+  const cutoff30d = latestMs - 30 * 86400000;
+
+  const filtered = allPolls.filter(p => {
+    if (pollsPeriod === '30d' && Date.parse(p.date) < cutoff30d) return false;
+    if (pollsInstitute !== 'all' && p.institute !== pollsInstitute) return false;
+    if (pollsScenario !== 'all' && p.scenario !== pollsScenario) return false;
+    return true;
+  });
+
+  const hasFilter = pollsPeriod !== 'all' || pollsInstitute !== 'all' || pollsScenario !== 'all' || Boolean(pollsHighlightCandidate);
+  $('#resetPolls').hidden = !hasFilter;
+  const instSet = new Set(filtered.map(p => p.institute));
+  $('#pollsSummary').textContent = filtered.length
+    ? `${filtered.length} sondage${filtered.length > 1 ? 's' : ''} sélectionné${filtered.length > 1 ? 's' : ''} (${instSet.size} institut${instSet.size > 1 ? 's' : ''}) · du ${fmt(filtered[filtered.length - 1].date)} au ${fmt(filtered[0].date)}`
+    : 'Aucun sondage ne correspond à ces filtres.';
+
+  if (!filtered.length) {
+    $('#pollsRanking').innerHTML = '<div class="empty"><h3>Aucun sondage dans cette sélection.</h3><p>Essayez d’élargir la période, l’institut ou le scénario.</p></div>';
+    $('#pollsChart').innerHTML = '';
+    $('#pollsList').innerHTML = '';
+    return;
+  }
+
+  // Compute averages per candidate across filtered polls
+  const stats = new Map();
+  for (const poll of filtered) {
+    for (const [cid, val] of Object.entries(poll.scores)) {
+      if (!stats.has(cid)) stats.set(cid, { cid, values: [], latest: null, latestDate: '' });
+      const s = stats.get(cid);
+      s.values.push(val);
+      if (poll.date >= s.latestDate) {
+        s.latestDate = poll.date;
+        s.latest = val;
+      }
+    }
+  }
+  const ranked = [...stats.values()].map(s => {
+    const sum = s.values.reduce((a, b) => a + b, 0);
+    return {
+      ...s,
+      avg: sum / s.values.length,
+      min: Math.min(...s.values),
+      max: Math.max(...s.values),
+      count: s.values.length
+    };
+  }).sort((a, b) => b.avg - a.avg || b.count - a.count);
+
+  const maxAvg = Math.max(...ranked.map(r => r.avg), 35);
+  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  // 1. Ranking block
+  $('#pollsRanking').innerHTML = `<section class="polls-panel-card" aria-label="Classement moyen des intentions de vote">
+    <div class="polls-panel-head">
+      <div>
+        <h3>Classement moyen · 1er tour</h3>
+        <p class="aux-note">Moyenne des intentions de vote sur les ${filtered.length} sondage${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}. Cliquez sur un candidat pour mettre en avant sa courbe ci-dessous.</p>
+      </div>
+      <span class="polls-period-pill">${pollsPeriod === '30d' ? '30 derniers jours' : 'Sept.–nov. 2026'}</span>
+    </div>
+    <ol class="polls-rank-list">
+      ${ranked.map((row, idx) => {
+        const person = candidate(row.cid);
+        if (!person) return '';
+        const pctWidth = Math.max(2, (row.avg / maxAvg) * 100);
+        const isHl = pollsHighlightCandidate === row.cid;
+        const rangeTxt = row.min === row.max ? `${fmt1.format(row.min)} %` : `${fmt1.format(row.min)} – ${fmt1.format(row.max)} %`;
+        const cutoff = idx === 1 ? '<li class="polls-cutoff" aria-hidden="true"><span>Seuil indicatif de qualification au 2nd tour (2 premiers)</span></li>' : '';
+        return `<li class="poll-rank-item${isHl ? ' is-highlighted' : ''}">
+          <button type="button" class="poll-rank-main" data-poll-highlight="${esc(row.cid)}" aria-pressed="${isHl}">
+            <span class="poll-rank-num">#${idx + 1}</span>
+            ${profilePortrait(person, true)}
+            <span class="poll-rank-info">
+              <strong>${esc(person.name)}</strong>
+              <small>${esc(person.party)}</small>
+            </span>
+            <span class="poll-rank-bar-wrap">
+              <span class="poll-rank-track" aria-hidden="true">
+                <span class="poll-rank-fill" style="width:${pctWidth.toFixed(1)}%;background:${esc(person.color)}"></span>
+              </span>
+              <span class="poll-rank-meta">Fourchette : ${rangeTxt} · ${row.count}/${filtered.length} sondage${row.count > 1 ? 's' : ''}</span>
+            </span>
+            <span class="poll-rank-score">${fmt1.format(row.avg)} %</span>
+          </button>
+          <button type="button" class="poll-profile-link" data-open-candidate-profile="${esc(row.cid)}" title="Voir la fiche de ${esc(person.name)}">Fiche →</button>
+        </li>${cutoff}`;
+      }).join('')}
+    </ol>
+  </section>`;
+
+  // 2. SVG Evolution Chart
+  const chrono = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
+  const chartCandidates = ranked.slice(0, 10).map(r => r.cid);
+  const activeSeries = chartCandidates.filter(cid => pollsVisibleInChart.has(cid));
+
+  if (chrono.length >= 2) {
+    const W = 820, H = 290, padL = 44, padR = 96, padT = 20, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const times = chrono.map(p => Date.parse(p.date));
+    const minT = Math.min(...times), maxT = Math.max(...times);
+    const spanT = Math.max(maxT - minT, 86400000);
+    const maxY = 40;
+    const xOf = dateStr => padL + ((Date.parse(dateStr) - minT) / spanT) * plotW;
+    const yOf = val => padT + plotH - (Math.min(val, maxY) / maxY) * plotH;
+
+    const gridLines = [0, 10, 20, 30, 40].map(v => {
+      const y = yOf(v);
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e3ebe5" stroke-dasharray="${v === 0 ? '' : '3 3'}"/>
+        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="polls-axis-text">${v} %</text>`;
+    }).join('');
+
+    const uniqueDates = [...new Set(chrono.map(p => p.date))];
+    const tickIndexes = uniqueDates.length <= 5
+      ? uniqueDates.map((_, i) => i)
+      : [0, Math.floor((uniqueDates.length - 1) / 3), Math.floor((2 * (uniqueDates.length - 1)) / 3), uniqueDates.length - 1];
+    const xTicks = [...new Set(tickIndexes)].map(i => {
+      const d = uniqueDates[i];
+      const x = xOf(d);
+      const lbl = new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+      return `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" class="polls-axis-text">${esc(lbl)}</text>`;
+    }).join('');
+
+    const seriesSvg = activeSeries.map(cid => {
+      const person = candidate(cid);
+      if (!person) return '';
+      const pts = chrono.filter(p => p.scores[cid] !== undefined).map(p => ({
+        x: xOf(p.date),
+        y: yOf(p.scores[cid]),
+        val: p.scores[cid],
+        poll: p
+      }));
+      if (!pts.length) return '';
+      const dimmed = pollsHighlightCandidate && pollsHighlightCandidate !== cid;
+      const strokeW = pollsHighlightCandidate === cid ? 3.5 : 2.3;
+      const opacity = dimmed ? 0.2 : 0.95;
+      const dAttr = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
+      const lastPt = pts[pts.length - 1];
+      const shortName = person.name.split(' ').slice(-1)[0];
+      return `<g opacity="${opacity}">
+        ${pts.length > 1 ? `<path d="${dAttr}" fill="none" stroke="${esc(person.color)}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+        ${pts.map(pt => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${pollsHighlightCandidate === cid ? 4.8 : 3.6}" fill="${esc(person.color)}" stroke="#fff" stroke-width="1.4"><title>${esc(person.name)} · ${fmt1.format(pt.val)} % (${esc(pt.poll.institute)}, ${esc(pt.poll.fieldwork)})</title></circle>`).join('')}
+        <text x="${(lastPt.x + 7).toFixed(1)}" y="${(lastPt.y + 4).toFixed(1)}" class="polls-end-label" fill="${esc(person.color)}">${esc(shortName)} ${fmt1.format(lastPt.val)}%</text>
+      </g>`;
+    }).join('');
+
+    $('#pollsChart').innerHTML = `<section class="polls-panel-card" aria-label="Évolution des intentions de vote dans le temps">
+      <div class="polls-panel-head">
+        <div>
+          <h3>Évolution dans le temps</h3>
+          <p class="aux-note">Survolez les points pour voir l’institut et la date. Cliquez sur un candidat dans la légende pour afficher ou masquer sa courbe.</p>
+        </div>
+      </div>
+      <div class="polls-chart-legend" role="group" aria-label="Afficher ou masquer un candidat sur la courbe">
+        ${chartCandidates.map(cid => {
+          const person = candidate(cid);
+          if (!person) return '';
+          const on = pollsVisibleInChart.has(cid);
+          return `<button type="button" class="poll-legend-chip" data-poll-chart-toggle="${esc(cid)}" aria-pressed="${on}" style="--candidate:${esc(person.color)}">
+            <i></i><span>${esc(person.name)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="polls-svg-wrap">
+        <svg class="polls-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe d’évolution des intentions de vote 2026">
+          ${gridLines}
+          ${xTicks}
+          ${seriesSvg}
+        </svg>
+      </div>
+    </section>`;
+  } else {
+    $('#pollsChart').innerHTML = '<section class="polls-panel-card"><p class="aux-note">Sélectionnez au moins deux sondages à des dates différentes pour afficher la courbe d’évolution.</p></section>';
+  }
+
+  // 3. Chronological poll cards
+  $('#pollsList').innerHTML = filtered.map(poll => {
+    const entries = Object.entries(poll.scores).sort((a, b) => b[1] - a[1]);
+    const maxScore = Math.max(...entries.map(e => e[1]), 35);
+    return `<article class="poll-card">
+      <header class="poll-card-head">
+        <div>
+          <div class="poll-card-badges">
+            <span class="news-tag">${esc(poll.institute)}</span>
+            <span class="poll-scenario-badge">${poll.scenario === 'large' ? 'Offre large' : 'Offre resserrée'}</span>
+          </div>
+          <h4>${esc(poll.institute)} pour ${esc(poll.sponsor)}</h4>
+          <p class="poll-card-meta">Terrain : <strong>${esc(poll.fieldwork)}</strong> · Échantillon : <strong>${poll.sample.toLocaleString('fr-FR')} inscrits</strong> · Marge : ${esc(poll.margin)}</p>
+          <p class="poll-card-hyp">${esc(poll.hypothesis)}</p>
+        </div>
+        <time class="poll-card-date" datetime="${esc(poll.date)}">${fmt(poll.date)}</time>
+      </header>
+      <ul class="poll-scores-grid">
+        ${entries.map(([cid, val]) => {
+          const person = candidate(cid);
+          if (!person) return '';
+          const w = Math.max(3, (val / maxScore) * 100);
+          return `<li class="poll-score-row">
+            <span class="poll-score-name"><i style="background:${esc(person.color)}"></i>${esc(person.name)}</span>
+            <span class="poll-score-bar"><i style="width:${w.toFixed(1)}%;background:${esc(person.color)}"></i></span>
+            <strong>${fmt1.format(val)} %</strong>
+          </li>`;
+        }).join('')}
+      </ul>
+      <div class="poll-card-sources">
+        ${profileLink(poll.source.url, poll.source.label)}
+        ${poll.notice && poll.notice.url !== poll.source.url ? ` · ${profileLink(poll.notice.url, poll.notice.label)}` : ''}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ===========================
    ROUTING & BOOTSTRAP
    =========================== */
 function tabFromUrl() {
   const url = new URL(window.location.href);
   const fragmentTab = url.hash.startsWith('#tab=') ? url.hash.slice(5) : null;
   const tab = fragmentTab ?? url.searchParams.get('tab');
+  if (tab === 'compare') {
+    proposalMode = 'table';
+    proposalModeManual = true;
+    return 'explore';
+  }
   return tabs.has(tab) ? tab : 'explore';
 }
 
@@ -1797,10 +2343,23 @@ document.addEventListener('click', e => {
   }
 
   const v = e.target.closest('[data-view]');
-  if (v) changeView(v.dataset.view);
+  if (v) {
+    changeView(v.dataset.view);
+    if (v.closest('footer')) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const pm = e.target.closest('[data-proposal-mode]');
+  if (pm) {
+    proposalMode = pm.dataset.proposalMode;
+    proposalModeManual = true;
+    render();
+    return;
+  }
   const c = e.target.closest('[data-candidate]');
   if (c) {
     selected.has(c.dataset.candidate) ? selected.delete(c.dataset.candidate) : selected.add(c.dataset.candidate);
+    if (!proposalModeManual) {
+      proposalMode = selected.size >= 2 ? 'table' : 'cards';
+    }
     render();
   }
   const t = e.target.closest('[data-theme]');
@@ -1820,6 +2379,7 @@ $('#search').addEventListener('input', e => { query = e.target.value; render(); 
 $('#sourceType').addEventListener('change', e => { sourceType = e.target.value; render(); });
 $('#reset').addEventListener('click', () => {
   selected.clear(); theme = 'all'; query = ''; sourceType = 'all';
+  proposalMode = 'cards'; proposalModeManual = false;
   $('#search').value = ''; $('#sourceType').value = 'all'; $('#proposalCandidateSearch').value = '';
   renderProposalCandidates(); render();
 });
@@ -1839,6 +2399,29 @@ $('#export').addEventListener('click', () => {
 });
 
 renderNavigation();
+
+const scrollTopBtn = $('#scrollTopBtn');
+if (scrollTopBtn) {
+  let scrollTicking = false;
+  const syncScrollTop = () => {
+    const show = window.scrollY > 320;
+    scrollTopBtn.classList.toggle('is-visible', show);
+    scrollTopBtn.setAttribute('aria-hidden', String(!show));
+    scrollTopBtn.tabIndex = show ? 0 : -1;
+    scrollTicking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(syncScrollTop);
+    }
+  }, { passive: true });
+  scrollTopBtn.addEventListener('click', () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+  syncScrollTop();
+}
 
 loadDataset('core').then(d => {
   core = d;
