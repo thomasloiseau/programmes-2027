@@ -1,7 +1,7 @@
 'use strict';
 
-const DATA_VERSION = 'sondages-compare-2027';
-const tabs = new Set(['explore', 'faq', 'candidats', 'quiz', 'actualites', 'sondages', 'sources', 'saved']);
+const DATA_VERSION = 'election-guide-2027';
+const tabs = new Set(['explore', 'faq', 'candidats', 'quiz', 'actualites', 'sondages', 'election', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 
 const cache = {};
@@ -83,10 +83,11 @@ function card(p) {
 }
 
 function renderNavigation() {
-  $('.hero').hidden = ['candidats', 'quiz', 'actualites', 'sondages'].includes(view);
+  $('.hero').hidden = ['candidats', 'quiz', 'actualites', 'sondages', 'election'].includes(view);
   $('#quiz').hidden = view !== 'quiz';
   $('#actualites').hidden = view !== 'actualites';
   $('#sondages').hidden = view !== 'sondages';
+  $('#election').hidden = view !== 'election';
   $('#workspace').hidden = !['explore', 'saved'].includes(view);
   $('#faq').hidden = view !== 'faq';
   $('#candidats').hidden = view !== 'candidats';
@@ -104,6 +105,7 @@ function render() {
   if (view === 'candidats') { ensureProfilesLoaded(); return; }
   if (view === 'actualites') { ensureNewsLoaded(); return; }
   if (view === 'sondages') { ensurePollsLoaded(); return; }
+  if (view === 'election') { renderElectionGuide(); return; }
   if (!['explore', 'saved'].includes(view)) return;
 
   const isCompare = view === 'explore' && proposalMode === 'table';
@@ -590,15 +592,47 @@ function renderProfileMandates(person, profile) {
     : '<h4>Mandats et indemnités</h4><p>Aucun mandat détaillé dans cette fiche.</p>';
 }
 
+function renderParrainagesCard(person, history) {
+  const parr = history?.parrainages2027 ?? { officialCount: 0, target: 500, declaredPromises: null };
+  const hasDeclared = Number.isFinite(parr.declaredPromises) && parr.declaredPromises > 0;
+  const pct = hasDeclared ? Math.min(100, Math.round((parr.declaredPromises / (parr.target || 500)) * 100)) : 0;
+
+  return `<section class="parrainages-box" aria-label="Parrainages présidentielle 2027">
+    <div class="parrainages-head">
+      <div>
+        <h5>Parrainages 2027 (seuil : 500 signatures d’élus)</h5>
+        <p class="aux-note">Collecte officielle ouverte début février 2027 (clôture le 12 mars 2027 à 18 h) · <strong>0 parrainage officiel validé</strong> par le Conseil constitutionnel à ce jour.</p>
+      </div>
+      <span class="support-badge support-badge-prev">${hasDeclared ? 'Promesses déclaratives' : 'Collecte non ouverte'}</span>
+    </div>
+    ${hasDeclared ? `
+      <div class="parrainages-meter">
+        <div class="parrainages-meter-top">
+          <strong>${esc(parr.declaredLabel)}</strong>
+          <span>${pct} % du seuil théorique de 500</span>
+        </div>
+        <div class="parrainages-track" aria-hidden="true">
+          <span class="parrainages-fill" style="width:${pct}%"></span>
+        </div>
+        <p class="parrainages-note">${esc(parr.note)}</p>
+        ${parr.source ? `<p class="profile-record-source">${profileLink(parr.source.url, parr.source.label)}</p>` : ''}
+      </div>
+    ` : `<p class="parrainages-note">Aucun compteur déclaratif chiffré publié par l’équipe de ${esc(person.name)} à ce stade. Le décompte officiel et nominatif du Conseil constitutionnel débutera en février 2027.</p>`}
+    <p class="parrainages-cta"><button type="button" class="owner-jump-btn" data-view="election">Consulter le calendrier complet et les règles des parrainages →</button></p>
+  </section>`;
+}
+
 function renderProfileElections(person, profile) {
   const history = profile.presidentialHistory ?? { runs: [] };
   const runs = [...(history.runs ?? [])].sort((a, b) => b.year - a.year);
   const attempts = [...(history.attempts ?? [])].sort((a, b) => b.year - a.year);
   const fmtInt = new Intl.NumberFormat('fr-FR');
   const fmtPct = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const parrBlock = renderParrainagesCard(person, history);
 
   if (!runs.length) {
-    return `<h4>Participations aux élections présidentielles</h4>
+    return `${parrBlock}
+      <h4>Participations aux élections présidentielles précédentes</h4>
       <div class="election-first-box">
         <strong>Première candidature présidentielle officielle envisagée</strong>
         <p>${esc(person.name)} n’a encore jamais figuré parmi les candidats officiels au premier tour d’une élection présidentielle française (avant 2027).</p>
@@ -620,7 +654,8 @@ function renderProfileElections(person, profile) {
   const latest = runs[0];
   const delta = runs.length > 1 ? latest.round1.percent - oldest.round1.percent : null;
 
-  return `<h4>Participations aux élections présidentielles</h4>
+  return `${parrBlock}
+    <h4>Participations aux élections présidentielles précédentes</h4>
     <div class="election-kpis">
       <div class="vote-kpi">
         <span>Candidatures officielles</span>
@@ -2274,6 +2309,137 @@ function renderPolls() {
 }
 
 /* ===========================
+   GUIDE ÉLECTION 2027
+   =========================== */
+let electionGuideRendered = false;
+
+const electionMilestones = [
+  {
+    start: '2026-01-01',
+    end: '2027-02-06',
+    dateLabel: 'Jusqu’à début février 2027',
+    phase: 'Pré-campagne',
+    title: 'Déclarations de candidatures et recueil de promesses de parrainages',
+    detail: 'Les candidats structurant leur programme sollicitent des promesses d’engagement auprès des 42 000 élus habilités. Aucun parrainage n’est encore validé officiellement par le Conseil constitutionnel.'
+  },
+  {
+    start: '2027-02-07',
+    end: '2027-03-11',
+    dateLabel: 'Début février 2027 (au plus tard ~7 fév.)',
+    phase: 'Parrainages',
+    title: 'Décret de convocation des électeurs et ouverture des parrainages',
+    detail: 'Dès le lendemain de la publication du décret, les formulaires officiels sont envoyés aux élus. Le Conseil constitutionnel publie deux fois par semaine le compteur officiel et nominatif des signatures validées.'
+  },
+  {
+    start: '2027-03-12',
+    end: '2027-03-12',
+    dateLabel: 'Vendredi 12 mars 2027',
+    phase: 'Échéance clé',
+    title: 'Clôture des parrainages (18 h) et date limite d’inscription sur les listes électorales',
+    detail: 'Les 500 parrainages (issus d’au moins 30 départements/collectivités, 50 max par département) doivent parvenir au Conseil constitutionnel avant 18 h. C’est également la date limite générale pour s’inscrire sur les listes électorales.'
+  },
+  {
+    start: '2027-03-16',
+    end: '2027-04-04',
+    dateLabel: '16 mars – 4 avril 2027',
+    phase: 'Médias · Arcom',
+    title: 'Période d’équité des temps de parole',
+    detail: 'Les chaînes de télévision, radios et grands créateurs de contenu politique visés par l’Arcom doivent assurer un accès équitable à l’antenne en fonction de la représentativité et de la dynamique des candidats.'
+  },
+  {
+    start: '2027-03-13',
+    end: '2027-03-26',
+    dateLabel: 'Au plus tard le 26 mars 2027',
+    phase: 'Validation',
+    title: 'Publication de la liste officielle des candidats',
+    detail: 'Après contrôle des parrainages et des déclarations de patrimoine (transmises à la HATVP), le Conseil constitutionnel arrête et publie au Journal officiel la liste définitive des candidats admis au premier tour.'
+  },
+  {
+    start: '2027-04-05',
+    end: '2027-04-16',
+    dateLabel: '5 avril – 16 avril 2027',
+    phase: 'Campagne officielle',
+    title: 'Campagne électorale officielle et égalité stricte des temps de parole',
+    detail: 'Diffusion des clips de campagne officiels, affichage sur panneaux réservés et application stricte de l’égalité des temps de parole et d’antenne contrôlée par l’Arcom. Fin de la campagne officielle le vendredi 16 avril à minuit.'
+  },
+  {
+    start: '2027-04-18',
+    end: '2027-04-18',
+    dateLabel: 'Dimanche 18 avril 2027',
+    phase: 'Scrutin · 1er tour',
+    title: 'Premier tour de l’élection présidentielle',
+    detail: 'Vote en métropole de 8 h à 19 h (jusqu’à 20 h dans les grandes villes) ; vote anticipé le samedi 17 avril dans certains territoires ultramarins et aux Amériques. Les deux candidats arrivés en tête se qualifient pour le second tour.'
+  },
+  {
+    start: '2027-05-02',
+    end: '2027-05-02',
+    dateLabel: 'Dimanche 2 mai 2027',
+    phase: 'Scrutin · 2nd tour',
+    title: 'Second tour de l’élection présidentielle',
+    detail: 'Précédé du traditionnel débat télévisé d’entre-deux-tours et de la campagne officielle du second tour. Vote anticipé le samedi 1er mai dans les territoires concernés par le décalage horaire.'
+  },
+  {
+    start: '2027-05-03',
+    end: '2027-05-13',
+    dateLabel: 'Au plus tard le 13 mai 2027',
+    phase: 'Investiture',
+    title: 'Proclamation officielle et passation de pouvoir',
+    detail: 'Le Conseil constitutionnel proclame les résultats définitifs. Le mandat du président sortant s’achevant le 13 mai 2027 à minuit, l’investiture du nouveau président (ou de la nouvelle présidente) intervient au plus tard à cette date.'
+  }
+];
+
+function renderElectionGuide() {
+  if (electionGuideRendered) return;
+  electionGuideRendered = true;
+
+  const today = new Date();
+  const todayStr = today.toISOString().slice(0, 10);
+  const daysUntil = dateStr => Math.ceil((Date.parse(dateStr + 'T08:00:00') - today.getTime()) / 86400000);
+  const fmtDays = d => d > 0 ? `Dans ${d} jour${d > 1 ? 's' : ''}` : d === 0 ? 'Aujourd’hui' : `Passé (${Math.abs(d)} j)`;
+
+  $('#electionCountdown').innerHTML = `
+    <div class="vote-kpi">
+      <span>1er tour</span>
+      <strong>18 avril 2027</strong>
+      <small>${esc(fmtDays(daysUntil('2027-04-18')))} · 17 avril outre-mer</small>
+    </div>
+    <div class="vote-kpi">
+      <span>2nd tour</span>
+      <strong>2 mai 2027</strong>
+      <small>${esc(fmtDays(daysUntil('2027-05-02')))} · 1er mai outre-mer</small>
+    </div>
+    <div class="vote-kpi">
+      <span>Parrainages &amp; listes</span>
+      <strong>12 mars 2027</strong>
+      <small>${esc(fmtDays(daysUntil('2027-03-12')))} · Date limite (18 h)</small>
+    </div>
+    <div class="vote-kpi">
+      <span>Passation de pouvoir</span>
+      <strong>≤ 13 mai 2027</strong>
+      <small>Fin du mandat en cours à minuit</small>
+    </div>`;
+
+  $('#electionStepsList').innerHTML = electionMilestones.map((step, i) => {
+    let state = 'upcoming';
+    let stateLabel = 'À venir';
+    if (todayStr > step.end) { state = 'done'; stateLabel = 'Passée'; }
+    else if (todayStr >= step.start && todayStr <= step.end) { state = 'current'; stateLabel = 'Étape en cours'; }
+    return `<li class="election-step election-step-${state}">
+      <div class="election-step-num">${i + 1}</div>
+      <div class="election-step-body">
+        <div class="election-step-top">
+          <span class="election-step-date">${esc(step.dateLabel)}</span>
+          <span class="election-step-phase">${esc(step.phase)}</span>
+          <span class="election-step-state election-state-${state}">${esc(stateLabel)}</span>
+        </div>
+        <h4>${esc(step.title)}</h4>
+        <p>${esc(step.detail)}</p>
+      </div>
+    </li>`;
+  }).join('');
+}
+
+/* ===========================
    ROUTING & BOOTSTRAP
    =========================== */
 function tabFromUrl() {
@@ -2345,7 +2511,7 @@ document.addEventListener('click', e => {
   const v = e.target.closest('[data-view]');
   if (v) {
     changeView(v.dataset.view);
-    if (v.closest('footer')) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (v.closest('footer, #candidateProfile')) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   const pm = e.target.closest('[data-proposal-mode]');
   if (pm) {

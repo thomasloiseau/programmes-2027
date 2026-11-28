@@ -223,7 +223,19 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": 500,
+          "declaredLabel": "~500 promesses revendiquées",
+          "updated": "2026-11-27",
+          "note": "Revendique l’atteinte du seuil symbolique des 500 promesses de parrainages auprès des élus. Chiffre déclaratif non vérifié par le Conseil constitutionnel.",
+          "source": {
+            "label": "LCP · Où en sont les candidats dans la récolte des 500 parrainages (nov. 2026)",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-ou-en-sont-les-candidats-dans-leur-recolte-des-500-parrainages"
+          }
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -790,7 +802,19 @@
               "url": "https://www.archives-resultats-elections.interieur.gouv.fr/resultats/PR2012/FE.php"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": 210,
+          "declaredLabel": "200 à 220 promesses revendiquées",
+          "updated": "2026-11-27",
+          "note": "Le mouvement indique avoir dépassé la barre des 200 promesses d’élus fin novembre 2026. Chiffre déclaratif non vérifié par le Conseil constitutionnel.",
+          "source": {
+            "label": "LCP · Où en sont les candidats dans la récolte des 500 parrainages (nov. 2026)",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-ou-en-sont-les-candidats-dans-leur-recolte-des-500-parrainages"
+          }
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -1130,7 +1154,19 @@
               "url": "https://www.archives-resultats-elections.interieur.gouv.fr/resultats/PR2012/FE.php"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": 400,
+          "declaredLabel": "> 400 promesses revendiquées",
+          "updated": "2026-11-27",
+          "note": "Son équipe indique disposer de plus de 400 engagements assurés d’élus (objectif supérieur aux 622 parrainages validés en 2022). Chiffre déclaratif.",
+          "source": {
+            "label": "LCP · Où en sont les candidats dans la récolte des 500 parrainages (nov. 2026)",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-ou-en-sont-les-candidats-dans-leur-recolte-des-500-parrainages"
+          }
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -1422,7 +1458,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -1707,7 +1749,13 @@
       ],
       "voteNote": "Le comparateur reprend les mentions individuelles du fichier ouvert de la XIVe législature. Les résultats collectifs ne permettent pas d’attribuer automatiquement un vote à Édouard Philippe.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -1848,7 +1896,13 @@
       "voteNote": "Aucun mandat de député documenté sur cette fiche.",
       "programmeNote": "Les propositions de Teddy Riner sont présentées à partir de ses premières déclarations de campagne et des entretiens disponibles.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -2098,7 +2152,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -2332,7 +2392,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -2525,7 +2591,13 @@
       ],
       "voteNote": "Aucun mandat de député documenté sur cette fiche.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "justice": {
         "checked": "2026-11-27",
@@ -2661,7 +2733,13 @@
               "url": "https://www.archives-resultats-elections.interieur.gouv.fr/resultats/PR2012/FE.php"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1970-02-23",
       "birthPlace": "Peyrins (Drôme)",
@@ -2851,7 +2929,13 @@
               "url": "https://www.vie-publique.fr/en-bref/283576-presidentielle-2022-la-liste-des-parrainages-valides"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1957-09-14",
       "birthPlace": "Paris",
@@ -3020,7 +3104,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1973-03-23",
       "birthPlace": "Paris",
@@ -3167,7 +3257,13 @@
       ],
       "programmeNote": "Le Projet France réunit des orientations sur l’énergie, la protection sociale, la sécurité et l’organisation territoriale.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1976-04-28",
       "birthPlace": "Strasbourg (Bas-Rhin)",
@@ -3354,7 +3450,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1965-03-21",
       "birthPlace": "Châlons-en-Champagne (Marne)",
@@ -3544,7 +3646,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1973-02-21",
       "birthPlace": "Clichy (Hauts-de-Seine)",
@@ -3652,7 +3760,13 @@
       ],
       "programmeNote": "Les Ruches proposent une réforme des institutions centrée sur la démocratie directe. Leur projet prévoit aussi des mesures sur les médias et les biens publics.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1989-08-26",
       "birthPlace": "Estepona (Espagne)",
@@ -3813,7 +3927,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1963-06-02",
       "birthPlace": "Senlis (Oise)",
@@ -3967,7 +4087,19 @@
               "url": "https://fr.wikipedia.org/wiki/Dominique_de_Villepin"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": 300,
+          "declaredLabel": "~300 promesses évoquées",
+          "updated": "2026-11-27",
+          "note": "Estimation communiquée par son entourage. Chiffre déclaratif non vérifié par le Conseil constitutionnel.",
+          "source": {
+            "label": "LCP · Où en sont les candidats dans la récolte des 500 parrainages (nov. 2026)",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-ou-en-sont-les-candidats-dans-leur-recolte-des-500-parrainages"
+          }
+        }
       },
       "birthDate": "1953-11-14",
       "birthPlace": "Rabat (Maroc)",
@@ -4209,7 +4341,13 @@
               "url": "https://www.archives-resultats-elections.interieur.gouv.fr/resultats/PR2012/FE.php"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1961-03-07",
       "birthPlace": "Paris",
@@ -4305,7 +4443,13 @@
       ],
       "programmeNote": "Les sources consultées documentent l’annonce de candidature. Aucun programme détaillé n’a été identifié pour établir des propositions par thème.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1969-08-23",
       "birthPlace": "Nantua (Ain)",
@@ -4397,7 +4541,13 @@
               "url": "https://www.vie-publique.fr/en-bref/283576-presidentielle-2022-la-liste-des-parrainages-valides"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1988-01-02",
       "birthPlace": "Tournon-sur-Rhône (Ardèche)",
@@ -4489,7 +4639,13 @@
               "url": "https://www.vie-publique.fr/en-bref/283576-presidentielle-2022-la-liste-des-parrainages-valides"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1987-01-02",
       "birthPlace": "Sarcelles (Val-d’Oise)",
@@ -4596,7 +4752,13 @@
       ],
       "programmeNote": "Le dépliant de campagne du NPA-Révolutionnaires présente des revendications économiques et sociales.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthYear": 1995,
       "birthNote": "Née en 1995 (date exacte et lieu non documentés publiquement)",
@@ -4672,7 +4834,13 @@
       ],
       "programmeNote": "Les premières orientations ont été présentées dans un communiqué de candidature puis rapportées par la presse.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1958-08-08",
       "birthPlace": "Bayonne (Pyrénées-Atlantiques)",
@@ -4793,7 +4961,13 @@
       ],
       "programmeNote": "Les premières mesures du Parti animaliste portent sur le statut des animaux, les pratiques d’élevage et leur protection.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthYear": 1978,
       "birthNote": "Née en 1978 (48 ans en 2026 · lieu non précisé publiquement)",
@@ -4861,7 +5035,13 @@
       ],
       "programmeNote": "La candidature porte sur les institutions et la participation directe des citoyens.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthYear": 1999,
       "birthNote": "Né vers 1999 (27 ans en 2026 · lieu non précisé publiquement)",
@@ -4968,7 +5148,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthNote": "Date de naissance non publiée publiquement",
       "birthPlace": "Originaire de Paillart (Oise)",
@@ -5026,7 +5212,13 @@
       ],
       "programmeNote": "Le programme de Trajectoire propose un processus pour élaborer puis adopter une nouvelle Constitution.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthYear": 2006,
       "birthNote": "Né vers 2006 (20 ans en 2026)",
@@ -5124,7 +5316,13 @@
               "url": "https://www.vie-publique.fr/en-bref/283576-presidentielle-2022-la-liste-des-parrainages-valides"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1981-10-24",
       "birthPlace": "Croix (Nord)",
@@ -5241,7 +5439,13 @@
         }
       ],
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1973-04-19",
       "birthPlace": "Saint-Rémy (Saône-et-Loire)",
@@ -5350,7 +5554,19 @@
       ],
       "programmeNote": "Les mesures publiées à son entrée en campagne portent principalement sur l’agriculture, l’approvisionnement alimentaire et le commerce.",
       "presidentialHistory": {
-        "runs": []
+        "runs": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": 250,
+          "declaredLabel": "~250 engagements annoncés",
+          "updated": "2026-11-27",
+          "note": "Annonce fin novembre 2026 avoir atteint la moitié du chemin auprès des élus. Chiffre déclaratif non vérifié par le Conseil constitutionnel.",
+          "source": {
+            "label": "Parlons Politique · Récolte des parrainages (nov. 2026)",
+            "url": "https://www.parlons-politique.fr/elections/pour-les-electeurs-lacces-au-premier-tour-depend-aussi-de-la-repartition-des-signatures-dans-tout-le-pays_31793/"
+          }
+        }
       },
       "birthDate": "1975-04-15",
       "birthPlace": "Paris",
@@ -5568,7 +5784,13 @@
               "url": "https://www.conseil-constitutionnel.fr/decision/2022/2022195PDR.htm"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null,
+          "updated": "2026-11-27"
+        }
       },
       "birthDate": "1969-04-16",
       "birthPlace": "Béthune (Pas-de-Calais)",
@@ -5777,7 +5999,19 @@
               "url": "https://www.conseil-constitutionnel.fr/decision/2022/2022195PDR.htm"
             }
           }
-        ]
+        ],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": 350,
+          "declaredLabel": "~350 promesses évoquées",
+          "updated": "2026-11-27",
+          "note": "Estimation officieuse communiquée par son camp à l’automne 2026. Chiffre déclaratif non vérifié par le Conseil constitutionnel.",
+          "source": {
+            "label": "LCP · Où en sont les candidats dans la récolte des 500 parrainages (nov. 2026)",
+            "url": "https://lcp.fr/actualites/presidentielle-2027-ou-en-sont-les-candidats-dans-leur-recolte-des-500-parrainages"
+          }
+        }
       },
       "birthDate": "1958-08-31",
       "birthPlace": "Montreuil (Seine-Saint-Denis)",
