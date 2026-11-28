@@ -2306,6 +2306,114 @@
       ],
       "source": { "label": "Budget.gouv.fr & Vie-publique · Lois de finances initiales 2017–2026", "url": "https://www.budget.gouv.fr/" }
     },
+    "publicPowers": {
+      "intro": "Comparaison sur quatre quinquennats (2007–2026) des budgets annuels des grandes institutions (Présidence de la République, Assemblée nationale, Sénat), des effectifs des cabinets ministériels et des indemnités mensuelles officielles. Cumulés, la mission « Pouvoirs publics » (~1,15 Md€) et les cabinets ministériels (~0,16 Md€ estimés) représentent environ 0,3 % du budget général de l’État.",
+      "terms": [
+        {
+          "id": "sarkozy",
+          "label": "Nicolas SARKOZY",
+          "period": "2007–2012",
+          "yearsLabel": "Exercices 2007–2011",
+          "color": "#3b6998",
+          "highlight": "Création du budget unifié de l’Élysée (2008) et hausse du salaire présidentiel (2007) ; dotations AN/Sénat stables."
+        },
+        {
+          "id": "hollande",
+          "label": "François HOLLANDE",
+          "period": "2012–2017",
+          "yearsLabel": "Exercices 2012–2016",
+          "color": "#b85c72",
+          "highlight": "Baisse de −30 % des salaires de l’exécutif (2012), baisse de −3 % puis gel des dotations AN/Sénat ; Élysée à ~101 M€."
+        },
+        {
+          "id": "macron1",
+          "label": "Emmanuel MACRON I",
+          "period": "2017–2022",
+          "yearsLabel": "Exercices 2017–2021",
+          "color": "#2a7b5f",
+          "highlight": "Plafonnement strict des cabinets en 2017 (233 conseillers) puis pic en 2021 (570) ; maintien du gel AN/Sénat jusqu’en 2021."
+        },
+        {
+          "id": "macron2",
+          "label": "Emmanuel MACRON II",
+          "period": "2022–2026",
+          "yearsLabel": "Exercices 2022–2026",
+          "color": "#c27838",
+          "highlight": "Reprise de l’indexation inflation (2022–2024 : AN 607,7 M€, Sénat 353,5 M€, Élysée ~124 M€), puis gel volontaire en 2025 et 2026."
+        }
+      ],
+      "annual": [
+        { "year": 2007, "term": "sarkozy", "elysee": null, "assemblee": 533.9, "senat": 327.7, "cabinets": 484, "note": "Avant la création du budget unifié de l’Élysée (2008) ; revalorisation du traitement présidentiel en août 2007." },
+        { "year": 2008, "term": "sarkozy", "elysee": 113.2, "assemblee": 533.9, "senat": 327.7, "cabinets": null, "note": "Premier budget unifié de l’Élysée contrôlé par la Cour des comptes (impact PFUE)." },
+        { "year": 2009, "term": "sarkozy", "elysee": 114.3, "assemblee": 533.9, "senat": 327.7, "cabinets": 582, "note": "Pic d’effectifs dans les cabinets ministériels (582 conseillers au JO)." },
+        { "year": 2010, "term": "sarkozy", "elysee": 114.1, "assemblee": 533.9, "senat": 327.7, "cabinets": 549, "note": "Gel en valeur des dotations parlementaires ; stabilisation de l’Élysée." },
+        { "year": 2011, "term": "sarkozy", "elysee": 109.5, "assemblee": 533.9, "senat": 327.7, "cabinets": null, "note": "Début de la baisse des dépenses de l’Élysée ; dernière année avant la coupe de −3 % au Parlement." },
+        { "year": 2012, "term": "hollande", "elysee": 106.5, "assemblee": 517.9, "senat": 323.6, "cabinets": 525, "note": "Alternance : baisse de −30 % des salaires de l’exécutif et recul de −3 % des dotations AN et Sénat." },
+        { "year": 2013, "term": "hollande", "elysee": 101.0, "assemblee": 517.9, "senat": 323.6, "cabinets": 508, "note": "Compression des charges de l’Élysée (−5 %) et poursuite du gel parlementaire." },
+        { "year": 2014, "term": "hollande", "elysee": 100.3, "assemblee": 517.9, "senat": 323.6, "cabinets": null, "note": "Point bas des dépenses de l’Élysée sur la période 2008–2026 (100,3 M€)." },
+        { "year": 2015, "term": "hollande", "elysee": 101.0, "assemblee": 517.9, "senat": 323.6, "cabinets": 446, "note": "Maîtrise des budgets institutionnels ; 446 conseillers en cabinets." },
+        { "year": 2016, "term": "hollande", "elysee": 103.0, "assemblee": 517.9, "senat": 323.6, "cabinets": 496, "note": "Dotations parlementaires inchangées pour la 5e année consécutive." },
+        { "year": 2017, "term": "macron1", "elysee": 103.0, "assemblee": 517.9, "senat": 323.6, "cabinets": 233, "note": "Alternance : décret plafonnant la taille des cabinets ministériels (chute à 233 conseillers en août 2017)." },
+        { "year": 2018, "term": "macron1", "elysee": 110.0, "assemblee": 517.9, "senat": 323.6, "cabinets": 242, "note": "Hausse des charges de l’Élysée (sécurité, informatique, déplacements) ; remplacement de l’IRFM par l’AFM contrôlée." },
+        { "year": 2019, "term": "macron1", "elysee": 105.0, "assemblee": 517.9, "senat": 323.6, "cabinets": 254, "note": "Stabilisation de l’Élysée ; poursuite du gel des dotations AN et Sénat." },
+        { "year": 2020, "term": "macron1", "elysee": 106.8, "assemblee": 517.9, "senat": 323.6, "cabinets": 298, "note": "Crise Covid-19 : intégration de dépenses de sécurité à l’Élysée ; début du relèvement des plafonds de cabinets." },
+        { "year": 2021, "term": "macron1", "elysee": 106.8, "assemblee": 517.9, "senat": 323.6, "cabinets": 570, "note": "Dernière année de gel AN/Sénat (10 ans d’affilée) ; pic de 570 conseillers en cabinets ministériels." },
+        { "year": 2022, "term": "macron2", "elysee": 113.3, "assemblee": 552.5, "senat": 333.5, "cabinets": 479, "note": "Reprise de l’indexation inflation des dotations parlementaires et hausse des coûts de l’Élysée." },
+        { "year": 2023, "term": "macron2", "elysee": 124.2, "assemblee": 579.1, "senat": 343.5, "cabinets": null, "note": "Forte inflation et hausse des déplacements/réceptions à l’Élysée (déficit comptable de 8,3 M€ relevé par la Cour des comptes)." },
+        { "year": 2024, "term": "macron2", "elysee": 123.3, "assemblee": 607.7, "senat": 353.5, "cabinets": 454, "note": "Dotations AN/Sénat portées à 607,7 M€ et 353,5 M€ ; retour à l’excédent comptable à l’Élysée (+6,7 M€)." },
+        { "year": 2025, "term": "macron2", "elysee": 125.3, "assemblee": 607.7, "senat": 353.5, "cabinets": 521, "note": "Gel volontaire des dotations Élysée, AN et Sénat face au déficit public ; 521 conseillers en cabinets (Jaune budgétaire)." },
+        { "year": 2026, "term": "macron2", "elysee": 122.6, "assemblee": 607.7, "senat": 353.5, "cabinets": null, "provisional": true, "note": "Reconduction du gel des dotations (Élysée 122,6 M€ LFI, AN 607,7 M€, Sénat 353,5 M€) ; création de la DFP à l’Assemblée." }
+      ],
+      "remunerations": [
+        {
+          "role": "Président de la République",
+          "y2007": "21 300 €",
+          "y2012": "14 910 € (−30 %)",
+          "y2017": "~14 910–15 200 €",
+          "y2026": "16 038 € brut/mois",
+          "allowances": "Frais de fonction, logement et déplacements pris en charge sur le budget unifié de l’Élysée (~122,6 M€ LFI 2026)."
+        },
+        {
+          "role": "Premier ministre",
+          "y2007": "21 300 €",
+          "y2012": "14 910 € (−30 %)",
+          "y2017": "~14 910–15 200 €",
+          "y2026": "16 038 € brut/mois",
+          "allowances": "Fonctionnement et cabinet financés sur les crédits des services du Premier ministre (Matignon)."
+        },
+        {
+          "role": "Ministre (plein exercice / délégué)",
+          "y2007": "14 200 €",
+          "y2012": "9 940 € (−30 %)",
+          "y2017": "~9 940–10 100 €",
+          "y2026": "10 692 € brut/mois",
+          "allowances": "Secrétaire d’État : ~10 158 € brut/mois. Rémunérations directes des ~35–42 ministres : ~5–6 M€/an ; ensemble des cabinets ministériels (conseillers + ~2 000 agents support/sécurité) estimé à ~160–165 M€/an."
+        },
+        {
+          "role": "Député (577 élus)",
+          "y2007": "~7 100 €",
+          "y2012": "~7 100 €",
+          "y2017": "~7 210 €",
+          "y2026": "7 637 € brut/mois (~5 953 € net avant IR)",
+          "allowances": "Enveloppes fonctionnelles contrôlées (non salariales) : DFP 7 238 €/mois (métropole, depuis janv. 2026) + crédit collaborateurs ~11 118–11 463 €/mois."
+        },
+        {
+          "role": "Sénateur (348 élus)",
+          "y2007": "~7 100 €",
+          "y2012": "~7 100 €",
+          "y2017": "~7 210 €",
+          "y2026": "7 637 € brut/mois (~5 950 € net avant IR)",
+          "allowances": "Enveloppes fonctionnelles contrôlées (non salariales) : AFM 6 600 €/mois + crédit collaborateurs 8 827 €/mois."
+        }
+      ],
+      "note": "Repères méthodologiques : les budgets globaux de l’Élysée, de l’Assemblée nationale et du Sénat couvrent majoritairement les personnels (fonctionnaires, collaborateurs, sécurité) et l’entretien de bâtiments historiques, et non les seules indemnités des élus. Avant 2008, les dépenses de l’Élysée étaient dispersées entre ministères (le budget unifié audité par la Cour des comptes débute en 2008). Pour les cabinets ministériels, l’État ne publie pas de coût complet consolidé sur 20 ans (les traitements indiciaires des fonctionnaires détachés restant souvent portés par leur corps d’origine) : le graphique présente donc les effectifs officiels de conseillers au JO (Jaune budgétaire), tandis que les analyses récentes situent le coût global des cabinets autour de 160–165 M€/an (dont ~25–28 M€ de primes ISP).",
+      "sources": [
+        { "label": "Cour des comptes · Comptes de la Présidence de la République", "url": "https://www.ccomptes.fr/" },
+        { "label": "Budget.gouv.fr · Mission Pouvoirs publics & Jaune cabinets ministériels", "url": "https://www.budget.gouv.fr/" },
+        { "label": "Assemblée nationale · Budget & statut du député", "url": "https://www.assemblee-nationale.fr/" },
+        { "label": "Sénat · Budget & indemnités sénatoriales", "url": "https://www.senat.fr/" }
+      ]
+    },
     "cards": [
       {
         "id": "fin-dette-trajectoire",

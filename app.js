@@ -2781,6 +2781,7 @@ let bilanTerm = 'all';
 let bilanTheme = 'all';
 let financeBudgetYear = null;
 let financeSelectedMission = 'education';
+let financePowerMetric = 'total';
 
 function ensureBilanLoaded() {
   if (bilanReady) {
@@ -2888,6 +2889,12 @@ function setupBilan() {
     const missionBtn = e.target.closest('[data-finance-mission]');
     if (missionBtn) {
       financeSelectedMission = missionBtn.dataset.financeMission;
+      renderActiveBilanView();
+      return;
+    }
+    const powerBtn = e.target.closest('[data-finance-power]');
+    if (powerBtn) {
+      financePowerMetric = powerBtn.dataset.financePower;
       renderActiveBilanView();
       return;
     }
@@ -3183,6 +3190,8 @@ function renderBilanFinance(words) {
 
     ${renderStateBudgetSection(fin.stateBudget, rows, words)}
 
+    ${renderPublicPowersSection(fin.publicPowers)}
+
     <div class="bilan-reforms-grid finance-cards-grid">
       ${cards.length ? cards.map(c => `
         <article class="bilan-reform-card finance-card">
@@ -3362,6 +3371,175 @@ function renderStateBudgetSection(sb, periodRows, words) {
       </div>
     </details>
     <p class="aux-note budget-method-note">${esc(sb.note)} · ${profileLink(sb.source.url, sb.source.label)}</p>
+  </section>`;
+}
+
+function renderPublicPowersSection(pp) {
+  if (!pp || !pp.annual?.length) return '';
+  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const fmt0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+  const metrics = [
+    { id: 'total', label: 'Total 3 institutions (M€)', unit: 'M€', desc: 'Élysée + Assemblée nationale + Sénat (périmètre comparable dès 2008)' },
+    { id: 'elysee', label: 'Présidence · Élysée (M€)', unit: 'M€', desc: 'Dépenses exécutées certifiées par la Cour des comptes (budget unifié dès 2008 ; dotation LFI gelée en 2026)' },
+    { id: 'assemblee', label: 'Assemblée · 577 députés (M€)', unit: 'M€', desc: 'Dotation annuelle LFI (mission Pouvoirs publics · indemnités, collaborateurs, 1 300 agents, Palais-Bourbon)' },
+    { id: 'senat', label: 'Sénat · 348 sénateurs (M€)', unit: 'M€', desc: 'Dotation annuelle LFI (mission Pouvoirs publics · indemnités, collaborateurs, personnels, Palais & Jardin du Luxembourg)' },
+    { id: 'cabinets', label: 'Cabinets ministériels (effectifs)', unit: 'conseillers', desc: 'Conseillers nommés au Journal officiel (Jaunes budgétaires · coût global récent estimé ~160–165 M€/an avec fonctions support)' }
+  ];
+  if (!metrics.some(m => m.id === financePowerMetric)) financePowerMetric = 'total';
+  const activeMetric = metrics.find(m => m.id === financePowerMetric) || metrics[0];
+  const isCount = activeMetric.id === 'cabinets';
+
+  const getVal = row => {
+    if (activeMetric.id === 'total') {
+      if (row.elysee == null) return null;
+      return Number((row.elysee + row.assemblee + row.senat).toFixed(1));
+    }
+    return row[activeMetric.id] ?? null;
+  };
+  const fmtVal = v => isCount ? fmt0.format(v) : fmt1.format(v);
+
+  const termColor = Object.fromEntries((pp.terms || []).map(t => [t.id, t.color]));
+  const rows = pp.annual;
+  const numericVals = rows.map(getVal).filter(v => v != null);
+  const maxVal = Math.max(...numericVals, 1);
+  const minVal = isCount ? 0 : Math.max(0, Math.min(...numericVals) * 0.78);
+
+  // Per-quinquennat averages and sequential evolution
+  let prevAvg = null;
+  const termCards = (pp.terms || []).map(t => {
+    const tRows = rows.filter(r => r.term === t.id);
+    const vals = tRows.map(getVal).filter(v => v != null);
+    const avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null;
+    const deltaPct = avg != null && prevAvg != null && prevAvg > 0 ? ((avg - prevAvg) / prevAvg) * 100 : null;
+    if (avg != null) prevAvg = avg;
+    return `<article class="powers-term-card" style="--term-color:${esc(t.color)}">
+      <div class="powers-term-top">
+        <span class="powers-term-dot" aria-hidden="true"></span>
+        <strong>${esc(t.label)}</strong>
+        <span class="bilan-duration-pill">${esc(t.period)}</span>
+      </div>
+      <div class="powers-term-stat">
+        <strong>${avg != null ? `${fmtVal(avg)} ${activeMetric.unit}` : '—'}</strong>
+        <small>moyenne annuelle (${esc(t.yearsLabel)})</small>
+      </div>
+      ${deltaPct != null ? `<span class="powers-term-delta ${deltaPct <= 0.5 ? 'pos-pour-text' : 'pos-contre-text'}">${deltaPct >= 0 ? '+' : ''}${fmt1.format(deltaPct)} % vs quinquennat précédent</span>` : '<span class="powers-term-delta powers-term-base">Quinquennat de référence (2007–2012)</span>'}
+      <p class="powers-term-note">${esc(t.highlight)}</p>
+    </article>`;
+  }).join('');
+
+  return `<section class="polls-panel-card powers-card" aria-label="Coût des institutions et des élus sur 4 quinquennats (2007–2026)">
+    <div class="budget-missions-head">
+      <div>
+        <h3>Coût des institutions &amp; des élus sur 4 quinquennats (2007–2026)</h3>
+        <p class="aux-note">${esc(pp.intro)}</p>
+      </div>
+    </div>
+
+    <div class="powers-metric-pills" role="group" aria-label="Choisir l’institution à comparer">
+      ${metrics.map(m => `<button type="button" class="news-chip" data-finance-power="${esc(m.id)}" aria-pressed="${m.id === activeMetric.id}">${esc(m.label)}</button>`).join('')}
+    </div>
+
+    <div class="powers-terms-grid">${termCards}</div>
+
+    <div class="powers-chart-box">
+      <div class="budget-subhead">
+        <h4>Évolution annuelle 2007–2026 · ${esc(activeMetric.label)}</h4>
+        <div class="powers-legend">
+          ${(pp.terms || []).map(t => `<span><i style="background:${esc(t.color)}"></i>${esc(t.period)}</span>`).join('')}
+        </div>
+      </div>
+      <p class="aux-note">${esc(activeMetric.desc)}</p>
+      <div class="powers-bars-scroll">
+        <div class="finance-bars powers-bars">
+          ${rows.map(r => {
+            const v = getVal(r);
+            const col = termColor[r.term] || '#2a7b5f';
+            if (v == null) {
+              return `<div class="finance-col powers-col-empty" title="${r.year} : donnée non consolidée — ${esc(r.note)}">
+                <span class="finance-val">—</span>
+                <span class="finance-bar-track"><span class="finance-bar powers-bar-na"></span></span>
+                <span class="finance-year">${String(r.year).slice(2)}</span>
+              </div>`;
+            }
+            const denom = Math.max(maxVal - minVal, 1);
+            const hPct = Math.max(14, Math.min(100, ((v - minVal) / denom) * 100));
+            return `<div class="finance-col" title="${r.year} : ${fmtVal(v)} ${activeMetric.unit} — ${esc(r.note)}">
+              <span class="finance-val">${isCount ? fmt0.format(v) : Math.round(v)}</span>
+              <span class="finance-bar-track">
+                <span class="finance-bar" style="height:${hPct.toFixed(1)}%;background:${esc(col)}"></span>
+              </span>
+              <span class="finance-year">${r.year}${r.provisional ? '*' : ''}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="powers-salaries-box">
+      <div class="budget-subhead">
+        <h4>Rémunérations mensuelles officielles &amp; enveloppes par mandat (2007 → 2026)</h4>
+        <span class="bilan-duration-pill">Barèmes réglementaires bruts</span>
+      </div>
+      <div class="table-wrap">
+        <table class="budget-table powers-salary-table">
+          <thead>
+            <tr>
+              <th>Fonction / Mandat</th>
+              <th>2007–2012</th>
+              <th>2012–2017</th>
+              <th>2017–2022</th>
+              <th>2024–2026</th>
+              <th>Enveloppes fonctionnelles &amp; frais (hors salaire personnel)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${(pp.remunerations || []).map(item => `<tr>
+              <td><strong>${esc(item.role)}</strong></td>
+              <td>${esc(item.y2007)}</td>
+              <td>${esc(item.y2012)}</td>
+              <td>${esc(item.y2017)}</td>
+              <td><strong>${esc(item.y2026)}</strong></td>
+              <td class="powers-allowance-cell">${esc(item.allowances)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <details class="bilan-ministers-box budget-table-details">
+      <summary>Tableau annuel détaillé 2007–2026 (Élysée, Assemblée nationale, Sénat, Cabinets)</summary>
+      <div class="table-wrap budget-table-wrap">
+        <table class="budget-table powers-annual-table">
+          <thead>
+            <tr>
+              <th>Année &amp; quinquennat</th>
+              <th>Élysée (M€)</th>
+              <th>Assemblée nat. (M€)</th>
+              <th>Sénat (M€)</th>
+              <th>Total 3 inst. (M€)</th>
+              <th>Cabinets (conseillers JO)</th>
+              <th>Fait marquant</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => {
+              const tot = r.elysee != null ? r.elysee + r.assemblee + r.senat : null;
+              const tObj = (pp.terms || []).find(t => t.id === r.term);
+              return `<tr>
+                <td><span class="budget-mission-name"><i style="background:${esc(tObj?.color || '#2a7b5f')}"></i><strong>${r.year}${r.provisional ? '*' : ''}</strong> <small style="display:inline;margin-left:4px">${esc(tObj?.label || '')}</small></span></td>
+                <td>${r.elysee != null ? `<strong>${fmt1.format(r.elysee)} M€</strong>` : '<small>Non unifié</small>'}</td>
+                <td><strong>${fmt1.format(r.assemblee)} M€</strong></td>
+                <td><strong>${fmt1.format(r.senat)} M€</strong></td>
+                <td>${tot != null ? `<strong>${fmt1.format(tot)} M€</strong>` : '<small>—</small>'}</td>
+                <td>${r.cabinets != null ? `<strong>${fmt0.format(r.cabinets)}</strong>` : '<small>—</small>'}</td>
+                <td class="powers-note-cell">${esc(r.note)}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="aux-note budget-method-note">${esc(pp.note)} · ${(pp.sources || []).map(s => profileLink(s.url, s.label)).join(' · ')}</p>
   </section>`;
 }
 
