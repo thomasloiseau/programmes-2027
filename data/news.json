@@ -1,6 +1,164 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "articles": [
+    {
+      "id": "info-zemmour-union-droites-20261129",
+      "people": [
+        "eric-zemmour"
+      ],
+      "media": "info",
+      "date": "2026-11-29",
+      "format": "Interview",
+      "title": "Présidentielle 2027 : Éric Zemmour se dit « le seul à vouloir l’union des droites »",
+      "summary": "Invité de l’émission Le Grand Enjeu sur franceinfo, le candidat de Reconquête revient sur sa proposition d’union des droites et critique les réticences des autres responsables conservateurs.",
+      "url": "https://www.franceinfo.fr/replay-magazine/franceinfo/le-grand-enjeu/presidentielle-2027-eric-zemmour-se-dit-le-seul-a-vouloir-l-union-des-droites_8306058.html"
+    },
+    {
+      "id": "rmc-lepen-jeunes-rn-20261129",
+      "people": [
+        "lepen"
+      ],
+      "media": "rmc",
+      "date": "2026-11-29",
+      "format": "Interview",
+      "title": "Convention des jeunes du RN : Marine Le Pen exhorte les militants à « ne jamais se présenter comme des victimes »",
+      "summary": "RMC revient sur le discours de Marine Le Pen devant environ 600 jeunes militants à Vincennes pour lancer le mouvement de jeunesse du RN, sur fond de controverses visant plusieurs cadres du parti.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/ne-vous-presentez-jamais-comme-des-victimes-marine-le-pen-mobilise-les-jeunes-du-rn-malgre-les-affaires_AV-202611290199.html"
+    },
+    {
+      "id": "nouvelobs-rn-heurts-vincennes-20261129",
+      "people": [
+        "lepen"
+      ],
+      "media": "nouvelobs",
+      "date": "2026-11-29",
+      "format": "Article",
+      "title": "Heurts en marge de la convention des jeunes du RN à Paris : douze interpellations et plusieurs blessés",
+      "summary": "Le Nouvel Obs fait le point sur les affrontements survenus samedi soir aux abords du Chalet du Lac à Vincennes entre des manifestants et les forces de l’ordre lors du rassemblement avec Marine Le Pen.",
+      "url": "https://www.nouvelobs.com/politique/20261129.OBS121445/plusieurs-blesses-et-des-interpellations-lors-de-heurts-en-marge-de-la-convention-des-jeunes-du-rn-a-paris-ce-que-l-on-sait.html"
+    },
+    {
+      "id": "lemonde-melenchon-chine-20261129",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lm",
+      "date": "2026-11-29",
+      "format": "Article",
+      "title": "Jean-Luc Mélenchon et la Chine : un « partenaire magnifique » dans la diplomatie de LFI",
+      "summary": "Enquête du Monde sur la place accordée à Pékin dans la politique étrangère « non alignée » défendue par Jean-Luc Mélenchon et La France insoumise à l’approche de la présidentielle de 2027.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/29/la-chine-partenaire-magnifique-de-jean-luc-melenchon_6816228_823448.html"
+    },
+    {
+      "id": "lcp-melenchon-meetings-inflation-20261129",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lcp",
+      "date": "2026-11-29",
+      "format": "Interview",
+      "title": "Salles pleines et inflation : les insoumis face au coût financier des meetings de Jean-Luc Mélenchon",
+      "summary": "LCP analyse l’organisation matérielle et budgétaire de la campagne de Jean-Luc Mélenchon, confrontée à la hausse des coûts de l’événementiel et à l’affluence dans les salles.",
+      "url": "https://lcp.fr/actualites/salles-pleines-et-inflation-les-insoumis-face-aux-consequences-financieres-de-la"
+    },
+    {
+      "id": "rmc-glucksmann-ps-eskenazi-20261129",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "rmc",
+      "date": "2026-11-29",
+      "format": "Interview",
+      "title": "Présidentielle 2027 : les propos d’un porte-parole des députés PS sèment le trouble autour de Raphaël Glucksmann",
+      "summary": "RMC rapporte la mise au point provoquée par le député PS Romain Eskenazi, qui a évoqué un éventuel ralliement de Raphaël Glucksmann à François Hollande en cas de décrochage dans les sondages avant de rectifier sa déclaration.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/presidentielle-un-porte-parole-des-deputes-ps-jette-le-trouble-sur-la-candidature-de-raphael-glucksmann_AV-202611290317.html"
+    },
+    {
+      "id": "bfmtv-philippe-rassemblement-larcher-20261129",
+      "people": [
+        "philippe"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-29",
+      "format": "Interview",
+      "title": "À la veille de la réunion chez Gérard Larcher, le camp d’Édouard Philippe plaide pour « un rassemblement de la droite et du centre »",
+      "summary": "Sur BFMTV, la porte-parole d’Édouard Philippe, Julie Boillot, réaffirme la nécessité d’un accord de départage rapide entre les candidats de la droite et du centre avant la rencontre organisée au Sénat.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-edouard-philippe-dit-qu-il-faut-un-rassemblement-de-la-droite-et-du-centre-affirme-julie-boillot-porte-parole-du-candidat-horizons_VN-202611290335.html"
+    },
+    {
+      "id": "lemonde-attal-modalites-primaire-noel-20261128",
+      "people": [
+        "attal"
+      ],
+      "media": "lm",
+      "date": "2026-11-28",
+      "format": "Article",
+      "title": "Gabriel Attal souhaite que les « modalités de départage » de la primaire soient fixées avant Noël",
+      "summary": "En déplacement à Verdun, le candidat de Renaissance plaide pour une primaire ouverte afin d’éviter des désistements négociés « en catimini » et demande un calendrier clair avant la fin de l’année.",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/11/28/presidentielle-2027-gabriel-attal-souhaite-que-les-modalites-de-departage-de-la-primaire-soient-fixees-avant-noel_6816145_6205049.html"
+    },
+    {
+      "id": "sudouest-lr47-lisnard-retailleau-20261129",
+      "people": [
+        "lisnard",
+        "retailleau"
+      ],
+      "media": "sudouest",
+      "date": "2026-11-29",
+      "format": "Article",
+      "title": "Présidentielle 2027 : en Lot-et-Garonne, le président départemental de LR choisit David Lisnard plutôt que Bruno Retailleau",
+      "summary": "Sud Ouest donne la parole à Gaëtan Malange, président de la fédération LR du Lot-et-Garonne, qui explique son ralliement à David Lisnard et appelle la droite à se rassembler derrière le maire de Cannes.",
+      "url": "https://www.sudouest.fr/politique/presidentielle-2027-je-ne-pense-pas-etre-le-seul-je-represente-une-majorite-silencieuse-explique-le-president-de-lr-47-apres-l-annonce-de-son-soutien-a-david-lisnard-31718327.php"
+    },
+    {
+      "id": "lemonde-lisnard-culture-campagne-20261129",
+      "people": [
+        "lisnard"
+      ],
+      "media": "lm",
+      "date": "2026-11-29",
+      "format": "Article",
+      "title": "Comment David Lisnard fait de la culture un axe de sa communication politique",
+      "summary": "Portrait du Monde consacré au rapport du maire de Cannes et candidat de Nouvelle Énergie à la culture, au rock et à la littérature, mobilisés comme marqueurs de son positionnement à droite.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/29/pourquoi-on-ne-pourrait-pas-etre-de-droite-et-aimer-le-punk-comment-david-lisnard-a-fait-de-la-culture-un-outil-de-promotion-politique_6816239_823448.html"
+    },
+    {
+      "id": "sudouest-villepin-dordogne-garrigue-20261129",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "sudouest",
+      "date": "2026-11-29",
+      "format": "Article",
+      "title": "Dordogne : l’ancien maire de Bergerac Daniel Garrigue rejoint la campagne de Dominique de Villepin",
+      "summary": "Sud Ouest relate l’engagement de l’ancien député-maire Daniel Garrigue comme correspondant départemental de La France humaniste à la suite de l’officialisation de la candidature de Dominique de Villepin.",
+      "url": "https://www.sudouest.fr/dordogne/presidentielle-2027-l-ancien-maire-de-bergerac-daniel-garrigue-part-en-campagne-pour-dominique-de-villepin-31707222.php"
+    },
+    {
+      "id": "nouvelobs-riner-bapteme-feu-20261129",
+      "people": [
+        "riner"
+      ],
+      "media": "nouvelobs",
+      "date": "2026-11-29",
+      "format": "Article",
+      "title": "Teddy Riner à l’épreuve d’une semaine difficile avant son passage au 20 heures de France 2",
+      "summary": "Le Nouvel Obs revient sur les polémiques suscitées par les prises de position de Teddy Riner sur la guerre en Ukraine et ses déplacements de terrain, avant son entretien télévisé dominical.",
+      "url": "https://www.nouvelobs.com/politique/20261129.OBS121443/la-semaine-horribilis-de-teddy-riner-ou-le-douloureux-bapteme-du-feu-d-un-apprenti-candidat.html"
+    },
+    {
+      "id": "lemonde-ukraine-enjeu-2027-20261129",
+      "people": [
+        "melenchon",
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-11-29",
+      "format": "Article",
+      "title": "Oksana Mitrofanova : « L’Ukraine représente déjà un des enjeux majeurs de la présidentielle française »",
+      "summary": "Dans une tribune publiée par Le Monde, la politiste ukrainienne Oksana Mitrofanova analyse l’importance stratégique du soutien à Kiev et s’inquiète des positions exprimées par Marine Le Pen et Jean-Luc Mélenchon.",
+      "url": "https://www.lemonde.fr/idees/article/2026/11/29/oksana-mitrofanova-politiste-l-ukraine-represente-deja-un-des-enjeux-majeurs-de-l-election-presidentielle-francaise_6816332_3232.html"
+    },
     {
       "id": "lemonde-lepen-rancourt-fuites-20261128",
       "people": [
