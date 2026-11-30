@@ -1,7 +1,44 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "methodNote": "Intentions de vote au 1er tour de la présidentielle 2027, exprimées en pourcentage des suffrages exprimés (électeurs inscrits certains d’aller voter). Chaque enquête comporte une marge d’erreur statistique (généralement ±1,5 à ±3,1 points selon l’échantillon et le score) et dépend des hypothèses de candidatures testées. Les sondages mesurent un rapport de force à un instant donné et ne constituent pas une prévision.",
   "polls": [
+    {
+      "id": "cluster17-2026-11-26",
+      "institute": "Cluster17",
+      "sponsor": "Politico",
+      "date": "2026-11-26",
+      "fieldwork": "24–26 nov. 2026",
+      "sample": 1534,
+      "margin": "± 1,1 à 2,4 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse 1 élargie (16 candidats, avec Philippe, Attal, Lisnard, Retailleau, Villepin & Riner)",
+      "source": {
+        "label": "Cluster17 · Rapport PDF Politico (30 nov. 2026)",
+        "url": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 28.5,
+        "melenchon": 20,
+        "lisnard": 10,
+        "glucksmann": 9,
+        "philippe": 8,
+        "retailleau": 5,
+        "dominique-de-villepin": 3,
+        "attal": 2.5,
+        "eric-zemmour": 2,
+        "natacha-polony": 2,
+        "nicolas-dupont-aignan": 2,
+        "fabien-roussel": 2,
+        "riner": 2,
+        "tondelier": 2,
+        "francois-asselineau": 1.5,
+        "nathalie-arthaud": 0.5
+      }
+    },
     {
       "id": "opinionway-2026-11-26",
       "institute": "OpinionWay",

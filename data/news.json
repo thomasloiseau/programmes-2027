@@ -1,6 +1,186 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "articles": [
+    {
+      "id": "bfmtv-sondage-cluster17-politico-20261130",
+      "people": [
+        "lepen",
+        "melenchon",
+        "lisnard",
+        "philippe",
+        "glucksmann"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-30",
+      "format": "Interview",
+      "title": "Sondage Cluster17 pour Politico : Marine Le Pen et Jean-Luc Mélenchon en tête, David Lisnard devant Édouard Philippe",
+      "summary": "BFMTV commente la nouvelle vague Cluster17 pour Politico, qui place Marine Le Pen (28,5 % à 35 %) et Jean-Luc Mélenchon (20 % à 22 %) aux deux premières places du premier tour, tandis que David Lisnard devance Édouard Philippe dans tous les scénarios testés.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-marine-le-pen-28-5-a-35-et-jean-luc-melenchon-22-en-tete-des-intentions-de-vote-au-premier-tour-dans-un-nouveau-sondage-cluster-17-politico_VN-202611300233.html"
+    },
+    {
+      "id": "rmc-diner-larcher-droite-centre-20261130",
+      "people": [
+        "lisnard",
+        "attal",
+        "philippe",
+        "retailleau"
+      ],
+      "media": "rmc",
+      "date": "2026-11-30",
+      "format": "Interview",
+      "title": "Dîner chez Gérard Larcher : Édouard Philippe, Gabriel Attal, Bruno Retailleau et David Lisnard réunis autour du départage",
+      "summary": "RMC revient sur la rencontre organisée lundi soir au Sénat par Gérard Larcher avec les quatre candidats de la droite et du centre, sur fond de désaccords persistants quant à l’organisation d’une primaire ou d’un autre mode de désignation.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/presidentielle-diner-chez-gerard-larcher-entre-lisnard-philippe-retailleau-et-attal-sur-fond-de-blocage-autour-de-la-primaire_AV-202611300126.html"
+    },
+    {
+      "id": "lemonde-retailleau-lisnard-sondages-20261130",
+      "people": [
+        "retailleau",
+        "lisnard"
+      ],
+      "media": "lm",
+      "date": "2026-11-30",
+      "format": "Article",
+      "title": "Bruno Retailleau, devancé par David Lisnard dans les sondages, se donne jusqu’en février pour inverser la tendance",
+      "summary": "Le Monde analyse la stratégie du candidat Les Républicains face à la progression de David Lisnard dans les enquêtes d’opinion, à la veille d’une séquence décisive sur le départage à droite et au centre.",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/11/30/presidentielle-2027-bruno-retailleau-bouscule-par-david-lisnard-dans-les-sondages-croit-encore-a-une-remontee_6816635_6205049.html"
+    },
+    {
+      "id": "info-rn-retraites-ministere-travail-20261130",
+      "people": [
+        "lepen"
+      ],
+      "media": "info",
+      "date": "2026-11-30",
+      "format": "Interview",
+      "title": "Réforme des retraites : une note de l’entourage du ministre du Travail critique le projet de Marine Le Pen",
+      "summary": "Selon franceinfo, une note de 14 pages issue du cabinet du ministre du Travail chiffre à 23 milliards d’euros d’ici 2032 le coût du projet de réforme des retraites du RN et pointe un durcissement pour les jobs étudiants et le chômage ; le camp de Marine Le Pen rejette ces conclusions.",
+      "url": "https://www.franceinfo.fr/politique/front-national/une-note-du-ministere-du-travail-etrille-la-reforme-des-retraites-proposee-par-marine-le-pen_8307024.html"
+    },
+    {
+      "id": "lemonde-bardella-antilles-lepen-20261130",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-11-30",
+      "format": "Article",
+      "title": "Campagne de Marine Le Pen : Jordan Bardella en déplacement de cinq jours aux Antilles",
+      "summary": "Le Monde suit la tournée de Jordan Bardella en Martinique et en Guadeloupe du 30 novembre au 4 décembre pour soutenir la candidature de Marine Le Pen dans des territoires où le vote RN progresse malgré un maillage militant encore limité.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/30/visite-de-jordan-bardella-aux-antilles-un-vote-rn-qui-progresse-malgre-la-faiblesse-des-structures-locales-du-parti_6816587_823448.html"
+    },
+    {
+      "id": "nouvelobs-melenchon-glucksmann-ecologie-20261130",
+      "people": [
+        "melenchon",
+        "glucksmann"
+      ],
+      "media": "nouvelobs",
+      "date": "2026-11-30",
+      "format": "Article",
+      "title": "Nucléaire, écorégions, transition : les programmes écologiques de Jean-Luc Mélenchon et Raphaël Glucksmann comparés",
+      "summary": "Le Nouvel Obs met en regard les propositions de Jean-Luc Mélenchon et de Raphaël Glucksmann en matière d’énergie, de sortie des fossiles, de mobilité électrique et d’organisation territoriale de la transition.",
+      "url": "https://www.nouvelobs.com/politique/20261130.OBS121461/melenchon-vs-glucksmann-le-match-des-programmes-ecolos.html"
+    },
+    {
+      "id": "rmc-melenchon-changement-genre-etat-civil-20261130",
+      "people": [
+        "melenchon"
+      ],
+      "media": "rmc",
+      "date": "2026-11-30",
+      "format": "Interview",
+      "title": "État civil : Jean-Luc Mélenchon propose un changement de genre gratuit en mairie et ouvert aux mineurs",
+      "summary": "RMC détaille les propositions du candidat de La France insoumise visant à permettre le changement de genre à l’état civil sur simple déclaration en mairie, y compris pour les mineurs avec l’accord d’un parent, et à tendre vers la suppression de la mention du sexe sur la carte d’identité.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/jean-luc-melenchon-veut-rendre-le-changement-de-genre-a-l-etat-civil-libre-gratuit-et-ouvert-aux-mineurs_AV-202611300336.html"
+    },
+    {
+      "id": "lcp-vallaud-ps-glucksmann-20261130",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "lcp",
+      "date": "2026-11-30",
+      "format": "Interview",
+      "title": "« Nous n’avons qu’un candidat, c’est Raphaël Glucksmann », réaffirme Boris Vallaud sur LCP",
+      "summary": "Invité de LCP, le président du groupe socialiste à l’Assemblée nationale écarte toute hypothèse de retrait de Raphaël Glucksmann au profit de François Hollande et réaffirme le soutien du PS à son candidat.",
+      "url": "https://lcp.fr/actualites/francois-hollande-recours-du-ps-pour-la-presidentielle-nous-n-avons-qu-un-candidat-c-est"
+    },
+    {
+      "id": "bfmtv-villepin-programme-258-propositions-20261130",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "bfmtv",
+      "date": "2026-11-30",
+      "format": "Article",
+      "title": "Référendums réguliers, Ukraine, vote à 16 ans : les grandes lignes du programme de Dominique de Villepin",
+      "summary": "BFMTV passe en revue les principales orientations des 258 propositions publiées par Dominique de Villepin après l’officialisation de sa candidature, entre réformes institutionnelles, politique étrangère et mesures sociales.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/referendums-reguliers-soutien-a-l-ukraine-vote-a-16-ans-les-mesures-phares-du-programme-de-dominique-de-villepin-pour-la-presidentielle_AN-202611300581.html"
+    },
+    {
+      "id": "libe-riner-parrainages-depart-20261130",
+      "people": [
+        "riner"
+      ],
+      "media": "libe",
+      "date": "2026-11-30",
+      "format": "Article",
+      "title": "Campagne de Teddy Riner : le responsable des parrainages annonce son retrait",
+      "summary": "Libération rapporte le départ de Cédric Viot, chargé des parrainages au sein de l’équipe de Teddy Riner, qui s’ajoute à plusieurs mises en retrait récentes dans l’entourage du candidat sans étiquette.",
+      "url": "https://www.liberation.fr/politique/elections/presidentielle-2027-le-responsable-des-parrainages-dans-lequipe-de-teddy-riner-claque-la-porte-20261130_JVML7I6ED5A73NFFX2YAG5ELHQ/"
+    },
+    {
+      "id": "lemonde-liot-riner-lisnard-20261130",
+      "people": [
+        "lisnard",
+        "riner"
+      ],
+      "media": "lm",
+      "date": "2026-11-30",
+      "format": "Article",
+      "title": "Présidentielle 2027 : le groupe parlementaire LIOT traversé par des soutiens divergents",
+      "summary": "Le Monde décrit les tensions internes au groupe Libertés, indépendants, outre-mer et territoires à l’Assemblée nationale après le ralliement d’Olivier Serva à Teddy Riner puis celui de Christophe Naegelen à David Lisnard.",
+      "url": "https://www.lemonde.fr/politique/article/2026/11/30/presidentielle-2027-le-groupe-libertes-independants-outre-mer-et-territoires-rattrape-par-ses-divisions-a-cinq-mois-du-scrutin_6816659_823448.html"
+    },
+    {
+      "id": "lacroix-attal-philippe-campagne-20261130",
+      "people": [
+        "attal",
+        "philippe"
+      ],
+      "media": "lacroix",
+      "date": "2026-11-30",
+      "format": "Article",
+      "title": "Présidentielle 2027 : l’échange entre Gabriel Attal et Édouard Philippe autour de leur foi personnelle",
+      "summary": "Dans sa chronique politique, La Croix analyse les prises de parole de Gabriel Attal et d’Édouard Philippe sur la place de leur conviction religieuse dans leur engagement public et leur stratégie de campagne.",
+      "url": "https://www.la-croix.com/a-vif/presidentielle-2027-la-priere-de-campagne-de-gabriel-attal-20261130"
+    },
+    {
+      "id": "lefigaro-espagne-rn-melenchon-20261130",
+      "people": [
+        "melenchon"
+      ],
+      "media": "lf",
+      "date": "2026-11-30",
+      "format": "Article",
+      "title": "Législatives en Espagne : réactions opposées du RN et de Jean-Luc Mélenchon",
+      "summary": "Le Figaro relève les réactions contrastées en France après la victoire de la coalition de droite et d’extrême droite en Espagne, saluée par le Rassemblement national tandis que Jean-Luc Mélenchon exprime sa « tristesse totale ».",
+      "url": "https://www.lefigaro.fr/politique/legislatives-en-espagne-le-rn-salue-un-resultat-historique-jean-luc-melenchon-evoque-une-tristesse-totale-20261130"
+    },
+    {
+      "id": "thinkerview-asselineau-ue-20261130",
+      "people": [
+        "francois-asselineau"
+      ],
+      "media": "thinkerview",
+      "show": "thinkerview-itw",
+      "date": "2026-11-30",
+      "format": "Vidéo",
+      "title": "Thinkerview : « Union Européenne ou la mort ? » — entretien avec François Asselineau",
+      "summary": "Entretien long diffusé en direct sur la chaîne YouTube Thinkerview avec le président-fondateur de l’Union populaire républicaine et candidat à la présidentielle de 2027, consacré à la souveraineté et à l’Union européenne.",
+      "url": "https://www.youtube.com/watch?v=dePAn-neqbw"
+    },
     {
       "id": "info-zemmour-union-droites-20261129",
       "people": [
