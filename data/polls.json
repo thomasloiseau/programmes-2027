@@ -1,7 +1,43 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "methodNote": "Intentions de vote au 1er tour de la présidentielle 2027, exprimées en pourcentage des suffrages exprimés (électeurs inscrits certains d’aller voter). Chaque enquête comporte une marge d’erreur statistique (généralement ±1,5 à ±3,1 points selon l’échantillon et le score) et dépend des hypothèses de candidatures testées. Les sondages mesurent un rapport de force à un instant donné et ne constituent pas une prévision.",
   "polls": [
+    {
+      "id": "ifop-2026-11-30",
+      "institute": "Ifop",
+      "sponsor": "LCI, Le Figaro, Sud Radio & Fiducial",
+      "date": "2026-11-30",
+      "fieldwork": "27–30 nov. 2026 (Vague 8)",
+      "sample": 1694,
+      "margin": "± 1,2 à 2,4 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse offre élargie (16 candidats testés, avec Philippe, Attal, Lisnard, Retailleau, Villepin & Riner)",
+      "source": {
+        "label": "Ifop-Fiducial · Rapport PDF Vague 8 (1er déc. 2026)",
+        "url": "https://www.sudradio.fr/wp-content/uploads/2026/12/122961-Resultats-ensemble-Presidentielle-01-dec-2026.pdf"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 34,
+        "melenchon": 17,
+        "lisnard": 15,
+        "glucksmann": 8,
+        "philippe": 8,
+        "attal": 3,
+        "retailleau": 3,
+        "dominique-de-villepin": 2,
+        "tondelier": 2,
+        "eric-zemmour": 2,
+        "fabien-roussel": 1.5,
+        "nicolas-dupont-aignan": 1.5,
+        "riner": 1.5,
+        "natacha-polony": 1,
+        "nathalie-arthaud": 0.5
+      }
+    },
     {
       "id": "cluster17-2026-11-26",
       "institute": "Cluster17",
