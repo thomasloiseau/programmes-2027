@@ -1,6 +1,194 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "articles": [
+    {
+      "id": "lf-bouamrane-retrait-ralliement-glucksmann-20261203",
+      "people": [
+        "glucksmann",
+        "karim-bouamrane",
+        "bernard-cazeneuve"
+      ],
+      "media": "lf",
+      "date": "2026-12-03",
+      "format": "Article",
+      "title": "Karim Bouamrane retire sa candidature et rejoint Raphaël Glucksmann",
+      "summary": "Le Figaro rapporte l’annonce faite jeudi 3 décembre par le maire socialiste de Saint-Ouen Karim Bouamrane sur BFMTV : il renonce à sa candidature à l’élection présidentielle, rallie Raphaël Glucksmann et appelle plusieurs figures de la social-démocratie, dont Bernard Cazeneuve, à le rejoindre.",
+      "url": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rejoint-raphael-glucksmann-20261203"
+    },
+    {
+      "id": "lemonde-lepen-politique-etrangere-palestine-20261203",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-12-03",
+      "format": "Article",
+      "title": "Marine Le Pen précise ses orientations de politique étrangère et promet de dénoncer la reconnaissance de la Palestine",
+      "summary": "Le Monde analyse les prises de position internationales exprimées par la candidate du Rassemblement national, qui indique vouloir dénoncer la reconnaissance d’un État de Palestine en cas d’élection et défend une ligne de « minorité de blocage » au sein de l’Union européenne.",
+      "url": "https://www.lemonde.fr/international/article/2026/12/03/presidentielle-2027-marine-le-pen-precise-sa-politique-etrangere-entre-alignement-avec-israel-timides-critiques-de-moscou-et-minorite-de-blocage-a-bruxelles_6817937_3210.html"
+    },
+    {
+      "id": "lemonde-rn-frais-campagne-garde-a-vue-20261203",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-12-03",
+      "format": "Article",
+      "title": "Frais de campagne du RN : Frédéric Chatillon et Axel Loustau placés en garde à vue",
+      "summary": "Selon Le Monde, deux anciens prestataires et proches de longue date de Marine Le Pen ont été placés en garde à vue jeudi 3 décembre dans le cadre d’une enquête portant sur des soupçons de surfacturation de prestations d’impression lors de campagnes du Rassemblement national.",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/03/frais-de-campagnes-du-rn-frederic-chatillon-et-axel-loustau-soupconnes-d-avoir-gonfle-des-factures-de-leurs-prestations-places-en-garde-a-vue_6817939_823448.html"
+    },
+    {
+      "id": "lemonde-knafo-zemmour-reconquete-20261203",
+      "people": [
+        "eric-zemmour",
+        "lisnard"
+      ],
+      "media": "lm",
+      "date": "2026-12-03",
+      "format": "Article",
+      "title": "À Reconquête !, l’équilibre interne entre Éric Zemmour et Sarah Knafo face aux sondages",
+      "summary": "Le Monde se penche sur la dynamique interne du parti Reconquête ! alors que la candidature d’Éric Zemmour peine à progresser dans les intentions de vote tandis que la vice-présidente du mouvement Sarah Knafo multiplie les prises de parole publiques et les échanges avec la droite de David Lisnard.",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/03/quand-sarah-knafo-numero-deux-de-reconquete-eclipse-eric-zemmour-son-compagnon-et-candidat-a-la-presidentielle_6817919_823448.html"
+    },
+    {
+      "id": "info-philippe-critique-quinquennat-macron-20261203",
+      "people": [
+        "philippe"
+      ],
+      "media": "info",
+      "date": "2026-12-03",
+      "format": "Interview",
+      "title": "Édouard Philippe qualifie le second quinquennat d’Emmanuel Macron de « plus raté de la Ve République »",
+      "summary": "franceinfo revient sur les propos tenus par Édouard Philippe dans un entretien au média Le Crayon, critiquant la gestion budgétaire du second mandat d’Emmanuel Macron, ainsi que sur les vives réactions de responsables du camp présidentiel.",
+      "url": "https://www.franceinfo.fr/politique/edouard-philippe/le-quinquennat-le-plus-rate-de-la-ve-republique-edouard-philippe-sous-pression-charge-emmanuel-macron_8312835.html"
+    },
+    {
+      "id": "bfmtv-lisnard-salon-de-provence-20261203",
+      "people": [
+        "lisnard"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-03",
+      "format": "Interview",
+      "title": "À Salon-de-Provence, David Lisnard refuse tout « accord d’appareil » à droite et au centre",
+      "summary": "BFMTV couvre la conférence de presse tenue à Salon-de-Provence par le candidat de Nouvelle Énergie David Lisnard, qui rejette le « en même temps » et les négociations d’appareil tout en affirmant vouloir rassembler au-delà des étiquettes partisanes.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/je-ne-veux-pas-faire-du-en-meme-temps-david-lisnard-refuse-tout-accord-d-appareil-et-assure-que-sa-porte-est-ouverte-a-tout-le-monde_AV-202612030594.html"
+    },
+    {
+      "id": "rmc-lfi-jeunes-noel-panot-lepen-20261203",
+      "people": [
+        "melenchon",
+        "lepen"
+      ],
+      "media": "rmc",
+      "date": "2026-12-03",
+      "format": "Interview",
+      "title": "LFI exhorte les jeunes à convaincre leurs aînés pour Jean-Luc Mélenchon, suscitant la réaction de Marine Le Pen",
+      "summary": "RMC décrypte la stratégie de « sociologisation inversée » revendiquée par la cheffe des députés LFI Mathilde Panot à Besançon pour inciter les jeunes électeurs à mobiliser leurs familles à l’approche des fêtes, ainsi que les critiques formulées en réponse par Marine Le Pen.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/sociologisation-inversee-lfi-veut-s-appuyer-sur-les-jeunes-pour-convaincre-leurs-aines-a-la-presidentielle_AV-202612030140.html"
+    },
+    {
+      "id": "huma-oztorun-roussel-meeting-avion-20261203",
+      "people": [
+        "fabien-roussel"
+      ],
+      "media": "huma",
+      "date": "2026-12-03",
+      "format": "Article",
+      "title": "Campagne de Fabien Roussel : Denis Öztorun défend la priorité aux services publics avant le meeting d’Avion",
+      "summary": "Dans un entretien à L’Humanité à trois jours du premier grand meeting de Fabien Roussel prévu le 6 décembre à Avion, son porte-parole Denis Öztorun présente les axes sociaux du candidat communiste et plaide pour une campagne centrée sur le pouvoir d’achat et les services publics.",
+      "url": "https://www.humanite.fr/politique/denis-oztorun/denis-oztorun-porte-parole-de-fabien-roussel-il-y-a-une-urgence-vitale-a-ce-que-la-gauche-remporte-cette-presidentielle"
+    },
+    {
+      "id": "lacroix-riner-campagne-exigences-20261203",
+      "people": [
+        "riner"
+      ],
+      "media": "lacroix",
+      "date": "2026-12-03",
+      "format": "Article",
+      "title": "Teddy Riner réaffirme sa volonté d’aller « jusqu’au bout » malgré des départs dans son équipe",
+      "summary": "La Croix analyse les difficultés rencontrées par la campagne du candidat sans étiquette Teddy Riner après ses déclarations controversées sur l’Ukraine et plusieurs retraits de soutiens, alors qu’il maintient sa candidature.",
+      "url": "https://www.la-croix.com/politique/presidentielle-2027-teddy-riner-aux-prises-avec-les-exigences-d-une-campagne-electorale-20261203"
+    },
+    {
+      "id": "sudouest-polony-comite-soutien-landes-20261203",
+      "people": [
+        "natacha-polony"
+      ],
+      "media": "sudouest",
+      "date": "2026-12-03",
+      "format": "Article",
+      "title": "Lancement d’un comité de soutien à Natacha Polony dans les Landes",
+      "summary": "Sud Ouest rend compte de la première réunion dans les Landes d’un comité local du mouvement « Nous sommes la France », créé par la candidate souverainiste Natacha Polony en vue de l’élection présidentielle.",
+      "url": "https://www.sudouest.fr/politique/presidentielle-2027-dans-les-landes-une-analyse-politique-au-sens-noble-du-terme-le-comite-de-soutien-a-natacha-polony-officiellement-lance-31766188.php"
+    },
+    {
+      "id": "lcp-attal-vision-echeance-primaire-20261202",
+      "people": [
+        "attal"
+      ],
+      "media": "lcp",
+      "date": "2026-12-02",
+      "format": "Interview",
+      "title": "Gabriel Attal présente sa « vision pour la France » et fixe Noël comme échéance pour une primaire",
+      "summary": "LCP couvre la conférence de presse du candidat de Renaissance Gabriel Attal, qui a détaillé ses priorités programmatiques pour la jeunesse, l’école et l’innovation tout en appelant les candidats de la droite et du centre à trancher d’ici Noël sur un mode de départage.",
+      "url": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne"
+    },
+    {
+      "id": "cnews-retailleau-projet-primaire-droite-20261202",
+      "people": [
+        "retailleau",
+        "lisnard"
+      ],
+      "media": "cnews",
+      "date": "2026-12-02",
+      "format": "Interview",
+      "title": "Bruno Retailleau sur CNews : « Je pense avoir le projet le plus abouti » et plaide pour une primaire",
+      "summary": "Invité sur CNews, le candidat Les Républicains Bruno Retailleau défend le socle programmatique de sa formation face à la montée de David Lisnard dans les sondages et réitère son appel à l’organisation d’une primaire à droite et au centre.",
+      "url": "https://www.cnews.fr/france/2026-12-02/presidentielle-2027-je-pense-avoir-le-projet-le-plus-abouti-assure-bruno"
+    },
+    {
+      "id": "nouvelobs-ecologistes-vote-accord-lfi-20261202",
+      "people": [
+        "melenchon",
+        "tondelier"
+      ],
+      "media": "nouvelobs",
+      "date": "2026-12-02",
+      "format": "Article",
+      "title": "Accord LFI–Les Écologistes : les adhérents écologistes appelés à voter du 10 au 13 décembre",
+      "summary": "Le Nouvel Obs détaille les modalités de la consultation interne prévue du 10 au 13 décembre chez Les Écologistes pour approuver ou rejeter l’accord négocié entre Marine Tondelier et Jean-Luc Mélenchon, ainsi que les débats qu’il suscite au sein des deux mouvements.",
+      "url": "https://www.nouvelobs.com/politique/20261202.OBS121508/ca-ne-changera-pas-ce-que-melenchon-a-dans-la-tete-entre-les-verts-et-lfi-un-accord-historique-et-des-interrogations.html"
+    },
+    {
+      "id": "vraioufaux-sondages-decembre-lisnard-20261202",
+      "people": [
+        "lisnard"
+      ],
+      "media": "vraioufaux",
+      "date": "2026-12-02",
+      "format": "Vérification",
+      "title": "Vrai ou Faux : quelle portée accorder aux sondages de décembre à cinq mois de la présidentielle ?",
+      "summary": "À la suite de la percée de David Lisnard dans le baromètre Ifop-Fiducial du 1er décembre, la cellule Vrai ou Faux de franceinfo compare la fiabilité historique des sondages publiés cinq mois avant les scrutins présidentiels précédents.",
+      "url": "https://www.franceinfo.fr/vrai-ou-fake/presidentielle-2027-les-sondages-de-decembre-valent-ils-quelque-chose_8311623.html"
+    },
+    {
+      "id": "hugodecrypte-alliance-ecologistes-melenchon-20261201",
+      "people": [
+        "melenchon",
+        "tondelier",
+        "glucksmann"
+      ],
+      "media": "hugodecrypte",
+      "date": "2026-12-01",
+      "format": "Vidéo",
+      "title": "HugoDécrypte : « L’alliance change tout pour Jean-Luc Mélenchon ? »",
+      "summary": "Dans son format vidéo quotidien sur YouTube, HugoDécrypte décrypte l’accord conclu entre Les Écologistes (Marine Tondelier) et La France insoumise (Jean-Luc Mélenchon), ainsi que ses répercussions sur les équilibres à gauche face à Raphaël Glucksmann.",
+      "url": "https://www.youtube.com/watch?v=R6v04ZIC7t8"
+    },
     {
       "id": "sudradio-sondage-ifop-vague8-lisnard-20261201",
       "people": [
