@@ -2,6 +2,100 @@
   "updated": "2026-12-06",
   "articles": [
     {
+      "id": "info-yt-glucksmann-meeting-paris-20261206",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "info",
+      "date": "2026-12-06",
+      "format": "Vidéo",
+      "title": "Grand meeting de Raphaël Glucksmann à Paris : les enjeux d’une étape clé de sa campagne",
+      "summary": "Dans une séquence vidéo publiée sur sa chaîne YouTube, franceinfo revient sur le premier grand meeting parisien du candidat de Place publique Raphaël Glucksmann et sur les attentes politiques entourant ce rassemblement.",
+      "url": "https://www.youtube.com/watch?v=oUNg4teq_AM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=oUNg4teq_AM"
+    },
+    {
+      "id": "lci-yt-lepen-rochebin-exclusif-20261205",
+      "people": [
+        "lepen"
+      ],
+      "media": "lci",
+      "show": "lci-debats",
+      "date": "2026-12-05",
+      "format": "Interview",
+      "title": "Marine Le Pen face à Darius Rochebin avant son déplacement à Rome",
+      "summary": "Dans un entretien accordé à Darius Rochebin sur LCI samedi 5 décembre, la candidate du Rassemblement national Marine Le Pen évoque sa quatrième campagne présidentielle, ses alliances européennes avant sa rencontre avec Giorgia Meloni et les rapports de force dans les sondages.",
+      "url": "https://www.youtube.com/watch?v=BQk-h9seg5s",
+      "youtubeUrl": "https://www.youtube.com/watch?v=BQk-h9seg5s"
+    },
+    {
+      "id": "bfmtv-yt-retailleau-interview-calendrier-20261205",
+      "people": [
+        "retailleau"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-05",
+      "format": "Interview",
+      "title": "Bruno Retailleau interrogé sur BFMTV sur les dates du scrutin et l’actualité politique",
+      "summary": "Invité de BFMTV samedi 5 décembre, le candidat Les Républicains Bruno Retailleau revient sur sa saisine du Conseil constitutionnel concernant la date du second tour présidentiel ainsi que sur les récents événements politiques.",
+      "url": "https://www.youtube.com/watch?v=t6IIPSo9dpM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=t6IIPSo9dpM"
+    },
+    {
+      "id": "libe-ecologistes-melenchon-coalition-20261205",
+      "people": [
+        "melenchon",
+        "tondelier"
+      ],
+      "media": "libe",
+      "date": "2026-12-05",
+      "format": "Article",
+      "title": "Les Écologistes attendent des signes d’ouverture de Jean-Luc Mélenchon avant le vote sur la coalition",
+      "summary": "Libération analyse les attentes au sein des Écologistes à une semaine du vote interne destiné à valider le protocole d’accord conclu avec La France insoumise autour de la candidature de Jean-Luc Mélenchon.",
+      "url": "https://www.liberation.fr/politique/apres-avoir-tope-les-ecologistes-attendent-que-jean-luc-melenchon-se-transforme-en-mitterrand-20261205_IFGO44WCVBBYTLY5IBBGK7HPEA/"
+    },
+    {
+      "id": "info-villepin-lisnard-echanges-etat-20261205",
+      "people": [
+        "dominique-de-villepin",
+        "lisnard"
+      ],
+      "media": "info",
+      "date": "2026-12-05",
+      "format": "Interview",
+      "title": "Dominique de Villepin et David Lisnard s’opposent sur le rôle de l’État et la ligne économique",
+      "summary": "franceinfo rapporte la passe d’armes entre Dominique de Villepin, qui reproche au maire de Cannes de diriger un « mouvement ultralibéral » et de vouloir « démanteler l’État », et David Lisnard, qui critique le bilan politique de l’ancien Premier ministre.",
+      "url": "https://www.franceinfo.fr/elections/dominique-de-villepin-accuse-david-lisnard-de-vouloir-demanteler-l-etat-et-d-etre-a-la-tete-d-un-mouvement-ultraliberal_8316243.html"
+    },
+    {
+      "id": "blast-yt-lisnard-dynamique-sondages-20261204",
+      "people": [
+        "lisnard"
+      ],
+      "media": "blast",
+      "show": "blast-entretiens",
+      "date": "2026-12-04",
+      "format": "Vidéo",
+      "title": "Blast décrypte le positionnement et la progression de David Lisnard dans les sondages",
+      "summary": "Dans une vidéo publiée sur YouTube, la rédaction de Blast analyse la dynamique récente du candidat de Nouvelle Énergie David Lisnard, son programme libéral et sa place dans le débat politique de la droite et du centre.",
+      "url": "https://www.youtube.com/watch?v=tr55OgpsveY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tr55OgpsveY"
+    },
+    {
+      "id": "legend-yt-sylvain-durif-candidature-20261204",
+      "people": [
+        "sylvain-durif"
+      ],
+      "media": "legend",
+      "show": "legend-itw",
+      "date": "2026-12-04",
+      "format": "Vidéo",
+      "title": "Legend reçoit Sylvain Durif autour de sa candidature à la présidentielle 2027",
+      "summary": "La chaîne YouTube Legend publie un entretien avec Sylvain Durif consacré à son parcours et à son projet de candidature à l’élection présidentielle de 2027.",
+      "url": "https://www.youtube.com/watch?v=rtx3_YVCrqk",
+      "youtubeUrl": "https://www.youtube.com/watch?v=rtx3_YVCrqk"
+    },
+    {
       "id": "lm-tribune-parlementaires-debat-droite-centre-20261206",
       "people": [
         "lisnard",
