@@ -1,6 +1,201 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "articles": [
+    {
+      "id": "lm-tribune-parlementaires-debat-droite-centre-20261206",
+      "people": [
+        "lisnard",
+        "attal",
+        "philippe",
+        "retailleau",
+        "melenchon",
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "187 parlementaires de la droite et du centre réclament un débat entre leurs candidats en janvier",
+      "summary": "Le Monde rend compte d’une tribune signée par 187 députés, sénateurs et eurodéputés invitant David Lisnard, Édouard Philippe, Bruno Retailleau et Gabriel Attal à débattre en janvier pour défendre leurs projets face à la perspective d’un second tour entre Marine Le Pen et Jean-Luc Mélenchon.",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/06/presidentielle-2027-un-debat-entre-les-candidats-de-la-droite-et-du-centre-demande-par-187-parlementaires-dans-une-tribune_6818790_823448.html"
+    },
+    {
+      "id": "info-deputes-macronistes-soutien-lisnard-attal-20261206",
+      "people": [
+        "lisnard",
+        "attal"
+      ],
+      "media": "info",
+      "date": "2026-12-06",
+      "format": "Interview",
+      "title": "Deux députés macronistes annoncent soutenir David Lisnard plutôt que Gabriel Attal",
+      "summary": "franceinfo rapporte les prises de position du député néo-calédonien David Metzdorf et de l’ancien ministre Guillaume Kasbarian, qui annoncent soutenir le candidat de Nouvelle Énergie David Lisnard plutôt que Gabriel Attal, président de leur groupe parlementaire.",
+      "url": "https://www.franceinfo.fr/elections/presidentielle-2027-deux-deputes-macronistes-annoncent-soutenir-david-lisnard-plutot-que-gabriel-attal-le-president-de-leur-groupe_8316876.html"
+    },
+    {
+      "id": "bfmtv-lepen-derniere-campagne-presidentielle-20261206",
+      "people": [
+        "lepen"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-06",
+      "format": "Interview",
+      "title": "Marine Le Pen affirme qu’elle ne se représentera plus en cas d’échec en 2027",
+      "summary": "BFMTV relaie les déclarations de la candidate du Rassemblement national Marine Le Pen, qui a assuré samedi 5 décembre sur LCI qu’elle menait sa quatrième campagne présidentielle et ne se représenterait pas en cas de nouvel échec.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-2027-marine-le-pen-assure-qu-elle-ne-se-representera-plus-si-elle-est-de-nouveau-battue_AD-202612060066.html"
+    },
+    {
+      "id": "lacroix-lepen-meloni-rapprochement-rome-20261206",
+      "people": [
+        "lepen"
+      ],
+      "media": "lacroix",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "À Rome, Marine Le Pen rencontre Giorgia Meloni pour afficher un rapprochement européen",
+      "summary": "La Croix revient sur la visite de Marine Le Pen à Rome ce dimanche 6 décembre pour rencontrer la présidente du Conseil italien Giorgia Meloni et intervenir au rassemblement annuel de Fratelli d’Italia autour d’une vision partagée d’une « Europe des nations ».",
+      "url": "https://www.la-croix.com/politique/le-pen-et-meloni-vers-un-rapprochement-de-deux-figures-de-l-extreme-droite-europeenne-20261204"
+    },
+    {
+      "id": "info-meetings-glucksmann-paris-roussel-avion-20261206",
+      "people": [
+        "glucksmann",
+        "fabien-roussel"
+      ],
+      "media": "info",
+      "date": "2026-12-06",
+      "format": "Interview",
+      "title": "Meetings à gauche : Raphaël Glucksmann à Paris et Fabien Roussel à Avion",
+      "summary": "franceinfo suit la journée politique du dimanche 6 décembre marquée par deux grands rassemblements de campagne à gauche : le premier meeting parisien de Raphaël Glucksmann (Place publique–PS) et celui du candidat communiste Fabien Roussel à Avion dans le Pas-de-Calais.",
+      "url": "https://www.franceinfo.fr/elections/presidentielle-2027-suivez-la-journee-du-dimanche-6-decembre-marquee-par-les-meetings-de-raphael-glucksmann-a-paris-et-de-fabien-roussel-a-avion_8316843.html"
+    },
+    {
+      "id": "rmc-melenchon-meeting-havre-elargissement-20261206",
+      "people": [
+        "melenchon"
+      ],
+      "media": "rmc",
+      "date": "2026-12-06",
+      "format": "Interview",
+      "title": "En meeting au Havre, Jean-Luc Mélenchon appelle LFI à « élargir sa base électorale »",
+      "summary": "RMC revient sur le discours prononcé samedi 5 décembre au Havre par le candidat de La France insoumise Jean-Luc Mélenchon, qui a exhorté ses militants à élargir leur socle électoral en vue de la qualification pour le second tour.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/video-presidentielle-lfi-doit-imperativement-elargir-sa-base-electorale-lance-melenchon-en-meeting_VN-202612060077.html"
+    },
+    {
+      "id": "mediapart-melenchon-havre-lisnard-lepen-philippe-20261205",
+      "people": [
+        "melenchon",
+        "lisnard",
+        "lepen",
+        "philippe"
+      ],
+      "media": "mediapart",
+      "date": "2026-12-05",
+      "format": "Article",
+      "title": "Au Havre, Jean-Luc Mélenchon concentre ses critiques sur David Lisnard et Marine Le Pen",
+      "summary": "Mediapart analyse le meeting tenu par Jean-Luc Mélenchon dans la ville dirigée par Édouard Philippe : le candidat insoumis a notamment visé les orientations économiques de David Lisnard et de Marine Le Pen pour se présenter comme l’alternative sociale au premier tour.",
+      "url": "https://www.mediapart.fr/journal/politique/051226/au-havre-jean-luc-melenchon-veut-installer-le-match-avec-l-ultraliberalisme-de-lisnard-et-le-pen"
+    },
+    {
+      "id": "nouvelobs-toluna-electorats-melenchon-glucksmann-20261205",
+      "people": [
+        "melenchon",
+        "glucksmann"
+      ],
+      "media": "nouvelobs",
+      "date": "2026-12-05",
+      "format": "Article",
+      "title": "Enquête Toluna Harris : ce qui différencie les électeurs de Jean-Luc Mélenchon et de Raphaël Glucksmann",
+      "summary": "Le Nouvel Obs publie une étude réalisée avec Toluna Harris Interactive comparant les profils sociologiques, les priorités programmatiques et les positionnements des électorats de Jean-Luc Mélenchon et de Raphaël Glucksmann.",
+      "url": "https://www.nouvelobs.com/politique/20261205.OBS143811/exclusif-ce-qui-differencie-vraiment-les-electeurs-de-melenchon-et-glucksmann.html"
+    },
+    {
+      "id": "cnews-retailleau-conseil-constitutionnel-dates-20261205",
+      "people": [
+        "retailleau"
+      ],
+      "media": "cnews",
+      "date": "2026-12-05",
+      "format": "Interview",
+      "title": "Bruno Retailleau saisit le Conseil constitutionnel pour avancer les dates de l’élection présidentielle",
+      "summary": "CNews rapporte la démarche du candidat Les Républicains Bruno Retailleau devant le Conseil constitutionnel : invoquant les manifestations du 1er-Mai à la veille du second tour prévu le 2 mai 2027, il demande d’avancer le scrutin d’une semaine.",
+      "url": "https://www.cnews.fr/france/2026-12-05/ce-nest-pas-realiste-bruno-retailleau-saisit-le-conseil-constitutionnel-pour"
+    },
+    {
+      "id": "bfmtv-attal-fonds-capitalisation-1000-euros-20261205",
+      "people": [
+        "attal"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-05",
+      "format": "Interview",
+      "title": "Gabriel Attal propose de doter chaque enfant d’un fonds de 1 000 € pour sa retraite par capitalisation",
+      "summary": "BFMTV présente une vidéo diffusée par le candidat de Renaissance Gabriel Attal, dans laquelle il propose de verser 1 000 euros sur un fonds pour chaque enfant afin de financer une part de retraite par capitalisation.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-dans-une-video-generee-par-ia-gabriel-attal-candidat-a-l-election-presidentielle-souhaite-verser-1-000-euros-sur-un-fonds-pour-chaque-enfant-pour-financer-sa-retraite-par-capitalisation_VN-202612050416.html"
+    },
+    {
+      "id": "sudouest-zemmour-deplacement-amiens-projectiles-20261205",
+      "people": [
+        "eric-zemmour"
+      ],
+      "media": "sudouest",
+      "date": "2026-12-05",
+      "format": "Article",
+      "title": "Éric Zemmour écourte son déplacement au marché de Noël d’Amiens après des jets de projectiles",
+      "summary": "Sud Ouest relate les incidents survenus samedi 5 décembre à Amiens lors d’une visite du candidat de Reconquête ! Éric Zemmour, contraint d’écourter son déplacement et de se réfugier dans la cathédrale après des slogans hostiles et des jets de projectiles.",
+      "url": "https://www.sudouest.fr/politique/eric-zemmour/amiens-cible-par-des-projectiles-eric-zemmour-ecourte-sa-visite-au-marche-de-noel-31799549.php"
+    },
+    {
+      "id": "lcp-debat-presidentiel-ia-cinq-candidats-20261204",
+      "people": [
+        "lepen",
+        "attal",
+        "philippe",
+        "glucksmann",
+        "retailleau"
+      ],
+      "media": "lcp",
+      "date": "2026-12-04",
+      "format": "Interview",
+      "title": "Cinq candidats à la présidentielle débattent d’intelligence artificielle, d’Europe et de fonction publique",
+      "summary": "LCP synthétise les échanges du débat organisé vendredi 4 décembre sur BFMTV avec Marine Le Pen, Édouard Philippe, Raphaël Glucksmann, Gabriel Attal et Bruno Retailleau sur l’essor de l’IA, son impact sur le modèle social et la souveraineté européenne.",
+      "url": "https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir"
+    },
+    {
+      "id": "checknews-lisnard-programme-retraites-modification-20261204",
+      "people": [
+        "lisnard"
+      ],
+      "media": "checknews",
+      "date": "2026-12-04",
+      "format": "Vérification",
+      "title": "CheckNews : David Lisnard a-t-il discrètement amendé son programme pour les retraités ?",
+      "summary": "La cellule CheckNews de Libération vérifie les modifications apportées en ligne au programme de Nouvelle Énergie concernant la désindexation des pensions supérieures à 2 000 euros et la remise en cause de l’abattement fiscal de 10 %.",
+      "url": "https://www.liberation.fr/checknews/desindexation-abattement-fiscal-david-lisnard-a-t-il-discretement-amende-son-programme-pour-les-retraites-20261204_V5KEWNKJYBH3NG3HXDL2JTDLXM/"
+    },
+    {
+      "id": "libe-villepin-enquete-statuettes-classee-sans-suite-20261204",
+      "people": [
+        "dominique-de-villepin"
+      ],
+      "media": "libe",
+      "date": "2026-12-04",
+      "format": "Article",
+      "title": "Affaire des statuettes : l’enquête visant Dominique de Villepin classée sans suite",
+      "summary": "Libération rapporte l’annonce faite vendredi 4 décembre par la justice du classement sans suite de l’enquête préliminaire ouverte en mai 2026 autour de deux statuettes reçues par Dominique de Villepin lorsqu’il était ministre des Affaires étrangères.",
+      "url": "https://www.liberation.fr/politique/affaire-des-statuettes-lenquete-ciblant-dominique-de-villepin-classee-sans-suite-20261204_HI7LFN2D7NHLNDGTYBDT2LSQW4/"
+    },
+    {
+      "id": "lf-hollande-limousin-glucksmann-ps-20261204",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "lf",
+      "date": "2026-12-04",
+      "format": "Article",
+      "title": "Dans le Limousin, François Hollande entretient le flou sur 2027 face à la campagne de Raphaël Glucksmann",
+      "summary": "Le Figaro consacre un reportage à un déplacement de l’ancien président François Hollande à Limoges, où les interrogations sur ses intentions pour 2027 suscitent des débats parmi les élus et militants socialistes engagés derrière Raphaël Glucksmann.",
+      "url": "https://www.lefigaro.fr/politique/il-aura-ma-voix-sur-ses-terres-du-limousin-francois-hollande-cultive-sa-candidature-20261204"
+    },
     {
       "id": "lf-bouamrane-retrait-ralliement-glucksmann-20261203",
       "people": [
