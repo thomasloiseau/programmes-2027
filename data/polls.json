@@ -3,6 +3,42 @@
   "methodNote": "Intentions de vote au 1er tour de la présidentielle 2027, exprimées en pourcentage des suffrages exprimés (électeurs inscrits certains d’aller voter). Chaque enquête comporte une marge d’erreur statistique (généralement ±1,5 à ±3,1 points selon l’échantillon et le score) et dépend des hypothèses de candidatures testées. Les sondages mesurent un rapport de force à un instant donné et ne constituent pas une prévision.",
   "polls": [
     {
+      "id": "ipsos-2026-12-03",
+      "institute": "Ipsos bva",
+      "sponsor": "Le Monde, CEVIPOF, Fondation Jean-Jaurès & Institut Montaigne",
+      "date": "2026-12-03",
+      "fieldwork": "26 nov.–3 déc. 2026 (Vague 4)",
+      "sample": 12490,
+      "margin": "± 0,3 à 1,0 pts",
+      "scenario": "large",
+      "hypothesis": "Hypothèse 1 « éclatée » (15 candidats, avec Attal, Philippe, Retailleau, Lisnard, Villepin, Polony & Riner)",
+      "source": {
+        "label": "Ipsos bva · Enquête électorale française (Vague 4, 6 déc. 2026)",
+        "url": "https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026"
+      },
+      "notice": {
+        "label": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/"
+      },
+      "scores": {
+        "lepen": 29.5,
+        "melenchon": 17.5,
+        "lisnard": 13.5,
+        "glucksmann": 11,
+        "philippe": 7.5,
+        "attal": 3,
+        "retailleau": 3,
+        "eric-zemmour": 3,
+        "tondelier": 2.5,
+        "dominique-de-villepin": 2.5,
+        "fabien-roussel": 2,
+        "nicolas-dupont-aignan": 2,
+        "riner": 1.5,
+        "natacha-polony": 1,
+        "nathalie-arthaud": 0.5
+      }
+    },
+    {
       "id": "harris-2026-12-03",
       "institute": "Toluna Harris Interactive",
       "sponsor": "M6, RTL & L’Express",

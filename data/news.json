@@ -2,6 +2,188 @@
   "updated": "2026-12-06",
   "articles": [
     {
+      "id": "lm-sondage-ipsos-bva-decembre-20261206",
+      "people": [
+        "lisnard",
+        "melenchon",
+        "lepen",
+        "glucksmann",
+        "philippe"
+      ],
+      "media": "lm",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "Sondage Ipsos bva–Le Monde : David Lisnard confirme sa percée, Marine Le Pen reste en tête",
+      "summary": "La quatrième vague de l’enquête électorale Ipsos bva pour Le Monde, le Cevipof, la Fondation Jean-Jaurès et l’Institut Montaigne crédite Marine Le Pen de 29,5 % à 34 % selon les configurations, devant Jean-Luc Mélenchon (17,5 %), tandis que David Lisnard atteint 13,5 % à 17 % devant Raphaël Glucksmann et Édouard Philippe.",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/06/enquete-electorale-presidentielle-2027-david-lisnard-confirme-sa-percee-le-socle-de-marine-le-pen-s-effrite_6818842_823448.html"
+    },
+    {
+      "id": "sudouest-sondage-ipsos-bva-droite-lisnard-philippe-20261206",
+      "people": [
+        "lisnard",
+        "philippe",
+        "melenchon",
+        "lepen"
+      ],
+      "media": "sudouest",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "Sondage Ipsos bva : David Lisnard passe devant Édouard Philippe à droite et au centre",
+      "summary": "Sud Ouest analyse les enseignements de la nouvelle enquête Ipsos bva pour Le Monde, qui place le maire de Cannes David Lisnard en troisième position derrière Marine Le Pen et Jean-Luc Mélenchon et souligne le recul du candidat d’Horizons Édouard Philippe.",
+      "url": "https://www.sudouest.fr/politique/presidentielle-2027-un-nouveau-sondage-bouscule-la-droite-david-lisnard-s-impose-en-troisieme-homme-devant-edouard-philippe-31814269.php"
+    },
+    {
+      "id": "lm-lepen-referendum-conseil-constitutionnel-20261206",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "Marine Le Pen examine l’option d’un référendum sur l’immigration face au Conseil constitutionnel",
+      "summary": "Selon Le Monde, l’équipe de Marine Le Pen a commandé des notes juridiques étudiant la possibilité d’organiser un référendum sur l’immigration via l’article 11 de la Constitution même en cas d’avis négatif ou de censure du Conseil constitutionnel.",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/06/presidentielle-2027-marine-le-pen-reflechit-a-un-passage-en-force-contre-le-conseil-constitutionnel_6818780_6205049.html"
+    },
+    {
+      "id": "libe-lepen-pourvoi-cassation-ineligibilite-20261206",
+      "people": [
+        "lepen"
+      ],
+      "media": "libe",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "Menacée d’inéligibilité, Marine Le Pen évalue un éventuel retrait de son pourvoi en cassation",
+      "summary": "Libération indique que la candidate du Rassemblement national étudie les conséquences de son pourvoi en cassation dans l’affaire des assistants parlementaires européens, afin d’éviter que le calendrier judiciaire ne fasse obstacle à sa candidature en 2027.",
+      "url": "https://www.liberation.fr/politique/elections/marine-le-pen-menacee-dineligibilite-envisage-de-renoncer-a-son-pourvoi-en-cassation-20261206_OIBEH6VA4NHHFAMC73L6GZIUKM/"
+    },
+    {
+      "id": "info-lepen-rome-alliance-europe-italie-espagne-20261206",
+      "people": [
+        "lepen"
+      ],
+      "media": "info",
+      "date": "2026-12-06",
+      "format": "Interview",
+      "title": "À Rome, Marine Le Pen appelle à une alliance France–Italie–Espagne pour réformer l’UE",
+      "summary": "franceinfo rapporte l’intervention de Marine Le Pen dimanche 6 décembre au rassemblement de Fratelli d’Italia aux côtés de Giorgia Meloni : la candidate du RN a plaidé pour une alliance politique entre la France, l’Italie et l’Espagne afin de réformer l’Union européenne.",
+      "url": "https://www.franceinfo.fr/politique/marine-le-pen/marine-le-pen-veut-realiser-une-grande-reforme-politique-de-l-union-europeenne-et-appelle-depuis-rome-a-une-alliance-entre-la-france-l-italie-et-espagne_8317323.html"
+    },
+    {
+      "id": "libe-glucksmann-meeting-proportionnelle-dissolution-20261206",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "libe",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "À La Villette, Raphaël Glucksmann promet la proportionnelle avant toute dissolution",
+      "summary": "Lors de son premier grand meeting parisien dimanche 6 décembre, le candidat de Place publique et du Parti socialiste a annoncé qu’il instaurerait le scrutin proportionnel avant de convoquer de nouvelles élections législatives en cas de victoire.",
+      "url": "https://www.liberation.fr/politique/elections/raphael-glucksmann-en-meeting-jinstaurerai-la-proportionnelle-avant-toutes-elections-legislatives-20261206_ORRA6T3TBFBZNABGK2TDLIBCNE/"
+    },
+    {
+      "id": "lcp-glucksmann-meeting-recours-duel-lepen-melenchon-20261206",
+      "people": [
+        "glucksmann",
+        "melenchon",
+        "lepen"
+      ],
+      "media": "lcp",
+      "date": "2026-12-06",
+      "format": "Interview",
+      "title": "Meeting de Raphaël Glucksmann : le candidat se positionne en alternative au duel Le Pen–Mélenchon",
+      "summary": "LCP rend compte du premier grand meeting parisien de Raphaël Glucksmann dimanche 6 décembre, au cours duquel le candidat social-démocrate a mis en garde contre un « second tour suicidaire » entre Marine Le Pen et Jean-Luc Mélenchon.",
+      "url": "https://lcp.fr/actualites/lors-de-son-premier-grand-meeting-parisien-raphael-glucksmann-se-reve-en-recours-d-un"
+    },
+    {
+      "id": "lf-moscovici-glucksmann-hollande-ps-20261206",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "lf",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "Pierre Moscovici appelle à « laisser sa chance » à Raphaël Glucksmann face aux spéculations sur François Hollande",
+      "summary": "Le Figaro rapporte les déclarations de l’ancien ministre socialiste Pierre Moscovici, qui estime que l’ambiguïté entretenue autour d’une éventuelle candidature de François Hollande fragilise la campagne de Raphaël Glucksmann.",
+      "url": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-moscovici-appelle-a-laisser-sa-chance-a-glucksmann-face-au-doute-d-une-candidature-hollande-20261206"
+    },
+    {
+      "id": "libe-roussel-meeting-avion-maintien-candidature-20261206",
+      "people": [
+        "fabien-roussel"
+      ],
+      "media": "libe",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "À Avion, Fabien Roussel maintient sa candidature et critique le bilan social du RN",
+      "summary": "En meeting dans le Pas-de-Calais dimanche 6 décembre, le candidat du Parti communiste français Fabien Roussel a réaffirmé sa volonté d’aller jusqu’au bout de l’élection présidentielle et reproché au Rassemblement national de voter « comme le Medef » à l’Assemblée.",
+      "url": "https://www.liberation.fr/politique/elections/presidentielle-2027-roussel-maintient-sa-candidature-et-attaque-le-rn-qui-vote-comme-le-medef-20261206_ZSSWU3IFSFBPNJ7ZCVITYJGO2M/"
+    },
+    {
+      "id": "bfmtv-yt-roussel-meeting-vehicule-electrique-20261206",
+      "people": [
+        "fabien-roussel"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-06",
+      "format": "Vidéo",
+      "title": "Meeting de Fabien Roussel dans le Pas-de-Calais : propositions industrielles et maintien dans la course",
+      "summary": "BFMTV diffuse sur YouTube l’intégralité du premier grand meeting de campagne de Fabien Roussel à Avion dimanche 6 décembre, au cours duquel le candidat du PCF a notamment proposé de produire en France un million de petits véhicules électriques à moins de 10 000 euros.",
+      "url": "https://www.youtube.com/watch?v=QSGOtfMkZ3E",
+      "youtubeUrl": "https://www.youtube.com/watch?v=QSGOtfMkZ3E"
+    },
+    {
+      "id": "bfmtv-yt-polony-grand-oral-pouvoir-achat-20261206",
+      "people": [
+        "natacha-polony"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-06",
+      "format": "Vidéo",
+      "title": "Grand oral de Natacha Polony sur le pouvoir d’achat, l’éducation et l’Europe",
+      "summary": "Dans un entretien diffusé sur la chaîne YouTube de BFMTV dimanche 6 décembre, la candidate de « Nous sommes la France » Natacha Polony expose ses propositions sur le pouvoir d’achat, l’école et la souveraineté européenne.",
+      "url": "https://www.youtube.com/watch?v=DceKQM0_Q_A",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DceKQM0_Q_A"
+    },
+    {
+      "id": "info-philippe-accepte-debat-droite-centre-20261206",
+      "people": [
+        "philippe",
+        "lisnard",
+        "attal",
+        "retailleau"
+      ],
+      "media": "info",
+      "date": "2026-12-06",
+      "format": "Interview",
+      "title": "Édouard Philippe accepte le principe d’un débat entre candidats de la droite et du centre",
+      "summary": "franceinfo rapporte la réponse favorable d’Édouard Philippe à la tribune de 187 parlementaires demandant l’organisation en janvier d’un débat réunissant Édouard Philippe, Gabriel Attal, Bruno Retailleau et David Lisnard.",
+      "url": "https://www.franceinfo.fr/elections/debattons-on-a-du-commun-repond-edouard-philippe-a-la-proposition-d-un-debat-des-candidats-de-la-droite-et-du-centre_8317164.html"
+    },
+    {
+      "id": "libe-bayrou-critique-programme-lisnard-20261206",
+      "people": [
+        "lisnard"
+      ],
+      "media": "libe",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "François Bayrou critique vivement le programme économique de David Lisnard",
+      "summary": "Libération relaie les déclarations de l’ancien Premier ministre François Bayrou dimanche 6 décembre sur BFMTV, qui critique les propositions économiques et budgétaires du candidat de Nouvelle Énergie David Lisnard.",
+      "url": "https://www.liberation.fr/politique/elections/desordre-et-destruction-francois-bayrou-attaque-le-programme-de-david-lisnard-20261206_H2N2K5CXHVFG5BMRK6UH6XTNJU/"
+    },
+    {
+      "id": "nouvelobs-bfmtv-interruption-discours-melenchon-havre-20261206",
+      "people": [
+        "melenchon"
+      ],
+      "media": "nouvelobs",
+      "date": "2026-12-06",
+      "format": "Article",
+      "title": "BFMTV interrompt la retransmission du discours de Jean-Luc Mélenchon au Havre",
+      "summary": "Le Nouvel Obs revient sur la décision de BFMTV d’interrompre en direct la retransmission du meeting de Jean-Luc Mélenchon samedi 5 décembre au Havre après des critiques formulées par le candidat de La France insoumise contre la chaîne et son actionnaire Rodolphe Saadé.",
+      "url": "https://www.nouvelobs.com/politique/20261206.OBS155023/bfmtv-interrompt-le-discours-de-melenchon-apres-des-critiques-envers-la-chaine.html"
+    },
+    {
       "id": "info-yt-glucksmann-meeting-paris-20261206",
       "people": [
         "glucksmann"
