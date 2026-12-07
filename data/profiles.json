@@ -1,5 +1,5 @@
 {
-  "profilesChecked": "2026-11-27",
+  "profilesChecked": "2026-12-07",
   "profiles": {
     "lisnard": {
       "birthDate": "1969-02-02",
@@ -240,6 +240,14 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/davidlisnard",
+        "instagram": "https://www.instagram.com/davidlisnard/",
+        "facebook": "https://www.facebook.com/lisnard.david",
+        "youtube": "https://www.youtube.com/channel/UC2XZY-bjIEmyLZ9MPJQytZg",
+        "tiktok": "https://www.tiktok.com/@david.lisnard",
+        "linkedin": "https://www.linkedin.com/in/david-lisnard-9b064917/"
       }
     },
     "melenchon": {
@@ -856,6 +864,16 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/JLMelenchon",
+        "youtube": "https://www.youtube.com/channel/UCk-_PEY3iC6DIGJKuoEe9bw",
+        "instagram": "https://www.instagram.com/jlmelenchon/",
+        "facebook": "https://www.facebook.com/JLMelenchon",
+        "threads": "https://www.threads.net/@jlmelenchon",
+        "linkedin": "https://www.linkedin.com/in/jlmelenchon/",
+        "bluesky": "https://bsky.app/profile/jeanlucmelenchon.bsky.social",
+        "tiktok": "https://www.tiktok.com/@melenchonjl"
       }
     },
     "lepen": {
@@ -1184,6 +1202,15 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/MLP_officiel",
+        "instagram": "https://www.instagram.com/marine_lepen/",
+        "facebook": "https://www.facebook.com/MarineLePen",
+        "youtube": "https://www.youtube.com/channel/UCU3z3px1_RCqYBwrs8LJVWg",
+        "threads": "https://www.threads.net/@marine_lepen",
+        "linkedin": "https://www.linkedin.com/in/marinelepen/",
+        "tiktok": "https://www.tiktok.com/@mlp.officiel"
       }
     },
     "attal": {
@@ -1469,6 +1496,15 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/GabrielAttal",
+        "youtube": "https://www.youtube.com/channel/UCOcDPuYTuxoRBtfmTBXtqBA",
+        "instagram": "https://www.instagram.com/gabrielattal/",
+        "facebook": "https://www.facebook.com/GabrielAttal",
+        "threads": "https://www.threads.net/@gabrielattal",
+        "linkedin": "https://www.linkedin.com/in/gabrielattal/",
+        "tiktok": "https://www.tiktok.com/@gabriel_attal"
       }
     },
     "philippe": {
@@ -1785,6 +1821,12 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/EPhilippe_LH",
+        "instagram": "https://www.instagram.com/edouardphilippepm/",
+        "facebook": "https://www.facebook.com/edouard.philippe.77",
+        "youtube": "https://www.youtube.com/@EdouardPhilippe"
       }
     },
     "riner": {
@@ -1907,6 +1949,12 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/teddyriner",
+        "instagram": "https://www.instagram.com/teddyriner/",
+        "facebook": "https://www.facebook.com/riner.teddy",
+        "threads": "https://www.threads.net/@teddyriner"
       }
     },
     "glucksmann": {
@@ -2163,6 +2211,15 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/rglucks1",
+        "instagram": "https://www.instagram.com/raphaelglucksmann/",
+        "facebook": "https://www.facebook.com/raphael.glucksmann",
+        "youtube": "https://www.youtube.com/@mouvementplacepublique",
+        "bluesky": "https://bsky.app/profile/raphaelglucksmann.bsky.social",
+        "threads": "https://www.threads.net/@raphaelglucksmann",
+        "linkedin": "https://www.linkedin.com/in/raphaelglucksmann/"
       }
     },
     "retailleau": {
@@ -2403,6 +2460,14 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/BrunoRetailleau",
+        "instagram": "https://www.instagram.com/bruno_retailleau/",
+        "facebook": "https://www.facebook.com/BrunoRetailleau",
+        "youtube": "https://www.youtube.com/channel/UCRkuLQabW1hsihpZuHJSbEA",
+        "tiktok": "https://www.tiktok.com/@lesrepublicains",
+        "linkedin": "https://www.linkedin.com/in/brunoretailleau/"
       }
     },
     "tondelier": {
@@ -2602,6 +2667,15 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/marinetondelier",
+        "instagram": "https://www.instagram.com/marinetondelier/",
+        "facebook": "https://www.facebook.com/marinetondelierfr",
+        "threads": "https://www.threads.net/@marinetondelier",
+        "linkedin": "https://www.linkedin.com/in/marine-tondelier/",
+        "bluesky": "https://bsky.app/profile/marinetondelier.fr",
+        "tiktok": "https://www.tiktok.com/@marinetondelier"
       }
     },
     "nathalie-arthaud": {
@@ -2773,6 +2847,14 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/n_arthaud",
+        "instagram": "https://www.instagram.com/nathalie_arthaud_lo/",
+        "facebook": "https://www.facebook.com/nathaliearthaud",
+        "youtube": "https://www.youtube.com/channel/UCZsh-MrJftAOP_-ZgRgLScw",
+        "tiktok": "https://www.tiktok.com/@nathaliearthaud",
+        "bluesky": "https://bsky.app/profile/nathalie-arthaud.bsky.social"
       }
     },
     "francois-asselineau": {
@@ -2982,6 +3064,13 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/f_asselineau",
+        "instagram": "https://www.instagram.com/fasselineau/",
+        "facebook": "https://www.facebook.com/upr.francoisasselineau",
+        "youtube": "https://www.youtube.com/@f_asselineau",
+        "tiktok": "https://www.tiktok.com/@fasselineau"
       }
     },
     "delphine-batho": {
@@ -3175,6 +3264,12 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "instagram": "https://www.instagram.com/delphine_batho/",
+        "facebook": "https://www.facebook.com/DelphineBatho",
+        "bluesky": "https://bsky.app/profile/delphinebatho.bsky.social",
+        "x": "https://x.com/delphinebatho"
       }
     },
     "olivier-becht": {
@@ -3327,6 +3422,9 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/becht_olivier"
       }
     },
     "xavier-bertrand": {
@@ -3543,6 +3641,13 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/xavierbertrand",
+        "instagram": "https://www.instagram.com/xavier.bertrand/",
+        "facebook": "https://www.facebook.com/nousfrancefr",
+        "linkedin": "https://www.linkedin.com/in/xavierbertrand/",
+        "bluesky": "https://bsky.app/profile/xavierbertrand.bsky.social"
       }
     },
     "karim-bouamrane": {
@@ -3564,6 +3669,16 @@
         }
       },
       "timeline": [
+        {
+          "period": "Décembre 2026",
+          "category": "Présidentielle",
+          "title": "Retire sa candidature et rallie Raphaël Glucksmann",
+          "detail": "Annonce le 3 décembre 2026 le retrait de sa candidature à la présidentielle 2027 pour rassembler la social-démocratie derrière Raphaël Glucksmann.",
+          "source": {
+            "label": "Le Figaro · Retrait de candidature (03/12/2026)",
+            "url": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rejoint-raphael-glucksmann-20261203"
+          }
+        },
         {
           "period": "Juin 2026",
           "category": "Présidentielle",
@@ -3696,6 +3811,12 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/karim_bouamrane",
+        "instagram": "https://www.instagram.com/karimbouamrane/",
+        "linkedin": "https://www.linkedin.com/in/karim-bouamrane-5a01216/",
+        "tiktok": "https://www.tiktok.com/@karimbouamrane73"
       }
     },
     "juan-branco": {
@@ -3815,6 +3936,13 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/anatolium",
+        "instagram": "https://www.instagram.com/brancojuan/",
+        "youtube": "https://www.youtube.com/@JuanBrancoFR",
+        "tiktok": "https://www.tiktok.com/@brancojuan",
+        "facebook": "https://www.facebook.com/juan.branco.98"
       }
     },
     "bernard-cazeneuve": {
@@ -3999,6 +4127,11 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/BCazeneuve",
+        "instagram": "https://www.instagram.com/bernard_cazeneuve_officiel/",
+        "facebook": "https://www.facebook.com/CazeneuveB"
       }
     },
     "dominique-de-villepin": {
@@ -4169,6 +4302,13 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/Villepin",
+        "instagram": "https://www.instagram.com/lafrancehumaniste/",
+        "facebook": "https://www.facebook.com/lafrancehumaniste",
+        "youtube": "https://www.youtube.com/@dominiquedevillepin",
+        "tiktok": "https://www.tiktok.com/@lafrancehumaniste"
       }
     },
     "nicolas-dupont-aignan": {
@@ -4391,6 +4531,14 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/dupontaignan",
+        "instagram": "https://www.instagram.com/dupontaignan/",
+        "facebook": "https://www.facebook.com/nicolasdupontaignan",
+        "tiktok": "https://www.tiktok.com/@dupontaignannicolas",
+        "youtube": "https://www.youtube.com/channel/UCfA5DnCDX3Ixy5QOAMGtBlA",
+        "linkedin": "https://www.linkedin.com/in/dupontaignan/"
       }
     },
     "sylvain-durif": {
@@ -4473,6 +4621,10 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "youtube": "https://www.youtube.com/channel/UCX33oHPsFlI8nhR6524-_Jg",
+        "linkedin": "https://www.linkedin.com/in/sylvain-pierre-durif-26a92119/"
       }
     },
     "clara-egger": {
@@ -4571,6 +4723,14 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/ClaraEgger1",
+        "instagram": "https://www.instagram.com/solutiondemocratique/",
+        "facebook": "https://www.facebook.com/solutiondemocratique",
+        "youtube": "https://www.youtube.com/@SolutionDemocratique",
+        "tiktok": "https://www.tiktok.com/@solutiondemocratique",
+        "bluesky": "https://bsky.app/profile/solutiondem.bsky.social"
       }
     },
     "anasse-kazib": {
@@ -4694,6 +4854,14 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/AnasseKazib",
+        "instagram": "https://www.instagram.com/anassekazib/",
+        "facebook": "https://www.facebook.com/anasse.kazib",
+        "youtube": "https://www.youtube.com/channel/UC7LNwiZKfwZmYj_RAWxjkKw",
+        "tiktok": "https://www.tiktok.com/@anasserp",
+        "threads": "https://www.threads.net/@anassekazib"
       }
     },
     "selma-labib": {
@@ -4782,6 +4950,12 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/npa_revo",
+        "instagram": "https://www.instagram.com/npa_revo/",
+        "facebook": "https://www.facebook.com/NPArevolutionnaires",
+        "youtube": "https://www.youtube.com/@npa.revolutionnaires"
       }
     },
     "francis-lalanne": {
@@ -4889,6 +5063,9 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/OffLalanne"
       }
     },
     "mira-markovic": {
@@ -5001,6 +5178,14 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/PartiAnimaliste",
+        "youtube": "https://www.youtube.com/c/PartiAnimaliste",
+        "instagram": "https://www.instagram.com/partianimaliste/",
+        "facebook": "https://www.facebook.com/parti.animaliste",
+        "bluesky": "https://bsky.app/profile/parti-animaliste.fr",
+        "tiktok": "https://www.tiktok.com/@partianimaliste"
       }
     },
     "benoit-mathieu": {
@@ -5178,6 +5363,12 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "instagram": "https://www.instagram.com/parti_equinoxe/",
+        "facebook": "https://www.facebook.com/PartiEquinoxe",
+        "youtube": "https://www.youtube.com/channel/UC5kUxcR5oqS3UArodBOaqsA",
+        "threads": "https://www.threads.net/@parti_equinoxe"
       }
     },
     "manolo-mlekuz": {
@@ -5356,6 +5547,12 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
+      },
+      "socials": {
+        "x": "https://x.com/f_philippot",
+        "facebook": "https://www.facebook.com/philippot.f",
+        "youtube": "https://www.youtube.com/channel/UClaa_CwoQEmSo9Mb_M1f91g",
+        "instagram": "https://www.instagram.com/f_philippot/"
       }
     },
     "gilles-platret": {
@@ -5492,6 +5689,9 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/platretgilles"
       }
     },
     "natacha-polony": {
@@ -5614,6 +5814,9 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/NPolony"
       }
     },
     "fabien-roussel": {
@@ -5848,6 +6051,13 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/fabien_roussel",
+        "instagram": "https://www.instagram.com/fabien_roussel/",
+        "facebook": "https://www.facebook.com/Particommuniste",
+        "threads": "https://www.threads.net/@fabien_roussel",
+        "tiktok": "https://www.tiktok.com/@fabien_roussel"
       }
     },
     "eric-zemmour": {
@@ -6072,6 +6282,200 @@
             }
           }
         ]
+      },
+      "socials": {
+        "x": "https://x.com/ZemmourEric",
+        "instagram": "https://www.instagram.com/ericzemmour_/",
+        "facebook": "https://www.facebook.com/ZemmourEric",
+        "youtube": "https://www.youtube.com/channel/UCjTbZBXEw-gplUAnMXLYHpg",
+        "tiktok": "https://www.tiktok.com/@zemmour_eric",
+        "threads": "https://www.threads.net/@ericzemmour_",
+        "linkedin": "https://www.linkedin.com/in/eric-zemmour/",
+        "bluesky": "https://bsky.app/profile/ericzemmour.bsky.social"
+      }
+    },
+    "francois-ruffin": {
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fran%C3%A7ois_Ruffin_%28cropped%29.jpg/500px-Fran%C3%A7ois_Ruffin_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ruffin_(cropped).jpg",
+        "author": "Thinkerview",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": true
+      },
+      "affiliationUrl": "https://debout.fr/",
+      "affiliationLinkLabel": "Site du mouvement Debout !",
+      "bio": {
+        "text": "Journaliste, réalisateur du documentaire Merci patron ! (César 2017) et fondateur du journal Fakir, François Ruffin est député de la 1re circonscription de la Somme depuis 2017 (groupe Écologiste et Social depuis 2024). Fondateur du mouvement Debout !, il a retiré sa candidature à la présidentielle de 2027 le 21 novembre 2026 sans appeler à voter pour un autre candidat.",
+        "source": {
+          "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142",
+          "label": "Assemblée nationale · Fiche de député"
+        }
+      },
+      "birthDate": "1975-10-18",
+      "birthPlace": "Calais (Pas-de-Calais)",
+      "birthSource": {
+        "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142",
+        "label": "Assemblée nationale"
+      },
+      "timeline": [
+        {
+          "period": "Novembre 2026",
+          "category": "Présidentielle",
+          "title": "Retire sa candidature à la présidentielle 2027",
+          "detail": "Annonce le 21 novembre 2026 lors du Parlement de Debout ! son retrait face à l’échec de son projet de primaire unitaire à gauche et l’absence de dynamique de victoire, sans rallier aucun autre candidat.",
+          "source": {
+            "label": "LCP · Retrait de candidature (21/11/2026)",
+            "url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de"
+          }
+        },
+        {
+          "period": "Mai 2026",
+          "category": "Présidentielle",
+          "title": "Lance sa campagne présidentielle avec Debout !",
+          "detail": "Défend une ligne de gauche populaire centrée sur les travailleurs essentiels, les services publics et une primaire commune de la gauche.",
+          "source": {
+            "label": "Debout ! · Mouvement politique",
+            "url": "https://debout.fr/"
+          }
+        },
+        {
+          "period": "Juillet 2024",
+          "category": "Mandat",
+          "title": "Réélu député de la Somme et rejoint le groupe Écologiste et Social",
+          "detail": "Après sa rupture avec La France insoumise lors des législatives anticipées de 2024, il siège au sein du groupe Écologiste et Social à l’Assemblée nationale.",
+          "source": {
+            "label": "Assemblée nationale · XVIIe législature",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142"
+          }
+        },
+        {
+          "period": "Depuis 2017",
+          "category": "Mandat",
+          "title": "Député de la 1re circonscription de la Somme",
+          "detail": "Élu en juin 2017, réélu en 2022 et en 2024 ; siège à la commission des Affaires économiques puis aux Affaires sociales.",
+          "source": {
+            "label": "Assemblée nationale · François Ruffin",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142"
+          }
+        },
+        {
+          "period": "2016–2017",
+          "category": "Travail",
+          "title": "Réalisateur de Merci patron ! (César du meilleur documentaire)",
+          "detail": "Son film satirique consacré à des salariés licenciés face au groupe LVMH rencontre un large succès public et remporte le César du meilleur film documentaire en 2017.",
+          "source": {
+            "label": "Site officiel · François Ruffin",
+            "url": "https://francoisruffin.fr/"
+          }
+        },
+        {
+          "period": "1999–2017",
+          "category": "Travail",
+          "title": "Journaliste, fondateur de Fakir et collaborateur radio",
+          "detail": "Fonde le journal indépendant Fakir à Amiens en 1999, collabore à Là-bas si j’y suis sur France Inter et publie plusieurs livres-enquêtes.",
+          "source": {
+            "label": "Wikipédia · François Ruffin",
+            "url": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Ruffin"
+          }
+        }
+      ],
+      "careerPeriods": [
+        {
+          "type": "work",
+          "sector": "private",
+          "title": "Journaliste, fondateur de Fakir, essayiste et réalisateur",
+          "start": "1999-01",
+          "end": "2017-06",
+          "source": {
+            "label": "Wikipédia · François Ruffin",
+            "url": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Ruffin"
+          }
+        },
+        {
+          "type": "mandate",
+          "title": "Député de la 1re circonscription de la Somme",
+          "start": "2017-06",
+          "end": null,
+          "source": {
+            "label": "Assemblée nationale",
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142"
+          }
+        }
+      ],
+      "currentMandates": [
+        {
+          "title": "Député de la Somme",
+          "details": "1ʳᵉ circonscription · Réélu en juillet 2024 (groupe Écologiste et Social)",
+          "source": {
+            "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142",
+            "label": "Assemblée nationale · François Ruffin"
+          },
+          "allowance": {
+            "amount": 7637.39,
+            "unit": "bruts par mois",
+            "context": "Barème de l’Assemblée nationale · 5 953,34 € nets par mois avant impôt sur le revenu.",
+            "source": {
+              "label": "Assemblée nationale · Barème des députés",
+              "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+            }
+          }
+        }
+      ],
+      "supports": [
+        {
+          "name": "Debout ! (ex-Picardie debout !)",
+          "category": "Parti politique",
+          "status": "Mouvement fondé",
+          "summary": "Mouvement politique fondé en 2017 autour de François Ruffin, qui a porté sa démarche en vue d’une primaire unitaire à gauche jusqu’au retrait annoncé le 21 novembre 2026.",
+          "source": {
+            "url": "https://debout.fr/",
+            "label": "Debout ! · Site officiel"
+          }
+        }
+      ],
+      "programmeNote": "François Ruffin a retiré sa candidature le 21 novembre 2026. Les mesures ci-dessous archivent les grands axes défendus durant sa pré-campagne avec Debout !.",
+      "positions": [],
+      "presidentialHistory": {
+        "runs": [],
+        "attempts": [],
+        "parrainages2027": {
+          "officialCount": 0,
+          "target": 500,
+          "declaredPromises": null
+        }
+      },
+      "justice": {
+        "checked": "2026-12-07",
+        "items": [
+          {
+            "title": "Condamnation pour diffamation (livre-enquête Quartier Nord)",
+            "status": "condamnation_definitive",
+            "statusLabel": "Condamnation définitive",
+            "date": "23 avril 2008",
+            "court": "Tribunal correctionnel d’Amiens",
+            "summary": "Condamné pour diffamation à la suite de la plainte d’un habitant des quartiers nord d’Amiens concernant des passages de son livre-enquête Quartier Nord.",
+            "source": {
+              "label": "Wikipédia · François Ruffin (dossier presse)",
+              "url": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Ruffin"
+            }
+          }
+        ]
+      },
+      "voteLinks": [
+        {
+          "label": "Assemblée nationale · Scrutins et activité de François Ruffin",
+          "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142"
+        }
+      ],
+      "socials": {
+        "x": "https://x.com/Francois_Ruffin",
+        "instagram": "https://www.instagram.com/francois_ruffin/",
+        "facebook": "https://www.facebook.com/FrancoisRuffin80",
+        "youtube": "https://www.youtube.com/channel/UCIQGSp79vVch0vO3Efqif_w",
+        "tiktok": "https://www.tiktok.com/@debout_fr",
+        "bluesky": "https://bsky.app/profile/francoisruffin.fr",
+        "threads": "https://www.threads.net/@francois_ruffin"
       }
     }
   },

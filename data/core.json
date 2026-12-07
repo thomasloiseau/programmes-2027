@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-28",
-  "profilesChecked": "2026-11-27",
+  "updated": "2026-12-07",
+  "profilesChecked": "2026-12-07",
   "roster": {
-    "checked": "2026-11-27",
+    "checked": "2026-12-07",
     "kind": "provisional",
     "authority": {
       "label": "Légifrance · Conditions de candidature",
@@ -181,13 +181,18 @@
       "party": "Les Écologistes",
       "initials": "MT",
       "color": "#56803e",
-      "note": "Pour une prospérité écologique · Programme collectif des Écologistes (juillet 2026). Le parti annonce 557 mesures. Le corpus couvre plusieurs chapitres, dont l’accès aux soins et les retraites, et reste partiel.",
+      "note": "Pour une prospérité écologique · Programme collectif des Écologistes (juillet 2026). À la suite d’un accord de coalition conclu avec LFI, les adhérents des Écologistes votent du 10 au 13 décembre 2026 sur un éventuel retrait de candidature.",
       "candidacy": {
-        "status": "nominated",
-        "date": "2026-09-21",
+        "status": "pending_vote",
+        "date": "2026-12-10",
+        "declaredDate": "2026-09-21",
+        "votePeriod": "10 au 13 décembre 2026",
+        "pendingTarget": "melenchon",
+        "pendingTargetLabel": "Accord de coalition soumis au vote",
+        "reason": "À la suite d’un accord de coalition négocié avec La France insoumise, les adhérents des Écologistes votent du 10 au 13 décembre 2026 pour décider s’ils ratifient l’accord et retirent la candidature de Marine Tondelier au profit d’une candidature commune à gauche.",
         "source": {
-          "url": "https://lesecologistes.fr/posts/4DGpyusxBAU4xQPexfncsx/marine-tondelier-designee-pour-representer-les-ecologistes-a-l-election-presidentielle",
-          "label": "Désignation pour la présidentielle"
+          "label": "Le Nouvel Obs · Accord LFI–Les Écologistes soumis au vote (10–13 déc. 2026)",
+          "url": "https://www.nouvelobs.com/politique/20261202.OBS121508/ca-ne-changera-pas-ce-que-melenchon-a-dans-la-tete-entre-les-verts-et-lfi-un-accord-historique-et-des-interrogations.html"
         }
       },
       "photo": {
@@ -297,12 +302,16 @@
       "initials": "KB",
       "color": "#46675e",
       "candidacy": {
-        "status": "declared",
-        "date": "2026-06-09",
+        "status": "withdrawn",
+        "date": "2026-12-03",
+        "declaredDate": "2026-06-09",
+        "endorsed": "glucksmann",
+        "note": "Retrait annoncé le 3 décembre 2026 avec ralliement à Raphaël Glucksmann.",
         "source": {
-          "label": "Karim Bouamrane, maire PS de Saint-Ouen, se déclare candidat à l'élection présidentielle",
-          "url": "https://www.lemonde.fr/politique/article/2026/06/09/karim-bouamrane-maire-socialiste-de-saint-ouen-se-declare-candidat-a-l-election-presidentielle_6700113_823448.html"
-        }
+          "label": "Le Figaro · Karim Bouamrane retire sa candidature et rejoint Raphaël Glucksmann",
+          "url": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rejoint-raphael-glucksmann-20261203"
+        },
+        "reason": "Estime que la social-démocratie doit se rassembler autour d’une candidature unique capable de l’emporter face aux blocs RN et LFI ; indique se reconnaître à 90 % dans les positions de Raphaël Glucksmann et rallie sa campagne sans contrepartie."
       },
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/330px-Karim_Bouamrane_en_2026_%28cropped%29.jpg"
@@ -638,6 +647,30 @@
       },
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%C3%89ric_Zemmour.jpg/330px-%C3%89ric_Zemmour.jpg"
+      },
+      "affiliationLabel": null
+    },
+    {
+      "id": "francois-ruffin",
+      "name": "François RUFFIN",
+      "party": "Debout !",
+      "initials": "FR",
+      "color": "#9a3b44",
+      "note": "Candidature retirée le 21 novembre 2026. Propositions archivées issues de la démarche du mouvement Debout ! et des déclarations publiques de campagne 2026.",
+      "candidacy": {
+        "status": "withdrawn",
+        "date": "2026-11-21",
+        "declaredDate": "2026-05-01",
+        "endorsed": null,
+        "endorsedNote": "Aucun ralliement annoncé : François Ruffin a indiqué ne soutenir aucun des candidats de gauche à ce stade.",
+        "reason": "Constate l’échec de son projet de primaire unitaire de toute la gauche, le refus des appareils partisans et une dynamique insuffisante dans les sondages pour éviter une candidature de simple témoignage face au Rassemblement national.",
+        "source": {
+          "label": "LCP · François Ruffin se retire de la présidentielle 2027 sans soutenir aucun candidat",
+          "url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de"
+        }
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fran%C3%A7ois_Ruffin_%28cropped%29.jpg/500px-Fran%C3%A7ois_Ruffin_%28cropped%29.jpg"
       },
       "affiliationLabel": null
     }
@@ -1314,6 +1347,27 @@
       "date": null,
       "url": "https://www.youtube.com/watch?v=-crmm1UXPzw",
       "context": "Campagne présidentielle 2027"
+    },
+    "ruffinDebout26": {
+      "label": "Debout ! · Mouvement politique de François Ruffin",
+      "type": "Programme du parti",
+      "date": "2026-05-01",
+      "url": "https://debout.fr/",
+      "context": "Orientations programmatiques du mouvement Debout ! (campagne 2026)"
+    },
+    "ruffinFranceInfo26": {
+      "label": "François Ruffin · Entretien matinale franceinfo (présidentielle 2027)",
+      "type": "Déclaration publique",
+      "date": "2026-09-01",
+      "url": "https://francoisruffin.fr/presidentielles-2027-francois-ruffin-sur-la-matinale-de-france-info/",
+      "context": "Entretien de campagne présidentielle 2027"
+    },
+    "ruffinAssemblee26": {
+      "label": "François Ruffin · Propositions législatives et sociales",
+      "type": "Déclaration publique",
+      "date": "2026-06-01",
+      "url": "https://francoisruffin.fr/category/a-lassemblee/propose/",
+      "context": "Propositions portées à l’Assemblée nationale et en campagne"
     }
   },
   "proposals": [
@@ -4063,6 +4117,60 @@
       "detail": "Privilégier des coopérations concrètes (espace, énergie décarbonée, recherche, défense) plutôt que l’extension des normes fédérales.",
       "source": "lisnard",
       "checked": "2026-11-28"
+    },
+    {
+      "id": "fr-statut-travailleurs-essentiels",
+      "candidate": "francois-ruffin",
+      "theme": "retraites",
+      "title": "Créer un statut protecteur des travailleurs essentiels et revaloriser le SMIC",
+      "detail": "Revaloriser les salaires des métiers de seconde ligne (aides à domicile, AESH, propreté, logistique), augmenter le SMIC et réintroduire une indexation des salaires sur l’inflation.",
+      "source": "ruffinAssemblee26",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "fr-abroger-retraite-64",
+      "candidate": "francois-ruffin",
+      "theme": "retraites",
+      "title": "Abroger la réforme des retraites à 64 ans et reconnaître la pénibilité",
+      "detail": "Revenir sur le recul de l’âge légal de départ à 64 ans et ouvrir un droit à une retraite anticipée pour les carrières longues et les métiers pénibles.",
+      "source": "ruffinFranceInfo26",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "fr-fiscalite-patrimoines",
+      "candidate": "francois-ruffin",
+      "theme": "economie",
+      "title": "Renforcer la progressivité de l’impôt et taxer les très hauts patrimoines",
+      "detail": "Mettre davantage à contribution les grandes fortunes et les revenus du capital (ISF renforcé et taxation des ultra-patrimoines) pour financer la justice sociale et les services publics.",
+      "source": "ruffinFranceInfo26",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "fr-buy-french-renovation",
+      "candidate": "francois-ruffin",
+      "theme": "ecologie",
+      "title": "Instaurer un « Buy French Act » écologique et un plan massif de rénovation thermique",
+      "detail": "Articuler justice sociale et climat via la relocalisation industrielle, le protectionnisme écologique et la rénovation énergétique des logements populaires.",
+      "source": "ruffinDebout26",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "fr-exception-agriculturelle",
+      "candidate": "francois-ruffin",
+      "theme": "agriculture",
+      "title": "Instaurer une « exception agriculturelle française » et des prix rémunérateurs",
+      "detail": "Protéger l’agriculture française face aux accords de libre-échange, garantir des prix d’achat justes aux exploitants et soutenir l’alimentation locale.",
+      "source": "ruffinDebout26",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "fr-reinvestir-hopital-public",
+      "candidate": "francois-ruffin",
+      "theme": "sante",
+      "title": "Réinvestir massivement dans l’hôpital public et les métiers du lien",
+      "detail": "Revaloriser les carrières soignantes, médico-sociales et éducatives et renforcer les moyens des services publics de proximité dans les territoires ruraux et périurbains.",
+      "source": "ruffinAssemblee26",
+      "checked": "2026-12-07"
     }
   ]
 }

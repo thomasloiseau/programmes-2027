@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'lot5-theme-icons-2027';
+const DATA_VERSION = 'lot8-socials-pending-2027';
 const tabs = new Set(['explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
@@ -380,8 +380,26 @@ const candidacyLabels = {
   declared: 'Candidature déclarée',
   nominated: 'Désignation par un parti',
   intention: 'Intention annoncée',
-  official: 'Candidature validée'
+  official: 'Candidature validée',
+  pending_vote: 'Candidature soumise à vote',
+  withdrawn: 'Candidature retirée'
 };
+const isWithdrawn = person => person?.candidacy?.status === 'withdrawn';
+const isPendingVote = person => person?.candidacy?.status === 'pending_vote';
+function candStatusClass(person) {
+  if (isWithdrawn(person)) return ' is-withdrawn';
+  if (isPendingVote(person)) return ' is-pending-vote';
+  return '';
+}
+function statusChipHtml(person, longLabel = false) {
+  if (isWithdrawn(person)) {
+    return `<span class="status-chip status-chip-withdrawn" title="Candidature retirée">${longLabel ? 'Candidature retirée' : 'Retiré'}</span>`;
+  }
+  if (isPendingVote(person)) {
+    return `<span class="status-chip status-chip-pending" title="Candidature soumise à un vote interne">${longLabel ? 'Soumise à vote' : 'Soumis à vote'}</span>`;
+  }
+  return '';
+}
 
 function renderRosterNote() {
   const roster = core.roster;
@@ -390,10 +408,14 @@ function renderRosterNote() {
   const label = official ? 'candidatures validées' : 'candidatures et intentions annoncées';
   const note = official ? 'Le Conseil constitutionnel a publié la liste.'
     : 'Le Conseil constitutionnel publiera la liste officielle après examen des parrainages.';
-  const visCount = visibleCandidates().length;
+  const vis = visibleCandidates();
+  const withdrawnCount = vis.filter(isWithdrawn).length;
+  const activeCount = vis.length - withdrawnCount;
+  const withdrawnSuffix = withdrawnCount ? ` · ${withdrawnCount} retirée${withdrawnCount > 1 ? 's' : ''}` : '';
   const hiddenSuffix = hiddenCandidates.size ? ` · ${hiddenCandidates.size} masqué${hiddenCandidates.size > 1 ? 's' : ''}` : '';
-  $('#rosterStatus').innerHTML = `<strong>${visCount} ${label}</strong><span>Classés par ordre alphabétique (nom de famille) · Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${profileLink(roster.authority.url, roster.authority.label)}${hiddenSuffix}</span>`;
-  $('#proposalRosterStatus').textContent = (official ? 'Liste officielle · Tri alphabétique' : 'Liste provisoire · Tri alphabétique (nom)') + hiddenSuffix;
+  const sortNote = withdrawnCount ? 'Classés par ordre alphabétique (candidats retirés en fin de liste)' : 'Classés par ordre alphabétique (nom de famille)';
+  $('#rosterStatus').innerHTML = `<strong>${activeCount} ${label}${withdrawnSuffix}</strong><span>${sortNote} · Situation au <time datetime="${esc(roster.checked)}">${fmt(roster.checked)}</time>. ${note} ${profileLink(roster.authority.url, roster.authority.label)}${hiddenSuffix}</span>`;
+  $('#proposalRosterStatus').textContent = (official ? 'Liste officielle · Tri alphabétique' : 'Liste provisoire · Candidats retirés en fin de liste') + withdrawnSuffix + hiddenSuffix;
   $('#rosterReference').innerHTML = profileLink(roster.authority.url, roster.authority.label);
 }
 
@@ -412,9 +434,9 @@ function renderProposalCandidates() {
   const choices = candidateChoices($('#proposalCandidateSearch'));
   const container = $('#candidateFilters');
   container.innerHTML = choices.length ? choices.map(person => `
-    <button type="button" class="candidate-button" data-candidate="${esc(person.id)}" aria-pressed="${selected.has(person.id)}">
+    <button type="button" class="candidate-button${candStatusClass(person)}" data-candidate="${esc(person.id)}" aria-pressed="${selected.has(person.id)}">
       ${profilePortrait(person, true)}
-      <span><b>${esc(person.name)}</b><small>${esc(person.party)}</small></span>
+      <span><b>${esc(person.name)}${statusChipHtml(person)}</b><small>${esc(person.party)}</small></span>
     </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>';
 
   const collapsible = !q && choices.length > 10;
@@ -463,9 +485,9 @@ function ensureProfilesLoaded() {
 function renderProfileChoices() {
   const choices = candidateChoices($('#profileSearch'));
   $('#profileChooser').innerHTML = choices.length ? choices.map(person => `
-    <button type="button" data-profile="${esc(person.id)}" aria-pressed="${person.id === activeProfile}" aria-controls="candidateProfile">
+    <button type="button" class="${candStatusClass(person).trim()}" data-profile="${esc(person.id)}" aria-pressed="${person.id === activeProfile}" aria-controls="candidateProfile">
       ${profilePortrait(person, true)}
-      <span><strong>${esc(person.name)}</strong><small>${esc(person.affiliationLabel ?? person.party)}</small></span>
+      <span><strong>${esc(person.name)}${statusChipHtml(person)}</strong><small>${esc(person.affiliationLabel ?? person.party)}</small></span>
     </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>';
 }
 
@@ -479,6 +501,11 @@ function setupProfiles() {
   });
   const profile = $('#candidateProfile');
   profile.addEventListener('click', event => {
+    const jumpBtn = event.target.closest('[data-jump-profile]');
+    if (jumpBtn) {
+      showProfile(jumpBtn.dataset.jumpProfile);
+      return;
+    }
     const button = event.target.closest('[data-profile-tab]');
     if (button && button.dataset.profileTab !== activeProfileTab) {
       showProfileTab(button.dataset.profileTab);
@@ -517,11 +544,66 @@ function ageInYears(birthDate, now = new Date()) {
 
 function renderCandidacy(candidacy) {
   if (!candidacy) return '';
-  const { status, date, source } = candidacy;
-  return `<div class="profile-candidacy">
-    <p><strong>${esc(candidacyLabels[status])}</strong>${date ? ` · <time datetime="${esc(date)}">${fmt(date)}</time>` : ''}</p>
+  const { status, date, declaredDate, votePeriod, source, reason, note, endorsed, endorsedNote, pendingTarget, pendingTargetLabel } = candidacy;
+  const isW = status === 'withdrawn';
+  const isP = status === 'pending_vote';
+  const endorsedCand = endorsed ? candidate(endorsed) : null;
+  const pendingCand = pendingTarget ? candidate(pendingTarget) : null;
+  const motifText = reason || note || '';
+  const allianceBlock = isW ? (endorsedCand ? `
+    <div class="withdrawn-alliance">
+      <span class="withdrawn-alliance-label">Ralliement annoncé</span>
+      <button type="button" class="withdrawn-alliance-btn" data-jump-profile="${esc(endorsedCand.id)}">
+        ${profilePortrait(endorsedCand, true)}
+        <span><strong>${esc(endorsedCand.name)}</strong><small>${esc(endorsedCand.party)} · Voir sa fiche →</small></span>
+      </button>
+    </div>` : `<p class="withdrawn-no-alliance">${esc(endorsedNote || 'Aucun ralliement annoncé : n’a appelé à voter pour aucun candidat.')}</p>`)
+    : (isP && pendingCand ? `
+    <div class="withdrawn-alliance">
+      <span class="withdrawn-alliance-label">${esc(pendingTargetLabel || 'Accord de coalition soumis au vote')}</span>
+      <button type="button" class="withdrawn-alliance-btn" data-jump-profile="${esc(pendingCand.id)}">
+        ${profilePortrait(pendingCand, true)}
+        <span><strong>${esc(pendingCand.name)}</strong><small>${esc(pendingCand.party)} · Voir sa fiche →</small></span>
+      </button>
+    </div>` : '');
+  const boxClass = isW ? ' profile-candidacy-withdrawn' : (isP ? ' profile-candidacy-pending' : '');
+  const headChip = isW
+    ? '<span class="status-chip status-chip-withdrawn">Candidature retirée</span>'
+    : (isP ? '<span class="status-chip status-chip-pending">Candidature soumise à vote</span>'
+      : `<strong>${esc(candidacyLabels[status] || status)}</strong>`);
+  const dateText = isP && votePeriod
+    ? ` · Vote du ${esc(votePeriod)}`
+    : (date ? ` · <time datetime="${esc(date)}">${fmt(date)}</time>` : '');
+  const origSub = (isW || isP) && declaredDate
+    ? `<span class="candidacy-declared-sub"> (${isP ? 'désignée le' : 'déclarée le'} ${fmt(declaredDate)})</span>`
+    : '';
+  const motifPrefix = isW ? '<strong>Motif du retrait :</strong> ' : (isP ? '<strong>Enjeu du vote :</strong> ' : '');
+  return `<div class="profile-candidacy${boxClass}">
+    <p>${headChip}${dateText}${origSub}</p>
+    ${motifText ? `<p class="profile-candidacy-note">${motifPrefix}${esc(motifText)}</p>` : ''}
+    ${allianceBlock}
     ${source ? profileLink(source.url, source.label) : ''}
   </div>`;
+}
+
+const SOCIAL_PLATFORMS = [
+  ['x', 'X (Twitter)', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'],
+  ['youtube', 'YouTube', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8s-.1-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>'],
+  ['instagram', 'Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>'],
+  ['facebook', 'Facebook', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>'],
+  ['threads', 'Threads', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-7 7c2.4 0 4.5-1.2 5.6-3"/><path d="M15 12a3 3 0 1 0-3 3c1.7 0 3-1.1 3-3v-1.5a2.5 2.5 0 0 1 5 0V12a7 7 0 0 1-7 7"/></svg>'],
+  ['linkedin', 'LinkedIn', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>'],
+  ['bluesky', 'Bluesky', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.8c-1.09-2.11-4.05-6.05-6.81-8C2.56.93 1.55 1.35.91 1.66.16 2.02 0 3.27 0 4.01c0 .74.4 6.08.67 6.97.86 2.9 3.92 3.88 6.75 3.57-4.08.6-7.65 2.08-2.94 7.36 5.21 5.39 7.13-1.16 7.52-2.46.39 1.3 1.53 7.57 7.42 2.46 4.41-4.56 1.21-6.76-2.85-7.36 2.83.31 5.89-.67 6.75-3.57.27-.89.67-6.23.67-6.97 0-.74-.16-1.99-.91-2.35-.64-.31-1.65-.73-4.28 1.14-2.76 1.95-5.72 5.89-6.8 8z"/></svg>'],
+  ['tiktok', 'TikTok', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/></svg>']
+];
+
+function renderProfileSocials(socials) {
+  if (!socials || typeof socials !== 'object') return '';
+  const items = SOCIAL_PLATFORMS
+    .filter(([key]) => typeof socials[key] === 'string' && socials[key].trim())
+    .map(([key, label, icon]) => `<a class="social-pill" href="${esc(socials[key])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}">${icon}<span>${esc(label)}</span></a>`);
+  if (!items.length) return '';
+  return `<div class="profile-socials"><span class="profile-socials-label">Réseaux sociaux officiels</span><div class="profile-socials-list">${items.join('')}</div></div>`;
 }
 
 const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
@@ -667,6 +749,7 @@ function showProfile(id) {
         ${affiliationUrl ? `<p class="profile-affiliation">${profileLink(affiliationUrl, affiliationLinkLabel ?? 'Site officiel du parti')}</p>` : ''}
         ${renderCandidacy(person.candidacy)}
         ${birthBlock}
+        ${renderProfileSocials(profile.socials)}
       </div>
     </div>
     <div class="profile-workspace">
@@ -973,7 +1056,38 @@ function supportStatusTone(status = '') {
 
 function renderProfileSupports(person, profile) {
   const supports = profile.supports ?? [];
-  if (!supports.length) {
+  const rallied = (core?.candidates ?? []).filter(c => c.candidacy?.status === 'withdrawn' && c.candidacy?.endorsed === person.id);
+  const totalCount = supports.length + rallied.length;
+
+  const ralliedBlock = rallied.length ? `<section class="rallied-candidates-box" aria-label="Anciens candidats ralliés">
+    <div class="rallied-candidates-head">
+      <h5>Anciens candidats ayant appelé à voter pour ${esc(person.name)}</h5>
+      <span class="supports-total-badge">${rallied.length}</span>
+    </div>
+    <ul class="record-list rallied-candidates-list">${rallied.map(rc => {
+      const cInfo = rc.candidacy || {};
+      const motif = cInfo.reason || cInfo.note || 'Candidature retirée avec appel au ralliement.';
+      return `<li class="rallied-candidate-card">
+        <div class="rallied-candidate-top">
+          <div class="rallied-candidate-id">
+            ${profilePortrait(rc, true)}
+            <div>
+              <strong>${esc(rc.name)}</strong>
+              <small>${esc(rc.party)}</small>
+            </div>
+          </div>
+          <span class="support-badge support-badge-rallied">Ancien candidat · Rallié${cInfo.date ? ` le ${fmt(cInfo.date)}` : ''}</span>
+        </div>
+        <p>${esc(motif)}</p>
+        <div class="rallied-candidate-foot">
+          ${cInfo.source ? profileLink(cInfo.source.url, cInfo.source.label) : '<span></span>'}
+          <button type="button" class="owner-jump-btn" data-jump-profile="${esc(rc.id)}">Voir sa fiche →</button>
+        </div>
+      </li>`;
+    }).join('')}</ul>
+  </section>` : '';
+
+  if (!totalCount) {
     return '<h4>Soutiens et entourage</h4><p>Aucun soutien documenté dans cette fiche pour le moment.</p>';
   }
   const catCounts = new Map();
@@ -984,7 +1098,9 @@ function renderProfileSupports(person, profile) {
   const categories = [...catCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
   const hasPrevious = supports.some(s => supportStatusTone(s.status) === 'prev');
 
-  return `<h4>Soutiens et entourage <span class="supports-total-badge">${supports.length}</span></h4>
+  return `<h4>Soutiens et entourage <span class="supports-total-badge">${totalCount}</span></h4>
+    ${ralliedBlock}
+    ${supports.length ? `
     ${hasPrevious ? '<p class="aux-note">Les soutiens déclarés pour 2027 sont distingués des signataires de campagnes précédentes (2022) ou des proximités publiques ponctuelles. Chaque entrée renvoie à sa source.</p>' : '<p class="aux-note">Soutiens publics, alliances et équipes de campagne sourcés.</p>'}
     ${categories.length > 1 ? `<div class="supports-toolbar">
       <div class="support-chips" role="group" aria-label="Filtrer les soutiens par catégorie">
@@ -1007,7 +1123,7 @@ function renderProfileSupports(person, profile) {
         <p>${esc(s.summary)}</p>
         ${profileLink(s.source.url, s.source.label)}
       </li>`;
-    }).join('')}</ul>`;
+    }).join('')}</ul>` : ''}`;
 }
 
 function renderProfileVotes(person, profile) {
@@ -1680,8 +1796,8 @@ function renderNewsCandidateStrip() {
   const allBtn = !$('#newsCandidateSearch').value.trim() ? `<button type="button" class="news-person" data-news-candidate="" aria-pressed="${newsCandidate === ''}">
       <span class="news-all-portrait" aria-hidden="true"><i></i><i></i><i></i></span><span>Tous les candidats</span>
     </button>` : '';
-  container.innerHTML = allBtn + (choices.length ? choices.map(person => `<button type="button" class="news-person" data-news-candidate="${esc(person.id)}" aria-pressed="${newsCandidate === person.id}">
-      ${profilePortrait(person, true)}<span>${esc(person.name)}</span>
+  container.innerHTML = allBtn + (choices.length ? choices.map(person => `<button type="button" class="news-person${candStatusClass(person)}" data-news-candidate="${esc(person.id)}" aria-pressed="${newsCandidate === person.id}">
+      ${profilePortrait(person, true)}<span>${esc(person.name)}${statusChipHtml(person)}</span>
     </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>');
 }
 
@@ -4128,7 +4244,7 @@ function renderDuel() {
       : (vis.find(c => c.id === 'melenchon' && c.id !== duelA)?.id || vis.find(c => c.id !== duelA).id);
   }
 
-  const optsHtml = sel => vis.map(c => `<option value="${esc(c.id)}"${c.id === sel ? ' selected' : ''}>${esc(c.name)} (${esc(c.party)})</option>`).join('');
+  const optsHtml = sel => vis.map(c => `<option value="${esc(c.id)}"${c.id === sel ? ' selected' : ''}>${esc(c.name)} (${esc(c.party)})${isWithdrawn(c) ? ' — Retiré' : (isPendingVote(c) ? ' — Soumis à vote' : '')}</option>`).join('');
   $('#duelSelectA').innerHTML = optsHtml(duelA);
   $('#duelSelectB').innerHTML = optsHtml(duelB);
   syncDuelUrl();
@@ -4146,7 +4262,7 @@ function renderDuel() {
       <div>
         <h3>${esc(c.name)}</h3>
         <p class="duel-party">${esc(c.party)}</p>
-        <span class="bilan-duration-pill">${esc(candidacyLabels[c.candidacy?.status] || 'Candidature suivie')}</span>
+        <span class="bilan-duration-pill${isWithdrawn(c) ? ' bilan-duration-withdrawn' : (isPendingVote(c) ? ' bilan-duration-pending' : '')}">${esc(candidacyLabels[c.candidacy?.status] || 'Candidature suivie')}</span>
       </div>
     </div>
     <div class="duel-mini-kpis">
@@ -4373,9 +4489,9 @@ function renderGlobalSearch() {
   const sections = [];
   if (candHits.length) {
     sections.push(`<div class="gs-group"><h4>Candidats (${candHits.length})</h4><ul>${candHits.map(c => `<li>
-      <button type="button" class="gs-item" data-gs-cand="${esc(c.id)}">
+      <button type="button" class="gs-item${candStatusClass(c)}" data-gs-cand="${esc(c.id)}">
         ${profilePortrait(c, true)}
-        <span class="gs-item-body"><strong>${esc(c.name)}</strong><small>${esc(c.party)} · Fiche complète</small></span>
+        <span class="gs-item-body"><strong>${esc(c.name)}${statusChipHtml(c)}</strong><small>${esc(c.party)} · Fiche complète</small></span>
         <span class="gs-item-arrow">→</span>
       </button>
     </li>`).join('')}</ul></div>`);
@@ -4523,12 +4639,12 @@ function renderSettingsList() {
 
   $('#settingsCandidateList').innerHTML = list.length ? list.map(person => {
     const isVisible = !hiddenCandidates.has(person.id);
-    return `<li class="settings-item${isVisible ? '' : ' is-hidden-cand'}">
+    return `<li class="settings-item${isVisible ? '' : ' is-hidden-cand'}${candStatusClass(person)}">
       <label>
         <input type="checkbox" data-toggle-hidden="${esc(person.id)}" ${isVisible ? 'checked' : ''}>
         ${profilePortrait(person, true)}
         <span class="settings-item-info">
-          <strong>${esc(person.name)}</strong>
+          <strong>${esc(person.name)}${statusChipHtml(person)}</strong>
           <small>${esc(person.party)}</small>
         </span>
         <span class="settings-item-state">${isVisible ? 'Affiché' : 'Masqué'}</span>
@@ -4904,9 +5020,14 @@ function shuffleInPlace(arr) {
 
 loadDataset('core').then(d => {
   core = d;
-  // Format candidate surnames in UPPERCASE and sort alphabetically by last name
+  // Format candidate surnames in UPPERCASE and sort alphabetically by last name (withdrawn candidates always last)
   for (const c of core.candidates) c.name = formatCandidateName(c.name);
-  core.candidates.sort((a, b) => candidateSortKey(a).localeCompare(candidateSortKey(b), 'fr'));
+  core.candidates.sort((a, b) => {
+    const wa = isWithdrawn(a) ? 1 : 0;
+    const wb = isWithdrawn(b) ? 1 : 0;
+    if (wa !== wb) return wa - wb;
+    return candidateSortKey(a).localeCompare(candidateSortKey(b), 'fr');
+  });
   // Shuffle proposals once per page load for impartiality (respecting active & hidden candidate filters)
   shuffleInPlace(core.proposals);
   // Drop stale hidden candidate IDs if any
@@ -4922,7 +5043,7 @@ loadDataset('core').then(d => {
   $('#methodCandidateTotal').textContent = core.candidates.length;
   saved = new Set([...saved].filter(id => core.proposals.some(p => p.id === id)));
 
-  $('#coverage').innerHTML = core.candidates.map(c => '<article><h3>' + esc(c.name) + '</h3><p>' + esc(c.note ?? 'Candidature à la présidentielle 2027 recensée dans le répertoire.') + '</p><span class="pill">' + core.proposals.filter(p => p.candidate === c.id).length + ' mesures recensées</span></article>').join('');
+  $('#coverage').innerHTML = core.candidates.map(c => '<article><h3>' + esc(c.name) + statusChipHtml(c, true) + '</h3><p>' + esc(c.note ?? 'Candidature à la présidentielle 2027 recensée dans le répertoire.') + '</p><span class="pill">' + core.proposals.filter(p => p.candidate === c.id).length + ' mesures recensées</span></article>').join('');
   $('#sourceList').innerHTML = Object.values(core.sources).map(s => '<article class="source-row"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a><p>' + esc(s.type) + ' · Publication : ' + esc(s.dateLabel || fmt(s.date)) + ' · Consulté le 27/11/2026</p></article>').join('');
 
   renderRosterNote();

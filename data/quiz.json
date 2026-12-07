@@ -34,7 +34,7 @@
       {
         "id": "q7",
         "text": "Élire une partie des députés à la proportionnelle.",
-        "theme": "Democratie · Institutions"
+        "theme": "Démocratie · Institutions"
       },
       {
         "id": "q8",
@@ -59,12 +59,12 @@
       {
         "id": "q12",
         "text": "Retirer la France de l’OTAN.",
-        "theme": "International · Defense"
+        "theme": "International · Défense"
       },
       {
         "id": "q13",
         "text": "Créer un référendum d’initiative citoyenne.",
-        "theme": "Democratie · Institutions"
+        "theme": "Démocratie · Institutions"
       },
       {
         "id": "q14",
@@ -79,12 +79,12 @@
       {
         "id": "q16",
         "text": "Autoriser l’usage récréatif du cannabis.",
-        "theme": "Societe · Santé"
+        "theme": "Société · Santé"
       },
       {
         "id": "q17",
         "text": "Présenter des excuses officielles au nom de la France pour son passé colonial.",
-        "theme": "International · Societe"
+        "theme": "International · Société"
       },
       {
         "id": "q18",
@@ -114,7 +114,7 @@
       {
         "id": "q23",
         "text": "Accorder aux étrangers en séjour régulier le droit de voter aux élections locales.",
-        "theme": "Democratie · Immigration"
+        "theme": "Démocratie · Immigration"
       },
       {
         "id": "q24",
@@ -169,7 +169,7 @@
       {
         "id": "q34",
         "text": "Interdire aux parlementaires d’exercer en parallèle toute activité professionnelle rémunérée.",
-        "theme": "Institutions · Democratie"
+        "theme": "Institutions · Démocratie"
       },
       {
         "id": "q35",
@@ -179,7 +179,7 @@
       {
         "id": "q36",
         "text": "Rendre les réseaux sociaux responsables des contenus préjudiciables que publient leurs utilisateurs.",
-        "theme": "Numerique · Societe"
+        "theme": "Numérique · Société"
       },
       {
         "id": "q37",
@@ -214,7 +214,7 @@
       {
         "id": "q43",
         "text": "Engager la France dans une démarche de désarmement nucléaire.",
-        "theme": "Defense · International"
+        "theme": "Défense · International"
       },
       {
         "id": "q44",
@@ -244,22 +244,22 @@
       {
         "id": "q49",
         "text": "Rembourser la procréation médicalement assistée à 100 % et élargir ses critères d’accès.",
-        "theme": "Societe"
+        "theme": "Société"
       },
       {
         "id": "q50",
         "text": "Autoriser la gestation pour autrui en France.",
-        "theme": "Societe"
+        "theme": "Société"
       },
       {
         "id": "q51",
         "text": "Inscrire dans la loi un droit à une aide médicale pour mourir.",
-        "theme": "Societe · Santé"
+        "theme": "Société · Santé"
       },
       {
         "id": "q52",
         "text": "Élargir et faciliter l’accès à l’interruption volontaire de grossesse.",
-        "theme": "Societe · Santé"
+        "theme": "Société · Santé"
       },
       {
         "id": "q53",
@@ -299,7 +299,7 @@
       {
         "id": "q60",
         "text": "Bannir la corrida en France.",
-        "theme": "Societe · Culture"
+        "theme": "Société · Culture"
       },
       {
         "id": "q61",
@@ -314,7 +314,7 @@
       {
         "id": "q63",
         "text": "Consacrer 3 % du PIB à la défense nationale.",
-        "theme": "Defense · Fiscalité"
+        "theme": "Défense · Fiscalité"
       },
       {
         "id": "q64",
@@ -324,7 +324,7 @@
       {
         "id": "q65",
         "text": "Accroître l’aide militaire de la France à l’Ukraine.",
-        "theme": "International · Defense"
+        "theme": "International · Défense"
       },
       {
         "id": "q66",
@@ -334,7 +334,7 @@
       {
         "id": "q67",
         "text": "Participer à la création d’une armée commune européenne.",
-        "theme": "Europe · Defense"
+        "theme": "Europe · Défense"
       },
       {
         "id": "q68",
@@ -349,12 +349,12 @@
       {
         "id": "q70",
         "text": "Proscrire la reconnaissance faciale dans les lieux publics.",
-        "theme": "Numerique · Sécurité"
+        "theme": "Numérique · Sécurité"
       },
       {
         "id": "q71",
         "text": "Réduire le déploiement militaire français en Afrique.",
-        "theme": "International · Defense"
+        "theme": "International · Défense"
       },
       {
         "id": "q72",
@@ -364,17 +364,17 @@
       {
         "id": "q73",
         "text": "Remplacer la Ve République par une VIe République.",
-        "theme": "Institutions · Democratie"
+        "theme": "Institutions · Démocratie"
       },
       {
         "id": "q74",
         "text": "Abroger le 49.3 de la Constitution.",
-        "theme": "Institutions · Democratie"
+        "theme": "Institutions · Démocratie"
       },
       {
         "id": "q75",
         "text": "Renforcer les pouvoirs du Parlement vis-à-vis du gouvernement.",
-        "theme": "Institutions · Democratie"
+        "theme": "Institutions · Démocratie"
       },
       {
         "id": "q76",
@@ -389,17 +389,17 @@
       {
         "id": "q78",
         "text": "Interdire les signes religieux ostensibles aux agents comme aux usagers des services publics.",
-        "theme": "Laicite · Societe"
+        "theme": "Laïcité · Société"
       },
       {
         "id": "q79",
         "text": "Créer un congé menstruel pris en charge par la Sécurité sociale.",
-        "theme": "Santé · Travail · Societe"
+        "theme": "Santé · Travail · Société"
       },
       {
         "id": "q80",
         "text": "Augmenter et consolider le financement public de France Télévisions et de Radio France.",
-        "theme": "Medias · Culture"
+        "theme": "Médias · Culture"
       },
       {
         "id": "q81",
@@ -414,7 +414,7 @@
       {
         "id": "q83",
         "text": "Limiter légalement la concentration de la propriété des médias d’information.",
-        "theme": "Medias · Democratie"
+        "theme": "Médias · Démocratie"
       },
       {
         "id": "q84",
@@ -424,12 +424,12 @@
       {
         "id": "q85",
         "text": "Donner davantage de pouvoir institutionnel aux territoires ultramarins.",
-        "theme": "Outremer · Institutions"
+        "theme": "Outre-mer · Institutions"
       },
       {
         "id": "q86",
         "text": "Ouvrir le droit de vote dès l’âge de 16 ans.",
-        "theme": "Democratie · Jeunesse"
+        "theme": "Démocratie · Jeunesse"
       },
       {
         "id": "q87",
@@ -439,7 +439,7 @@
       {
         "id": "q88",
         "text": "Imposer aux jeunes un service national civil, militaire ou mixte.",
-        "theme": "Jeunesse · Defense"
+        "theme": "Jeunesse · Défense"
       },
       {
         "id": "q89",
@@ -459,7 +459,7 @@
       {
         "id": "q92",
         "text": "Autoriser une mention de genre neutre à l’état civil.",
-        "theme": "Societe · Institutions"
+        "theme": "Société · Institutions"
       },
       {
         "id": "q93",
@@ -479,7 +479,7 @@
       {
         "id": "q96",
         "text": "Autoriser l’État à bloquer les réseaux sociaux lors de troubles à l’ordre public.",
-        "theme": "Numerique · Sécurité"
+        "theme": "Numérique · Sécurité"
       },
       {
         "id": "q97",
@@ -536,7 +536,7 @@
       {
         "id": "q7",
         "text": "Élire une partie des députés à la proportionnelle.",
-        "theme": "Democratie · Institutions"
+        "theme": "Démocratie · Institutions"
       },
       {
         "id": "q8",
@@ -561,12 +561,12 @@
       {
         "id": "q12",
         "text": "Retirer la France de l’OTAN.",
-        "theme": "International · Defense"
+        "theme": "International · Défense"
       },
       {
         "id": "q13",
         "text": "Créer un référendum d’initiative citoyenne.",
-        "theme": "Democratie · Institutions"
+        "theme": "Démocratie · Institutions"
       },
       {
         "id": "q14",
@@ -581,12 +581,12 @@
       {
         "id": "q16",
         "text": "Autoriser l’usage récréatif du cannabis.",
-        "theme": "Societe · Santé"
+        "theme": "Société · Santé"
       },
       {
         "id": "q17",
         "text": "Présenter des excuses officielles au nom de la France pour son passé colonial.",
-        "theme": "International · Societe"
+        "theme": "International · Société"
       },
       {
         "id": "q18",

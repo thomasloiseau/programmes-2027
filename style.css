@@ -3726,11 +3726,12 @@ body.modal-open, body.nav-open { overflow: hidden; }
   position: relative;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(34px, 1fr);
-  gap: 6px;
+  grid-auto-columns: minmax(52px, 1fr);
+  gap: 8px;
   align-items: end;
-  height: 200px;
+  height: 204px;
   padding-top: 8px;
+  padding-bottom: 4px;
   overflow-x: auto;
 }
 .finance-col {
@@ -3772,7 +3773,7 @@ body.modal-open, body.nav-open { overflow: hidden; }
   color: #365047;
 }
 .finance-sub {
-  font-size: .66rem;
+  font-size: .62rem;
   color: #647b72;
   white-space: nowrap;
 }
@@ -4272,9 +4273,11 @@ body.modal-open, body.nav-open { overflow: hidden; }
 }
 .gs-results {
   overflow-y: auto;
+  overflow-x: hidden;
   flex: 1;
   padding: 10px 14px 16px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .gs-quick-suggestions {
@@ -4286,6 +4289,10 @@ body.modal-open, body.nav-open { overflow: hidden; }
   font-size: .83rem;
   font-weight: 700;
   color: #4f675e;
+}
+.gs-group {
+  min-width: 0;
+  max-width: 100%;
 }
 .gs-group h4 {
   margin: 0 0 6px;
@@ -4300,10 +4307,19 @@ body.modal-open, body.nav-open { overflow: hidden; }
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
+  min-width: 0;
+}
+.gs-group ul li {
+  min-width: 0;
+  max-width: 100%;
 }
 .gs-item {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -5383,4 +5399,408 @@ html[data-theme="dark"] .faq-questions button[aria-pressed="true"] .faq-q-count 
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* Candidatures retirées */
+.candidate-button.is-withdrawn,
+.profile-chooser button.is-withdrawn,
+.news-person.is-withdrawn {
+  border-style: dashed !important;
+  border-color: #d9a7a2 !important;
+  background: #fdf8f7 !important;
+  opacity: .88;
+}
+.candidate-button.is-withdrawn .profile-photo,
+.profile-chooser button.is-withdrawn .profile-photo,
+.news-person.is-withdrawn .profile-photo {
+  filter: grayscale(45%);
+}
+.candidate-button.is-withdrawn:hover,
+.profile-chooser button.is-withdrawn:hover,
+.news-person.is-withdrawn:hover,
+.candidate-button.is-withdrawn[aria-pressed="true"],
+.profile-chooser button.is-withdrawn[aria-pressed="true"],
+.news-person.is-withdrawn[aria-pressed="true"] {
+  opacity: 1;
+  border-style: solid !important;
+  border-color: #b5453d !important;
+}
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: .68rem;
+  font-weight: 800;
+  line-height: 1.25;
+  vertical-align: middle;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.status-chip-withdrawn {
+  background: #b53a32;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(130, 32, 26, .18);
+}
+.status-chip-withdrawn::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffd9d6;
+  flex: none;
+}
+.candidacy-declared-sub {
+  font-size: .82rem;
+  color: #6b7b75;
+}
+.profile-candidacy-withdrawn {
+  border: 1px solid #e7c2bd;
+  border-left: 4px solid #b53a32;
+  background: #fdf5f4;
+  border-radius: 8px;
+  padding: 10px 13px;
+}
+.profile-candidacy-withdrawn > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.profile-candidacy-withdrawn .status-chip-withdrawn {
+  margin-left: 0;
+}
+.profile-candidacy-note {
+  margin: 7px 0 8px;
+  font-size: .88rem;
+  line-height: 1.48;
+  color: #364540;
+}
+.withdrawn-alliance {
+  margin: 8px 0 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #f2f8f5;
+  border: 1px solid #c6dfd2;
+}
+.withdrawn-alliance-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #1f6048;
+}
+.withdrawn-alliance-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d4e6dc;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.withdrawn-alliance-btn:hover {
+  border-color: #216e52;
+  background: #f7fbf9;
+}
+.withdrawn-alliance-btn .profile-photo {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.withdrawn-alliance-btn strong {
+  display: block;
+  font-size: .88rem;
+  color: var(--ink);
+}
+.withdrawn-alliance-btn small {
+  display: block;
+  font-size: .76rem;
+  color: #1f6048;
+  font-weight: 600;
+}
+.withdrawn-no-alliance {
+  margin: 4px 0 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .035);
+  font-size: .82rem;
+  color: #53645e;
+  font-weight: 600;
+}
+.rallied-candidates-box {
+  margin: 12px 0 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f3f9f6;
+  border: 1px solid #c4dfd1;
+}
+.rallied-candidates-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.rallied-candidates-head h5 {
+  margin: 0;
+  font-size: .92rem;
+  color: #154b38;
+}
+.rallied-candidates-list {
+  margin: 0 !important;
+}
+.rallied-candidate-card {
+  background: #fff !important;
+  border: 1px solid #cde2d6 !important;
+  border-left: 4px solid #237457 !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+}
+.rallied-candidate-card > p {
+  margin: 8px 0 4px;
+  line-height: 1.5;
+}
+.rallied-candidate-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.rallied-candidate-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rallied-candidate-id .profile-photo {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.rallied-candidate-id strong {
+  display: block;
+  font-size: .92rem;
+  color: var(--ink);
+}
+.rallied-candidate-id small {
+  display: block;
+  font-size: .78rem;
+  color: #5a7068;
+}
+.support-badge-rallied {
+  background: #dff3e8;
+  color: #14533c;
+  border: 1px solid #a9d8bf;
+}
+.rallied-candidate-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+.bilan-duration-withdrawn {
+  background: #b53a32 !important;
+  color: #fff !important;
+  border-color: #9e2d26 !important;
+}
+html[data-theme="dark"] .candidate-button.is-withdrawn,
+html[data-theme="dark"] .profile-chooser button.is-withdrawn,
+html[data-theme="dark"] .news-person.is-withdrawn {
+  background: #231717 !important;
+  border-color: #6b3634 !important;
+}
+html[data-theme="dark"] .status-chip-withdrawn,
+html[data-theme="dark"] .bilan-duration-withdrawn {
+  background: #a8332c !important;
+  color: #fff5f4 !important;
+  border-color: #c94e47 !important;
+}
+html[data-theme="dark"] .candidacy-declared-sub {
+  color: #9bb3a8;
+}
+html[data-theme="dark"] .profile-candidacy-withdrawn {
+  background: #261818;
+  border-color: #5b302e;
+  border-left-color: #d65c54;
+}
+html[data-theme="dark"] .profile-candidacy-note {
+  color: #d4e3dc;
+}
+html[data-theme="dark"] .withdrawn-alliance {
+  background: #172b23;
+  border-color: #2b4f40;
+}
+html[data-theme="dark"] .withdrawn-alliance-label {
+  color: #8ee8c0;
+}
+html[data-theme="dark"] .withdrawn-alliance-btn {
+  background: #12201b;
+  border-color: #2c4a3e;
+}
+html[data-theme="dark"] .withdrawn-alliance-btn:hover {
+  background: #1a3027;
+  border-color: #469977;
+}
+html[data-theme="dark"] .withdrawn-alliance-btn small {
+  color: #8ee8c0;
+}
+html[data-theme="dark"] .withdrawn-no-alliance {
+  background: rgba(255, 255, 255, .05);
+  color: #b5cac1;
+}
+html[data-theme="dark"] .rallied-candidates-box {
+  background: #152821;
+  border-color: #284b3c;
+}
+html[data-theme="dark"] .rallied-candidates-head h5 {
+  color: #96ecc5;
+}
+html[data-theme="dark"] .rallied-candidate-card {
+  background: #111f1a !important;
+  border-color: #29463b !important;
+  border-left-color: #3da379 !important;
+}
+html[data-theme="dark"] .rallied-candidate-id small {
+  color: #a4bdb2;
+}
+html[data-theme="dark"] .support-badge-rallied {
+  background: #1a4433;
+  color: #95f0c7;
+  border-color: #2e7558;
+}
+
+/* Candidature soumise à vote (en suspens) */
+.candidate-button.is-pending-vote,
+.profile-chooser button.is-pending-vote,
+.news-person.is-pending-vote {
+  border-color: #dfc084 !important;
+  background: #fffcf5 !important;
+}
+.status-chip-pending {
+  background: #b86a08;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(140, 80, 6, .18);
+}
+.status-chip-pending::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fde6b8;
+  flex: none;
+}
+.profile-candidacy-pending {
+  border: 1px solid #e7cd9c;
+  border-left: 4px solid #c27610;
+  background: #fffaf0;
+  border-radius: 8px;
+  padding: 10px 13px;
+}
+.profile-candidacy-pending > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.profile-candidacy-pending .status-chip-pending {
+  margin-left: 0;
+}
+.bilan-duration-pending {
+  background: #b86a08 !important;
+  color: #fff !important;
+  border-color: #9d5806 !important;
+}
+html[data-theme="dark"] .candidate-button.is-pending-vote,
+html[data-theme="dark"] .profile-chooser button.is-pending-vote,
+html[data-theme="dark"] .news-person.is-pending-vote {
+  background: #241d12 !important;
+  border-color: #6d5021 !important;
+}
+html[data-theme="dark"] .status-chip-pending,
+html[data-theme="dark"] .bilan-duration-pending {
+  background: #a96108 !important;
+  color: #fff8ea !important;
+  border-color: #c97b18 !important;
+}
+html[data-theme="dark"] .profile-candidacy-pending {
+  background: #241c11;
+  border-color: #5e461f;
+  border-left-color: #df9630;
+}
+
+/* Barre des réseaux sociaux sur les fiches candidats */
+.profile-socials {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e4ece7;
+}
+.profile-socials-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #536c63;
+}
+.profile-socials-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d2e0d8;
+  background: #f6faf7;
+  color: #1f3c32 !important;
+  font-size: .77rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  line-height: 1.2;
+  transition: border-color .15s, background-color .15s, transform .12s;
+}
+.social-pill:hover {
+  border-color: #1d5d4a;
+  background: #e7f3ec;
+  color: #10382a !important;
+  transform: translateY(-1px);
+}
+.social-pill svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+html[data-theme="dark"] .profile-socials {
+  border-top-color: #253b33;
+}
+html[data-theme="dark"] .profile-socials-label {
+  color: #9ab5aa;
+}
+html[data-theme="dark"] .social-pill {
+  background: #172721;
+  border-color: #2b453b;
+  color: #d7ebe2 !important;
+}
+html[data-theme="dark"] .social-pill:hover {
+  background: #1f362d;
+  border-color: #469675;
+  color: #f0faf5 !important;
 }
