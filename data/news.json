@@ -1,6 +1,190 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "articles": [
+    {
+      "id": "lcp-grand-oral-app-huit-candidats-20261207",
+      "people": [
+        "melenchon",
+        "lepen",
+        "attal",
+        "philippe",
+        "glucksmann",
+        "retailleau",
+        "dominique-de-villepin",
+        "eric-zemmour"
+      ],
+      "media": "lcp",
+      "date": "2026-12-07",
+      "format": "Interview",
+      "title": "Grand oral devant la presse présidentielle : huit candidats face aux journalistes",
+      "summary": "LCP résume les interventions d’Édouard Philippe, Dominique de Villepin, Gabriel Attal, Raphaël Glucksmann, Éric Zemmour, Bruno Retailleau, Marine Le Pen et Jean-Luc Mélenchon, auditionnés lundi 7 décembre à Paris par l’Association de la presse présidentielle sur la liberté d’informer et le pluralisme.",
+      "url": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee"
+    },
+    {
+      "id": "decodeurs-lisnard-carte-vitale-economies-20261207",
+      "people": [
+        "lisnard"
+      ],
+      "media": "decodeurs",
+      "date": "2026-12-07",
+      "format": "Vérification",
+      "title": "Les Décodeurs : d’où viennent les économies sur la carte Vitale espérées par le camp de David Lisnard ?",
+      "summary": "La rubrique Les Décodeurs du Monde examine le chiffrage des économies avancées par l’équipe de David Lisnard sur le maintien des droits à l’Assurance-maladie après un contrat ou un départ à l’étranger, soulignant qu’aucun montant précis n’a été établi.",
+      "url": "https://www.lemonde.fr/les-decodeurs/article/2026/12/07/carte-vitale-d-ou-viennent-les-milliards-d-euros-d-economies-esperes-par-le-camp-de-david-lisnard_6819148_4355770.html"
+    },
+    {
+      "id": "mediapart-glucksmann-ia-empire-ottoman-20261207",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "mediapart",
+      "date": "2026-12-07",
+      "format": "Article",
+      "title": "IA et histoire : Mediapart vérifie une référence de Raphaël Glucksmann à l’Empire ottoman",
+      "summary": "Mediapart revient sur le parallèle historique employé par Raphaël Glucksmann pour défendre une intelligence artificielle européenne souveraine, jugeant historiquement erronée son affirmation selon laquelle l’Empire ottoman aurait décliné pour avoir refusé l’imprimerie.",
+      "url": "https://www.mediapart.fr/journal/culture-et-idees/071226/ia-raphael-glucksmann-recycle-un-vieux-cliche-sur-l-empire-ottoman"
+    },
+    {
+      "id": "libe-glucksmann-melenchon-lepen-tondelier-20261207",
+      "people": [
+        "glucksmann",
+        "melenchon",
+        "lepen",
+        "tondelier"
+      ],
+      "media": "libe",
+      "date": "2026-12-07",
+      "format": "Article",
+      "title": "Raphaël Glucksmann se défend de mettre Jean-Luc Mélenchon et Marine Le Pen « sur un pied d’égalité »",
+      "summary": "Après son appel à éviter un « second tour suicidaire » entre LFI et le RN lors de son meeting du 6 décembre, Raphaël Glucksmann rejette les critiques de La France insoumise et de la secrétaire nationale des Écologistes Marine Tondelier.",
+      "url": "https://www.liberation.fr/politique/glucksmann-se-defend-de-mettre-melenchon-et-le-pen-sur-un-pied-degalite-20261207_IFIUIE366JHMRFVGOA6IMQIQWA/"
+    },
+    {
+      "id": "echos-glucksmann-identite-jeunesse-20261207",
+      "people": [
+        "glucksmann"
+      ],
+      "media": "echos",
+      "date": "2026-12-07",
+      "format": "Article",
+      "title": "Raphaël Glucksmann précise son positionnement politique et cherche à mobiliser la jeunesse",
+      "summary": "Les Échos analysent le premier grand meeting parisien de Raphaël Glucksmann, au cours duquel le candidat soutenu par Place publique et le Parti socialiste a affirmé son identité politique et tenté de capter l’électorat jeune.",
+      "url": "https://www.lesechos.fr/elections/presidentielle/presidentielle-2027-raphael-glucksmann-clame-son-identite-personnelle-et-politique-et-tente-dembarquer-la-jeunesse-2266441"
+    },
+    {
+      "id": "sudouest-attal-primaire-droite-centre-bloquee-20261207",
+      "people": [
+        "attal"
+      ],
+      "media": "sudouest",
+      "date": "2026-12-07",
+      "format": "Article",
+      "title": "Gabriel Attal évoque une « situation bloquée » sur la primaire de la droite et du centre",
+      "summary": "Sud Ouest rapporte les propos du candidat de Renaissance Gabriel Attal devant l’Association de la presse présidentielle lundi 7 décembre, qui exprime son scepticisme face au blocage de l’organisation d’une primaire de la droite et du centre.",
+      "url": "https://www.sudouest.fr/politique/gabriel-attal/presidentielle-2027-gabriel-attal-denonce-une-situation-bloquee-pour-l-organisation-d-une-primaire-de-la-droite-et-du-centre-31827415.php"
+    },
+    {
+      "id": "ps-debat-droite-centre-12-janvier-20261207",
+      "people": [
+        "lisnard",
+        "attal",
+        "philippe",
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": "2026-12-07",
+      "format": "Interview",
+      "title": "Débat de la droite et du centre : Retailleau, Philippe et Attal favorables à la rencontre du 12 janvier",
+      "summary": "Public Sénat fait le point sur la tribune de 187 parlementaires appelant à un débat le 12 janvier entre les quatre candidats de la droite et du centre, proposition à laquelle Bruno Retailleau, Édouard Philippe et Gabriel Attal ont répondu favorablement, tandis que David Lisnard progresse dans les sondages.",
+      "url": "https://www.publicsenat.fr/actualites/politique/debat-entre-les-candidats-de-la-droite-et-du-centre-vers-un-ticket-lisnard-retailleau"
+    },
+    {
+      "id": "rmc-juvin-retailleau-campagne-difficile-20261207",
+      "people": [
+        "retailleau"
+      ],
+      "media": "rmc",
+      "date": "2026-12-07",
+      "format": "Interview",
+      "title": "Philippe Juvin reconnaît sur RMC les difficultés de la campagne de Bruno Retailleau",
+      "summary": "Invité d’Apolline Matin sur RMC lundi 7 décembre, le député et soutien de Bruno Retailleau Philippe Juvin admet que la campagne du candidat Les Républicains « est très difficile », tout en souhaitant le voir « jouer crânement sa chance ».",
+      "url": "https://rmc.bfmtv.com/actualites/politique/la-campagne-est-tres-difficile-ca-ne-prend-pas-soutien-de-bruno-retailleau-philippe-juvin-admet-les-difficultes-du-candidat-lr_AV-202612070325.html"
+    },
+    {
+      "id": "ps-lepen-budget-non-censure-app-20261207",
+      "people": [
+        "lepen"
+      ],
+      "media": "ps",
+      "date": "2026-12-07",
+      "format": "Interview",
+      "title": "Budget : Marine Le Pen ouvre la porte à une non-censure tout en posant ses lignes rouges",
+      "summary": "Devant l’Association de la presse présidentielle lundi 7 décembre, la candidate du Rassemblement national estime qu’« il vaut mieux un mauvais budget qu’on peut changer à notre arrivée au pouvoir, plutôt qu’une loi spéciale », tout en fixant ses conditions sur le texte.",
+      "url": "https://www.publicsenat.fr/actualites/politique/censure-du-rn-sur-le-budget-on-se-dit-quil-vaut-mieux-un-mauvais-budget-quon-peut-changer-a-notre-arrivee-au-pouvoir-plutot-quune-loi-speciale-affirme"
+    },
+    {
+      "id": "info-bfmtv-suspension-invitations-lfi-melenchon-20261207",
+      "people": [
+        "melenchon"
+      ],
+      "media": "info",
+      "date": "2026-12-07",
+      "format": "Interview",
+      "title": "BFMTV suspend les invitations de représentants de LFI après les critiques de Jean-Luc Mélenchon",
+      "summary": "franceinfo rapporte la décision du directeur général de BFMTV de ne plus inviter de membres de La France insoumise sur ses plateaux « jusqu’à nouvel ordre », à la suite des attaques formulées par Jean-Luc Mélenchon contre la chaîne lors de son meeting du Havre.",
+      "url": "https://www.franceinfo.fr/politique/melenchon/bfmtv-n-invitera-plus-lfi-sur-ses-plateaux-jusqu-a-nouvel-ordre-apres-des-critiques-de-jean-luc-melenchon-contre-la-chaine_8318832.html"
+    },
+    {
+      "id": "bfmtv-zelensky-inquietude-programme-lepen-ukraine-20261207",
+      "people": [
+        "lepen"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-07",
+      "format": "Interview",
+      "title": "Volodymyr Zelensky se dit « inquiet » d’une éventuelle victoire de Marine Le Pen en 2027",
+      "summary": "BFMTV relaie les déclarations du président ukrainien Volodymyr Zelensky, qui juge « dangereuse » pour l’Ukraine la perspective d’une victoire de la candidate du Rassemblement national, dont le programme prévoit l’arrêt de l’aide bilatérale française.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/c-est-dangereux-pour-nous-volodymyr-zelensky-declare-etre-inquiet-d-une-eventuelle-victoire-de-marine-le-pen-a-la-presidentielle_AD-202612070713.html"
+    },
+    {
+      "id": "lm-clivage-genre-enquete-electorale-20261207",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-12-07",
+      "format": "Article",
+      "title": "Enquête électorale : le clivage de genre se déplace vers la gauche radicale",
+      "summary": "Dans Le Monde, Blanche Leridon (Institut Montaigne) analyse les données de l’enquête électorale française, relevant que les jeunes femmes s’orientent davantage vers la gauche tandis que le vote en faveur de Marine Le Pen devient plus homogène.",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/07/presidentielle-2027-le-clivage-de-genre-se-deplace-du-rn-vers-la-gauche-radicale_6819079_823448.html"
+    },
+    {
+      "id": "europe1-yt-lisnard-dynamique-debats-20261207",
+      "people": [
+        "lisnard"
+      ],
+      "media": "europe1",
+      "date": "2026-12-07",
+      "format": "Vidéo",
+      "title": "Europe 1 analyse la dynamique de campagne de David Lisnard et l’enjeu des débats",
+      "summary": "Dans une séquence vidéo diffusée sur sa chaîne YouTube lundi 7 décembre, Europe 1 revient sur la progression de David Lisnard dans les intentions de vote et sur la perspective de débats avec ses concurrents.",
+      "url": "https://www.youtube.com/watch?v=AaVAIXA06Ew",
+      "youtubeUrl": "https://www.youtube.com/watch?v=AaVAIXA06Ew"
+    },
+    {
+      "id": "bfmtv-yt-2027-glucksmann-zemmour-campagne-20261207",
+      "people": [
+        "glucksmann",
+        "eric-zemmour"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-07",
+      "format": "Vidéo",
+      "title": "Le 20.27 : les déplacements de campagne de Raphaël Glucksmann et Éric Zemmour",
+      "summary": "Sur la chaîne YouTube de BFMTV, la chronique « Le 20.27 » du lundi 7 décembre revient sur le meeting parisien de Raphaël Glucksmann, le déplacement d’Éric Zemmour en Picardie et les auditions de l’Association de la presse présidentielle.",
+      "url": "https://www.youtube.com/watch?v=kguUmAlX9DM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kguUmAlX9DM"
+    },
     {
       "id": "lm-sondage-ipsos-bva-decembre-20261206",
       "people": [
