@@ -1,7 +1,7 @@
 'use strict';
 
-const DATA_VERSION = 'lot10-quiz-nousvotons-2027';
-const tabs = new Set(['explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
+const DATA_VERSION = 'lot13-ui3b-polls-chart-2027';
+const tabs = new Set(['home', 'explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
 
@@ -173,8 +173,17 @@ function fallbackCopyText(text, okMsg) {
   ta.remove();
 }
 
+function closeNavDropdowns() {
+  for (const dd of document.querySelectorAll('.nav-dropdown.is-open')) {
+    dd.classList.remove('is-open');
+    dd.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded', 'false');
+  }
+}
+
 function renderNavigation() {
-  $('.hero').hidden = ['candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan'].includes(view);
+  closeNavDropdowns();
+  const homeEl = $('#home');
+  if (homeEl) homeEl.hidden = view !== 'home';
   $('#quiz').hidden = view !== 'quiz';
   $('#duel').hidden = view !== 'duel';
   $('#actualites').hidden = view !== 'actualites';
@@ -188,6 +197,210 @@ function renderNavigation() {
   for (const button of document.querySelectorAll('[data-view]')) {
     button.classList.toggle('active', button.dataset.view === view);
   }
+  for (const dd of document.querySelectorAll('.nav-dropdown[data-nav-group]')) {
+    const group = (dd.dataset.navGroup || '').split(',');
+    dd.querySelector('.nav-drop-btn')?.classList.toggle('active', group.includes(view));
+  }
+}
+
+let homeShuffledIds = null;
+let homeDataLoading = false;
+
+function renderHomeBento() {
+  const host = $('#homeBentoDynamic');
+  if (!host || !core) return;
+
+  // Trigger lazy load of polls + news + media for live dashboard widgets
+  if ((!pollsData || !newsData || !mediaData) && !homeDataLoading) {
+    homeDataLoading = true;
+    Promise.all([
+      loadDataset('polls').then(d => { pollsData = d; }).catch(() => {}),
+      loadDataset('news').then(d => { newsData = d; }).catch(() => {}),
+      loadDataset('media').then(d => { mediaData = d; indexMediaCatalog(); }).catch(() => {})
+    ]).finally(() => {
+      homeDataLoading = false;
+      if (view === 'home') renderHomeBento();
+    });
+  }
+
+  // 1. Dynamic countdown to 1er tour (18 avril 2027)
+  const targetTs = new Date('2027-04-18T08:00:00+02:00').getTime();
+  const daysLeft = Math.max(0, Math.ceil((targetTs - Date.now()) / 86400000));
+
+  // 2. Top 5 Polls summary (averaged across latest 3 polls, active visible candidates)
+  let pollsHtml = '<p class="bento-loading">Chargement des derniers sondages…</p>';
+  let pollSubtitle = 'Moyenne des derniers sondages 1er tour';
+  if (pollsData?.polls?.length) {
+    const sortedPolls = [...pollsData.polls].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const recent = sortedPolls.slice(0, 3);
+    const prev = sortedPolls.slice(3, 6);
+    const latest = recent[0];
+    if (latest) {
+      pollSubtitle = `Dernier : ${latest.institute}${latest.date ? ' · ' + fmt(latest.date) : ''} (${sortedPolls.length} sondages suivis)`;
+    }
+    const activeSet = new Set(visibleCandidates().filter(c => !isWithdrawn(c)).map(c => c.id));
+    const avgOf = (list, cid) => {
+      const vals = list.map(p => p.scores?.[cid]).filter(v => typeof v === 'number');
+      return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    };
+    const rows = [...activeSet]
+      .map(cid => {
+        const cur = avgOf(recent, cid);
+        if (cur === null) return null;
+        const old = avgOf(prev, cid);
+        const delta = old !== null ? cur - old : null;
+        return { person: candidate(cid), avg: cur, delta };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.avg - a.avg)
+      .slice(0, 5);
+    const maxVal = Math.max(...rows.map(r => r.avg), 30);
+    pollsHtml = `<ul class="bento-poll-list">${rows.map(r => {
+      const pct = Math.max(8, Math.round((r.avg / maxVal) * 100));
+      const dStr = r.delta !== null && Math.abs(r.delta) >= 0.3
+        ? `<span class="bento-delta ${r.delta > 0 ? 'is-up' : 'is-down'}">${r.delta > 0 ? '▲' : '▼'} ${Math.abs(r.delta).toFixed(1).replace('.', ',')}</span>`
+        : '<span class="bento-delta is-flat">•</span>';
+      return `<li>
+        <button type="button" class="bento-poll-row" data-home-profile="${esc(r.person.id)}">
+          ${profilePortrait(r.person, true)}
+          <span class="bento-poll-who"><strong>${esc(r.person.name)}</strong><small>${esc(r.person.party)}</small></span>
+          <span class="bento-poll-bar-wrap" aria-hidden="true"><span class="bento-poll-bar" style="width:${pct}%;background:${esc(r.person.color || '#1d5d4a')}"></span></span>
+          <span class="bento-poll-val">${r.avg.toFixed(1).replace('.', ',')} %</span>
+          ${dStr}
+        </button>
+      </li>`;
+    }).join('')}</ul>`;
+  }
+
+  // 3. Latest 4 news articles from nightly watch
+  let newsHtml = '<p class="bento-loading">Chargement de la veille quotidienne…</p>';
+  let newsSubtitle = 'Veille quotidienne sourcée';
+  if (newsData?.articles?.length) {
+    const fresh = newsData.articles.filter(a => a.date).slice(0, 4);
+    if (newsData.updated) newsSubtitle = `Veille actualisée le ${fmt(newsData.updated)} · ${newsData.articles.length} entrées`;
+    newsHtml = `<ul class="bento-news-list">${fresh.map(a => {
+      const med = mediaInfo(a.media);
+      return `<li>
+        <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" class="bento-news-item">
+          <div class="bento-news-meta">
+            <span class="bento-news-media">${esc(med.name)}</span>
+            <span class="bento-news-fmt">${esc(a.format || 'Article')}</span>
+            <time datetime="${esc(a.date)}">${fmt(a.date)}</time>
+          </div>
+          <strong>${esc(a.title)}</strong>
+        </a>
+      </li>`;
+    }).join('')}</ul>`;
+  }
+
+  // 4. Random neutral sample of 8 active visible candidates
+  const activeCands = visibleCandidates().filter(c => !isWithdrawn(c));
+  if (!homeShuffledIds) {
+    homeShuffledIds = shuffleInPlace(activeCands.map(c => c.id));
+  }
+  const activeById = new Map(activeCands.map(c => [c.id, c]));
+  const sampleCands = homeShuffledIds.map(id => activeById.get(id)).filter(Boolean).slice(0, 8);
+  const withdrawnCount = visibleCandidates().filter(isWithdrawn).length;
+
+  // Popular duel presets (filtered to existing candidates)
+  const duelPresets = [
+    ['lepen', 'attal'],
+    ['melenchon', 'glucksmann'],
+    ['philippe', 'retailleau']
+  ].filter(([a, b]) => candidate(a) && candidate(b));
+
+  host.innerHTML = `
+    <div class="bento-row-top">
+      <article class="bento-card bento-countdown">
+        <span class="bento-countdown-bg" aria-hidden="true">J–${daysLeft}</span>
+        <p class="bento-card-kicker">COMPTE À REBOURS</p>
+        <div class="bento-countdown-num">J–${daysLeft}</div>
+        <h3>Avant le 1er tour</h3>
+        <p class="bento-countdown-dates">1er tour : <strong>18 avril 2027</strong><br>2nd tour : <strong>2 mai 2027</strong></p>
+        <div class="bento-next-step">
+          <span>Prochaine étape officielle</span>
+          <strong>Parrainages d’élus · Février 2027</strong>
+        </div>
+        <button type="button" class="bento-card-link" data-view="election">Calendrier &amp; règles du scrutin →</button>
+      </article>
+
+      <article class="bento-card bento-polls">
+        <div class="bento-card-head">
+          <div>
+            <p class="bento-card-kicker">INTENTIONS DE VOTE · 1ER TOUR</p>
+            <h3>Tendance des sondages</h3>
+            <p class="bento-card-sub">${esc(pollSubtitle)}</p>
+          </div>
+          <button type="button" class="bento-pill-btn" data-view="sondages">Tous les sondages →</button>
+        </div>
+        ${pollsHtml}
+      </article>
+    </div>
+
+    <div class="bento-row-mid">
+      <article class="bento-card bento-news">
+        <div class="bento-card-head">
+          <div>
+            <p class="bento-card-kicker">ACTUALITÉS &amp; MÉDIAS</p>
+            <h3>Derniers articles &amp; interviews</h3>
+            <p class="bento-card-sub">${esc(newsSubtitle)}</p>
+          </div>
+          <button type="button" class="bento-pill-btn" data-view="actualites">Toute l’actu →</button>
+        </div>
+        ${newsHtml}
+      </article>
+
+      <div class="bento-side-stack">
+        <article class="bento-card bento-duel-card">
+          <p class="bento-card-kicker">FACE-À-FACE 1 CONTRE 1</p>
+          <h3>Comparer deux candidats</h3>
+          <p class="bento-card-sub">Propositions, FAQ, votes communs à l’Assemblée et parcours côte à côte.</p>
+          <div class="bento-duel-presets">
+            ${duelPresets.map(([a, b]) => `<button type="button" class="bento-duel-chip" data-open-duel="${esc(a)},${esc(b)}"><span>${esc(candidateLastName(candidate(a)))}</span><em>vs</em><span>${esc(candidateLastName(candidate(b)))}</span></button>`).join('')}
+          </div>
+          <button type="button" class="bento-card-link" data-view="duel">Composer mon duel →</button>
+        </article>
+
+        <article class="bento-card bento-bilan-card">
+          <p class="bento-card-kicker">BILAN 2007–2026</p>
+          <h3>Finances &amp; quinquennats</h3>
+          <div class="bento-bilan-kpis">
+            <div><span>Dette publique</span><strong>~3 482 Md€</strong><small>117 % du PIB</small></div>
+            <div><span>Historique</span><strong>4 quinquennats</strong><small>€ constants INSEE</small></div>
+          </div>
+          <button type="button" class="bento-card-link bento-link-light" data-view="bilan">Explorer le bilan complet →</button>
+        </article>
+      </div>
+    </div>
+
+    <article class="bento-card bento-cands-card">
+      <div class="bento-card-head">
+        <div>
+          <p class="bento-card-kicker">ORDRE ALÉATOIRE IMPARTIAL</p>
+          <h3>Découvrir les personnalités suivies</h3>
+          <p class="bento-card-sub">${activeCands.length} candidatures et intentions actives${withdrawnCount ? ` · ${withdrawnCount} retirée${withdrawnCount > 1 ? 's' : ''}` : ''} · Parcours, votes, justice, soutiens et réseaux officiels.</p>
+        </div>
+        <button type="button" class="bento-pill-btn" data-view="candidats">Les ${visibleCandidates().length} fiches →</button>
+      </div>
+      <div class="bento-cands-grid">
+        ${sampleCands.map(p => `<button type="button" class="bento-cand-tile${candStatusClass(p)}" data-home-profile="${esc(p.id)}">
+          ${profilePortrait(p, true)}
+          <span><strong>${esc(p.name)}${statusChipHtml(p)}</strong><small>${esc(p.party)}</small></span>
+        </button>`).join('')}
+      </div>
+    </article>
+
+    <div class="bento-trust-bar">
+      <span class="bento-trust-title">Sources publiques &amp; transparence :</span>
+      <a href="https://data.assemblee-nationale.fr/" target="_blank" rel="noopener noreferrer">Assemblée nationale</a>
+      <a href="https://www.commission-des-sondages.fr/" target="_blank" rel="noopener noreferrer">Commission des sondages</a>
+      <a href="https://www.insee.fr/" target="_blank" rel="noopener noreferrer">INSEE</a>
+      <a href="https://www.ccomptes.fr/" target="_blank" rel="noopener noreferrer">Cour des comptes</a>
+      <a href="https://www.legifrance.gouv.fr/" target="_blank" rel="noopener noreferrer">Légifrance</a>
+      <button type="button" class="bento-trust-btn" data-view="sources">Notre méthode</button>
+      <button type="button" class="bento-trust-btn" id="openLegalHome">Mentions légales &amp; sans cookies</button>
+    </div>
+  `;
 }
 
 function renderSavedSummary(savedProps) {
@@ -239,6 +452,7 @@ function render() {
     savedNavBtn.title = label;
     savedNavBtn.setAttribute('aria-label', label);
   }
+  if (view === 'home') { renderHomeBento(); return; }
   if (view === 'faq') { ensureFaqLoaded(); return; }
   if (view === 'quiz') { ensureQuizLoaded(); return; }
   if (view === 'candidats') { ensureProfilesLoaded(); return; }
@@ -482,8 +696,36 @@ function ensureProfilesLoaded() {
   });
 }
 
+let profileSortMode = 'random';
+let profileRandomOrder = null;
+
+function orderedProfileCandidates(applySearch = true) {
+  const base = applySearch ? candidateChoices($('#profileSearch')) : visibleCandidates();
+  const active = base.filter(p => !isWithdrawn(p));
+  const withdrawn = base.filter(isWithdrawn);
+
+  if (profileSortMode === 'random') {
+    if (!profileRandomOrder) {
+      profileRandomOrder = shuffleInPlace(core.candidates.map(c => c.id));
+    }
+    const idxMap = new Map(profileRandomOrder.map((id, i) => [id, i]));
+    active.sort((a, b) => (idxMap.get(a.id) ?? 999) - (idxMap.get(b.id) ?? 999));
+  } else if (profileSortMode === 'za') {
+    active.sort((a, b) => candidateSortKey(b).localeCompare(candidateSortKey(a), 'fr'));
+  } else {
+    active.sort((a, b) => candidateSortKey(a).localeCompare(candidateSortKey(b), 'fr'));
+  }
+  withdrawn.sort((a, b) => candidateSortKey(a).localeCompare(candidateSortKey(b), 'fr'));
+  return [...active, ...withdrawn];
+}
+
 function renderProfileChoices() {
-  const choices = candidateChoices($('#profileSearch'));
+  const choices = orderedProfileCandidates(true);
+  for (const btn of document.querySelectorAll('[data-profile-sort]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.profileSort === profileSortMode));
+  }
+  const reshuffleBtn = $('#profileReshuffleBtn');
+  if (reshuffleBtn) reshuffleBtn.hidden = profileSortMode !== 'random';
   $('#profileChooser').innerHTML = choices.length ? choices.map(person => `
     <button type="button" class="${candStatusClass(person).trim()}" data-profile="${esc(person.id)}" aria-pressed="${person.id === activeProfile}" aria-controls="candidateProfile">
       ${profilePortrait(person, true)}
@@ -495,6 +737,20 @@ function setupProfiles() {
   const chooser = $('#profileChooser');
   $('#candidats').addEventListener('error', hideFailedPortrait, true);
   $('#profileSearch').addEventListener('input', renderProfileChoices);
+  $('#candidats').addEventListener('click', event => {
+    const sortBtn = event.target.closest('[data-profile-sort]');
+    if (sortBtn) {
+      profileSortMode = sortBtn.dataset.profileSort;
+      renderProfileChoices();
+      if (activeProfile) showProfile(activeProfile);
+      return;
+    }
+    if (event.target.closest('#profileReshuffleBtn')) {
+      profileRandomOrder = shuffleInPlace(core.candidates.map(c => c.id));
+      renderProfileChoices();
+      if (activeProfile) showProfile(activeProfile);
+    }
+  });
   chooser.addEventListener('click', event => {
     const button = event.target.closest('[data-profile]');
     if (button && button.dataset.profile !== activeProfile) showProfile(button.dataset.profile);
@@ -530,7 +786,7 @@ function setupProfiles() {
   });
   profile.addEventListener('keydown', handleProfileTabKey);
   renderProfileChoices();
-  const initialList = visibleCandidates();
+  const initialList = orderedProfileCandidates(false);
   if (initialList.length) showProfile(initialList[0].id);
   else if (core.candidates.length) showProfile(core.candidates[0].id);
 }
@@ -737,7 +993,24 @@ function showProfile(id) {
           ${birthSource ? profileLink(birthSource.url, 'Source biographique · ' + birthSource.label) : ''}
         </div>`
       : '';
-  $('#candidateProfile').innerHTML = `
+  const ordered = orderedProfileCandidates(false);
+  const pos = ordered.findIndex(c => c.id === id);
+  const prevCand = pos >= 0 && ordered.length > 1 ? ordered[(pos - 1 + ordered.length) % ordered.length] : null;
+  const nextCand = pos >= 0 && ordered.length > 1 ? ordered[(pos + 1) % ordered.length] : null;
+  const duelPartner = ordered.find(c => c.id !== id && !isWithdrawn(c)) || ordered.find(c => c.id !== id);
+  const quickNavHtml = ordered.length > 1 ? `<div class="profile-quick-nav">
+    ${prevCand ? `<button type="button" class="profile-nav-btn" data-jump-profile="${esc(prevCand.id)}" title="Fiche précédente : ${esc(prevCand.name)}">← ${profilePortrait(prevCand, true)}<span>${esc(candidateLastName(prevCand))}</span></button>` : '<span></span>'}
+    <div class="profile-nav-mid">
+      <span class="profile-nav-pos">Fiche ${pos + 1} / ${ordered.length}</span>
+      ${duelPartner ? `<button type="button" class="profile-duel-btn" data-open-duel="${esc(id)},${esc(duelPartner.id)}">⚔️ Comparer en Duel</button>` : ''}
+    </div>
+    ${nextCand ? `<button type="button" class="profile-nav-btn" data-jump-profile="${esc(nextCand.id)}" title="Fiche suivante : ${esc(nextCand.name)}"><span>${esc(candidateLastName(nextCand))}</span>${profilePortrait(nextCand, true)} →</button>` : '<span></span>'}
+  </div>` : '';
+
+  const profileEl = $('#candidateProfile');
+  profileEl.style.setProperty('--candidate', person.color || '#1c6449');
+  profileEl.innerHTML = `
+    ${quickNavHtml}
     <div class="profile-identity">
       <div class="profile-portrait">
         ${profilePortrait(person)}
@@ -1631,15 +1904,61 @@ function downloadQuizPodiumPng(top3, mode) {
 
 function renderQuiz(focus = false) {
   const root = $('#quizContent');
+  const quizSection = $('#quiz');
+  if (quizSection) quizSection.classList.toggle('quiz-landing-active', !quizRun);
   const credit = `<p class="aux-note quiz-credit">Questionnaires originaux élaborés par <strong>Nous Votons</strong> à partir des programmes officiels, déclarations publiques et scrutins recensés dans le comparateur (mise à jour : ${esc(fmt(quizData?.quiz?.checked || '2026-12-08'))}). Vos réponses restent strictement locales et anonymes dans votre navigateur.</p>`;
   if (!quizRun) {
+    const documentedCount = Object.keys(quizData?.quiz?.positions || {}).length || 25;
+    const restored50 = restoreQuizRun('50');
+    let heroCtaHtml = '<button type="button" class="bento-cta-primary quiz-hero-cta" data-start="50">Démarrer le parcours recommandé (50 questions) →</button>';
+    if (restored50) {
+      const ans50 = [...restored50.answers.values()].filter(Number.isInteger).length;
+      if (restored50.index >= restored50.questions.length && ans50 > 0) {
+        heroCtaHtml = '<button type="button" class="bento-cta-primary quiz-hero-cta" data-resume="50">Voir mes résultats (50 questions) →</button>';
+      } else if (restored50.index > 0 || ans50 > 0) {
+        heroCtaHtml = `<button type="button" class="bento-cta-primary quiz-hero-cta" data-resume="50">Reprendre mon parcours (${ans50}/50) →</button>`;
+      }
+    }
     root.innerHTML = `
-      <div class="quiz-intro-band">
-        <p class="quiz-intro-copy">Situez vos convictions sur les 13 grands thèmes de la présidentielle 2027 (économie, retraites, santé, éducation, écologie, sécurité, immigration, institutions, Europe, défense, agriculture, IA) face aux positions sourcées des candidats.</p>
-        <div class="quiz-trust-pills">
-          <span>🔒 100 % anonyme</span>
-          <span>💾 Sauvegardé en local</span>
-          <span>📚 Corpus Nous Votons</span>
+      <div class="quiz-hero-bento">
+        <div class="quiz-hero-copy">
+          <p class="bento-kicker"><span class="bento-live-dot" aria-hidden="true"></span>TEST D’AFFINITÉ · 100 % ORIGINAL NOUS VOTONS</p>
+          <h2>Pour qui voter en <em>2027 ?</em></h2>
+          <p class="quiz-hero-lead">Situez vos convictions sur les 13 grands thèmes de la campagne face aux positions sourcées de ${documentedCount} personnalités documentées — sans compte, sans traceur et sans publicité.</p>
+          <ol class="quiz-hero-steps">
+            <li><span>1</span><div><strong>13 grands thèmes</strong><small>Chaque affirmation inclut un repère <em>Enjeu</em> factuel et neutre</small></div></li>
+            <li><span>2</span><div><strong>Échelle nuancée de −2 à +2</strong><small>Répondez au clic ou au clavier (touches 1–5) et passez librement</small></div></li>
+            <li><span>3</span><div><strong>Podium &amp; détail instantanés</strong><small>Comparez chaque réponse, téléchargez votre carte ou lancez un Duel</small></div></li>
+          </ol>
+          <div class="quiz-hero-actions">
+            ${heroCtaHtml}
+            <button type="button" class="bento-cta-secondary quiz-hero-fast" data-start="20">Version express (20 questions)</button>
+          </div>
+          <div class="quiz-hero-trust">
+            <span>🔒 100 % anonyme</span>
+            <span>💾 Sauvegardé en local</span>
+            <span>📚 ${documentedCount} candidats documentés</span>
+          </div>
+        </div>
+        <div class="quiz-hero-visual" aria-hidden="true">
+          <div class="quiz-preview-card quiz-preview-back">
+            <span class="quiz-preview-tag">Écologie &amp; énergie</span>
+            <p>Relancer un grand programme de nouveaux réacteurs nucléaires EPR2 en France.</p>
+          </div>
+          <div class="quiz-preview-card quiz-preview-front">
+            <div class="quiz-preview-top">
+              <span class="quiz-preview-tag">Économie &amp; fiscalité</span>
+              <span class="quiz-preview-step">Exemple · 12 / 50</span>
+            </div>
+            <p class="quiz-preview-q">Instaurer un impôt plancher minimal sur les très grands patrimoines (type taxe Zucman).</p>
+            <div class="quiz-preview-scale">
+              <span>−−</span><span>−</span><span>~</span><span class="is-active">+</span><span>++</span>
+            </div>
+            <div class="quiz-preview-foot">
+              <span>Clavier 1–5 · Enjeu neutre</span>
+              <strong>Calcul local</strong>
+            </div>
+          </div>
         </div>
       </div>
       <div class="quiz-formats-grid">
@@ -2806,6 +3125,17 @@ function setupPolls() {
       });
       return;
     }
+    const presetBtn = e.target.closest('[data-poll-chart-preset]');
+    if (presetBtn) {
+      const ids = (presetBtn.dataset.pollChartIds || '').split(',').filter(Boolean);
+      if (ids.length) {
+        pollsVisibleInChart.clear();
+        for (const id of ids) pollsVisibleInChart.add(id);
+        pollsHighlightCandidate = '';
+        renderPolls();
+      }
+      return;
+    }
     const toggleChart = e.target.closest('[data-poll-chart-toggle]');
     if (toggleChart) {
       const cid = toggleChart.dataset.pollChartToggle;
@@ -2829,10 +3159,71 @@ function setupPolls() {
   renderPolls();
 }
 
+function formatPollRange(oldestDate, newestDate) {
+  if (!oldestDate || !newestDate) return 'Toute la période';
+  const d1 = new Date(oldestDate + 'T12:00:00');
+  const d2 = new Date(newestDate + 'T12:00:00');
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  const m1 = cap(d1.toLocaleDateString('fr-FR', { month: 'short' }));
+  const m2 = d2.toLocaleDateString('fr-FR', { month: 'short' });
+  const y1 = d1.getFullYear(), y2 = d2.getFullYear();
+  if (y1 === y2 && m1.toLowerCase() === m2.toLowerCase()) return `${m1} ${y2}`;
+  if (y1 === y2) return `${m1}–${m2} ${y2}`;
+  return `${m1} ${y1} – ${m2} ${y2}`;
+}
+
 function renderPolls() {
   const allPolls = [...pollsData.polls].sort((a, b) => b.date.localeCompare(a.date));
   const latestMs = allPolls.length ? Date.parse(allPolls[0].date) : Date.now();
   const cutoff30d = latestMs - 30 * 86400000;
+  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  // Editorial Polls Hero Banner + Latest Poll Glass Card
+  const heroEl = $('#pollsHero');
+  if (heroEl && allPolls.length) {
+    const latest = allPolls[0];
+    const allInstCount = new Set(allPolls.map(p => p.institute)).size;
+    const latestTop3 = Object.entries(latest.scores || {})
+      .filter(([cid]) => !hiddenCandidates.has(cid))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
+    heroEl.innerHTML = `<div class="polls-hero-bento">
+      <div class="polls-hero-copy">
+        <p class="bento-kicker"><span class="bento-live-dot" aria-hidden="true"></span>BAROMÈTRE D’INTENTIONS DE VOTE · 1ER TOUR 2027</p>
+        <h2 id="pollsTitle">Qui monte, <em>qui descend ?</em></h2>
+        <p class="polls-hero-lead">Agrégation transparente des enquêtes publiées auprès de la Commission des sondages : moyennes glissantes, tendances récentes et courbes comparatives multi-instituts.</p>
+        <div class="polls-hero-stats">
+          <span><strong>${allPolls.length}</strong> sondages recensés</span>
+          <span><strong>${allInstCount}</strong> instituts</span>
+          <span>Mis à jour le <strong>${esc(fmt(pollsData.updated || latest.date))}</strong></span>
+        </div>
+      </div>
+      <aside class="polls-latest-glass" aria-label="Dernier sondage publié">
+        <div class="polls-latest-top">
+          <span class="polls-latest-badge">Dernier sondage</span>
+          <time>${esc(latest.fieldwork)}</time>
+        </div>
+        <h3>${esc(latest.institute)} <span>pour ${esc(latest.sponsor)}</span></h3>
+        <p class="polls-latest-meta">${latest.sample.toLocaleString('fr-FR')} inscrits · Marge ${esc(latest.margin)}</p>
+        <ol class="polls-latest-top3">
+          ${latestTop3.map(([cid, score], i) => {
+            const p = candidate(cid);
+            if (!p) return '';
+            return `<li>
+              <span class="polls-latest-rank">#${i + 1}</span>
+              <span class="polls-latest-dot" style="background:${esc(p.color)}"></span>
+              <span class="polls-latest-name">${esc(p.name)}</span>
+              <strong>${fmt1.format(score)} %</strong>
+            </li>`;
+          }).join('')}
+        </ol>
+        <div class="polls-latest-links">
+          ${latest.source?.url ? `<a href="${esc(latest.source.url)}" target="_blank" rel="noopener noreferrer">Rapport / Source ↗</a>` : ''}
+          ${latest.notice?.url ? `<a href="${esc(latest.notice.url)}" target="_blank" rel="noopener noreferrer">Notice officielle ↗</a>` : ''}
+        </div>
+      </aside>
+    </div>`;
+  }
 
   const filtered = allPolls.filter(p => {
     if (pollsPeriod === '30d' && Date.parse(p.date) < cutoff30d) return false;
@@ -2855,7 +3246,7 @@ function renderPolls() {
     return;
   }
 
-  // Compute averages per candidate across filtered polls
+  // Compute averages & trend deltas per candidate across filtered polls (filtered is newest-first)
   const stats = new Map();
   let hiddenInPolls = 0;
   const hiddenPollIds = new Set();
@@ -2877,26 +3268,38 @@ function renderPolls() {
   hiddenInPolls = hiddenPollIds.size;
   const ranked = [...stats.values()].map(s => {
     const sum = s.values.reduce((a, b) => a + b, 0);
+    let delta = null;
+    if (s.values.length >= 4) {
+      const recentAvg = s.values.slice(0, 3).reduce((a, b) => a + b, 0) / 3;
+      const olderVals = s.values.slice(3);
+      const olderAvg = olderVals.reduce((a, b) => a + b, 0) / olderVals.length;
+      delta = recentAvg - olderAvg;
+    } else if (s.values.length >= 2) {
+      delta = s.values[0] - s.values[s.values.length - 1];
+    }
     return {
       ...s,
       avg: sum / s.values.length,
       min: Math.min(...s.values),
       max: Math.max(...s.values),
-      count: s.values.length
+      count: s.values.length,
+      delta
     };
   }).sort((a, b) => b.avg - a.avg || b.count - a.count);
 
   const maxAvg = Math.max(...ranked.map(r => r.avg), 35);
-  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const periodPillLabel = pollsPeriod === '30d'
+    ? '30 derniers jours'
+    : formatPollRange(filtered[filtered.length - 1].date, filtered[0].date);
 
   // 1. Ranking block
   $('#pollsRanking').innerHTML = `<section class="polls-panel-card" aria-label="Classement moyen des intentions de vote">
     <div class="polls-panel-head">
       <div>
         <h3>Classement moyen · 1er tour</h3>
-        <p class="aux-note">Moyenne des intentions de vote sur les ${filtered.length} sondage${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}. Cliquez sur un candidat pour mettre en avant sa courbe ci-dessous.${hiddenInPolls ? ` <strong>(${hiddenInPolls} personnalité${hiddenInPolls > 1 ? 's' : ''} masquée${hiddenInPolls > 1 ? 's' : ''} via vos préférences ⚙)</strong>` : ''}</p>
+        <p class="aux-note">Moyenne sur ${filtered.length} sondage${filtered.length > 1 ? 's' : ''} + tendance récente. Cliquez sur un candidat pour mettre sa courbe en avant.${hiddenInPolls ? ` <strong>(${hiddenInPolls} personnalité${hiddenInPolls > 1 ? 's' : ''} masquée${hiddenInPolls > 1 ? 's' : ''} via vos préférences ⚙)</strong>` : ''}</p>
       </div>
-      <span class="polls-period-pill">${pollsPeriod === '30d' ? '30 derniers jours' : 'Sept.–nov. 2026'}</span>
+      <span class="polls-period-pill">${esc(periodPillLabel)}</span>
     </div>
     <ol class="polls-rank-list">
       ${ranked.map((row, idx) => {
@@ -2904,23 +3307,36 @@ function renderPolls() {
         if (!person) return '';
         const pctWidth = Math.max(2, (row.avg / maxAvg) * 100);
         const isHl = pollsHighlightCandidate === row.cid;
-        const rangeTxt = row.min === row.max ? `${fmt1.format(row.min)} %` : `${fmt1.format(row.min)} – ${fmt1.format(row.max)} %`;
+        const rangeTxt = row.min === row.max ? `${fmt1.format(row.min)} %` : `${fmt1.format(row.min)}–${fmt1.format(row.max)} %`;
+        let deltaHtml = '';
+        if (row.delta !== null) {
+          if (row.delta >= 0.3) {
+            deltaHtml = `<span class="poll-rank-delta is-up" title="Tendance récente par rapport au début de la période">▲ +${fmt1.format(row.delta)}</span>`;
+          } else if (row.delta <= -0.3) {
+            deltaHtml = `<span class="poll-rank-delta is-down" title="Tendance récente par rapport au début de la période">▼ ${fmt1.format(row.delta)}</span>`;
+          } else {
+            deltaHtml = `<span class="poll-rank-delta is-flat" title="Stable sur la période">• 0,0</span>`;
+          }
+        }
         const cutoff = idx === 1 ? '<li class="polls-cutoff" aria-hidden="true"><span>Seuil indicatif de qualification au 2nd tour (2 premiers)</span></li>' : '';
-        return `<li class="poll-rank-item${isHl ? ' is-highlighted' : ''}">
+        return `<li class="poll-rank-item${isHl ? ' is-highlighted' : ''}${candStatusClass(person)}">
           <button type="button" class="poll-rank-main" data-poll-highlight="${esc(row.cid)}" aria-pressed="${isHl}">
             <span class="poll-rank-num">#${idx + 1}</span>
             ${profilePortrait(person, true)}
             <span class="poll-rank-info">
-              <strong>${esc(person.name)}</strong>
+              <strong>${esc(person.name)}${statusChipHtml(person)}</strong>
               <small>${esc(person.party)}</small>
             </span>
             <span class="poll-rank-bar-wrap">
               <span class="poll-rank-track" aria-hidden="true">
                 <span class="poll-rank-fill" style="width:${pctWidth.toFixed(1)}%;background:${esc(person.color)}"></span>
               </span>
-              <span class="poll-rank-meta">Fourchette : ${rangeTxt} · ${row.count}/${filtered.length} sondage${row.count > 1 ? 's' : ''}</span>
+              <span class="poll-rank-meta">${rangeTxt} · ${row.count}/${filtered.length}</span>
             </span>
-            <span class="poll-rank-score">${fmt1.format(row.avg)} %</span>
+            <span class="poll-rank-metrics">
+              <span class="poll-rank-score">${fmt1.format(row.avg)} %</span>
+              ${deltaHtml}
+            </span>
           </button>
           <button type="button" class="poll-profile-link" data-open-candidate-profile="${esc(row.cid)}" title="Voir la fiche de ${esc(person.name)}">Fiche →</button>
         </li>${cutoff}`;
@@ -2928,66 +3344,188 @@ function renderPolls() {
     </ol>
   </section>`;
 
-  // 2. SVG Evolution Chart
+function buildMonotoneSvgPath(pts) {
+  if (!pts.length) return '';
+  if (pts.length === 1) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+  if (pts.length === 2) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} L${pts[1].x.toFixed(1)},${pts[1].y.toFixed(1)}`;
+  const n = pts.length;
+  const dx = [], dy = [], m = [];
+  for (let i = 0; i < n - 1; i++) {
+    dx[i] = pts[i + 1].x - pts[i].x;
+    dy[i] = pts[i + 1].y - pts[i].y;
+    m[i] = dx[i] !== 0 ? dy[i] / dx[i] : 0;
+  }
+  const t = new Array(n).fill(0);
+  t[0] = m[0];
+  t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (m[i - 1] * m[i] <= 0) {
+      t[i] = 0;
+    } else {
+      t[i] = (m[i - 1] + m[i]) / 2;
+    }
+  }
+  for (let i = 0; i < n - 1; i++) {
+    if (m[i] === 0) {
+      t[i] = 0;
+      t[i + 1] = 0;
+    } else {
+      const a = t[i] / m[i];
+      const b = t[i + 1] / m[i];
+      const s = a * a + b * b;
+      if (s > 9) {
+        const k = 3 / Math.sqrt(s);
+        t[i] = k * a * m[i];
+        t[i + 1] = k * b * m[i];
+      }
+    }
+  }
+  let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = dx[i] / 3;
+    const c1x = pts[i].x + h;
+    const c1y = pts[i].y + t[i] * h;
+    const c2x = pts[i + 1].x - h;
+    const c2y = pts[i + 1].y - t[i + 1] * h;
+    d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${pts[i + 1].x.toFixed(1)},${pts[i + 1].y.toFixed(1)}`;
+  }
+  return d;
+}
+
+  // 2. SVG Evolution Chart (daily-averaged monotone spline + anti-collision end labels + interactive hover tooltip)
   const chrono = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
   const chartCandidates = ranked.slice(0, 10).map(r => r.cid);
+  const top4Ids = chartCandidates.slice(0, 4);
   const activeSeries = chartCandidates.filter(cid => pollsVisibleInChart.has(cid));
+  const uniqueDates = [...new Set(chrono.map(p => p.date))];
 
-  if (chrono.length >= 2) {
-    const W = 820, H = 290, padL = 44, padR = 96, padT = 20, padB = 34;
+  if (uniqueDates.length >= 2) {
+    const W = 980, H = 360, padL = 52, padR = 178, padT = 22, padB = 40;
     const plotW = W - padL - padR, plotH = H - padT - padB;
-    const times = chrono.map(p => Date.parse(p.date));
+    const times = uniqueDates.map(d => Date.parse(d));
     const minT = Math.min(...times), maxT = Math.max(...times);
     const spanT = Math.max(maxT - minT, 86400000);
-    const maxY = 40;
-    const xOf = dateStr => padL + ((Date.parse(dateStr) - minT) / spanT) * plotW;
-    const yOf = val => padT + plotH - (Math.min(val, maxY) / maxY) * plotH;
 
-    const gridLines = [0, 10, 20, 30, 40].map(v => {
+    // Group polls by date to avoid vertical zigzags when 2+ institutes publish on the same date
+    const pollsByDate = new Map();
+    for (const d of uniqueDates) pollsByDate.set(d, []);
+    for (const p of chrono) pollsByDate.get(p.date).push(p);
+
+    const activeMaxVal = Math.max(
+      30,
+      ...activeSeries.flatMap(cid => chrono.map(p => p.scores[cid] || 0))
+    );
+    const maxY = Math.min(50, Math.max(35, Math.ceil((activeMaxVal + 2) / 5) * 5));
+    const xOf = dateStr => padL + ((Date.parse(dateStr) - minT) / spanT) * plotW;
+    const yOf = val => padT + plotH - (Math.min(Math.max(val, 0), maxY) / maxY) * plotH;
+
+    const ySteps = [];
+    for (let v = 0; v <= maxY; v += 5) ySteps.push(v);
+    const gridLines = ySteps.map(v => {
       const y = yOf(v);
-      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e3ebe5" stroke-dasharray="${v === 0 ? '' : '3 3'}"/>
-        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="polls-axis-text">${v} %</text>`;
+      const isMajor = v % 10 === 0;
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="polls-grid-line${isMajor ? ' is-major' : ''}" stroke-dasharray="${v === 0 ? '' : isMajor ? '4 4' : '2 5'}"/>
+        ${isMajor ? `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="polls-axis-text">${v} %</text>` : ''}`;
     }).join('');
 
-    const uniqueDates = [...new Set(chrono.map(p => p.date))];
-    const tickIndexes = uniqueDates.length <= 5
+    // Evenly spaced readable date ticks (max 6)
+    const tickIndexes = uniqueDates.length <= 6
       ? uniqueDates.map((_, i) => i)
-      : [0, Math.floor((uniqueDates.length - 1) / 3), Math.floor((2 * (uniqueDates.length - 1)) / 3), uniqueDates.length - 1];
-    const xTicks = [...new Set(tickIndexes)].map(i => {
+      : [0, 1, 2, 3, 4, 5].map(k => Math.round((k * (uniqueDates.length - 1)) / 5));
+    const chosenTickIdx = [...new Set(tickIndexes)];
+    const xTicks = chosenTickIdx.map(i => {
       const d = uniqueDates[i];
       const x = xOf(d);
       const lbl = new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-      return `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" class="polls-axis-text">${esc(lbl)}</text>`;
+      return `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" class="polls-vgrid-line"/>
+        <text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" class="polls-axis-text">${esc(lbl)}</text>`;
     }).join('');
 
-    const seriesSvg = activeSeries.map(cid => {
+    // Build daily-averaged series & collect end labels for anti-collision layout
+    const seriesModels = [];
+    const endLabels = [];
+    for (const cid of activeSeries) {
       const person = candidate(cid);
-      if (!person) return '';
-      const pts = chrono.filter(p => p.scores[cid] !== undefined).map(p => ({
-        x: xOf(p.date),
-        y: yOf(p.scores[cid]),
-        val: p.scores[cid],
-        poll: p
-      }));
-      if (!pts.length) return '';
+      if (!person) continue;
+      const dailyPts = [];
+      const rawDots = [];
+      for (const d of uniqueDates) {
+        const dayPolls = pollsByDate.get(d).filter(p => p.scores[cid] !== undefined);
+        if (!dayPolls.length) continue;
+        const avgDay = dayPolls.reduce((sum, p) => sum + p.scores[cid], 0) / dayPolls.length;
+        const x = xOf(d);
+        dailyPts.push({ x, y: yOf(avgDay), val: avgDay, date: d, polls: dayPolls });
+        if (dayPolls.length > 1) {
+          for (const p of dayPolls) {
+            rawDots.push({ x, y: yOf(p.scores[cid]), val: p.scores[cid], poll: p });
+          }
+        }
+      }
+      if (!dailyPts.length) continue;
+      const lastPt = dailyPts[dailyPts.length - 1];
+      seriesModels.push({ cid, person, dailyPts, rawDots, lastPt });
+      endLabels.push({
+        cid,
+        person,
+        anchorX: lastPt.x,
+        anchorY: lastPt.y,
+        y: lastPt.y,
+        val: lastPt.val,
+        shortName: candidateLastName(person)
+      });
+    }
+
+    // Iterative anti-collision relaxation for right-hand labels
+    endLabels.sort((a, b) => a.y - b.y);
+    const minGap = 21;
+    const minYBound = padT + 8;
+    const maxYBound = padT + plotH - 6;
+    for (let iter = 0; iter < 14; iter++) {
+      for (let i = 1; i < endLabels.length; i++) {
+        const diff = endLabels[i].y - endLabels[i - 1].y;
+        if (diff < minGap) {
+          const push = (minGap - diff) / 2;
+          endLabels[i - 1].y -= push;
+          endLabels[i].y += push;
+        }
+      }
+      for (const lbl of endLabels) {
+        lbl.y = Math.max(minYBound, Math.min(maxYBound, lbl.y));
+      }
+    }
+    const labelByCid = new Map(endLabels.map(l => [l.cid, l]));
+
+    const seriesSvg = seriesModels.map(({ cid, person, dailyPts, rawDots }) => {
       const dimmed = pollsHighlightCandidate && pollsHighlightCandidate !== cid;
-      const strokeW = pollsHighlightCandidate === cid ? 3.5 : 2.3;
-      const opacity = dimmed ? 0.2 : 0.95;
-      const dAttr = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
-      const lastPt = pts[pts.length - 1];
-      const shortName = candidateLastName(person);
-      return `<g opacity="${opacity}">
-        ${pts.length > 1 ? `<path d="${dAttr}" fill="none" stroke="${esc(person.color)}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
-        ${pts.map(pt => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${pollsHighlightCandidate === cid ? 4.8 : 3.6}" fill="${esc(person.color)}" stroke="#fff" stroke-width="1.4"><title>${esc(person.name)} · ${fmt1.format(pt.val)} % (${esc(pt.poll.institute)}, ${esc(pt.poll.fieldwork)})</title></circle>`).join('')}
-        <text x="${(lastPt.x + 7).toFixed(1)}" y="${(lastPt.y + 4).toFixed(1)}" class="polls-end-label" fill="${esc(person.color)}">${esc(shortName)} ${fmt1.format(lastPt.val)}%</text>
+      const isHl = pollsHighlightCandidate === cid;
+      const strokeW = isHl ? 3.8 : 2.8;
+      const opacity = dimmed ? 0.16 : 1;
+      const dAttr = buildMonotoneSvgPath(dailyPts);
+      const lbl = labelByCid.get(cid);
+      const labelX = W - padR + 18;
+      return `<g class="polls-series-group" data-series-cid="${esc(cid)}" opacity="${opacity}">
+        ${dailyPts.length > 1 ? `<path d="${dAttr}" fill="none" class="polls-line-halo" stroke-width="${strokeW + 3.4}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${dAttr}" fill="none" stroke="${esc(person.color)}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+        ${rawDots.map(pt => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="2.8" fill="${esc(person.color)}" opacity="0.32"/>`).join('')}
+        ${dailyPts.map(pt => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${isHl ? 5.2 : 4.1}" fill="${esc(person.color)}" class="polls-point-dot" stroke-width="1.8"/>`).join('')}
+        ${lbl ? `<path d="M${(lbl.anchorX + 6).toFixed(1)},${lbl.anchorY.toFixed(1)} L${(W - padR + 6).toFixed(1)},${lbl.anchorY.toFixed(1)} L${(labelX - 5).toFixed(1)},${lbl.y.toFixed(1)}" fill="none" stroke="${esc(person.color)}" stroke-width="1.15" stroke-dasharray="2 2" opacity="0.55"/>
+        <circle cx="${(labelX - 2).toFixed(1)}" cy="${lbl.y.toFixed(1)}" r="3.4" fill="${esc(person.color)}"/>
+        <text x="${(labelX + 7).toFixed(1)}" y="${(lbl.y + 4).toFixed(1)}" class="polls-end-label" fill="${esc(person.color)}">${esc(lbl.shortName)} <tspan class="polls-end-val">${fmt1.format(lbl.val)} %</tspan></text>` : ''}
       </g>`;
     }).join('');
 
-    $('#pollsChart').innerHTML = `<section class="polls-panel-card" aria-label="Évolution des intentions de vote dans le temps">
+    const isTop4Active = activeSeries.length === top4Ids.length && top4Ids.every(id => pollsVisibleInChart.has(id));
+    const isAllActive = activeSeries.length === chartCandidates.length;
+
+    $('#pollsChart').innerHTML = `<section class="polls-panel-card polls-chart-card" aria-label="Évolution des intentions de vote dans le temps">
       <div class="polls-panel-head">
         <div>
           <h3>Évolution dans le temps</h3>
-          <p class="aux-note">Survolez les points pour voir l’institut et la date. Cliquez sur un candidat dans la légende pour afficher ou masquer sa courbe.</p>
+          <p class="aux-note">Courbes lissées par date (moyenne journalière si plusieurs instituts publient le même jour). Survolez le graphique pour consulter le détail par institut.</p>
+        </div>
+        <div class="polls-chart-presets" role="group" aria-label="Sélection rapide des courbes">
+          <button type="button" class="sort-pill" data-poll-chart-preset="top4" data-poll-chart-ids="${esc(top4Ids.join(','))}" aria-pressed="${isTop4Active}">Top 4</button>
+          <button type="button" class="sort-pill" data-poll-chart-preset="all" data-poll-chart-ids="${esc(chartCandidates.join(','))}" aria-pressed="${isAllActive}">Tous (${chartCandidates.length})</button>
         </div>
       </div>
       <div class="polls-chart-legend" role="group" aria-label="Afficher ou masquer un candidat sur la courbe">
@@ -3000,14 +3538,83 @@ function renderPolls() {
           </button>`;
         }).join('')}
       </div>
-      <div class="polls-svg-wrap">
-        <svg class="polls-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe d’évolution des intentions de vote 2026">
+      <div class="polls-svg-wrap" id="pollsSvgWrap">
+        <svg class="polls-svg" id="pollsEvolutionSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe d’évolution des intentions de vote 2026">
           ${gridLines}
           ${xTicks}
+          <line id="pollsCrosshair" class="polls-crosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" hidden/>
           ${seriesSvg}
+          <rect id="pollsHoverHit" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair"/>
         </svg>
+        <div id="pollsTooltip" class="polls-tooltip" hidden></div>
       </div>
     </section>`;
+
+    // Interactive hover/tap crosshair & rich tooltip
+    const svgEl = $('#pollsEvolutionSvg');
+    const hitEl = $('#pollsHoverHit');
+    const crossEl = $('#pollsCrosshair');
+    const tipEl = $('#pollsTooltip');
+    const wrapEl = $('#pollsSvgWrap');
+    if (svgEl && hitEl && crossEl && tipEl && wrapEl) {
+      const datePoints = uniqueDates.map(d => ({ date: d, x: xOf(d), polls: pollsByDate.get(d) }));
+      const showDateTooltip = clientX => {
+        const rect = svgEl.getBoundingClientRect();
+        if (!rect.width) return;
+        const svgX = ((clientX - rect.left) / rect.width) * W;
+        let nearest = datePoints[0];
+        let bestDist = Infinity;
+        for (const dp of datePoints) {
+          const dist = Math.abs(dp.x - svgX);
+          if (dist < bestDist) {
+            bestDist = dist;
+            nearest = dp;
+          }
+        }
+        crossEl.setAttribute('x1', nearest.x.toFixed(1));
+        crossEl.setAttribute('x2', nearest.x.toFixed(1));
+        crossEl.hidden = false;
+
+        const dateLabel = new Date(nearest.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        const instNames = [...new Set(nearest.polls.map(p => p.institute))].join(' · ');
+        const rows = activeSeries.map(cid => {
+          const dayScores = nearest.polls.filter(p => p.scores[cid] !== undefined).map(p => ({ inst: p.institute, val: p.scores[cid] }));
+          if (!dayScores.length) return null;
+          const avg = dayScores.reduce((s, r) => s + r.val, 0) / dayScores.length;
+          return { person: candidate(cid), avg, dayScores };
+        }).filter(Boolean).sort((a, b) => b.avg - a.avg);
+
+        tipEl.innerHTML = `<div class="polls-tip-head">
+          <strong>${esc(dateLabel)}</strong>
+          <span>${esc(instNames)}</span>
+        </div>
+        <ul class="polls-tip-list">
+          ${rows.map(r => `<li>
+            <span class="polls-tip-dot" style="background:${esc(r.person.color)}"></span>
+            <span class="polls-tip-name">${esc(candidateLastName(r.person))}</span>
+            <strong>${fmt1.format(r.avg)} %</strong>
+            ${r.dayScores.length > 1 ? `<small>(${r.dayScores.map(ds => `${esc(ds.inst)} ${fmt1.format(ds.val)}%`).join(' / ')})</small>` : ''}
+          </li>`).join('')}
+        </ul>`;
+        tipEl.hidden = false;
+
+        const wrapRect = wrapEl.getBoundingClientRect();
+        const xPx = ((nearest.x / W) * rect.width) + (rect.left - wrapRect.left);
+        const tipW = tipEl.offsetWidth || 230;
+        const leftPx = xPx + 16 + tipW > wrapRect.width - 6
+          ? Math.max(8, xPx - tipW - 16)
+          : Math.max(8, xPx + 16);
+        tipEl.style.left = leftPx.toFixed(0) + 'px';
+        tipEl.style.top = '12px';
+      };
+
+      hitEl.addEventListener('pointermove', e => showDateTooltip(e.clientX));
+      hitEl.addEventListener('click', e => showDateTooltip(e.clientX));
+      svgEl.addEventListener('pointerleave', () => {
+        crossEl.hidden = true;
+        tipEl.hidden = true;
+      });
+    }
   } else {
     $('#pollsChart').innerHTML = '<section class="polls-panel-card"><p class="aux-note">Sélectionnez au moins deux sondages à des dates différentes pour afficher la courbe d’évolution.</p></section>';
   }
@@ -4148,6 +4755,8 @@ function syncDuelUrl() {
   try { window.history.replaceState(null, '', url.pathname + url.search + keepHash); } catch {}
 }
 
+let duelPropFilter = 'all';
+
 function openDuel(idA, idB) {
   for (const cid of [idA, idB]) {
     if (cid && hiddenCandidates.has(cid)) {
@@ -4158,6 +4767,7 @@ function openDuel(idA, idB) {
   }
   duelA = idA;
   duelB = idB;
+  duelPropFilter = 'all';
   if (view === 'duel') {
     syncDuelUrl();
     ensureDuelLoaded();
@@ -4172,8 +4782,27 @@ function ensureDuelLoaded() {
   if (!core) return Promise.resolve();
   if (!duelWired) {
     duelWired = true;
+    $('#duelContent')?.addEventListener('click', e => {
+      const fBtn = e.target.closest('[data-duel-filter]');
+      if (fBtn) {
+        duelPropFilter = fBtn.dataset.duelFilter;
+        renderDuel();
+        return;
+      }
+      const jBtn = e.target.closest('[data-duel-jump-theme]');
+      if (jBtn) {
+        const tid = jBtn.dataset.duelJumpTheme;
+        if (duelPropFilter !== 'all') {
+          duelPropFilter = 'all';
+          renderDuel();
+        }
+        const target = document.getElementById('duel-theme-' + tid);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
     $('#duelSelectA')?.addEventListener('change', e => {
       duelA = e.target.value;
+      duelPropFilter = 'all';
       if (duelA === duelB) {
         const alt = visibleCandidates().find(c => c.id !== duelA);
         if (alt) duelB = alt.id;
@@ -4326,17 +4955,66 @@ function renderDuel() {
     }).join('')}</div>` : '<p class="aux-note">Aucune question FAQ documentée pour ce duo pour le moment.</p>'}
   </section>`;
 
-  // 2. Proposals by theme side-by-side
+  // 2. Proposals by theme side-by-side + Butterfly bar chart + Coverage filters
   const activeThemes = core.themes.filter(t => t[0] !== 'all' && (propsA.some(p => p.theme === t[0]) || propsB.some(p => p.theme === t[0])));
+  const themeBuckets = activeThemes.map(t => ({
+    id: t[0],
+    label: t[1],
+    listA: propsA.filter(p => p.theme === t[0]),
+    listB: propsB.filter(p => p.theme === t[0])
+  }));
+  const bothCount = themeBuckets.filter(b => b.listA.length && b.listB.length).length;
+  const onlyACount = themeBuckets.filter(b => b.listA.length && !b.listB.length).length;
+  const onlyBCount = themeBuckets.filter(b => !b.listA.length && b.listB.length).length;
+  const maxThemeVal = Math.max(1, ...themeBuckets.flatMap(b => [b.listA.length, b.listB.length]));
+
+  const butterflyHtml = themeBuckets.length ? `<div class="duel-butterfly" aria-label="Comparaison visuelle du volume de propositions par thème">
+    <div class="duel-bf-legend">
+      <span class="duel-bf-who duel-bf-who-a"><i style="background:${esc(cA.color)}"></i>${esc(cA.name)} (${propsA.length})</span>
+      <span class="duel-bf-title">Volume de mesures par thème</span>
+      <span class="duel-bf-who duel-bf-who-b">${esc(cB.name)} (${propsB.length})<i style="background:${esc(cB.color)}"></i></span>
+    </div>
+    <ul class="duel-bf-rows">${themeBuckets.map(b => {
+      const wA = b.listA.length ? Math.max(8, Math.round((b.listA.length / maxThemeVal) * 100)) : 0;
+      const wB = b.listB.length ? Math.max(8, Math.round((b.listB.length / maxThemeVal) * 100)) : 0;
+      return `<li>
+        <div class="duel-bf-side duel-bf-left">
+          <span class="duel-bf-num">${b.listA.length}</span>
+          <span class="duel-bf-track"><span class="duel-bf-bar" style="width:${wA}%;background:${esc(cA.color)}"></span></span>
+        </div>
+        <button type="button" class="duel-bf-mid" data-duel-jump-theme="${esc(b.id)}">
+          <span class="theme-icon" aria-hidden="true">${themeIconSvg(b.id)}</span>
+          <span>${esc(b.label)}</span>
+        </button>
+        <div class="duel-bf-side duel-bf-right">
+          <span class="duel-bf-track"><span class="duel-bf-bar" style="width:${wB}%;background:${esc(cB.color)}"></span></span>
+          <span class="duel-bf-num">${b.listB.length}</span>
+        </div>
+      </li>`;
+    }).join('')}</ul>
+  </div>` : '';
+
+  const filteredBuckets = themeBuckets.filter(b => {
+    if (duelPropFilter === 'both') return b.listA.length && b.listB.length;
+    if (duelPropFilter === 'onlyA') return b.listA.length && !b.listB.length;
+    if (duelPropFilter === 'onlyB') return !b.listA.length && b.listB.length;
+    return true;
+  });
+
   const propHtml = `<section class="polls-panel-card duel-section">
     <div class="budget-subhead">
       <h3>Propositions sourcées, thème par thème</h3>
       <span class="bilan-duration-pill">${propsA.length} vs ${propsB.length} mesures recensées</span>
     </div>
-    ${activeThemes.length ? `<div class="duel-rows">${activeThemes.map(t => {
-      const listA = propsA.filter(p => p.theme === t[0]);
-      const listB = propsB.filter(p => p.theme === t[0]);
-      const col = (c, list) => `<div class="duel-cell${list.length ? '' : ' is-missing'}">
+    ${butterflyHtml}
+    ${themeBuckets.length ? `<div class="duel-coverage-bar" role="group" aria-label="Filtrer par couverture thématique">
+      <button type="button" class="news-chip" data-duel-filter="all" aria-pressed="${duelPropFilter === 'all'}">Tous les thèmes (${themeBuckets.length})</button>
+      <button type="button" class="news-chip" data-duel-filter="both" aria-pressed="${duelPropFilter === 'both'}">Les deux en parlent (${bothCount})</button>
+      <button type="button" class="news-chip" data-duel-filter="onlyA" aria-pressed="${duelPropFilter === 'onlyA'}">Uniquement ${esc(candidateLastName(cA))} (${onlyACount})</button>
+      <button type="button" class="news-chip" data-duel-filter="onlyB" aria-pressed="${duelPropFilter === 'onlyB'}">Uniquement ${esc(candidateLastName(cB))} (${onlyBCount})</button>
+    </div>` : ''}
+    ${filteredBuckets.length ? `<div class="duel-rows">${filteredBuckets.map(b => {
+      const col = (c, list) => `<div class="duel-cell${list.length ? ' has-accent' : ' is-missing'}" style="--candidate:${esc(c.color)}">
         <span class="duel-cell-who" style="color:${esc(c.color)}">${esc(c.name)} (${list.length})</span>
         ${list.length ? `<ul class="duel-prop-list">${list.map(p => {
           const isSaved = saved.has(p.id);
@@ -4350,11 +5028,11 @@ function renderDuel() {
           </li>`;
         }).join('')}</ul>` : '<p>Aucune mesure recensée sur ce thème dans le corpus actuel.</p>'}
       </div>`;
-      return `<article class="duel-row-card">
-        <h4 class="duel-theme-heading"><span class="theme-icon" aria-hidden="true">${themeIconSvg(t[0])}</span> ${esc(t[1])}</h4>
-        <div class="duel-two-col">${col(cA, listA)}${col(cB, listB)}</div>
+      return `<article class="duel-row-card" id="duel-theme-${esc(b.id)}">
+        <h4 class="duel-theme-heading"><span class="theme-icon" aria-hidden="true">${themeIconSvg(b.id)}</span> ${esc(b.label)}</h4>
+        <div class="duel-two-col">${col(cA, b.listA)}${col(cB, b.listB)}</div>
       </article>`;
-    }).join('')}</div>` : '<p class="aux-note">Aucune proposition recensée pour ce duo.</p>'}
+    }).join('')}</div>` : '<p class="aux-note">Aucun thème ne correspond à ce filtre de couverture.</p>'}
   </section>`;
 
   // 3. Common Assembly votes from votes.json (tuples: [leg, num, date, title, { cid: position }])
@@ -4867,14 +5545,14 @@ function tabFromUrl() {
     proposalModeManual = true;
     return 'explore';
   }
-  return tabs.has(tab) ? tab : 'explore';
+  return tabs.has(tab) ? tab : 'home';
 }
 
 function changeView(tab) {
   if (!tabs.has(tab) || tab === view) return;
 
   const url = new URL(window.location.href);
-  if (tab === 'explore') url.searchParams.delete('tab');
+  if (tab === 'home') url.searchParams.delete('tab');
   else url.searchParams.set('tab', tab);
   if (tab !== 'duel') {
     url.searchParams.delete('a');
@@ -4907,12 +5585,42 @@ function restoreViewFromUrl() {
 window.addEventListener('popstate', restoreViewFromUrl);
 window.addEventListener('hashchange', restoreViewFromUrl);
 
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeNavDropdowns();
+});
+
 document.addEventListener('click', e => {
+  const dropBtn = e.target.closest('.nav-drop-btn');
+  if (dropBtn) {
+    const dd = dropBtn.closest('.nav-dropdown');
+    const wasOpen = dd.classList.contains('is-open');
+    closeNavDropdowns();
+    if (!wasOpen) {
+      dd.classList.add('is-open');
+      dropBtn.setAttribute('aria-expanded', 'true');
+    }
+    return;
+  }
+  if (!e.target.closest('.nav-dropdown')) closeNavDropdowns();
+
+  if (e.target.closest('#openLegalHome')) {
+    openLegalModal();
+    return;
+  }
+
+  const homeProf = e.target.closest('[data-home-profile]');
+  if (homeProf) {
+    const cid = homeProf.dataset.homeProfile;
+    changeView('candidats');
+    ensureProfilesLoaded().then(() => { showProfile(cid); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    return;
+  }
+
   const brandLink = e.target.closest('a.brand');
   if (brandLink) {
     e.preventDefault();
     setMobileMenuOpen(false);
-    changeView('explore');
+    changeView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
@@ -5100,6 +5808,7 @@ loadDataset('core').then(d => {
   $('#sourceList').innerHTML = Object.values(core.sources).map(s => '<article class="source-row"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a><p>' + esc(s.type) + ' · Publication : ' + esc(s.dateLabel || fmt(s.date)) + ' · Consulté le 27/11/2026</p></article>').join('');
 
   renderRosterNote();
+  $('#home')?.addEventListener('error', hideFailedPortrait, true);
   $('#workspace').addEventListener('error', hideFailedPortrait, true);
   $('#candidateSettingsModal')?.addEventListener('error', hideFailedPortrait, true);
   $('#proposalCandidateSearch').addEventListener('input', renderProposalCandidates);
