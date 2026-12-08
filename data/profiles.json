@@ -10,12 +10,12 @@
       },
       "affiliationUrl": "https://www.unenouvelleenergie.fr/",
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/500px-David_Lisnard_en_2026.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/David_Lisnard_en_2026_%28cropped%29.jpg/500px-David_Lisnard_en_2026_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026_(cropped).jpg",
         "author": "Grégor Sauvagère",
         "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
-        "cropped": false
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "cropped": true
       },
       "timeline": [
         {
@@ -259,12 +259,12 @@
       },
       "affiliationUrl": "https://lafranceinsoumise.fr/",
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg/500px-Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Portrait_officiel_JLM_20-01-2026.jpg/500px-Portrait_officiel_JLM_20-01-2026.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_JLM_20-01-2026.jpg",
         "author": "jlm2017.fr",
         "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
-        "cropped": true
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "cropped": false
       },
       "timeline": [
         {
@@ -1966,12 +1966,12 @@
       },
       "affiliationUrl": "https://place-publique.eu/",
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Rapha%C3%ABl_Glucksmann-1040808_%28cropped%29.jpg/500px-Rapha%C3%ABl_Glucksmann-1040808_%28cropped%29.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040808_(cropped).jpg",
-        "author": "Harald Krichel",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
-        "cropped": true
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg/500px-1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg",
+        "author": "European Union 2024 - Source : EP",
+        "license": "European Parliament",
+        "licenseUrl": "https://www.europarl.europa.eu/legal-notice/",
+        "cropped": false
       },
       "timeline": [
         {
@@ -2680,12 +2680,12 @@
     },
     "nathalie-arthaud": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Nathalie_Arthaud_%28LO%29_19-05-2024.jpg/330px-Nathalie_Arthaud_%28LO%29_19-05-2024.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Nathalie_Arthaud_%28LO%29_19-05-2024_%28cropped2%29.jpg/500px-Nathalie_Arthaud_%28LO%29_19-05-2024_%28cropped2%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024_(cropped2).jpg",
         "author": "Kokluts",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": false
+        "cropped": true
       },
       "affiliationUrl": "https://www.lutte-ouvriere.org/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -2859,7 +2859,7 @@
     },
     "francois-asselineau": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/330px-Fran%C3%A7ois_ASSELINEAU.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/500px-Fran%C3%A7ois_ASSELINEAU.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg",
         "author": "Union Populaire Républicaine",
         "license": "CC BY-SA 4.0",
@@ -3075,8 +3075,8 @@
     },
     "delphine-batho": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Delphine_Batho_%28cropped%29.png/330px-Delphine_Batho_%28cropped%29.png",
-        "source": "https://commons.wikimedia.org/wiki/File:Delphine_Batho_(cropped).png",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Delphine_Batho_%28cropped-2%29.png/500px-Delphine_Batho_%28cropped-2%29.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Delphine_Batho_(cropped-2).png",
         "author": "DeuxSevres79",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -3274,7 +3274,7 @@
     },
     "olivier-becht": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/330px-Olivier_Becht_2023_%28cropped%29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/500px-Olivier_Becht_2023_%28cropped%29.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Olivier_Becht_2023_(cropped).jpg",
         "author": "Palácio do Planalto from Brasilia, Brasil",
         "license": "CC BY 2.0",
@@ -3429,7 +3429,7 @@
     },
     "xavier-bertrand": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/330px-Xavier_Bertrand_-_2025_%28cropped%29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/500px-Xavier_Bertrand_-_2025_%28cropped%29.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg",
         "author": "Claudio Centonze / European Union, 2025 / EC - Audiovisual Service",
         "license": "CC BY 4.0",
@@ -3652,7 +3652,7 @@
     },
     "karim-bouamrane": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/330px-Karim_Bouamrane_en_2026_%28cropped%29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/500px-Karim_Bouamrane_en_2026_%28cropped%29.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Karim_Bouamrane_en_2026_(cropped).jpg",
         "author": "Oumma",
         "license": "CC BY 4.0",
@@ -3821,7 +3821,7 @@
     },
     "juan-branco": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg/330px-2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg/500px-2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg",
         "author": "Web Summit",
         "license": "CC BY 2.0",
@@ -3947,7 +3947,7 @@
     },
     "bernard-cazeneuve": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/330px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/500px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Bernard_Cazeneuve,_(42399145362)_(cropped).jpg",
         "author": "Jérémy Barande",
         "license": "CC BY-SA 2.0",
@@ -4136,7 +4136,7 @@
     },
     "dominique-de-villepin": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg/330px-Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg/500px-Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
         "author": "Georges Seguin (Okki)",
         "license": "CC BY-SA 3.0",
@@ -4313,7 +4313,7 @@
     },
     "nicolas-dupont-aignan": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg/330px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg/500px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais_(cropped).jpg",
         "author": "Debout la France",
         "license": "CC BY-SA 4.0",
@@ -4543,7 +4543,7 @@
     },
     "sylvain-durif": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png/330px-Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png/500px-Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png",
         "source": "https://commons.wikimedia.org/wiki/File:Sylvain_Durif,_sur_une_aire_d%27autoroute,_en_2013.png",
         "author": "chatzefratz",
         "license": "CC BY 3.0",
@@ -4629,7 +4629,7 @@
     },
     "clara-egger": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clara_Egger.jpg/330px-Clara_Egger.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clara_Egger.jpg/500px-Clara_Egger.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Clara_Egger.jpg",
         "author": "Thomas Binet",
         "license": "CC BY-SA 4.0",
@@ -4735,7 +4735,7 @@
     },
     "anasse-kazib": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/330px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/500px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Anasse_Kazib,_d%C3%A9cembre_2021.jpg",
         "author": "PabloMorao27",
         "license": "CC BY-SA 4.0",
@@ -4960,7 +4960,7 @@
     },
     "francis-lalanne": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/330px-Lalanne_2021_%28cropped%29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/500px-Lalanne_2021_%28cropped%29.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Lalanne_2021_(cropped).jpg",
         "author": "Thomas Bresson",
         "license": "CC BY 4.0",
@@ -5369,6 +5369,14 @@
         "facebook": "https://www.facebook.com/PartiEquinoxe",
         "youtube": "https://www.youtube.com/channel/UC5kUxcR5oqS3UArodBOaqsA",
         "threads": "https://www.threads.net/@parti_equinoxe"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Antoine_Mikolajczak.png/500px-Antoine_Mikolajczak.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Antoine_Mikolajczak.png",
+        "author": "JodyPriour",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "cropped": false
       }
     },
     "manolo-mlekuz": {
@@ -5425,12 +5433,12 @@
     },
     "florian-philippot": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Florian_Philippot_%28A%29_%28cropped%29.JPG/330px-Florian_Philippot_%28A%29_%28cropped%29.JPG",
-        "source": "https://commons.wikimedia.org/wiki/File:Florian_Philippot_(A)_(cropped).JPG",
-        "author": "Jérémy-Günther-Heinz Jähnick",
-        "license": "CC BY 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-        "cropped": true
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2022-04-16_16-49-26_MAM-Paris_02.jpg/500px-2022-04-16_16-49-26_MAM-Paris_02.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2022-04-16_16-49-26_MAM-Paris_02.jpg",
+        "author": "Thomas Bresson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "cropped": false
       },
       "affiliationUrl": "https://les-patriotes.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -5557,7 +5565,7 @@
     },
     "gilles-platret": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GPlatret.jpg/330px-GPlatret.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GPlatret.jpg/500px-GPlatret.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:GPlatret.jpg",
         "author": "Jérémy Viger",
         "license": "CC0",
@@ -5696,7 +5704,7 @@
     },
     "natacha-polony": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/330px-Natacha_Polony_Cannes_2015.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/500px-Natacha_Polony_Cannes_2015.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg",
         "author": "Georges Biard",
         "license": "CC BY-SA 3.0",
@@ -5821,7 +5829,7 @@
     },
     "fabien-roussel": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/330px-Roussel_Fabien_1.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/500px-Roussel_Fabien_1.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg",
         "author": "Zouhair NAKARA",
         "license": "CC BY-SA 4.0",
@@ -6062,11 +6070,11 @@
     },
     "eric-zemmour": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%C3%89ric_Zemmour.jpg/330px-%C3%89ric_Zemmour.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:%C3%89ric_Zemmour.jpg",
-        "author": "Dinkley",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/500px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg",
+        "author": "Anh De France",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "cropped": false
       },
       "affiliationUrl": "https://www.parti-reconquete.fr/",

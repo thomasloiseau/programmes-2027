@@ -5804,3 +5804,55 @@ html[data-theme="dark"] .social-pill:hover {
   border-color: #469675;
   color: #f0faf5 !important;
 }
+
+/* Modale Mentions légales & Confidentialité */
+.legal-dialog {
+  width: min(720px, 100%);
+  max-height: min(86vh, 760px);
+}
+.legal-body {
+  overflow-y: auto;
+  flex: 1;
+  padding: 16px 22px 10px;
+  display: grid;
+  gap: 16px;
+}
+.legal-section h4 {
+  margin: 0 0 6px;
+  font-size: .95rem;
+  color: var(--ink);
+}
+.legal-section p,
+.legal-section li {
+  margin: 0 0 6px;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: #3b5249;
+}
+.legal-section ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.legal-section a {
+  color: #18594e;
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+.legal-section code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #edf4f0;
+  color: #154534;
+  font-size: .82rem;
+}
+html[data-theme="dark"] .legal-section p,
+html[data-theme="dark"] .legal-section li {
+  color: #c2d6ce;
+}
+html[data-theme="dark"] .legal-section a {
+  color: #7ee3b8;
+}
+html[data-theme="dark"] .legal-section code {
+  background: #1a2f27;
+  color: #9beac7;
+}

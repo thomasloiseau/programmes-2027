@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'lot8-socials-pending-2027';
+const DATA_VERSION = 'lot9-nousvotons-2027';
 const tabs = new Set(['explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
@@ -1313,10 +1313,10 @@ function setupQuiz() {
       const top = lastQuizTop3 || [];
       if (!top.length) return;
       const lines = [
-        `Mon podium — Le Comparateur Présidentielle 2027 (parcours ${quizRun?.mode || '20'} questions) :`,
+        `Mon podium — Nous Votons · Présidentielle 2027 (parcours ${quizRun?.mode || '20'} questions) :`,
         ...top.map((item, i) => `${i + 1}. ${item.person.name} (${item.person.party}) — ${Math.round(item.score)} %`),
         '',
-        'Faites le test (100 % anonyme) : https://thomasloiseau.github.io/programmes-2027/?tab=quiz'
+        'Faites le test (100 % anonyme) : https://nousvotons.fr/?tab=quiz'
       ];
       copyText(lines.join('\n'), 'Podium copié dans le presse-papiers !');
       return;
@@ -1524,16 +1524,16 @@ function downloadQuizPodiumPng(top3, mode) {
   ctx.stroke();
 
   ctx.fillStyle = '#0f251e';
-  ctx.font = '800 28px Manrope, "Segoe UI", Arial, sans-serif';
-  ctx.fillText('lc', 67, 79);
+  ctx.font = '800 26px Manrope, "Segoe UI", Arial, sans-serif';
+  ctx.fillText('nv', 64, 78);
   ctx.fillStyle = '#2a7b5f';
   ctx.beginPath();
-  ctx.arc(100, 75, 4.2, 0, Math.PI * 2);
+  ctx.arc(101, 75, 4, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#0f251e';
   ctx.font = '800 24px Manrope, "Segoe UI", Arial, sans-serif';
-  ctx.fillText('le comparateur · PRÉSIDENTIELLE 2027', 126, 77);
+  ctx.fillText('nous votons · PRÉSIDENTIELLE 2027', 126, 77);
 
   // Title
   ctx.fillStyle = '#0f251e';
@@ -1541,7 +1541,7 @@ function downloadQuizPodiumPng(top3, mode) {
   ctx.fillText('Mon podium d’affinités politiques', 56, 152);
   ctx.fillStyle = '#476359';
   ctx.font = '600 20px "DM Sans", "Segoe UI", Arial, sans-serif';
-  ctx.fillText(`Parcours ${mode} questions · 100 % anonyme · thomasloiseau.github.io/programmes-2027`, 56, 186);
+  ctx.fillText(`Parcours ${mode} questions · 100 % anonyme · nousvotons.fr`, 56, 186);
 
   // Top 3 cards
   const cardW = 340, cardH = 325, gap = 34, startX = 56, startY = 224;
@@ -4185,7 +4185,7 @@ function ensureDuelLoaded() {
       syncDuelUrl();
       const base = location.protocol.startsWith('http')
         ? `${location.origin}${location.pathname}?tab=duel&a=${encodeURIComponent(duelA)}&b=${encodeURIComponent(duelB)}`
-        : `https://thomasloiseau.github.io/programmes-2027/?tab=duel&a=${encodeURIComponent(duelA)}&b=${encodeURIComponent(duelB)}`;
+        : `https://nousvotons.fr/?tab=duel&a=${encodeURIComponent(duelA)}&b=${encodeURIComponent(duelB)}`;
       copyText(base, 'Lien du duel copié !');
     });
     $('#duel')?.addEventListener('error', hideFailedPortrait, true);
@@ -4730,6 +4730,33 @@ $('#welcomeModal')?.addEventListener('click', e => {
     changeView(targetView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+});
+
+function openLegalModal() {
+  const modal = $('#legalModal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  $('#closeLegalBtn')?.focus();
+}
+
+function closeLegalModal() {
+  const modal = $('#legalModal');
+  if (!modal) return;
+  modal.hidden = true;
+  if ($('#candidateSettingsModal')?.hidden !== false && $('#welcomeModal')?.hidden !== false && $('#globalSearchModal')?.hidden !== false) {
+    document.body.classList.remove('modal-open');
+  }
+}
+
+$('#openLegalFooter')?.addEventListener('click', openLegalModal);
+$('#closeLegalBtn')?.addEventListener('click', closeLegalModal);
+$('#doneLegalBtn')?.addEventListener('click', closeLegalModal);
+$('#legalModal')?.addEventListener('click', e => {
+  if (e.target.id === 'legalModal') closeLegalModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#legalModal') && !$('#legalModal').hidden) closeLegalModal();
 });
 
 function setMobileMenuOpen(open) {

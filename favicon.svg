@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <rect x="2" y="2" width="60" height="60" rx="14" fill="#f7faf8" stroke="#1d5d4a" stroke-width="3.5"/>
-  <text x="11" y="45" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.5" fill="#0f251e">lc</text>
-  <circle cx="49" cy="41.5" r="4.8" fill="#2a7b5f"/>
+  <text x="9" y="43" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="31" letter-spacing="-1.6" fill="#0f251e">nv</text>
+  <circle cx="51" cy="40.5" r="4.4" fill="#2a7b5f"/>
 </svg>
