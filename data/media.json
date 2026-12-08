@@ -869,6 +869,15 @@
       "youtubeUrl": null,
       "ownerId": "ebra",
       "director": "Groupe EBRA · Crédit Mutuel Alliance Fédérale"
+    },
+    {
+      "id": "bonpote",
+      "name": "Bon Pote",
+      "category": "magazine",
+      "kind": "Média en ligne · Climat & société",
+      "url": "https://bonpote.com/",
+      "ownerId": "bonpote-bpmedia",
+      "director": "Thomas Wagner (fondateur et rédacteur en chef)"
     }
   ],
   "factCheckers": [
@@ -1427,6 +1436,24 @@
         {
           "label": "Acrimed · Carte des médias français",
           "url": "https://www.acrimed.org/Medias-francais-qui-possede-quoi"
+        }
+      ]
+    },
+    {
+      "id": "bonpote-bpmedia",
+      "name": "BP MEDIA · Thomas Wagner (Bon Pote)",
+      "group": "Média indépendant financé par ses lecteurs",
+      "governance": "independent",
+      "governanceLabel": "Indépendant · 100 % lecteurs",
+      "sector": "Presse en ligne indépendante (climat, énergie, société)",
+      "leadership": "Thomas Wagner (fondateur, président et rédacteur en chef)",
+      "hasPoliticalLink": false,
+      "politicalBadge": "Aucun groupe industriel ni parti · Sans publicité",
+      "politicalNote": "Service de presse en ligne reconnu par la CPPAP, détenu par son fondateur via la SAS BP MEDIA et financé exclusivement par les dons des lecteurs, sans publicité ni actionnaire industriel.",
+      "sources": [
+        {
+          "label": "Bon Pote · À propos & transparence",
+          "url": "https://bonpote.com/"
         }
       ]
     }
