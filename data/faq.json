@@ -120,6 +120,54 @@
               "source": "loCampagne2027"
             }
           ]
+        },
+        "eric-zemmour": {
+          "text": "Baisser massivement les impôts et les charges sur le travail, supprimer les taxes jugées punitives sur l’énergie et réduire les dépenses publiques.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "natacha-polony": {
+          "text": "Revaloriser les salaires (dont le SMIC), protéger les services publics gratuits et défendre des tarifs réglementés bas pour l’électricité.",
+          "references": [
+            {
+              "source": "polonySite"
+            }
+          ]
+        },
+        "xavier-bertrand": {
+          "text": "Faire en sorte que le travail paie nettement plus que l’assistance, baisser les charges sur les salaires et alléger la fiscalité sur les carburants.",
+          "references": [
+            {
+              "source": "nousFranceCarburant"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Soutenir les revenus du travail et les classes moyennes par la redistribution fiscale et le maintien de services publics accessibles.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "francois-asselineau": {
+          "text": "Restaurer le pouvoir d’achat par la sortie de l’euro, la baisse des taxes énergétiques et la protection des entreprises françaises.",
+          "references": [
+            {
+              "source": "uprFondamentaux"
+            }
+          ]
+        },
+        "florian-philippot": {
+          "text": "Baisser fortement les taxes sur l’énergie et les carburants et retrouver la souveraineté monétaire et budgétaire via le Frexit.",
+          "references": [
+            {
+              "source": "patriotesProjet"
+            }
+          ]
         }
       }
     },
@@ -228,6 +276,70 @@
           "references": [
             {
               "source": "ndaEconomieTravail"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Maintenir l’âge légal de départ à 62 ans et développer la liberté d’épargne retraite complémentaire.",
+          "references": [
+            {
+              "source": "reconqueteSite"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Assurer la pérennité du système par la revalorisation du travail, des salaires et de la productivité plutôt que par le seul recul de l’âge légal.",
+          "references": [
+            {
+              "source": "villepinEconomy"
+            }
+          ]
+        },
+        "xavier-bertrand": {
+          "text": "Assumer un allongement adapté à la démographie tout en protégeant mieux les carrières longues, la pénibilité et en revalorisant les petites pensions.",
+          "references": [
+            {
+              "source": "nousFranceVision"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Préserver l’équilibre financier par l’amélioration de l’emploi des seniors, la justice sociale et le dialogue avec les partenaires sociaux.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "nathalie-arthaud": {
+          "text": "Abaisser nettement l’âge de départ à la retraite et indexer toutes les pensions sur l’inflation, financées par les profits des grandes entreprises.",
+          "references": [
+            {
+              "source": "loCampagne2027"
+            }
+          ]
+        },
+        "francois-asselineau": {
+          "text": "Rétablir un système national souverain de retraites affranchi des recommandations budgétaires européennes (GOPE).",
+          "references": [
+            {
+              "source": "uprFondamentaux"
+            }
+          ]
+        },
+        "delphine-batho": {
+          "text": "Refuser le recul de l’âge de départ et repenser les retraites autour de la pénibilité, de la santé au travail et du bien-vieillir.",
+          "references": [
+            {
+              "source": "geProjet"
+            }
+          ]
+        },
+        "florian-philippot": {
+          "text": "Abroger les réformes repoussant l’âge légal et protéger le régime par répartition des exigences budgétaires de Bruxelles.",
+          "references": [
+            {
+              "source": "patriotesProjet"
             }
           ]
         }
@@ -431,6 +543,94 @@
               "source": "bouamraneManifeste"
             }
           ]
+        },
+        "lepen": {
+          "text": "Encourager par des mesures incitatives l’installation de médecins dans les déserts médicaux, renforcer les moyens des urgences hospitalières et supprimer l’AME hors urgences vitales.",
+          "references": [
+            {
+              "source": "rnSouverainete"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Refuser la contrainte d’installation des médecins : former jusqu’à 20 000 médecins, instaurer une « taxe lapin », élargir les actes aux infirmiers/pharmaciens et déployer des assistants médicaux IA.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Réinvestir massivement dans l’hôpital public, améliorer les conditions d’exercice des soignants, développer la prévention et lutter contre les inégalités territoriales d’accès aux soins.",
+          "references": [
+            {
+              "source": "rgRetraite"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Exonérer d’impôt sur le revenu les médecins retraités reprenant une activité en cabinet, hôpital ou dispensaire afin de lutter immédiatement contre les déserts médicaux.",
+          "references": [
+            {
+              "source": "reconqueteSite"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Réguler l’installation des médecins en zones sur-dotées, recruter massivement à l’hôpital public et déployer des centres de santé pluridisciplinaires publics.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Décentraliser la gestion hospitalière pour redonner la main aux soignants de terrain et revaloriser les carrières médicales et paramédicales.",
+          "references": [
+            {
+              "source": "villepinInstitutions"
+            }
+          ]
+        },
+        "natacha-polony": {
+          "text": "Garantir l’indépendance pharmaceutique par la relocalisation des médicaments essentiels et défendre l’hôpital public face aux logiques strictement comptables.",
+          "references": [
+            {
+              "source": "polonySite"
+            }
+          ]
+        },
+        "xavier-bertrand": {
+          "text": "Mettre fin aux déserts médicaux via la participation des soignants à la permanence des soins, le déploiement de la télémédecine et la simplification de la gouvernance hospitalière.",
+          "references": [
+            {
+              "source": "nousFranceVision"
+            }
+          ]
+        },
+        "delphine-batho": {
+          "text": "Augmenter le budget de la santé publique, créer une branche Sécurité sociale climat-santé et financer des aides à l’installation contre les déserts médicaux.",
+          "references": [
+            {
+              "source": "geProjet"
+            }
+          ]
+        },
+        "francois-asselineau": {
+          "text": "Réinvestir massivement dans l’hôpital public et revaloriser les soignants en s’affranchissant des contraintes budgétaires européennes (critères de Maastricht).",
+          "references": [
+            {
+              "source": "uprFondamentaux"
+            }
+          ]
+        },
+        "nathalie-arthaud": {
+          "text": "Mettre fin à la rentabilité à l’hôpital, rouvrir tous les lits fermés et embaucher massivement des soignants financés par les profits des grands groupes.",
+          "references": [
+            {
+              "source": "loCampagne2027"
+            }
+          ]
         }
       }
     },
@@ -513,6 +713,70 @@
               "source": "bouamraneManifeste"
             }
           ]
+        },
+        "tondelier": {
+          "text": "Recruter massivement des enseignants et AESH, baisser les effectifs par classe, rénover thermiquement les écoles et garantir la mixité sociale.",
+          "references": [
+            {
+              "source": "tondelier"
+            }
+          ]
+        },
+        "natacha-polony": {
+          "text": "Refonder l’école républicaine autour des savoirs fondamentaux (lecture, écriture, calcul), revaloriser fortement le statut des professeurs et rétablir l’exigence scolaire.",
+          "references": [
+            {
+              "source": "polonySite"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Recentrer strictement l’école sur les fondamentaux, rétablir l’autorité des enseignants, l’uniforme et une orientation plus sélective dès le collège.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Revaloriser les salaires des enseignants, recruter massivement dans l’école publique, rendre la cantine gratuite ou accessible et lutter contre les inégalités territoriales.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Reconstruire le pacte républicain par l’école publique : revalorisation du métier enseignant, exigence académique et égalité des chances réelle.",
+          "references": [
+            {
+              "source": "villepinInstitutions"
+            }
+          ]
+        },
+        "nathalie-arthaud": {
+          "text": "Donner les mêmes moyens à toutes les écoles publiques, recruter des enseignants et supprimer les subventions publiques à l’enseignement privé.",
+          "references": [
+            {
+              "source": "loCampagne2027"
+            }
+          ]
+        },
+        "francois-asselineau": {
+          "text": "Relever le niveau scolaire, revaloriser le statut des professeurs et rompre avec les réformes éducatives inspirées par des standards supranationaux.",
+          "references": [
+            {
+              "source": "uprFondamentaux"
+            }
+          ]
+        },
+        "florian-philippot": {
+          "text": "Restaurer l’autorité des professeurs, recentrer les programmes sur les fondamentaux et rejeter l’influence des politiques éducatives européennes.",
+          "references": [
+            {
+              "source": "patriotesProjet"
+            }
+          ]
         }
       }
     },
@@ -567,6 +831,70 @@
             {
               "source": "tondelier",
               "page": 21
+            }
+          ]
+        },
+        "lisnard": {
+          "text": "Supprimer le DPE contraignant, réformer les lois SRU et ZAN pour libérer le foncier et transformer des zones commerciales déjà artificialisées en logements.",
+          "references": [
+            {
+              "source": "lisnard"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Investir massivement dans la rénovation thermique et le logement abordable, et créer des guichets uniques jeunesse regroupant logement, emploi et santé.",
+          "references": [
+            {
+              "source": "glucksmann"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Alléger fortement les normes de construction et la fiscalité pesant sur les propriétaires bailleurs pour provoquer un choc d’offre immobilière.",
+          "references": [
+            {
+              "source": "reconqueteSite"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Relancer massivement la construction de logements sociaux publics, encadrer strictement les loyers et aider les ménages modestes à rénover les passoires thermiques.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Simplifier les normes de construction et relancer l’investissement locatif et l’accession pour les jeunes actifs et les classes moyennes.",
+          "references": [
+            {
+              "source": "villepinEconomy"
+            }
+          ]
+        },
+        "xavier-bertrand": {
+          "text": "Simplifier drastiquement les normes de construction, soutenir les primo-accédants et recentrer de manière pragmatique les aides à la rénovation énergétique.",
+          "references": [
+            {
+              "source": "nousFranceVision"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Soutenir la construction locative intermédiaire, protéger les locataires et engager un plan d’investissement public-privé pour la rénovation énergétique.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "nathalie-arthaud": {
+          "text": "Réquisitionner les logements vacants, plafonner strictement les loyers et lancer un grand plan de construction publique.",
+          "references": [
+            {
+              "source": "loCampagne2027"
             }
           ]
         }
@@ -638,6 +966,62 @@
               "page": 21
             }
           ]
+        },
+        "lisnard": {
+          "text": "Défendre une écologie de marché : remplacer le principe de précaution par le principe de responsabilité, cesser les dérogations hors marché pour les renouvelables et investir dans le nucléaire.",
+          "references": [
+            {
+              "source": "lisnard"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Créer un pôle public de l’énergie associant construction de nouveaux réacteurs nucléaires et énergies renouvelables avec des tarifs réglementés bas.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "S’appuyer sur le parc nucléaire public pour faire baisser d’au moins 15 % les factures d’électricité tout en accélérant la décarbonation industrielle.",
+          "references": [
+            {
+              "source": "villepinElec26"
+            }
+          ]
+        },
+        "natacha-polony": {
+          "text": "Défendre le service public de l’énergie autour d’EDF et de la relance du nucléaire civil, en sortant de la logique de mise en concurrence européenne.",
+          "references": [
+            {
+              "source": "polonySite"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Arrêter les subventions aux éoliennes et au solaire intermittent, relancer massivement le nucléaire civil et sortir du marché européen de l’électricité.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "delphine-batho": {
+          "text": "Engager une politique assumée de sobriété et de décroissance énergétique, sortir rapidement des énergies fossiles et protéger la biodiversité.",
+          "references": [
+            {
+              "source": "geDecroissance"
+            }
+          ]
+        },
+        "antoine-mikolajczak": {
+          "text": "Décarboner rapidement l’économie en combinant sobriété, planification industrielle bas-carbone et soutien assumé au nucléaire comme aux renouvelables.",
+          "references": [
+            {
+              "source": "equinoxe"
+            }
+          ]
         }
       }
     },
@@ -699,6 +1083,70 @@
           "references": [
             {
               "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Défendre un accueil digne dans le respect du droit d’asile, renforcer la solidarité européenne aux frontières et lutter contre les réseaux de passeurs.",
+          "references": [
+            {
+              "source": "ppSouverainete"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Garantir un accueil humain et le droit d’asile, faciliter la régularisation par le travail dans les métiers en tension et promouvoir des voies légales et sûres.",
+          "references": [
+            {
+              "source": "tondelier"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Régulariser les travailleurs sans-papiers intégrés dans les métiers en tension, améliorer les conditions d’accueil et investir dans le codéveloppement.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Combiner maîtrise rigoureuse des frontières extérieures de l’UE, politique d’intégration exigeante et partenariat renouvelé avec le Sud global.",
+          "references": [
+            {
+              "source": "villepinInstitutions"
+            }
+          ]
+        },
+        "xavier-bertrand": {
+          "text": "Instaurer des quotas annuels votés par le Parlement, durcir le regroupement familial et conditionner l’aide au développement à la coopération sur les réadmissions.",
+          "references": [
+            {
+              "source": "nousFranceAutorite"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Maîtriser strictement les flux et exécuter les reconduites à la frontière tout en menant une politique exigeante d’intégration par la langue et l’emploi.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "florian-philippot": {
+          "text": "Sortir de l’espace Schengen pour rétablir un contrôle intégral des frontières nationales et réduire drastiquement l’immigration.",
+          "references": [
+            {
+              "source": "patriotesProjet"
+            }
+          ]
+        },
+        "nicolas-dupont-aignan": {
+          "text": "Rétablir les frontières nationales, plafonner strictement l’immigration légale, supprimer l’AME et exécuter systématiquement les OQTF.",
+          "references": [
+            {
+              "source": "ndaFinancement27"
             }
           ]
         }
@@ -968,6 +1416,102 @@
               "source": "platretCommunique"
             }
           ]
+        },
+        "lepen": {
+          "text": "Rétablir des peines planchers, supprimer les aménagements de peine automatiques, expulser les délinquants étrangers et instaurer une présomption de légitime défense pour les forces de l’ordre.",
+          "references": [
+            {
+              "source": "rnSouverainete"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Recruter davantage de magistrats et greffiers, réhabiliter la police de proximité, démanteler les logiques exclusivement répressives et lutter contre la délinquance financière.",
+          "references": [
+            {
+              "source": "lfiProgramme27"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Exécution systématique des peines courtes, construction massive de places de prison, fin de l’excuse de minorité automatique pour les récidivistes et lutte renforcée contre le narcotrafic.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Accélérer les réponses pénales dès le premier acte, responsabiliser les parents de mineurs délinquants et renforcer la présence policière et judiciaire sur le terrain.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "lisnard": {
+          "text": "Recentrer l’État sur le régalien, augmenter fortement les capacités carcérales, appliquer la tolérance zéro dès les incivilités et donner davantage de prérogatives aux polices municipales.",
+          "references": [
+            {
+              "source": "lisnard"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Renforcer les moyens humains de la justice, développer la police de proximité et cibler prioritairement les réseaux de narcotrafic et la criminalité organisée à l’échelle européenne.",
+          "references": [
+            {
+              "source": "ppSouverainete"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Investir dans la justice publique, la prévention, les éducateurs et une police de proximité formée à la désescalade, tout en luttant contre le blanchiment et les trafics.",
+          "references": [
+            {
+              "source": "tondelier"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Rétablir l’autorité républicaine par des moyens accrus pour la justice et la police judiciaire, couplés à une politique de prévention et de cohésion dans les territoires.",
+          "references": [
+            {
+              "source": "villepinInstitutions"
+            }
+          ]
+        },
+        "natacha-polony": {
+          "text": "Réhabiliter toute la chaîne pénale en augmentant les budgets de la justice et des prisons afin de garantir des jugements rapides et une exécution effective des peines.",
+          "references": [
+            {
+              "source": "polonySite"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Allier fermeté républicaine contre la délinquance et le terrorisme, moyens durables pour la police et la justice, et politique de prévention dans les quartiers.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Recruter des policiers de proximité et des magistrats, réouvrir des commissariats de quartier et s’attaquer aux trafics comme à la fraude fiscale.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "florian-philippot": {
+          "text": "Rétablir les frontières nationales (sortie de Schengen), appliquer une tolérance zéro face à la délinquance et renforcer l’autorité policière et judiciaire.",
+          "references": [
+            {
+              "source": "patriotesProjet"
+            }
+          ]
         }
       }
     },
@@ -1037,6 +1581,86 @@
           "references": [
             {
               "source": "mathieuInstitutions"
+            }
+          ]
+        },
+        "lepen": {
+          "text": "Instaurer la proportionnelle avec prime majoritaire aux législatives, recourir largement au référendum (article 11) sur l’immigration et les sujets régaliens, et inscrire la primauté de la Constitution.",
+          "references": [
+            {
+              "source": "rnSouverainete"
+            }
+          ]
+        },
+        "philippe": {
+          "text": "Réformer l’État en profondeur, réduire la bureaucratie centrale, renforcer le rôle des maires et inscrire des règles budgétaires contraignantes.",
+          "references": [
+            {
+              "source": "ph"
+            }
+          ]
+        },
+        "attal": {
+          "text": "Rénover la pratique du pouvoir par des coalitions durables, partager davantage l’initiative législative avec le Parlement et accélérer la simplification administrative.",
+          "references": [
+            {
+              "source": "gaCampagne"
+            }
+          ]
+        },
+        "retailleau": {
+          "text": "Restaurer l’autorité de l’État et élargir le champ du référendum à l’ensemble de la matière législative pour permettre au peuple de trancher.",
+          "references": [
+            {
+              "source": "brFaq"
+            }
+          ]
+        },
+        "glucksmann": {
+          "text": "Renforcer le rôle du Parlement, instaurer des règles strictes de probité publique, développer la participation citoyenne et protéger la démocratie des ingérences.",
+          "references": [
+            {
+              "source": "ppSouverainete"
+            }
+          ]
+        },
+        "tondelier": {
+          "text": "Instaurer la proportionnelle aux élections législatives, renforcer les contre-pouvoirs parlementaires et donner un pouvoir décisionnel aux conventions citoyennes.",
+          "references": [
+            {
+              "source": "tondelier"
+            }
+          ]
+        },
+        "eric-zemmour": {
+          "text": "Supprimer les agences et instances consultatives jugées superflues (CESE, Arcom), réaffirmer la souveraineté nationale et gouverner avec le recours au référendum.",
+          "references": [
+            {
+              "source": "zemmourBfM26"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Réarmer la démocratie républicaine, revaloriser le Parlement et redonner de la clarté à l’action de l’État face à la crise institutionnelle.",
+          "references": [
+            {
+              "source": "villepinInstitutions"
+            }
+          ]
+        },
+        "natacha-polony": {
+          "text": "Recourir régulièrement au référendum pour restaurer la souveraineté populaire et défendre la capacité d’action de l’État républicain.",
+          "references": [
+            {
+              "source": "polonySite"
+            }
+          ]
+        },
+        "manolo-mlekuz": {
+          "text": "Convoquer une assemblée constituante tirée au sort parmi les citoyens afin de rédiger une nouvelle Constitution et instaurer un contrôle citoyen des budgets.",
+          "references": [
+            {
+              "source": "trajectoireProgramme27"
             }
           ]
         }
@@ -1140,6 +1764,54 @@
           "references": [
             {
               "source": "patriotesProjet"
+            }
+          ]
+        },
+        "melenchon": {
+          "text": "Renégocier les traités européens et assumer la désobéissance aux règles budgétaires d’austérité et au marché libéralisé de l’énergie au profit de coopérations écologiques et sociales.",
+          "references": [
+            {
+              "source": "ukraineLfi"
+            }
+          ]
+        },
+        "lisnard": {
+          "text": "Critiquer une Europe technocratique sur-réglementée et défendre une subsidiarité stricte rendant leurs compétences aux États et aux territoires.",
+          "references": [
+            {
+              "source": "lisnard"
+            }
+          ]
+        },
+        "fabien-roussel": {
+          "text": "Rompre avec les traités européens libéraux et les règles d’austérité pour bâtir une Europe de coopérations sociales, industrielles et pacifiques.",
+          "references": [
+            {
+              "source": "pcfPacte"
+            }
+          ]
+        },
+        "dominique-de-villepin": {
+          "text": "Promouvoir une Europe géopolitique forte et autonome stratégiquement, capable de défendre ses intérêts industriels et diplomatiques dans un monde multipolaire.",
+          "references": [
+            {
+              "source": "villepinInstitutions"
+            }
+          ]
+        },
+        "natacha-polony": {
+          "text": "Remettre en cause les règles européennes de mise en concurrence lorsqu’elles affaiblissent les services publics, l’industrie et la souveraineté démocratique.",
+          "references": [
+            {
+              "source": "polonySite"
+            }
+          ]
+        },
+        "bernard-cazeneuve": {
+          "text": "Défendre une intégration européenne réformiste, protectrice socialement et dotée d’une défense européenne autonome.",
+          "references": [
+            {
+              "source": "cazeneuveCampagne"
             }
           ]
         }

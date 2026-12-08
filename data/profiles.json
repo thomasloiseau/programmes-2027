@@ -3425,7 +3425,9 @@
       },
       "socials": {
         "x": "https://x.com/becht_olivier"
-      }
+      },
+      "affiliationUrl": "https://becht2027.fr/",
+      "affiliationLinkLabel": "Site de campagne d’Olivier Becht"
     },
     "xavier-bertrand": {
       "photo": {
@@ -5429,7 +5431,9 @@
       "justice": {
         "checked": "2026-11-27",
         "items": []
-      }
+      },
+      "affiliationUrl": "https://trajectoire2027.fr/",
+      "affiliationLinkLabel": "Site officiel de Trajectoire"
     },
     "florian-philippot": {
       "photo": {

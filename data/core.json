@@ -277,7 +277,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/500px-Olivier_Becht_2023_%28cropped%29.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Démarche « Projet France » (becht2027.fr) & entretiens 2026 : 7 propositions sourcées."
     },
     {
       "id": "xavier-bertrand",
@@ -417,7 +418,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png/500px-Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Candidature déclarée sans programme détaillé publié à ce stade."
     },
     {
       "id": "clara-egger",
@@ -436,7 +438,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clara_Egger.jpg/500px-Clara_Egger.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Solution démocratique (RIC & décentralisation) : 3 propositions sourcées."
     },
     {
       "id": "anasse-kazib",
@@ -455,7 +458,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/500px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Programme Révolution permanente 2027 : 8 propositions sourcées."
     },
     {
       "id": "selma-labib",
@@ -472,7 +476,8 @@
         }
       },
       "photo": null,
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Dépliant de campagne NPA-Révolutionnaires 2027 : 6 propositions sourcées."
     },
     {
       "id": "francis-lalanne",
@@ -491,7 +496,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/500px-Lalanne_2021_%28cropped%29.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Annonce de candidature France Libre : 3 propositions sourcées."
     },
     {
       "id": "mira-markovic",
@@ -508,7 +514,8 @@
         }
       },
       "photo": null,
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Programme du Parti animaliste pour 2027 : 7 propositions sourcées."
     },
     {
       "id": "benoit-mathieu",
@@ -525,7 +532,8 @@
         }
       },
       "photo": null,
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Démarche citoyenne institutionnelle : 3 propositions sourcées."
     },
     {
       "id": "antoine-mikolajczak",
@@ -544,7 +552,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Antoine_Mikolajczak.png/500px-Antoine_Mikolajczak.png"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Programme Équinoxe 2027 & contre-budget : 9 propositions sourcées."
     },
     {
       "id": "manolo-mlekuz",
@@ -561,7 +570,8 @@
         }
       },
       "photo": null,
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Programme détaillé du mouvement Trajectoire : 5 propositions sourcées."
     },
     {
       "id": "florian-philippot",
@@ -600,7 +610,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GPlatret.jpg/500px-GPlatret.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Déclaration de candidature & orientations : 5 propositions sourcées."
     },
     {
       "id": "natacha-polony",
@@ -4698,6 +4709,96 @@
       "title": "Rétablir les frontières nationales et appliquer une tolérance zéro face à la délinquance",
       "detail": "Sortie de Schengen, renforcement des moyens policiers et judiciaires et protection des libertés face au contrôle numérique.",
       "source": "patriotesProjet",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-sl-sante-gratuite",
+      "candidate": "selma-labib",
+      "theme": "sante",
+      "title": "Instaurer la gratuité complète de la santé et embaucher massivement dans les hôpitaux",
+      "detail": "Prise en charge à 100 % des soins, réouverture des lits et services d’urgence financés par la taxation des grands profits.",
+      "source": "labibCampagne27",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-sl-educ-gratuite",
+      "candidate": "selma-labib",
+      "theme": "education",
+      "title": "Garantir la gratuité intégrale de l’éducation et des transports publics",
+      "detail": "Accès gratuit aux transports collectifs, à la cantine et aux fournitures scolaires, et recrutement massif d’enseignants.",
+      "source": "labibCampagne27",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-sl-immigration-regul",
+      "candidate": "selma-labib",
+      "theme": "immigration",
+      "title": "Régulariser tous les travailleurs sans-papiers et rompre avec les traités européens",
+      "detail": "Égalité complète des droits pour tous les travailleurs résidant en France et fin des politiques répressives aux frontières.",
+      "source": "labibCampagne27",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-mm-educ-ethique",
+      "candidate": "mira-markovic",
+      "theme": "education",
+      "title": "Introduire l’éducation à l’éthique animale et au respect du vivant à l’école",
+      "detail": "Sensibilisation des élèves au bien-être animal et déploiement d’options végétariennes quotidiennes dans les cantines scolaires.",
+      "source": "animaliste",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-mm-sante-alternatives",
+      "candidate": "mira-markovic",
+      "theme": "sante",
+      "title": "Accélérer les méthodes scientifiques alternatives à l’expérimentation animale",
+      "detail": "Financement public accru de la recherche sans animaux et approche « Une seule santé » reliant santé humaine, animale et environnementale.",
+      "source": "animaliste",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ob-travail-contrat-unique",
+      "candidate": "olivier-becht",
+      "theme": "retraites",
+      "title": "Créer un contrat unique de travail transmissible garantissant un revenu minimal",
+      "detail": "Remplacement de la dualité CDI/CDD par un contrat unique sécurisé ouvrant des droits rechargeables, dont des périodes de respiration ou de formation.",
+      "source": "bechtAnnonce26",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ob-eco-vie",
+      "candidate": "olivier-becht",
+      "theme": "economie",
+      "title": "Miser sur la création de richesses et « l’économie de la vie » (santé, tech verte, agroécologie)",
+      "detail": "Priorité à la compétitivité productive, à l’innovation industrielle et à l’allègement des charges avant toute nouvelle redistribution.",
+      "source": "bechtTerritoires",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ob-defense-engagement",
+      "candidate": "olivier-becht",
+      "theme": "defense",
+      "title": "Renforcer l’engagement civique, la réserve opérationnelle et la souveraineté industrielle",
+      "detail": "Développement des liens Armée-Nation et mobilisation des citoyens pour la résilience nationale et la défense européenne.",
+      "source": "bechtAnnonce26",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ce-decentralisation-maires",
+      "candidate": "clara-egger",
+      "theme": "economie",
+      "title": "Décentraliser les budgets publics au profit des communes et des maires",
+      "detail": "Redonner des marges de manœuvre financières directes aux collectivités de proximité pour rompre avec la centralisation nationale.",
+      "source": "claraProgrammeDemo",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-mml-eco-transparence",
+      "candidate": "manolo-mlekuz",
+      "theme": "economie",
+      "title": "Instaurer un contrôle citoyen direct sur la transparence des dépenses publiques",
+      "detail": "Audit citoyen participatif des budgets publics associé à la convocation d’une assemblée constituante tirée au sort.",
+      "source": "trajectoireProgramme27",
       "checked": "2026-12-08"
     }
   ]
