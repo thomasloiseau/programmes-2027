@@ -1,14 +1,14 @@
 'use strict';
 
-const DATA_VERSION = 'lot13-ui3b-polls-chart-2027';
-const tabs = new Set(['home', 'explore', 'faq', 'candidats', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
+const DATA_VERSION = 'lot14-partis-2027';
+const tabs = new Set(['home', 'explore', 'faq', 'candidats', 'partis', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
 
 const cache = {};
-let core, profilesData, faqData, quizData, mediaData, newsData, pollsData, bilanData;
+let core, profilesData, faqData, quizData, mediaData, newsData, pollsData, bilanData, partiesData;
 let mediaById = new Map(), showById = new Map(), ownerById = new Map();
-let faqReady = false, quizReady = false, profilesReady = false, newsReady = false, pollsReady = false, bilanReady = false;
+let faqReady = false, quizReady = false, profilesReady = false, newsReady = false, pollsReady = false, bilanReady = false, partiesReady = false;
 
 let proposalMode = 'cards', proposalModeManual = false;
 let view = tabFromUrl();
@@ -193,6 +193,8 @@ function renderNavigation() {
   $('#workspace').hidden = !['explore', 'saved'].includes(view);
   $('#faq').hidden = view !== 'faq';
   $('#candidats').hidden = view !== 'candidats';
+  const partisEl = $('#partis');
+  if (partisEl) partisEl.hidden = view !== 'partis';
   $('#method').hidden = view !== 'sources';
   for (const button of document.querySelectorAll('[data-view]')) {
     button.classList.toggle('active', button.dataset.view === view);
@@ -456,6 +458,7 @@ function render() {
   if (view === 'faq') { ensureFaqLoaded(); return; }
   if (view === 'quiz') { ensureQuizLoaded(); return; }
   if (view === 'candidats') { ensureProfilesLoaded(); return; }
+  if (view === 'partis') { ensurePartiesLoaded(); return; }
   if (view === 'duel') { ensureDuelLoaded(); return; }
   if (view === 'actualites') { ensureNewsLoaded(); return; }
   if (view === 'sondages') { ensurePollsLoaded(); return; }
@@ -683,6 +686,12 @@ const profileTabs = [
 let activeProfileTab = profileTabs[0][0];
 
 function ensureProfilesLoaded() {
+  if (!partiesData) {
+    loadDataset('parties').then(d => {
+      partiesData = d;
+      if (view === 'candidats' && activeProfile) showProfile(activeProfile);
+    }).catch(() => {});
+  }
   if (profilesReady) return Promise.resolve();
   $('#candidateProfile').innerHTML = '<div class="empty" style="grid-column:1/-1;margin:20px">Chargement des fiches candidats…</div>';
   return loadDataset('profiles').then(d => {
@@ -1018,7 +1027,15 @@ function showProfile(id) {
       </div>
       <div class="profile-info">
         <h3>${esc(person.name)}</h3>
-        <p class="profile-party">${esc(affiliationLabel ?? person.party)}</p>
+        <div class="profile-party-row">
+          <p class="profile-party">${esc(affiliationLabel ?? person.party)}</p>
+          ${(() => {
+            const linkedParty = findPartyForCandidate(id);
+            return linkedParty
+              ? `<button type="button" class="profile-party-jump" data-open-party="${esc(linkedParty.id)}">Fiche du parti (${esc(linkedParty.acronym)}) →</button>`
+              : '';
+          })()}
+        </div>
         ${affiliationUrl ? `<p class="profile-affiliation">${profileLink(affiliationUrl, affiliationLinkLabel ?? 'Site officiel du parti')}</p>` : ''}
         ${renderCandidacy(person.candidacy)}
         ${birthBlock}
@@ -5091,6 +5108,652 @@ function renderDuel() {
 }
 
 /* ===========================
+   PARTIS POLITIQUES (ANNUAIRE + FICHES DÉTAILLÉES)
+   =========================== */
+let activePartyId = '';
+let activePartyTab = 'essentiel';
+let partyFamilyFilter = 'all';
+let partyOnlyWithCand = false;
+let partySort = 'seats';
+let partySearchQuery = '';
+let partiesWired = false;
+
+function findPartyForCandidate(cid) {
+  if (!partiesData?.parties?.length || !cid) return null;
+  const person = candidate(cid);
+  // Prefer direct party name match when a candidate is linked to 2 formations (e.g., Glucksmann -> Place publique)
+  if (person) {
+    const pNorm = normalize(person.party);
+    const exact = partiesData.parties.find(pt => normalize(pt.name) === pNorm);
+    if (exact) return exact;
+  }
+  return partiesData.parties.find(pt => (pt.candidates || []).includes(cid)) || null;
+}
+
+function syncPartyUrl() {
+  if (view !== 'partis') return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('tab', 'partis');
+  if (activePartyId) url.searchParams.set('party', activePartyId);
+  else url.searchParams.delete('party');
+  const keepHash = url.hash && url.hash !== '#' && !url.hash.startsWith('#tab=') ? url.hash : '';
+  try { window.history.replaceState(null, '', url.pathname + url.search + keepHash); } catch {}
+}
+
+function openParty(partyId) {
+  activePartyId = partyId || '';
+  activePartyTab = 'essentiel';
+  if (view !== 'partis') {
+    changeView('partis');
+  }
+  syncPartyUrl();
+  ensurePartiesLoaded().then(() => {
+    renderParties();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+function partyHemicycleSvg(filled, total, color) {
+  const dots = [];
+  const rows = [
+    { r: 22, count: 7 },
+    { r: 32, count: 11 },
+    { r: 42, count: 15 }
+  ];
+  const totalDots = rows.reduce((s, r) => s + r.count, 0); // 33 dots
+  const filledDots = filled <= 0 ? 0 : Math.max(1, Math.min(totalDots, Math.round((filled / Math.max(total, 1)) * totalDots)));
+  const allPts = [];
+  for (const row of rows) {
+    for (let i = 0; i < row.count; i++) {
+      const angle = Math.PI - (i / (row.count - 1)) * Math.PI;
+      allPts.push({
+        angle,
+        x: 56 + row.r * Math.cos(angle),
+        y: 52 - row.r * Math.sin(angle)
+      });
+    }
+  }
+  // Sort left-to-right by angle so filled seats cluster cleanly
+  allPts.sort((a, b) => b.angle - a.angle);
+  allPts.forEach((pt, idx) => {
+    const isOn = idx < filledDots;
+    dots.push(`<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="2.9" fill="${isOn ? esc(color) : 'currentColor'}" opacity="${isOn ? '0.96' : '0.16'}"/>`);
+  });
+  return `<svg class="party-hemi-svg" viewBox="0 0 112 58" aria-hidden="true">${dots.join('')}</svg>`;
+}
+
+function partyOrientationArcSvg(spectrum, color) {
+  const clamped = Math.max(4, Math.min(96, Number(spectrum) || 50));
+  const angle = Math.PI - (clamped / 100) * Math.PI;
+  const cx = 28 + 20 * Math.cos(angle);
+  const cy = 27 - 20 * Math.sin(angle);
+  return `<svg class="party-orient-arc" viewBox="0 0 56 32" aria-hidden="true">
+    <path d="M8,27 A20,20 0 0,1 48,27" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity="0.16"/>
+    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${esc(color)}" stroke="#fff" stroke-width="1.6"/>
+  </svg>`;
+}
+
+function partySpectrumSvg(allParties, currentParty) {
+  const W = 920, H = 170, padL = 44, padR = 44, barY = 92;
+  const plotW = W - padL - padR;
+  const xOf = sp => padL + (Math.max(2, Math.min(98, sp)) / 100) * plotW;
+
+  const sorted = [...allParties].sort((a, b) => a.spectrum - b.spectrum);
+  // Stagger vertical offsets so close parties never collide
+  const placed = sorted.map((p, idx) => {
+    const x = xOf(p.spectrum);
+    const isCur = p.id === currentParty.id;
+    const lane = isCur ? 0 : (idx % 2 === 0 ? -1 : 1) * (idx % 4 < 2 ? 24 : 46);
+    return { p, x, y: barY + lane, isCur };
+  });
+
+  const zones = [
+    { x: padL, lbl: 'Extrême gauche' },
+    { x: padL + plotW * 0.25, lbl: 'Gauche' },
+    { x: padL + plotW * 0.50, lbl: 'Centre' },
+    { x: padL + plotW * 0.75, lbl: 'Droite' },
+    { x: padL + plotW, lbl: 'Extrême droite' }
+  ];
+
+  return `<svg class="party-spectrum-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Positionnement politique gauche-droite des 26 partis">
+    <defs>
+      <linearGradient id="nvSpectrumGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#9e1c20"/>
+        <stop offset="26%" stop-color="#d4526e"/>
+        <stop offset="52%" stop-color="#c99a44"/>
+        <stop offset="76%" stop-color="#2f5796"/>
+        <stop offset="100%" stop-color="#1f3154"/>
+      </linearGradient>
+    </defs>
+    <rect x="${padL}" y="${barY - 4}" width="${plotW}" height="8" rx="4" fill="url(#nvSpectrumGrad)" opacity="0.28"/>
+    ${zones.map((z, i) => `<text x="${z.x.toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === zones.length - 1 ? 'end' : 'middle'}" class="party-spec-axis">${esc(z.lbl)}</text>`).join('')}
+    ${placed.filter(item => !item.isCur).map(({ p, x, y }) => `
+      <g class="party-spec-node" data-open-party="${esc(p.id)}" tabindex="0" role="button" aria-label="Voir la fiche ${esc(p.name)}">
+        <line x1="${x.toFixed(1)}" y1="${barY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${esc(p.color)}" stroke-width="1.2" opacity="0.45"/>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${esc(p.color)}" stroke="#fff" stroke-width="1.6"/>
+        <text x="${x.toFixed(1)}" y="${(y < barY ? y - 9 : y + 16).toFixed(1)}" text-anchor="middle" class="party-spec-lbl">${esc(p.acronym)}</text>
+        <title>${esc(p.name)} (${esc(p.nuance)}) — Cliquer pour ouvrir</title>
+      </g>`).join('')}
+    ${placed.filter(item => item.isCur).map(({ p, x }) => `
+      <g class="party-spec-active">
+        <circle cx="${x.toFixed(1)}" cy="${barY}" r="15" fill="${esc(p.color)}" opacity="0.22"/>
+        <circle cx="${x.toFixed(1)}" cy="${barY}" r="9.5" fill="${esc(p.color)}" stroke="#fff" stroke-width="2.5"/>
+        <text x="${x.toFixed(1)}" y="${barY - 21}" text-anchor="middle" class="party-spec-active-lbl" fill="${esc(p.color)}">${esc(p.name)} (${esc(p.acronym)})</text>
+      </g>`).join('')}
+  </svg>`;
+}
+
+function ensurePartiesLoaded() {
+  if (!partiesWired) {
+    partiesWired = true;
+    const sec = $('#partis');
+    if (sec) {
+      sec.addEventListener('error', hideFailedPortrait, true);
+      sec.addEventListener('click', e => {
+        const backBtn = e.target.closest('[data-party-back]');
+        if (backBtn) {
+          activePartyId = '';
+          syncPartyUrl();
+          renderParties();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const famBtn = e.target.closest('[data-party-family]');
+        if (famBtn) {
+          partyFamilyFilter = famBtn.dataset.partyFamily;
+          renderParties();
+          return;
+        }
+        const sortBtn = e.target.closest('[data-party-sort]');
+        if (sortBtn) {
+          partySort = sortBtn.dataset.partySort;
+          renderParties();
+          return;
+        }
+        const resetBtn = e.target.closest('#resetPartiesFilter');
+        if (resetBtn) {
+          partyFamilyFilter = 'all';
+          partyOnlyWithCand = false;
+          partySort = 'seats';
+          partySearchQuery = '';
+          renderParties();
+          return;
+        }
+        const tabBtn = e.target.closest('[data-party-tab]');
+        if (tabBtn) {
+          activePartyTab = tabBtn.dataset.partyTab;
+          if (activePartyTab === 'actu' && !newsData) {
+            loadDataset('news').then(d => { newsData = d; if (view === 'partis') renderParties(); }).catch(() => {});
+          }
+          renderParties();
+          return;
+        }
+        const candJump = e.target.closest('[data-party-open-cand]');
+        if (candJump) {
+          const cid = candJump.dataset.partyOpenCand;
+          changeView('candidats');
+          ensureProfilesLoaded().then(() => { showProfile(cid); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+          return;
+        }
+        const propJump = e.target.closest('[data-party-open-props]');
+        if (propJump) {
+          const cid = propJump.dataset.partyOpenProps;
+          selected.clear();
+          selected.add(cid);
+          theme = 'all';
+          proposalMode = 'cards';
+          proposalModeManual = false;
+          changeView('explore');
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const openP = e.target.closest('[data-open-party]');
+        if (openP) {
+          openParty(openP.dataset.openParty);
+        }
+      });
+      sec.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-open-party]')) {
+          e.preventDefault();
+          openParty(e.target.closest('[data-open-party]').dataset.openParty);
+        }
+      });
+      sec.addEventListener('input', e => {
+        if (e.target.id === 'partySearchInput') {
+          partySearchQuery = e.target.value;
+          renderPartiesGridOnly();
+        }
+      });
+      sec.addEventListener('change', e => {
+        if (e.target.id === 'partyOnlyCandToggle') {
+          partyOnlyWithCand = e.target.checked;
+          renderParties();
+        }
+      });
+    }
+  }
+
+  const reqParty = new URLSearchParams(window.location.search).get('party');
+  if (reqParty && !activePartyId) activePartyId = reqParty;
+
+  if (partiesReady) {
+    renderParties();
+    return Promise.resolve();
+  }
+  const host = $('#partisContent');
+  if (host) host.innerHTML = '<div class="empty">Chargement des partis politiques…</div>';
+  return loadDataset('parties').then(d => {
+    partiesData = d;
+    partiesReady = true;
+    renderParties();
+  }).catch(() => {
+    if (host) host.innerHTML = '<div class="empty">Les partis politiques n’ont pas pu être chargés. Rechargez la page.</div>';
+  });
+}
+
+function getFilteredParties() {
+  if (!partiesData?.parties) return [];
+  const qNorm = normalize(partySearchQuery).trim();
+  const words = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
+  let list = partiesData.parties.filter(pt => {
+    if (partyFamilyFilter !== 'all' && pt.family !== partyFamilyFilter) return false;
+    if (partyOnlyWithCand && !(pt.candidates || []).some(cid => !hiddenCandidates.has(cid))) return false;
+    if (words.length) {
+      const hay = normalize([
+        pt.name, pt.acronym, pt.nuance, pt.summary,
+        ...(pt.ideologies || []),
+        ...(pt.leaders || []).map(l => l.name),
+        ...(pt.candidates || []).map(cid => candidate(cid)?.name || '')
+      ].join(' '));
+      if (!words.every(w => hay.includes(w))) return false;
+    }
+    return true;
+  });
+  if (partySort === 'az') {
+    list.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  } else if (partySort === 'spectrum') {
+    list.sort((a, b) => a.spectrum - b.spectrum || a.name.localeCompare(b.name, 'fr'));
+  } else {
+    list.sort((a, b) => (b.seats.an - a.seats.an) || (b.seats.senat - a.seats.senat) || (b.seats.pe - a.seats.pe) || ((b.funding?.amountM || 0) - (a.funding?.amountM || 0)) || a.name.localeCompare(b.name, 'fr'));
+  }
+  return list;
+}
+
+function renderPartyCardHtml(pt) {
+  const linkedCands = (pt.candidates || []).map(cid => candidate(cid)).filter(c => c && !hiddenCandidates.has(c.id));
+  const totalParl = (pt.seats?.an || 0) + (pt.seats?.senat || 0) + (pt.seats?.pe || 0);
+  const fmtMoney = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return `<article class="party-card" style="--party:${esc(pt.color)}" data-open-party="${esc(pt.id)}" tabindex="0" role="button" aria-label="Ouvrir la fiche de ${esc(pt.name)}">
+    <div class="party-card-top">
+      <div class="party-card-id">
+        <span class="party-monogram">${esc(pt.acronym)}</span>
+        <div class="party-card-titles">
+          <h3>${esc(pt.name)}</h3>
+          <small>Depuis ${esc(pt.founded)}</small>
+        </div>
+      </div>
+      <div class="party-card-orient">
+        ${partyOrientationArcSvg(pt.spectrum, pt.color)}
+        <span>${esc(pt.nuance)}</span>
+      </div>
+    </div>
+    <div class="party-card-chips">
+      ${totalParl > 0 ? `
+        ${pt.seats.an > 0 ? `<span class="party-seat-chip"><strong>${pt.seats.an}</strong> dép.</span>` : ''}
+        ${pt.seats.senat > 0 ? `<span class="party-seat-chip"><strong>${pt.seats.senat}</strong> sén.</span>` : ''}
+        ${pt.seats.pe > 0 ? `<span class="party-seat-chip"><strong>${pt.seats.pe}</strong> eurodép.</span>` : ''}
+      ` : '<span class="party-seat-chip is-muted">Hors Parlement</span>'}
+      ${pt.funding?.amountM > 0 ? `<span class="party-fund-chip" title="Aide publique annuelle 2026 (CNCCFP)">${fmtMoney.format(pt.funding.amountM)} M€/an</span>` : ''}
+    </div>
+    <p class="party-card-summary">${esc(pt.summary)}</p>
+    <div class="party-card-foot">
+      ${linkedCands.length ? `<div class="party-card-cands">${linkedCands.map(c => `<span class="party-cand-pill${candStatusClass(c)}">${profilePortrait(c, true)}<span>${esc(c.name)}</span></span>`).join('')}</div>` : '<span class="party-no-cand">Sans candidat déclaré 2027</span>'}
+      <span class="party-card-arrow">Fiche →</span>
+    </div>
+  </article>`;
+}
+
+function renderPartiesGridOnly() {
+  const list = getFilteredParties();
+  const countEl = $('#partiesResultSummary');
+  const resetEl = $('#resetPartiesFilter');
+  const gridEl = $('#partiesGrid');
+  if (countEl) {
+    countEl.textContent = `${list.length} parti${list.length > 1 ? 's' : ''} affiché${list.length > 1 ? 's' : ''} sur ${partiesData.parties.length}`;
+  }
+  if (resetEl) {
+    resetEl.hidden = partyFamilyFilter === 'all' && !partyOnlyWithCand && !partySearchQuery.trim() && partySort === 'seats';
+  }
+  if (gridEl) {
+    gridEl.innerHTML = list.length
+      ? list.map(renderPartyCardHtml).join('')
+      : '<div class="empty" style="grid-column:1/-1"><h3>Aucun parti ne correspond à ces critères.</h3><p>Essayez d’élargir votre recherche ou de réinitialiser les filtres.</p></div>';
+  }
+}
+
+function renderParties() {
+  const host = $('#partisContent');
+  if (!host || !partiesData) return;
+
+  if (activePartyId) {
+    const pt = partiesData.parties.find(p => p.id === activePartyId);
+    if (pt) {
+      renderPartyDetail(pt);
+      return;
+    }
+    activePartyId = '';
+  }
+
+  const totalParties = partiesData.parties.length;
+  const withCandCount = partiesData.parties.filter(p => (p.candidates || []).length > 0).length;
+  const decree = partiesData.fundingDecree || {};
+  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  host.innerHTML = `
+    <div class="parties-hero-bento">
+      <div class="parties-hero-copy">
+        <p class="bento-kicker"><span class="bento-live-dot" aria-hidden="true"></span>PAYSAGE POLITIQUE · 2026–2027</p>
+        <h2 id="partisTitle">Les partis politiques <em>en France</em></h2>
+        <p class="parties-hero-lead">Poids parlementaire à l’Assemblée nationale, au Sénat et au Parlement européen, positionnement politique, résultats électoraux et financement public annuel (CNCCFP).</p>
+        <div class="polls-hero-stats">
+          <span><strong>${totalParties}</strong> formations référencées</span>
+          <span><strong>${withCandCount}</strong> avec candidat 2027</span>
+          <span>Aide publique 2026 : <strong>${fmt1.format(decree.totalNationalM || 64.26)} M€</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-filters parties-toolbar">
+      <div class="polls-filter-group" role="group" aria-label="Filtrer par sensibilité politique">
+        <span class="news-filter-label">Sensibilité</span>
+        <div class="news-formats">
+          ${(partiesData.families || []).map(f => `<button type="button" class="news-chip" data-party-family="${esc(f.id)}" aria-pressed="${partyFamilyFilter === f.id}">${esc(f.label)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="parties-toolbar-bottom">
+        <label class="news-search parties-search-box">
+          <span class="news-filter-label">Recherche</span>
+          <input id="partySearchInput" type="search" value="${esc(partySearchQuery)}" placeholder="Parti, sigle, dirigeant, candidat…" aria-label="Rechercher un parti politique">
+        </label>
+        <label class="news-toggle">
+          <input id="partyOnlyCandToggle" type="checkbox" ${partyOnlyWithCand ? 'checked' : ''}>
+          <span>Avec candidat 2027 uniquement</span>
+        </label>
+        <div class="profile-sort-group" role="group" aria-label="Trier les partis">
+          <button type="button" class="sort-pill" data-party-sort="seats" aria-pressed="${partySort === 'seats'}">Par députés</button>
+          <button type="button" class="sort-pill" data-party-sort="spectrum" aria-pressed="${partySort === 'spectrum'}">Gauche → Droite</button>
+          <button type="button" class="sort-pill" data-party-sort="az" aria-pressed="${partySort === 'az'}">A → Z</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-results-bar">
+      <p id="partiesResultSummary" aria-live="polite"></p>
+      <button id="resetPartiesFilter" type="button" class="news-reset" hidden>Réinitialiser</button>
+    </div>
+
+    <div id="partiesGrid" class="parties-grid"></div>
+    <p class="aux-note parties-method-foot">${esc(partiesData.methodNote || '')} · <a href="${esc(decree.cnccfpUrl || 'https://www.cnccfp.fr/')}" target="_blank" rel="noopener noreferrer">Comptes des partis (CNCCFP) ↗</a></p>`;
+
+  renderPartiesGridOnly();
+}
+
+function renderPartyDetail(pt) {
+  const host = $('#partisContent');
+  const all = partiesData.parties;
+  const idx = all.findIndex(p => p.id === pt.id);
+  const prevP = all[(idx - 1 + all.length) % all.length];
+  const nextP = all[(idx + 1) % all.length];
+  const linkedCands = (pt.candidates || []).map(cid => candidate(cid)).filter(Boolean);
+  const fmt2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmt1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const decree = partiesData.fundingDecree || {};
+  const anPct = ((pt.seats.an / 577) * 100);
+  const fundSharePct = pt.funding?.amountM > 0 && decree.totalNationalM ? ((pt.funding.amountM / decree.totalNationalM) * 100) : 0;
+
+  const primaryCand = linkedCands[0] || null;
+  const otherDuelCand = primaryCand ? (visibleCandidates().find(c => c.id !== primaryCand.id && !isWithdrawn(c)) || null) : null;
+
+  // Sub-tab body
+  let tabBody = '';
+  if (activePartyTab === 'essentiel') {
+    tabBody = `
+      <div class="party-kpi-grid">
+        <article class="party-kpi-card">
+          <span class="party-kpi-label">Assemblée nationale</span>
+          <div class="party-kpi-row">
+            <div><strong class="party-kpi-num">${pt.seats.an}</strong><span class="party-kpi-den">/ 577</span></div>
+            ${partyHemicycleSvg(pt.seats.an, 577, pt.color)}
+          </div>
+          <p class="party-kpi-sub">${esc(pt.seats.anGroup)}</p>
+        </article>
+        <article class="party-kpi-card">
+          <span class="party-kpi-label">Sénat</span>
+          <div class="party-kpi-row">
+            <div><strong class="party-kpi-num">${pt.seats.senat}</strong><span class="party-kpi-den">/ 348</span></div>
+            ${partyHemicycleSvg(pt.seats.senat, 348, pt.color)}
+          </div>
+          <p class="party-kpi-sub">${esc(pt.seats.senatGroup)}</p>
+        </article>
+        <article class="party-kpi-card">
+          <span class="party-kpi-label">Parlement européen</span>
+          <div class="party-kpi-row">
+            <div><strong class="party-kpi-num">${pt.seats.pe}</strong><span class="party-kpi-den">/ 81 FR</span></div>
+            ${partyHemicycleSvg(pt.seats.pe, 81, pt.color)}
+          </div>
+          <p class="party-kpi-sub">${esc(pt.seats.peGroup)}</p>
+        </article>
+        <article class="party-kpi-card">
+          <span class="party-kpi-label">Aide publique ${pt.funding?.year || 2026}</span>
+          <div class="party-kpi-row">
+            <div><strong class="party-kpi-num">${pt.funding?.amountM > 0 ? `${fmt2.format(pt.funding.amountM)} M€` : '0 €'}</strong></div>
+          </div>
+          <p class="party-kpi-sub">${pt.members?.count ? `Adhérents : ${esc(pt.members.count)}` : 'Cotisations & dons privés'}</p>
+        </article>
+      </div>
+
+      <div class="party-two-col">
+        <section class="polls-panel-card">
+          <h3>Présentation &amp; identité</h3>
+          <p class="party-detail-summary">${esc(pt.summary)}</p>
+          <dl class="party-id-dl">
+            <div><dt>Fondation</dt><dd>${esc(pt.founded)}</dd></div>
+            <div><dt>Nuance officielle</dt><dd>${esc(pt.nuance)}</dd></div>
+            <div><dt>Siège national</dt><dd>${esc(pt.headquarters)}</dd></div>
+            <div><dt>Adhérents</dt><dd>${esc(pt.members?.count || 'Non publié')} <small>(${esc(pt.members?.note || '')})</small></dd></div>
+            <div><dt>Site officiel</dt><dd><a href="${esc(pt.website)}" target="_blank" rel="noopener noreferrer">${esc(pt.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a></dd></div>
+          </dl>
+        </section>
+
+        <section class="polls-panel-card">
+          <h3>Dirigeants &amp; figures clés</h3>
+          <ul class="party-leaders-list">
+            ${(pt.leaders || []).map(l => {
+              const initials = l.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+              return `<li>
+                <span class="party-leader-badge" style="background:${esc(pt.color)}">${esc(initials)}</span>
+                <div>
+                  <strong>${esc(l.name)}</strong>
+                  <small>${esc(l.role)}</small>
+                </div>
+              </li>`;
+            }).join('')}
+          </ul>
+          <div class="party-cross-actions">
+            ${primaryCand ? `<button type="button" class="aux-primary" data-party-open-props="${esc(primaryCand.id)}">Propositions de ${esc(candidateLastName(primaryCand))} →</button>` : ''}
+            ${primaryCand && otherDuelCand ? `<button type="button" class="secondary" data-open-duel="${esc(primaryCand.id)},${esc(otherDuelCand.id)}">⚔️ Lancer un Duel</button>` : ''}
+            <button type="button" class="secondary" data-view="quiz">Tester ma proximité (Quiz)</button>
+          </div>
+        </section>
+      </div>`;
+  } else if (activePartyTab === 'idees') {
+    tabBody = `
+      <section class="polls-panel-card">
+        <div class="polls-panel-head">
+          <div>
+            <h3>Positionnement sur l’axe gauche–droite</h3>
+            <p class="aux-note">Repère indicatif basé sur la nuance officielle du ministère de l’Intérieur. Cliquez sur n’importe quel autre parti pour consulter sa fiche.</p>
+          </div>
+          <span class="polls-period-pill">${esc(pt.nuance)}</span>
+        </div>
+        <div class="party-spectrum-wrap">${partySpectrumSvg(all, pt)}</div>
+        <div class="party-ideologies">
+          ${(pt.ideologies || []).map(tag => `<span class="party-ideo-pill">${esc(tag)}</span>`).join('')}
+        </div>
+      </section>
+
+      <section class="polls-panel-card" style="margin-top:18px">
+        <h3>Grands axes défendus par ${esc(pt.name)}</h3>
+        <div class="party-planks-grid">
+          ${(pt.planks || []).map(pl => `<article class="party-plank-card">
+            <span class="party-plank-theme">${esc(pl.theme)}</span>
+            <p>${esc(pl.text)}</p>
+          </article>`).join('')}
+        </div>
+      </section>`;
+  } else if (activePartyTab === 'elus') {
+    const maxElec = Math.max(25, ...(pt.elections || []).map(e => e.pct || 0));
+    const anMajorityPct = Math.min(100, (pt.seats.an / 577) * 100);
+    tabBody = `
+      <div class="party-two-col">
+        <section class="polls-panel-card">
+          <h3>Poids à l’Assemblée nationale</h3>
+          <p class="aux-note">${pt.seats.an} siège${pt.seats.an > 1 ? 's' : ''} sur 577 (${fmt1.format(anPct)} %) · Majorité absolue : 289 sièges.</p>
+          <div class="party-maj-track" aria-label="${pt.seats.an} députés sur 577">
+            <span class="party-maj-fill" style="width:${anMajorityPct.toFixed(1)}%;background:${esc(pt.color)}"></span>
+            <span class="party-maj-line" title="Majorité absolue : 289 sièges"></span>
+          </div>
+          <div class="party-maj-legend">
+            <span><strong>${pt.seats.an}</strong> députés (${esc(pt.seats.anGroup)})</span>
+            <span>Seuil majorité : <strong>289</strong></span>
+          </div>
+
+          <h4 class="party-subhead">Résultats électoraux récents</h4>
+          <ul class="party-elec-list">
+            ${(pt.elections || []).map(el => `<li>
+              <div class="party-elec-top">
+                <strong>${esc(el.label)}</strong>
+                <span>${el.pct > 0 ? `${fmt2.format(el.pct)} %` : '—'}</span>
+              </div>
+              ${el.pct > 0 ? `<div class="party-elec-track"><span style="width:${Math.max(2, (el.pct / maxElec) * 100).toFixed(1)}%;background:${esc(pt.color)}"></span></div>` : ''}
+              <small>${esc(el.detail)}</small>
+            </li>`).join('')}
+          </ul>
+        </section>
+
+        <section class="polls-panel-card party-funding-card">
+          <div class="polls-panel-head">
+            <div>
+              <h3>Financement public (CNCCFP)</h3>
+              <p class="aux-note">Répartition fixée par le décret n° 2026-149 du 3 mars 2026 (loi du 11 mars 1988).</p>
+            </div>
+            <span class="polls-period-pill">${pt.funding?.year || 2026}</span>
+          </div>
+          <div class="party-fund-hero">
+            <strong>${pt.funding?.amountM > 0 ? `${fmt2.format(pt.funding.amountM)} M€` : '0 € d’aide directe'}</strong>
+            ${fundSharePct > 0 ? `<span>soit <strong>${fmt1.format(fundSharePct)} %</strong> de l’enveloppe nationale (${fmt2.format(decree.totalNationalM || 64.26)} M€)</span>` : '<span>Financement par cotisations et dons privés</span>'}
+          </div>
+          ${fundSharePct > 0 ? `<div class="party-elec-track" style="margin:10px 0 12px"><span style="width:${Math.max(2, fundSharePct * 3.5).toFixed(1)}%;background:${esc(pt.color)}"></span></div>` : ''}
+          <p class="party-fund-note">${esc(pt.funding?.note || '')}</p>
+          <div class="party-fund-rules">
+            <p><strong>Comment est calculée l’aide de l’État ?</strong></p>
+            <ul>
+              <li><strong>1re fraction (30,08 M€)</strong> : proportionnelle aux voix du 1er tour des législatives 2024 (≥ 1 % dans ≥ 50 circonscriptions), modulée selon la parité.</li>
+              <li><strong>2e fraction (34,19 M€)</strong> : proportionnelle au nombre de députés et sénateurs rattachés au parti.</li>
+            </ul>
+          </div>
+          <p class="aux-note" style="margin-top:12px">Sources : <a href="${esc(decree.cnccfpUrl || 'https://www.cnccfp.fr/')}" target="_blank" rel="noopener noreferrer">Comptes publiés par la CNCCFP ↗</a> · <a href="${esc(decree.url || 'https://www.legifrance.gouv.fr/')}" target="_blank" rel="noopener noreferrer">${esc(decree.label || 'Légifrance')} ↗</a></p>
+        </section>
+      </div>`;
+  } else {
+    // Actualités & Propositions
+    const candIdsSet = new Set(pt.candidates || []);
+    const linkedProps = core.proposals.filter(p => candIdsSet.has(p.candidate));
+    const linkedNews = newsData ? (newsData.articles || []).filter(a => (a.people || []).some(pid => candIdsSet.has(pid))).slice(0, 8) : null;
+    tabBody = `
+      <div class="party-two-col">
+        <section class="polls-panel-card">
+          <div class="polls-panel-head">
+            <div>
+              <h3>Propositions sourcées (${linkedProps.length})</h3>
+              <p class="aux-note">Mesures recensées dans Nous Votons pour les personnalités issues de ${esc(pt.name)}.</p>
+            </div>
+            ${primaryCand && linkedProps.length ? `<button type="button" class="poll-profile-link" data-party-open-props="${esc(primaryCand.id)}">Tout voir →</button>` : ''}
+          </div>
+          ${linkedProps.length ? `<ul class="party-props-list">
+            ${linkedProps.slice(0, 8).map(pr => `<li>
+              <span class="party-plank-theme">${esc(topic(pr.theme))}</span>
+              <strong>${esc(pr.title)}</strong>
+              ${pr.detail ? `<p>${esc(pr.detail)}</p>` : ''}
+            </li>`).join('')}
+          </ul>` : '<p class="aux-note">Aucune proposition présidentielle 2027 indexée pour cette formation pour le moment.</p>'}
+        </section>
+
+        <section class="polls-panel-card">
+          <h3>Dernières actualités &amp; médias</h3>
+          ${linkedNews === null ? '<p class="aux-note">Chargement des actualités récentes…</p>' : (linkedNews.length ? `<ul class="party-news-list">
+            ${linkedNews.map(a => `<li>
+              <div class="party-news-meta"><span>${esc(a.format || 'Article')}</span><time>${esc(a.date ? fmt(a.date) : '')}</time></div>
+              <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)} ↗</a>
+            </li>`).join('')}
+          </ul>` : '<p class="aux-note">Aucune actualité récente rattachée à cette formation dans la veille.</p>')}
+        </section>
+      </div>`;
+  }
+
+  host.innerHTML = `
+    <div class="party-breadcrumb-bar">
+      <button type="button" class="profile-nav-btn" data-party-back>← Tous les partis (${all.length})</button>
+      <div class="party-prevnext">
+        <button type="button" class="profile-nav-btn" data-open-party="${esc(prevP.id)}">← ${esc(prevP.acronym)}</button>
+        <span class="profile-nav-pos">${idx + 1} / ${all.length}</span>
+        <button type="button" class="profile-nav-btn" data-open-party="${esc(nextP.id)}">${esc(nextP.acronym)} →</button>
+      </div>
+    </div>
+
+    <div class="party-detail-hero" style="--party:${esc(pt.color)}">
+      <div class="party-detail-hero-left">
+        <div class="party-detail-brand">
+          <span class="party-detail-logo">${esc(pt.acronym)}</span>
+          <span class="party-detail-kicker">PARTI POLITIQUE · DEPUIS ${esc(pt.founded)}</span>
+        </div>
+        <h2 id="partisTitle">${esc(pt.name)}</h2>
+        <p class="party-detail-tagline">${pt.seats.an} député${pt.seats.an > 1 ? 's' : ''} à l’Assemblée · ${pt.seats.senat} sénateur${pt.seats.senat > 1 ? 's' : ''} · ${pt.seats.pe} eurodéputé${pt.seats.pe > 1 ? 's' : ''}${pt.funding?.amountM > 0 ? ` · ${fmt2.format(pt.funding.amountM)} M€ d’aide publique` : ''}</p>
+        <div class="party-detail-pills">
+          <span>${esc(pt.nuance)}</span>
+          <span>Siège · ${esc(pt.headquarters)}</span>
+          <a href="${esc(pt.website)}" target="_blank" rel="noopener noreferrer">Site officiel ↗</a>
+        </div>
+      </div>
+      <div class="party-detail-hero-right">
+        ${linkedCands.length ? linkedCands.map(c => `<button type="button" class="party-hero-cand-card" data-party-open-cand="${esc(c.id)}">
+          ${profilePortrait(c)}
+          <div class="party-hero-cand-meta">
+            <strong>${esc(c.name)}${statusChipHtml(c)}</strong>
+            <span>${isWithdrawn(c) ? 'CANDIDATURE RETIRÉE' : 'VOIR LA FICHE 2027 →'}</span>
+          </div>
+        </button>`).join('') : `<div class="party-hero-parl-box">
+          <span class="polls-latest-badge">Représentation parlementaire</span>
+          <p><strong>${pt.seats.an}</strong> députés · <strong>${pt.seats.senat}</strong> sénateurs · <strong>${pt.seats.pe}</strong> eurodéputés</p>
+          <small>Aucun candidat déclaré à la présidentielle 2027 à ce stade.</small>
+        </div>`}
+      </div>
+    </div>
+
+    <div class="party-subtabs" role="tablist" aria-label="Rubriques de la fiche parti">
+      <button type="button" role="tab" data-party-tab="essentiel" aria-selected="${activePartyTab === 'essentiel'}">Essentiel</button>
+      <button type="button" role="tab" data-party-tab="idees" aria-selected="${activePartyTab === 'idees'}">Idées &amp; Axe politique</button>
+      <button type="button" role="tab" data-party-tab="elus" aria-selected="${activePartyTab === 'elus'}">Élus &amp; Financement</button>
+      <button type="button" role="tab" data-party-tab="actu" aria-selected="${activePartyTab === 'actu'}">Propositions &amp; Actu</button>
+    </div>
+
+    <div class="party-tab-panel">${tabBody}</div>
+
+    <p class="aux-note parties-method-foot">Sources de la fiche : ${(pt.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join(' · ')}</p>`;
+}
+
+/* ===========================
    RECHERCHE GLOBALE (CTRL+K)
    =========================== */
 let globalSearchPreloading = false;
@@ -5109,7 +5772,8 @@ function openGlobalSearch() {
     Promise.allSettled([
       faqData ? Promise.resolve(faqData) : loadDataset('faq').then(d => { faqData = d; }),
       bilanData ? Promise.resolve(bilanData) : loadDataset('bilan').then(d => { bilanData = d; }),
-      newsData ? Promise.resolve(newsData) : loadDataset('news').then(d => { newsData = d; })
+      newsData ? Promise.resolve(newsData) : loadDataset('news').then(d => { newsData = d; }),
+      partiesData ? Promise.resolve(partiesData) : loadDataset('parties').then(d => { partiesData = d; })
     ]).then(() => {
       if (!$('#globalSearchModal')?.hidden) renderGlobalSearch();
     });
@@ -5148,6 +5812,7 @@ function renderGlobalSearch() {
   };
 
   const candHits = visibleCandidates().filter(c => matchAll(c.name + ' ' + c.party)).slice(0, 6);
+  const partyHits = (partiesData?.parties || []).filter(pt => matchAll(pt.name + ' ' + pt.acronym + ' ' + pt.nuance + ' ' + (pt.leaders || []).map(l => l.name).join(' '))).slice(0, 5);
   const propHits = core.proposals.filter(p => !hiddenCandidates.has(p.candidate) && matchAll(p.title + ' ' + (p.detail || '') + ' ' + (candidate(p.candidate)?.name || '') + ' ' + topic(p.theme))).slice(0, 6);
   const faqHits = (faqData?.faq || []).filter(q => matchAll(q.title + ' ' + q.label + ' ' + Object.values(q.answers || {}).map(a => a.text).join(' '))).slice(0, 5);
   const bilanHits = [];
@@ -5180,7 +5845,7 @@ function renderGlobalSearch() {
   }
   const newsHits = (newsData?.articles || []).filter(a => matchAll(a.title + ' ' + (a.summary || '') + ' ' + (a.candidates || []).map(id => candidate(id)?.name || '').join(' '))).slice(0, 5);
 
-  const totalHits = candHits.length + propHits.length + faqHits.length + Math.min(bilanHits.length, 6) + newsHits.length;
+  const totalHits = candHits.length + partyHits.length + propHits.length + faqHits.length + Math.min(bilanHits.length, 6) + newsHits.length;
   metaEl.textContent = totalHits
     ? `${totalHits} résultat${totalHits > 1 ? 's' : ''} affiché${totalHits > 1 ? 's' : ''} pour « ${raw} »`
     : `Aucun résultat pour « ${raw} »`;
@@ -5196,6 +5861,15 @@ function renderGlobalSearch() {
       <button type="button" class="gs-item${candStatusClass(c)}" data-gs-cand="${esc(c.id)}">
         ${profilePortrait(c, true)}
         <span class="gs-item-body"><strong>${esc(c.name)}${statusChipHtml(c)}</strong><small>${esc(c.party)} · Fiche complète</small></span>
+        <span class="gs-item-arrow">→</span>
+      </button>
+    </li>`).join('')}</ul></div>`);
+  }
+  if (partyHits.length) {
+    sections.push(`<div class="gs-group"><h4>Partis politiques (${partyHits.length})</h4><ul>${partyHits.map(pt => `<li>
+      <button type="button" class="gs-item" data-gs-party="${esc(pt.id)}">
+        <span class="gs-badge" style="background:${esc(pt.color)};color:#fff">${esc(pt.acronym)}</span>
+        <span class="gs-item-body"><strong>${esc(pt.name)}</strong><small>${esc(pt.nuance)} · ${pt.seats.an} dép. · ${pt.seats.senat} sén.</small></span>
         <span class="gs-item-arrow">→</span>
       </button>
     </li>`).join('')}</ul></div>`);
@@ -5258,6 +5932,12 @@ $('#globalSearchModal')?.addEventListener('click', e => {
     closeGlobalSearch();
     changeView('candidats');
     ensureProfilesLoaded().then(() => { showProfile(candBtn.dataset.gsCand); $('#candidats').scrollIntoView({ block: 'start' }); });
+    return;
+  }
+  const partyBtn = e.target.closest('[data-gs-party]');
+  if (partyBtn) {
+    closeGlobalSearch();
+    openParty(partyBtn.dataset.gsParty);
     return;
   }
   const propBtn = e.target.closest('[data-gs-prop-cand]');
@@ -5558,6 +6238,9 @@ function changeView(tab) {
     url.searchParams.delete('a');
     url.searchParams.delete('b');
   }
+  if (tab !== 'partis') {
+    url.searchParams.delete('party');
+  }
   url.searchParams.delete('welcome');
   const keepHash = url.hash && url.hash !== '#' && !url.hash.startsWith('#tab=') ? url.hash : '';
   const cleanHref = url.pathname + url.search + keepHash;
@@ -5632,6 +6315,12 @@ document.addEventListener('click', e => {
     return;
   }
 
+  const partyTrigger = e.target.closest('[data-open-party]');
+  if (partyTrigger && !partyTrigger.closest('#partis')) {
+    openParty(partyTrigger.dataset.openParty);
+    return;
+  }
+
   const profJump = e.target.closest('#duel [data-open-candidate-profile]');
   if (profJump) {
     const cid = profJump.dataset.openCandidateProfile;
@@ -5670,6 +6359,15 @@ document.addEventListener('click', e => {
   const v = e.target.closest('[data-view]');
   if (v) {
     setMobileMenuOpen(false);
+    if (v.dataset.view === 'partis' && activePartyId) {
+      activePartyId = '';
+      syncPartyUrl();
+      if (view === 'partis') {
+        renderParties();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
     changeView(v.dataset.view);
     if (v.closest('footer, #candidateProfile')) window.scrollTo({ top: 0, behavior: 'smooth' });
   }

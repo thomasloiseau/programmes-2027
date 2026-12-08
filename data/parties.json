@@ -1,0 +1,1250 @@
+{
+  "updated": "2026-12-08",
+  "methodNote": "Données consolidées à partir des registres officiels de l’Assemblée nationale (17e législature), du Sénat (renouvellement sept. 2026), du Parlement européen (2024–2029), du ministère de l’Intérieur (nuances politiques) et du décret n° 2026-149 du 3 mars 2026 relatif à l’aide publique aux partis politiques (CNCCFP). Les effectifs d’adhérents sont les chiffres revendiqués par chaque formation.",
+  "fundingDecree": {
+    "label": "Décret n° 2026-149 du 3 mars 2026 (Légifrance)",
+    "url": "https://www.legifrance.gouv.fr/",
+    "cnccfpUrl": "https://www.cnccfp.fr/partis-politiques/comptes-des-partis-politiques/",
+    "totalNationalM": 64.26,
+    "year": 2026
+  },
+  "families": [
+    { "id": "all", "label": "Tous" },
+    { "id": "extreme-gauche", "label": "Extrême gauche" },
+    { "id": "gauche", "label": "Gauche" },
+    { "id": "centre", "label": "Centre" },
+    { "id": "droite", "label": "Droite" },
+    { "id": "extreme-droite", "label": "Extrême droite" },
+    { "id": "transverse", "label": "Souverainiste / Transverse" }
+  ],
+  "parties": [
+    {
+      "id": "rn",
+      "name": "Rassemblement national",
+      "acronym": "RN",
+      "color": "#263f6b",
+      "founded": 1972,
+      "headquarters": "Nanterre (Hauts-de-Seine)",
+      "website": "https://rassemblementnational.fr/",
+      "nuance": "Extrême droite",
+      "family": "extreme-droite",
+      "spectrum": 91,
+      "ideologies": ["Souverainisme", "Nationalisme", "Priorité nationale", "Euroscepticisme"],
+      "summary": "Fondé en 1972 sous le nom de Front national puis rebaptisé Rassemblement national en 2018. Première force d’opposition à l’Assemblée nationale depuis 2024 et premier groupe français au Parlement européen, le parti axe son projet sur le contrôle migratoire, la souveraineté nationale et le pouvoir d’achat.",
+      "candidates": ["lepen"],
+      "leaders": [
+        { "name": "Jordan Bardella", "role": "Président du parti & eurodéputé" },
+        { "name": "Marine Le Pen", "role": "Présidente du groupe RN à l’Assemblée nationale" },
+        { "name": "Sébastien Chenu", "role": "Vice-président & député" },
+        { "name": "Louis Aliot", "role": "Vice-président & maire de Perpignan" }
+      ],
+      "seats": {
+        "an": 120,
+        "anGroup": "Rassemblement national (RN)",
+        "senat": 15,
+        "senatGroup": "Union nationale pour les territoires (UNT)",
+        "pe": 30,
+        "peGroup": "Patriotes pour l’Europe (PfE)"
+      },
+      "members": { "count": "120 000+", "note": "Chiffre revendiqué par le parti en 2026" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 23.15, "detail": "Marine Le Pen · 41,45 % au 2nd tour" },
+        { "label": "Européennes 2024", "pct": 31.37, "detail": "Liste Jordan Bardella · 30 sièges" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 29.26, "detail": "33,15 % avec alliés · 120+ députés" }
+      ],
+      "funding": {
+        "amountM": 14.73,
+        "year": 2026,
+        "note": "Premier bénéficiaire de l’aide publique de l’État en 2026 (1re fraction suffrages législatives 2024 + 2e fraction parlementaires, après modulation parité)."
+      },
+      "planks": [
+        { "theme": "Immigration", "text": "Référendum sur l’immigration, fin du droit du sol automatique et priorité nationale sur les aides sociales." },
+        { "theme": "Pouvoir d’achat", "text": "Baisse de la TVA sur l’énergie et les carburants, exonération fiscale pour les jeunes actifs et revalorisation des petites retraites." },
+        { "theme": "Europe & souveraineté", "text": "Primauté du droit national sur le droit européen dans les domaines régaliens et réforme du marché européen de l’électricité." },
+        { "theme": "Sécurité", "text": "Peines planchers, suppression des aménagements automatiques et présomption de légitime défense pour les forces de l’ordre." }
+      ],
+      "sources": [
+        { "label": "Site officiel du RN", "url": "https://rassemblementnational.fr/" },
+        { "label": "Groupes Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845401" },
+        { "label": "Comptes des partis (CNCCFP)", "url": "https://www.cnccfp.fr/partis-politiques/comptes-des-partis-politiques/" }
+      ]
+    },
+    {
+      "id": "re",
+      "name": "Renaissance",
+      "acronym": "RE",
+      "color": "#8a6841",
+      "founded": 2016,
+      "headquarters": "Paris (8e arrondissement)",
+      "website": "https://parti-renaissance.fr/",
+      "nuance": "Centre",
+      "family": "centre",
+      "spectrum": 56,
+      "ideologies": ["Libéralisme social", "Pro-européisme", "Réformisme", "Centrisme"],
+      "summary": "Créé en 2016 sous le nom d’En Marche ! par Emmanuel Macron puis transformé en Renaissance en 2022. Pilier central de la coalition présidentielle Ensemble pour la République, le parti défend l’intégration européenne, la compétitivité économique et la réforme de l’État.",
+      "candidates": ["attal"],
+      "leaders": [
+        { "name": "Gabriel Attal", "role": "Secrétaire général & président du groupe EPR" },
+        { "name": "Emmanuel Macron", "role": "Président d’honneur & Président de la République" },
+        { "name": "Stéphane Séjourné", "role": "Vice-président exécutif de la Commission européenne" },
+        { "name": "Yaël Braun-Pivet", "role": "Présidente de l’Assemblée nationale" }
+      ],
+      "seats": {
+        "an": 90,
+        "anGroup": "Ensemble pour la République (EPR)",
+        "senat": 16,
+        "senatGroup": "RDPI (Rassemblement des démocrates, progressistes et indépendants)",
+        "pe": 5,
+        "peGroup": "Renew Europe"
+      },
+      "members": { "count": "26 000", "note": "Adhérents à jour de cotisation (revendiqué 2025–2026)" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 27.85, "detail": "Emmanuel Macron · 58,55 % au 2nd tour (réélu)" },
+        { "label": "Européennes 2024", "pct": 14.60, "detail": "Liste coalition Besoin d’Europe · 13 sièges (dont 5 RE)" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 20.04, "detail": "Coalition Ensemble · ~90 députés EPR" }
+      ],
+      "funding": {
+        "amountM": 11.05,
+        "year": 2026,
+        "note": "Enveloppe globale Ensemble / Renaissance (en recul par rapport à 2024 suite à la perte de sièges législatifs et à la dotation autonome d’Horizons)."
+      },
+      "planks": [
+        { "theme": "Économie & travail", "text": "Poursuite de la baisse des impôts de production, plein emploi et réindustrialisation verte." },
+        { "theme": "Europe & défense", "text": "Souveraineté industrielle et défense européenne commune, soutien durable à l’Ukraine." },
+        { "theme": "Éducation", "text": "Renforcement des savoirs fondamentaux, autorité à l’école et revalorisation du métier d’enseignant." },
+        { "theme": "Énergie & climat", "text": "Relance du nucléaire (EPR2) couplée au déploiement des énergies renouvelables." }
+      ],
+      "sources": [
+        { "label": "Site officiel Renaissance", "url": "https://parti-renaissance.fr/" },
+        { "label": "Groupe EPR · Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845407" },
+        { "label": "Comptes des partis (CNCCFP)", "url": "https://www.cnccfp.fr/partis-politiques/comptes-des-partis-politiques/" }
+      ]
+    },
+    {
+      "id": "lfi",
+      "name": "La France insoumise",
+      "acronym": "LFI",
+      "color": "#a83d39",
+      "founded": 2016,
+      "headquarters": "Paris (10e arrondissement)",
+      "website": "https://lafranceinsoumise.fr/",
+      "nuance": "Gauche radicale",
+      "family": "gauche",
+      "spectrum": 14,
+      "ideologies": ["Écosocialisme", "Gauche de rupture", "VIe République", "Planification écologique"],
+      "summary": "Mouvement fondé en février 2016 par Jean-Luc Mélenchon autour du programme L’Avenir en commun. Principal groupe de gauche à l’Assemblée nationale, LFI porte un projet de rupture sociale, écologique et institutionnelle centré sur le passage à une VIe République.",
+      "candidates": ["melenchon"],
+      "leaders": [
+        { "name": "Jean-Luc Mélenchon", "role": "Fondateur & candidat 2027" },
+        { "name": "Manuel Bompard", "role": "Coordinateur national & député" },
+        { "name": "Mathilde Panot", "role": "Présidente du groupe LFI-NFP à l’Assemblée" },
+        { "name": "Manon Aubry", "role": "Co-présidente de La Gauche au Parlement européen" }
+      ],
+      "seats": {
+        "an": 70,
+        "anGroup": "La France insoumise – NFP (LFI-NFP)",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 9,
+        "peGroup": "La Gauche (GUE/NGL)"
+      },
+      "members": { "count": "500 000+", "note": "Inscrits sur la plateforme numérique du mouvement (sans cotisation obligatoire)" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 21.95, "detail": "Jean-Luc Mélenchon (3e)" },
+        { "label": "Européennes 2024", "pct": 9.89, "detail": "Liste Manon Aubry · 9 sièges" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 10.40, "detail": "Au sein du Nouveau Front populaire · 70 députés" }
+      ],
+      "funding": {
+        "amountM": 6.67,
+        "year": 2026,
+        "note": "Financement public 2026 porté par ses 70 députés rattachés et la part de suffrages LFI aux législatives 2024."
+      },
+      "planks": [
+        { "theme": "Pouvoir d’achat & social", "text": "SMIC à 1 600 € net, blocage des prix de première nécessité et abrogation de la réforme des retraites (retour à 60 ans)." },
+        { "theme": "Institutions", "text": "Assemblée constituante pour une VIe République parlementaire et référendum d’initiative citoyenne (RIC)." },
+        { "theme": "Fiscalité", "text": "Rétablissement d’un ISF climatique, impôt sur le revenu à 14 tranches et taxation des superprofits." },
+        { "theme": "Écologie", "text": "Planification écologique, règle verte et sortie progressive du nucléaire vers le 100 % renouvelable." }
+      ],
+      "sources": [
+        { "label": "Site officiel LFI", "url": "https://lafranceinsoumise.fr/" },
+        { "label": "Groupe LFI-NFP · Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845413" },
+        { "label": "Comptes des partis (CNCCFP)", "url": "https://www.cnccfp.fr/partis-politiques/comptes-des-partis-politiques/" }
+      ]
+    },
+    {
+      "id": "ps",
+      "name": "Parti socialiste",
+      "acronym": "PS",
+      "color": "#c9436b",
+      "founded": 1969,
+      "headquarters": "Ivry-sur-Seine (Val-de-Marne)",
+      "website": "https://www.parti-socialiste.fr/",
+      "nuance": "Gauche",
+      "family": "gauche",
+      "spectrum": 30,
+      "ideologies": ["Social-démocratie", "Socialisme démocratique", "Pro-européisme", "Justice sociale"],
+      "summary": "Héritier de la SFIO et refondé au congrès d’Épinay en 1971. Fort d’un ancrage territorial majeur (régions, départements, grandes villes) et de deux groupes parlementaires importants à l’Assemblée et au Sénat, le PS défend une social-démocratie écologique et européenne.",
+      "candidates": ["glucksmann"],
+      "leaders": [
+        { "name": "Olivier Faure", "role": "Premier secrétaire & député" },
+        { "name": "Boris Vallaud", "role": "Président du groupe Socialistes à l’Assemblée" },
+        { "name": "Patrick Kanner", "role": "Président du groupe SER au Sénat" },
+        { "name": "Carole Delga", "role": "Présidente de la région Occitanie" }
+      ],
+      "seats": {
+        "an": 67,
+        "anGroup": "Socialistes et apparentés (SOC)",
+        "senat": 62,
+        "senatGroup": "Socialiste, Écologiste et Républicain (SER)",
+        "pe": 10,
+        "peGroup": "Socialistes et Démocrates (S&D)"
+      },
+      "members": { "count": "42 000", "note": "Adhérents à jour de cotisation (congrès / estimations 2025)" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 1.75, "detail": "Anne Hidalgo" },
+        { "label": "Européennes 2024", "pct": 13.83, "detail": "Liste commune PS–Place publique · 13 sièges (dont 10 PS)" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 8.60, "detail": "Au sein du NFP · 67 députés SOC" }
+      ],
+      "funding": {
+        "amountM": 7.98,
+        "year": 2026,
+        "note": "Troisième bénéficiaire national de l’aide publique en 2026 grâce au rebond de ses députés et à son groupe sénatorial SER."
+      },
+      "planks": [
+        { "theme": "Travail & social", "text": "Hausse du pouvoir d’achat, conférence sociale sur les salaires et abrogation du report de l’âge de départ à 64 ans." },
+        { "theme": "Services publics", "text": "Plan massif pour l’hôpital public, l’école publique et la rénovation thermique des logements." },
+        { "theme": "Fiscalité", "text": "Imposition minimale mondiale des milliardaires et réintroduction d’un impôt sur la fortune." },
+        { "theme": "Europe", "text": "Europe sociale et écologique dotée d’une capacité d’investissement commune." }
+      ],
+      "sources": [
+        { "label": "Site officiel du PS", "url": "https://www.parti-socialiste.fr/" },
+        { "label": "Groupe SOC · Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845419" },
+        { "label": "Comptes des partis (CNCCFP)", "url": "https://www.cnccfp.fr/partis-politiques/comptes-des-partis-politiques/" }
+      ]
+    },
+    {
+      "id": "lr",
+      "name": "Les Républicains",
+      "acronym": "LR",
+      "color": "#2f5796",
+      "founded": 2015,
+      "headquarters": "Paris (15e arrondissement)",
+      "website": "https://republicains.fr/",
+      "nuance": "Droite",
+      "family": "droite",
+      "spectrum": 76,
+      "ideologies": ["Droite gaulliste", "Libéral-conservatisme", "Autorité régalienne", "Rigueur budgétaire"],
+      "summary": "Successeur de l’UMP (2002) et du RPR (1976), rebaptisé Les Républicains en 2015. Première force politique au Sénat et pilier historique de la droite de gouvernement, le parti met l’accent sur la valeur travail, l’ordre républicain, la baisse des dépenses publiques et la maîtrise migratoire.",
+      "candidates": ["retailleau"],
+      "leaders": [
+        { "name": "Bruno Retailleau", "role": "Candidat désigné pour 2027 & leader LR" },
+        { "name": "Laurent Wauquiez", "role": "Président du groupe Droite républicaine à l’Assemblée" },
+        { "name": "Gérard Larcher", "role": "Président du Sénat" },
+        { "name": "François-Xavier Bellamy", "role": "Chef de la délégation LR au Parlement européen" }
+      ],
+      "seats": {
+        "an": 47,
+        "anGroup": "Droite républicaine (DR)",
+        "senat": 124,
+        "senatGroup": "Les Républicains (LR)",
+        "pe": 5,
+        "peGroup": "Parti populaire européen (PPE)"
+      },
+      "members": { "count": "120 000", "note": "Adhérents recensés lors de la désignation interne 2025–2026" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 4.78, "detail": "Valérie Pécresse" },
+        { "label": "Européennes 2024", "pct": 7.25, "detail": "Liste François-Xavier Bellamy · 6 sièges (5 LR)" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 6.57, "detail": "47 députés Droite républicaine" }
+      ],
+      "funding": {
+        "amountM": 7.36,
+        "year": 2026,
+        "note": "Quatrième dotation nationale, soutenue par le poids très important du groupe LR au Sénat (2e fraction)."
+      },
+      "planks": [
+        { "theme": "Travail & économie", "text": "Baisse des charges sur le travail, conditionnement des aides sociales et réduction rapide de la dette publique." },
+        { "theme": "Sécurité & justice", "text": "Construction de places de prison, exécution systématique des peines et fermeté pénale pour les récidivistes." },
+        { "theme": "Immigration", "text": "Quotas migratoires votés par le Parlement, réforme de l’AME et durcissement du regroupement familial." },
+        { "theme": "Énergie", "text": "Relance massive du nucléaire civil et soutien aux filières agricoles françaises." }
+      ],
+      "sources": [
+        { "label": "Site officiel Les Républicains", "url": "https://republicains.fr/" },
+        { "label": "Groupe DR · Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845425" },
+        { "label": "Groupe LR · Sénat", "url": "https://www.senat.fr/groupe-politique/grp_rep.html" }
+      ]
+    },
+    {
+      "id": "eelv",
+      "name": "Les Écologistes",
+      "acronym": "LE",
+      "color": "#268255",
+      "founded": 2010,
+      "headquarters": "Pantin (Seine-Saint-Denis)",
+      "website": "https://lesecologistes.fr/",
+      "nuance": "Écologie / Gauche",
+      "family": "gauche",
+      "spectrum": 24,
+      "ideologies": ["Écologie politique", "Justice climatique", "Fédéralisme européen", "Social-écologie"],
+      "summary": "Issu des Verts (1984) puis d’Europe Écologie Les Verts (2010), renommé Les Écologistes en 2023. Implanté dans de nombreuses grandes métropoles (Lyon, Bordeaux, Strasbourg, Grenoble, Tours), le parti place l’urgence climatique, la biodiversité et la justice sociale au cœur de son projet.",
+      "candidates": ["tondelier"],
+      "leaders": [
+        { "name": "Marine Tondelier", "role": "Secrétaire nationale (candidature soumise au vote interne déc. 2026)" },
+        { "name": "Cyrielle Chatelain", "role": "Présidente du groupe Écologiste et Social à l’Assemblée" },
+        { "name": "Guillaume Gontard", "role": "Président du groupe GEST au Sénat" },
+        { "name": "Marie Toussaint", "role": "Eurodéputée (Les Verts / ALE)" }
+      ],
+      "seats": {
+        "an": 38,
+        "anGroup": "Écologiste et Social (ECOS)",
+        "senat": 15,
+        "senatGroup": "Écologiste – Solidarité et Territoires (GEST)",
+        "pe": 5,
+        "peGroup": "Les Verts / Alliance libre européenne (Verts/ALE)"
+      },
+      "members": { "count": "16 500", "note": "Adhérents et coopérateurs revendiqués" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 4.63, "detail": "Yannick Jadot" },
+        { "label": "Européennes 2024", "pct": 5.50, "detail": "Liste Marie Toussaint · 5 sièges" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 4.10, "detail": "Au sein du NFP · 38 députés dans le groupe ECOS" }
+      ],
+      "funding": {
+        "amountM": 3.71,
+        "year": 2026,
+        "note": "En hausse par rapport à 2024 grâce à l’élargissement du groupe Écologiste et Social à l’Assemblée et au groupe GEST au Sénat."
+      },
+      "planks": [
+        { "theme": "Climat & énergie", "text": "Accélération massive des énergies renouvelables, sobriété énergétique et isolation des passoires thermiques." },
+        { "theme": "Transports & agriculture", "text": "Plan rail / transports collectifs accessibles et transition agro-écologique avec juste rémunération des paysans." },
+        { "theme": "Social & fiscalité", "text": "Taxation des patrimoines les plus polluants et financement des services publics de proximité." },
+        { "theme": "Démocratie", "text": "Proportionnelle aux législatives et conventions citoyennes décisionnelles." }
+      ],
+      "sources": [
+        { "label": "Site officiel Les Écologistes", "url": "https://lesecologistes.fr/" },
+        { "label": "Groupe ECOS · Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845439" },
+        { "label": "Comptes des partis (CNCCFP)", "url": "https://www.cnccfp.fr/partis-politiques/comptes-des-partis-politiques/" }
+      ]
+    },
+    {
+      "id": "modem",
+      "name": "Mouvement démocrate",
+      "acronym": "MoDem",
+      "color": "#d96b27",
+      "founded": 2007,
+      "headquarters": "Paris (7e arrondissement)",
+      "website": "https://www.mouvementdemocrate.fr/",
+      "nuance": "Centre",
+      "family": "centre",
+      "spectrum": 53,
+      "ideologies": ["Centrisme démocrate", "Humanisme", "Fédéralisme européen", "Proportionnelle"],
+      "summary": "Fondé en 2007 par François Bayrou dans la continuité de l’UDF. Allié central de la majorité présidentielle depuis 2017 tout en cultivant son autonomie, le MoDem défend la rigueur budgétaire, la représentation proportionnelle et l’approfondissement de l’Union européenne.",
+      "candidates": [],
+      "leaders": [
+        { "name": "François Bayrou", "role": "Président-fondateur & maire de Pau" },
+        { "name": "Marc Fesneau", "role": "Président du groupe Les Démocrates à l’Assemblée" },
+        { "name": "Maud Gatel", "role": "Secrétaire générale" },
+        { "name": "Laurence Farreng", "role": "Eurodéputée (Renew Europe)" }
+      ],
+      "seats": {
+        "an": 36,
+        "anGroup": "Les Démocrates (DEM)",
+        "senat": 4,
+        "senatGroup": "Membre du groupe Union centriste et indépendants (UCI · 63 sièges)",
+        "pe": 3,
+        "peGroup": "Renew Europe"
+      },
+      "members": { "count": "25 000", "note": "Estimation historique revendiquée" },
+      "elections": [
+        { "label": "Européennes 2024", "pct": 14.60, "detail": "Coalition Besoin d’Europe · 3 eurodéputés MoDem" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 3.50, "detail": "Coalition Ensemble · 36 députés DEM" }
+      ],
+      "funding": {
+        "amountM": 2.95,
+        "year": 2026,
+        "note": "Financement public issu principalement du rattachement des 36 députés Les Démocrates et de la part coalition 2024."
+      },
+      "planks": [
+        { "theme": "Finances publiques", "text": "Désendettement pluriannuel, maîtrise de la dépense publique et transparence budgétaire." },
+        { "theme": "Institutions", "text": "Instauration de la proportionnelle aux législatives et revitalisation des territoires." },
+        { "theme": "Europe", "text": "Construction d’une Europe politique fédérale et autonome stratégiquement." }
+      ],
+      "sources": [
+        { "label": "Site officiel du MoDem", "url": "https://www.mouvementdemocrate.fr/" },
+        { "label": "Groupe DEM · Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845454" }
+      ]
+    },
+    {
+      "id": "hor",
+      "name": "Horizons",
+      "acronym": "HOR",
+      "color": "#266a78",
+      "founded": 2021,
+      "headquarters": "Paris (16e arrondissement)",
+      "website": "https://horizonsleparti.fr/",
+      "nuance": "Centre / Centre-droit",
+      "family": "centre",
+      "spectrum": 61,
+      "ideologies": ["Libéral-conservatisme", "Pro-européisme", "Décentralisation", "Rigueur budgétaire"],
+      "summary": "Fondé le 9 octobre 2021 par l’ancien Premier ministre Édouard Philippe. Classé au centre par le ministère de l’Intérieur (et souvent qualifié de centre-droit par la presse), Horizons combine ancrage de maires, sérieux budgétaire, fermeté régalienne et projet européen.",
+      "candidates": ["philippe"],
+      "leaders": [
+        { "name": "Édouard Philippe", "role": "Fondateur, maire du Havre & candidat 2027" },
+        { "name": "Christophe Béchu", "role": "Secrétaire général & maire d’Angers" },
+        { "name": "Paul Christophe", "role": "Président du groupe Horizons & Indépendants à l’Assemblée" },
+        { "name": "Gilles Boyer", "role": "Délégué général & eurodéputé" }
+      ],
+      "seats": {
+        "an": 35,
+        "anGroup": "Horizons & Indépendants (HOR)",
+        "senat": 20,
+        "senatGroup": "20 sénateurs rattachés (groupes LIRT & UCI)",
+        "pe": 2,
+        "peGroup": "Renew Europe"
+      },
+      "members": { "count": "45 000", "note": "Chiffre annoncé par le parti en 2026 (Public Sénat)" },
+      "elections": [
+        { "label": "Européennes 2024", "pct": 14.60, "detail": "Coalition Besoin d’Europe · 2 eurodéputés Horizons" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 3.65, "detail": "Candidats sous étiquette Horizons (hors coalition globale Ensemble)" }
+      ],
+      "funding": {
+        "amountM": 3.00,
+        "year": 2026,
+        "note": "Dotation propre autonome depuis la 17e législature, alimentée par les députés HOR et une vingtaine de sénateurs rattachés."
+      },
+      "planks": [
+        { "theme": "Finances publiques", "text": "Réforme structurelle de l’État, redressement rapide des comptes publics et valorisation du travail." },
+        { "theme": "Décentralisation", "text": "Clarification des compétences entre État et collectivités et renforcement du rôle des maires." },
+        { "theme": "Sécurité & immigration", "text": "Fermeté régalienne, exécution des décisions de justice et maîtrise des flux migratoires." },
+        { "theme": "Europe & défense", "text": "Effort de défense renforcé et souveraineté technologique européenne." }
+      ],
+      "sources": [
+        { "label": "Site officiel Horizons", "url": "https://horizonsleparti.fr/" },
+        { "label": "Groupe HOR · Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845470" },
+        { "label": "Comptes des partis (CNCCFP)", "url": "https://www.cnccfp.fr/partis-politiques/comptes-des-partis-politiques/" }
+      ]
+    },
+    {
+      "id": "pcf",
+      "name": "Parti communiste français",
+      "acronym": "PCF",
+      "color": "#b02a30",
+      "founded": 1920,
+      "headquarters": "Paris (19e arrondissement · Place du Colonel-Fabien)",
+      "website": "https://www.pcf.fr/",
+      "nuance": "Gauche",
+      "family": "gauche",
+      "spectrum": 17,
+      "ideologies": ["Communisme démocratique", "Défense du travail", "Services publics", "Réindustrialisation"],
+      "summary": "Fondé en 1920 au congrès de Tours. Doté d’un solide réseau d’élus locaux, d’un groupe parlementaire à l’Assemblée (GDR) et au Sénat (CRCE-K), le PCF défend la réindustrialisation, le nucléaire public, la hausse des salaires et la reconquête des services publics.",
+      "candidates": ["fabien-roussel"],
+      "leaders": [
+        { "name": "Fabien Roussel", "role": "Secrétaire national & maire de Saint-Amand-les-Eaux" },
+        { "name": "Stéphane Peu", "role": "Président du groupe GDR à l’Assemblée nationale" },
+        { "name": "Cécile Cukierman", "role": "Présidente du groupe CRCE-K au Sénat" },
+        { "name": "Léon Deffontaines", "role": "Porte-parole national" }
+      ],
+      "seats": {
+        "an": 17,
+        "anGroup": "Gauche démocrate et républicaine (GDR)",
+        "senat": 18,
+        "senatGroup": "Communiste Républicain Citoyen et Écologiste – Kanaky (CRCE-K)",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "43 000", "note": "Adhérents revendiqués par le parti" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 2.28, "detail": "Fabien Roussel" },
+        { "label": "Européennes 2024", "pct": 2.36, "detail": "Liste Léon Deffontaines" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 2.20, "detail": "Au sein du NFP · 17 députés GDR" }
+      ],
+      "funding": {
+        "amountM": 2.35,
+        "year": 2026,
+        "note": "Aide publique principalement soutenue par les 35 parlementaires rattachés entre l’Assemblée (GDR) et le Sénat (CRCE-K)."
+      },
+      "planks": [
+        { "theme": "Travail & salaires", "text": "Indexation des salaires sur l’inflation, SMIC revalorisé et retour de la retraite à 60 ans." },
+        { "theme": "Industrie & énergie", "text": "Pôle public de l’énergie combinant nucléaire et renouvelables, tarifs réglementés de l’électricité." },
+        { "theme": "Services publics", "text": "Défense de l’hôpital, du rail public et des communes rurales." }
+      ],
+      "sources": [
+        { "label": "Site officiel du PCF", "url": "https://www.pcf.fr/" },
+        { "label": "Groupe GDR · Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/org/PO845514" }
+      ]
+    },
+    {
+      "id": "udi",
+      "name": "Union des démocrates et indépendants",
+      "acronym": "UDI",
+      "color": "#2f7fb8",
+      "founded": 2012,
+      "headquarters": "Paris (7e arrondissement)",
+      "website": "https://www.parti-udi.fr/",
+      "nuance": "Centre-droit",
+      "family": "centre",
+      "spectrum": 63,
+      "ideologies": ["Centrisme indépendant", "Pro-européisme", "Humanisme libéral", "Décentralisation"],
+      "summary": "Fondée en 2012 par Jean-Louis Borloo, l’UDI fédère les courants centristes indépendants, fortement implantés au Sénat (Union centriste et indépendants) et dans les mairies et départements.",
+      "candidates": [],
+      "leaders": [
+        { "name": "Hervé Marseille", "role": "Président de l’UDI & président du groupe UCI au Sénat" },
+        { "name": "Valérie Létard", "role": "Vice-présidente & parlementaire" },
+        { "name": "Laurent Hénart", "role": "Dirigeant centriste (Parti radical / alliés)" }
+      ],
+      "seats": {
+        "an": 8,
+        "anGroup": "Membres du groupe LIOT (23 députés)",
+        "senat": 36,
+        "senatGroup": "Pilier du groupe Union centriste et indépendants (UCI · 63 sièges)",
+        "pe": 1,
+        "peGroup": "Renew Europe"
+      },
+      "members": { "count": "20 000", "note": "Estimation revendiquée" },
+      "elections": [
+        { "label": "Européennes 2024", "pct": 14.60, "detail": "Alliée sur la liste Besoin d’Europe · 1 eurodéputé UDI" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 1.10, "detail": "Élus majoritairement au sein du groupe LIOT" }
+      ],
+      "funding": {
+        "amountM": 1.85,
+        "year": 2026,
+        "note": "Dotation majoritairement issue de la 2e fraction grâce à son fort contingent de sénateurs rattachés."
+      },
+      "planks": [
+        { "theme": "Territoires", "text": "Liberté locale, soutien aux départements et pacte de confiance avec les élus municipaux." },
+        { "theme": "Europe & économie", "text": "Intégration européenne, compétitivité des PME et équilibre des finances publiques." }
+      ],
+      "sources": [
+        { "label": "Site officiel UDI", "url": "https://www.parti-udi.fr/" },
+        { "label": "Groupe UCI · Sénat", "url": "https://www.senat.fr/groupe-politique/grp_uc.html" }
+      ]
+    },
+    {
+      "id": "pp",
+      "name": "Place publique",
+      "acronym": "PP",
+      "color": "#a44f73",
+      "founded": 2018,
+      "headquarters": "Paris (11e arrondissement)",
+      "website": "https://place-publique.eu/",
+      "nuance": "Gauche",
+      "family": "gauche",
+      "spectrum": 34,
+      "ideologies": ["Social-écologie", "Pro-européisme", "Défense démocratique", "Réformisme de gauche"],
+      "summary": "Mouvement fondé en novembre 2018 par Raphaël Glucksmann, Claire Nouvian, Jo Spiegel et Thomas Porcher. Porté par son score aux européennes 2024 en alliance avec le PS, Place publique défend une gauche sociale-démocrate, écologique et résolument européenne.",
+      "candidates": ["glucksmann"],
+      "leaders": [
+        { "name": "Raphaël Glucksmann", "role": "Co-fondateur, eurodéputé & candidat 2027" },
+        { "name": "Aurore Lalucq", "role": "Co-présidente & présidente de la commission ECON (PE)" },
+        { "name": "Thomas Pellerin-Carlin", "role": "Eurodéputé (S&D)" }
+      ],
+      "seats": {
+        "an": 1,
+        "anGroup": "Apparenté au groupe Socialistes (SOC)",
+        "senat": 1,
+        "senatGroup": "Rattaché au groupe SER",
+        "pe": 3,
+        "peGroup": "Socialistes et Démocrates (S&D)"
+      },
+      "members": { "count": "15 000", "note": "Adhérents revendiqués en 2025–2026" },
+      "elections": [
+        { "label": "Européennes 2024", "pct": 13.83, "detail": "Tête de liste Raphaël Glucksmann (alliance PS–PP) · 3 élus PP" }
+      ],
+      "funding": {
+        "amountM": 0.45,
+        "year": 2026,
+        "note": "Financement reposant principalement sur les cotisations, dons et conventions de campagne (peu de parlementaires nationaux propres)."
+      },
+      "planks": [
+        { "theme": "Écologie & industrie", "text": "Révolution écologique par la réindustrialisation décarbonée et les investissements publics européens." },
+        { "theme": "Europe & géopolitique", "text": "Europe puissance démocratique, défense commune et lutte contre les ingérences étrangères." },
+        { "theme": "Justice fiscale", "text": "Taxation des ultra-riches (impôt plancher mondial) et lutte contre l’évasion fiscale." }
+      ],
+      "sources": [
+        { "label": "Site officiel Place publique", "url": "https://place-publique.eu/" }
+      ]
+    },
+    {
+      "id": "rec",
+      "name": "Reconquête !",
+      "acronym": "REC",
+      "color": "#233657",
+      "founded": 2021,
+      "headquarters": "Paris (8e arrondissement)",
+      "website": "https://www.parti-reconquete.fr/",
+      "nuance": "Extrême droite",
+      "family": "extreme-droite",
+      "spectrum": 96,
+      "ideologies": ["National-conservatisme", "Identitarisme", "Libéralisme économique", "Assimilationnisme"],
+      "summary": "Fondé en décembre 2021 par Éric Zemmour pour sa campagne présidentielle de 2022. Reconquête associe une ligne identitaire et souverainiste très ferme sur l’immigration à une orientation économique libérale en faveur de la baisse des impôts et des dépenses publiques.",
+      "candidates": ["eric-zemmour"],
+      "leaders": [
+        { "name": "Éric Zemmour", "role": "Président-fondateur" },
+        { "name": "Sarah Knafo", "role": "Eurodéputée (ENS) & vice-présidente" },
+        { "name": "Stanislas Rigault", "role": "Responsable Génération Z" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 1,
+        "peGroup": "L’Europe des nations souveraines (ENS · 5 élus en juin 2024 avant scission interne)"
+      },
+      "members": { "count": "100 000+", "note": "Adhérents revendiqués (chiffres historiques du parti)" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 7.07, "detail": "Éric Zemmour (4e)" },
+        { "label": "Européennes 2024", "pct": 5.47, "detail": "Liste Marion Maréchal · 5 élus (scission post-scrutin)" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 0.75, "detail": "Aucun siège" }
+      ],
+      "funding": {
+        "amountM": 0.20,
+        "year": 2026,
+        "note": "Forte baisse de l’aide publique depuis 2025 suite au recul aux législatives 2024 et aux pénalités de parité."
+      },
+      "planks": [
+        { "theme": "Immigration & identité", "text": "Arrêt de l’immigration extra-européenne, suppression du droit du sol et défense de l’assimilation." },
+        { "theme": "Économie", "text": "Baisse massive des impôts et des prélèvements, retraite par capitalisation partielle et réduction de la sphère publique." },
+        { "theme": "École", "text": "Retour aux méthodes traditionnelles, uniforme et suppression du collège unique." }
+      ],
+      "sources": [
+        { "label": "Site officiel Reconquête", "url": "https://www.parti-reconquete.fr/" },
+        { "label": "Comptes des partis (CNCCFP)", "url": "https://www.cnccfp.fr/partis-politiques/comptes-des-partis-politiques/" }
+      ]
+    },
+    {
+      "id": "ne",
+      "name": "Nouvelle Énergie",
+      "acronym": "NE",
+      "color": "#3d5e7a",
+      "founded": 2022,
+      "headquarters": "Cannes (Alpes-Maritimes)",
+      "website": "https://www.unenouvelleenergie.fr/",
+      "nuance": "Droite libérale",
+      "family": "droite",
+      "spectrum": 78,
+      "ideologies": ["Libéralisme classique", "Débureaucratisation", "Autorité régalienne", "Décentralisation"],
+      "summary": "Mouvement politique lancé en 2022 par David Lisnard, maire de Cannes et président de l’Association des maires de France (AMF). Nouvelle Énergie prône un choc de simplification administrative, la réduction drastique de la dépense publique et un État recentré sur ses missions régaliennes.",
+      "candidates": ["lisnard"],
+      "leaders": [
+        { "name": "David Lisnard", "role": "Président-fondateur, maire de Cannes & candidat 2027" },
+        { "name": "Quentin Hoster", "role": "Directeur général / équipe dirigeante" }
+      ],
+      "seats": {
+        "an": 2,
+        "anGroup": "Parlementaires proches / double appartenance LR",
+        "senat": 2,
+        "senatGroup": "Sénateurs proches au sein du groupe LR",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "20 000+", "note": "Adhérents revendiqués en 2026" },
+      "elections": [
+        { "label": "Législatives 2024", "pct": 0, "detail": "Pas de liste nationale autonome ; candidats soutenus localement" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé par cotisations et dons privés (non éligible à la 1re fraction d’aide publique 2024)."
+      },
+      "planks": [
+        { "theme": "État & bureaucratie", "text": "Suppression des agences redondantes, choc de simplification normative et baisse de la dépense publique." },
+        { "theme": "Économie & fiscalité", "text": "Allègement massif des charges sur le travail, flat tax simplifiée et liberté d’entreprendre." },
+        { "theme": "Régalien & libertés", "text": "Autorité pénale stricte, liberté scolaire et décentralisation réelle." }
+      ],
+      "sources": [
+        { "label": "Site officiel Nouvelle Énergie", "url": "https://www.unenouvelleenergie.fr/" }
+      ]
+    },
+    {
+      "id": "ge",
+      "name": "Génération Écologie",
+      "acronym": "GÉ",
+      "color": "#2f855a",
+      "founded": 1990,
+      "headquarters": "Paris",
+      "website": "https://www.generationecologie.fr/",
+      "nuance": "Écologie / Gauche",
+      "family": "gauche",
+      "spectrum": 27,
+      "ideologies": ["Écologie intégrale", "Écoféminisme", "Sobriété", "Justice sociale"],
+      "summary": "Fondé en 1990 par Brice Lalonde et présidé depuis 2018 par Delphine Batho. Membre du groupe Écologiste et Social à l’Assemblée nationale, Génération Écologie défend une écologie de décroissance sélective, de sobriété et de protection du vivant.",
+      "candidates": ["delphine-batho"],
+      "leaders": [
+        { "name": "Delphine Batho", "role": "Présidente, députée des Deux-Sèvres & candidate 2027" }
+      ],
+      "seats": {
+        "an": 2,
+        "anGroup": "Membres du groupe Écologiste et Social (ECOS)",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "3 500", "note": "Estimation militante" },
+      "elections": [
+        { "label": "Législatives 2024", "pct": 0.40, "detail": "Au sein du NFP · 2 députées élues" }
+      ],
+      "funding": {
+        "amountM": 0.15,
+        "year": 2026,
+        "note": "Dotation publique liée aux rattachements parlementaires (2e fraction)."
+      },
+      "planks": [
+        { "theme": "Climat & sobriété", "text": "Plan de sobriété écologique, sortie des énergies fossiles et protection de la biodiversité." },
+        { "theme": "Agriculture & eau", "text": "Sortie des pesticides de synthèse et partage démocratique de l’eau." }
+      ],
+      "sources": [
+        { "label": "Site officiel Génération Écologie", "url": "https://www.generationecologie.fr/" }
+      ]
+    },
+    {
+      "id": "debout",
+      "name": "Debout !",
+      "acronym": "DBT",
+      "color": "#b85042",
+      "founded": 2017,
+      "headquarters": "Amiens (Somme)",
+      "website": "https://francoisruffin.fr/",
+      "nuance": "Gauche sociale",
+      "family": "gauche",
+      "spectrum": 20,
+      "ideologies": ["Gauche populaire", "Protectionnisme solidaire", "Écologie sociale", "Travail"],
+      "summary": "Issu de Picardie debout ! (2017) et transformé en mouvement national Debout ! par François Ruffin en 2025. Le mouvement met l’accent sur la France périphérique, les métiers du lien, la réindustrialisation écologique et l’union de la gauche. François Ruffin a retiré sa candidature présidentielle le 21 novembre 2026.",
+      "candidates": ["francois-ruffin"],
+      "leaders": [
+        { "name": "François Ruffin", "role": "Fondateur & député de la Somme (retiré de la course 2027)" }
+      ],
+      "seats": {
+        "an": 1,
+        "anGroup": "Membre du groupe Écologiste et Social (ECOS)",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "12 000", "note": "Signataires et adhérents revendiqués" },
+      "elections": [
+        { "label": "Législatives 2024", "pct": 0.20, "detail": "Réélection de François Ruffin dans la 1re circ. de la Somme (NFP)" }
+      ],
+      "funding": {
+        "amountM": 0.04,
+        "year": 2026,
+        "note": "Financement issu des cotisations/dons et rattachement parlementaire."
+      },
+      "planks": [
+        { "theme": "Travail & dignité", "text": "Revalorisation des métiers essentiels (soignants, AESH, aides à domicile) et lutte contre les délocalisations." },
+        { "theme": "Écologie populaire", "text": "Transition écologique financée par la fiscalité sur le capital et sans punir les ruraux." }
+      ],
+      "sources": [
+        { "label": "Site officiel François Ruffin / Debout !", "url": "https://francoisruffin.fr/" }
+      ]
+    },
+    {
+      "id": "dlf",
+      "name": "Debout la France",
+      "acronym": "DLF",
+      "color": "#345c8a",
+      "founded": 1999,
+      "headquarters": "Yerres (Essonne)",
+      "website": "https://www.debout-la-france.fr/",
+      "nuance": "Droite souverainiste",
+      "family": "extreme-droite",
+      "spectrum": 84,
+      "ideologies": ["Gaullisme social", "Souverainisme", "Protectionnisme", "Euroscepticisme"],
+      "summary": "Fondé en 1999 sous le nom de Debout la République par Nicolas Dupont-Aignan, devenu Debout la France en 2014. Le parti défend une ligne gaulliste souverainiste, critique des traités européens actuels, attachée à l’indépendance énergétique et au référendum citoyen.",
+      "candidates": ["nicolas-dupont-aignan"],
+      "leaders": [
+        { "name": "Nicolas Dupont-Aignan", "role": "Président-fondateur & candidat 2027" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député (depuis juillet 2024)",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "15 000", "note": "Estimation revendiquée" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 2.06, "detail": "Nicolas Dupont-Aignan" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 0.30, "detail": "Aucun siège" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé par cotisations et dons (sous le seuil d’éligibilité à l’aide publique 2024)."
+      },
+      "planks": [
+        { "theme": "Souveraineté", "text": "Supériorité de la Constitution sur le droit européen, sortie du marché européen de l’électricité." },
+        { "theme": "Pouvoir d’achat", "text": "Soutien aux PME, baisse des taxes sur les carburants et patriotisme économique." }
+      ],
+      "sources": [
+        { "label": "Site officiel Debout la France", "url": "https://www.debout-la-france.fr/" }
+      ]
+    },
+    {
+      "id": "lo",
+      "name": "Lutte ouvrière",
+      "acronym": "LO",
+      "color": "#9e1c20",
+      "founded": 1956,
+      "headquarters": "Paris",
+      "website": "https://www.lutte-ouvriere.org/",
+      "nuance": "Extrême gauche",
+      "family": "extreme-gauche",
+      "spectrum": 4,
+      "ideologies": ["Trotskisme", "Communisme révolutionnaire", "Internationalisme", "Défense des travailleurs"],
+      "summary": "Organisation communiste révolutionnaire d’inspiration trotskiste, présente à toutes les élections présidentielles depuis 1974 (Arlette Laguiller puis Nathalie Arthaud). Lutte ouvrière défend l’indexation des salaires sur les prix, l’interdiction des licenciements et le contrôle ouvrier sur l’économie.",
+      "candidates": ["nathalie-arthaud"],
+      "leaders": [
+        { "name": "Nathalie Arthaud", "role": "Porte-parole nationale & candidate 2027" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "Non publié", "note": "Organisation militante ne publiant pas ses effectifs" },
+      "elections": [
+        { "label": "Présidentielle 2022 (1er tour)", "pct": 0.56, "detail": "Nathalie Arthaud" },
+        { "label": "Européennes 2024", "pct": 0.49, "detail": "Liste Nathalie Arthaud" },
+        { "label": "Législatives 2024 (1er tour)", "pct": 1.07, "detail": "Candidats dans presque toutes les circonscriptions" }
+      ],
+      "funding": {
+        "amountM": 0.55,
+        "year": 2026,
+        "note": "Éligible à la 1re fraction d’aide publique grâce à sa présence nationale aux législatives 2024 (> 50 circonscriptions à > 1 %)."
+      },
+      "planks": [
+        { "theme": "Salaires & emploi", "text": "Interdiction des licenciements, répartition du travail entre tous et indexation automatique des salaires et pensions sur l’inflation." },
+        { "theme": "Économie", "text": "Levée du secret des affaires et expropriation des grands groupes capitalistes." }
+      ],
+      "sources": [
+        { "label": "Site officiel Lutte ouvrière", "url": "https://www.lutte-ouvriere.org/" }
+      ]
+    },
+    {
+      "id": "npa-r",
+      "name": "NPA – Révolutionnaires",
+      "acronym": "NPA-R",
+      "color": "#b82228",
+      "founded": 2022,
+      "headquarters": "Montreuil (Seine-Saint-Denis)",
+      "website": "https://npa-revolutionnaires.org/",
+      "nuance": "Extrême gauche",
+      "family": "extreme-gauche",
+      "spectrum": 6,
+      "ideologies": ["Anticapitalisme", "Socialisme révolutionnaire", "Internationalisme"],
+      "summary": "Issu de la scission du Nouveau Parti anticapitaliste en décembre 2022, le NPA-Révolutionnaires défend une ligne anticapitaliste indépendante des coalitions électorales de gauche institutionnelle et présente Selma Labib à la présidentielle 2027.",
+      "candidates": ["selma-labib"],
+      "leaders": [
+        { "name": "Selma Labib", "role": "Candidate désignée pour 2027" },
+        { "name": "Gaël Quirante", "role": "Porte-parole" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "Non publié", "note": "Effectif militant non communiqué" },
+      "elections": [
+        { "label": "Européennes 2024", "pct": 0.15, "detail": "Liste Selma Labib" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé exclusivement par les cotisations et souscriptions militantes."
+      },
+      "planks": [
+        { "theme": "Social & travail", "text": "Hausse générale des salaires, 32 heures payées 35 et nationalisation sans indemnité des secteurs clés." }
+      ],
+      "sources": [
+        { "label": "Site officiel NPA-Révolutionnaires", "url": "https://npa-revolutionnaires.org/" }
+      ]
+    },
+    {
+      "id": "rp",
+      "name": "Révolution permanente",
+      "acronym": "RP",
+      "color": "#a81d25",
+      "founded": 2022,
+      "headquarters": "Saint-Denis (Seine-Saint-Denis)",
+      "website": "https://www.revolutionpermanente.fr/",
+      "nuance": "Extrême gauche",
+      "family": "extreme-gauche",
+      "spectrum": 5,
+      "ideologies": ["Trotskisme", "Anticapitalisme", "Syndicalisme de lutte", "Antiracisme"],
+      "summary": "Organisation révolutionnaire fondée en 2022 par d’anciens militants du NPA autour du média Révolution permanente et du cheminot syndicaliste Anasse Kazib.",
+      "candidates": ["anasse-kazib"],
+      "leaders": [
+        { "name": "Anasse Kazib", "role": "Porte-parole & candidat 2027" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "Non publié", "note": "Effectif militant non communiqué" },
+      "elections": [
+        { "label": "Législatives 2024", "pct": 0, "detail": "Candidatures locales ponctuelles" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financement militant indépendant (cotisations et dons)."
+      },
+      "planks": [
+        { "theme": "Travail & luttes", "text": "Salaires indexés sur l’inflation, abrogation de la réforme des retraites et auto-organisation des travailleurs." }
+      ],
+      "sources": [
+        { "label": "Site officiel Révolution permanente", "url": "https://www.revolutionpermanente.fr/" }
+      ]
+    },
+    {
+      "id": "lc",
+      "name": "La Convention",
+      "acronym": "LC",
+      "color": "#7b4c6f",
+      "founded": 2023,
+      "headquarters": "Paris",
+      "website": "https://laconvention.org/",
+      "nuance": "Centre-gauche / Social-démocratie",
+      "family": "gauche",
+      "spectrum": 38,
+      "ideologies": ["Social-démocratie républicaine", "Laïcité", "Réalisme économique", "Pro-européisme"],
+      "summary": "Mouvement fondé en 2023 par l’ancien Premier ministre Bernard Cazeneuve pour rassembler une gauche républicaine, sociale-démocrate, laïque et européenne, distincte de La France insoumise.",
+      "candidates": ["bernard-cazeneuve"],
+      "leaders": [
+        { "name": "Bernard Cazeneuve", "role": "Président-fondateur & ancien Premier ministre" }
+      ],
+      "seats": {
+        "an": 1,
+        "anGroup": "Députés proches (non-inscrits / LIOT)",
+        "senat": 0,
+        "senatGroup": "Aucun groupe propre",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "10 000+", "note": "Sympathisants et adhérents revendiqués" },
+      "elections": [
+        { "label": "Législatives 2024", "pct": 0, "detail": "Soutien ponctuel à des candidats sociaux-démocrates" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé par cotisations et dons privés."
+      },
+      "planks": [
+        { "theme": "République & laïcité", "text": "Défense ferme de la laïcité, de l’État de droit et des services publics." },
+        { "theme": "Économie & social", "text": "Compromis social-démocrate alliant sérieux budgétaire et redistribution." }
+      ],
+      "sources": [
+        { "label": "Site officiel La Convention", "url": "https://laconvention.org/" }
+      ]
+    },
+    {
+      "id": "lfh",
+      "name": "La France humaniste",
+      "acronym": "LFH",
+      "color": "#3d5a73",
+      "founded": 2025,
+      "headquarters": "Paris",
+      "website": "https://lafrancehumaniste.fr/",
+      "nuance": "Gaullisme social / Centre-droit",
+      "family": "centre",
+      "spectrum": 58,
+      "ideologies": ["Gaullisme", "Multilatéralisme", "Humanisme républicain", "Cohésion nationale"],
+      "summary": "Mouvement lancé en 2025 par l’ancien Premier ministre Dominique de Villepin autour d’une ligne gaulliste sociale, attachée à l’indépendance diplomatique de la France, à la justice sociale et au refus des extrêmes.",
+      "candidates": ["dominique-de-villepin"],
+      "leaders": [
+        { "name": "Dominique de Villepin", "role": "Fondateur & ancien Premier ministre" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun groupe parlementaire",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "Non publié", "note": "Mouvement lancé en 2025" },
+      "elections": [
+        { "label": "Scrutins nationaux", "pct": 0, "detail": "Créé après les législatives 2024 en vue de 2027" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé par cotisations et dons (non éligible à l’aide publique 2026)."
+      },
+      "planks": [
+        { "theme": "Diplomatie", "text": "Voix indépendante de la France, droit international et défense d’un monde multipolaire." },
+        { "theme": "Cohésion", "text": "Refondation républicaine, justice fiscale et investissement dans les services publics." }
+      ],
+      "sources": [
+        { "label": "Site officiel La France humaniste", "url": "https://lafrancehumaniste.fr/" }
+      ]
+    },
+    {
+      "id": "nf",
+      "name": "Nous France",
+      "acronym": "NF",
+      "color": "#37608f",
+      "founded": 2022,
+      "headquarters": "Lille / Paris",
+      "website": "https://nousfrance.fr/",
+      "nuance": "Droite sociale",
+      "family": "droite",
+      "spectrum": 71,
+      "ideologies": ["Droite sociale", "Décentralisation", "Valeur travail", "Territoires"],
+      "summary": "Mouvement fondé en 2022 par Xavier Bertrand, président de la région Hauts-de-France. Nous France porte une droite populaire et sociale axée sur la rémunération du travail, la réindustrialisation régionale et la sécurité du quotidien.",
+      "candidates": ["xavier-bertrand"],
+      "leaders": [
+        { "name": "Xavier Bertrand", "role": "Président-fondateur & président des Hauts-de-France" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Élus proches au sein du groupe DR",
+        "senat": 0,
+        "senatGroup": "Élus proches au sein du groupe LR",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "Non publié", "note": "Mouvement associé à LR" },
+      "elections": [
+        { "label": "Régionales 2021 (Hauts-de-France)", "pct": 52.37, "detail": "Réélection de Xavier Bertrand au 2nd tour" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financement par cotisations et dons privés."
+      },
+      "planks": [
+        { "theme": "Travail", "text": "Garantir que le travail paie nettement plus que l’assistance et soutenir l’industrie dans les territoires." },
+        { "theme": "Santé & sécurité", "text": "Lutte contre les déserts médicaux et fermeté pénale." }
+      ],
+      "sources": [
+        { "label": "Site officiel Nous France", "url": "https://nousfrance.fr/" }
+      ]
+    },
+    {
+      "id": "upr",
+      "name": "Union populaire républicaine",
+      "acronym": "UPR",
+      "color": "#2f5f75",
+      "founded": 2007,
+      "headquarters": "Paris (15e arrondissement)",
+      "website": "https://www.upr.fr/",
+      "nuance": "Souverainisme / Transverse",
+      "family": "transverse",
+      "spectrum": 65,
+      "ideologies": ["Frexit", "Souverainisme intégral", "Sortie de l’euro & OTAN", "Programme CNR"],
+      "summary": "Fondée en mars 2007 par François Asselineau. L’UPR se définit au-delà du clivage gauche-droite autour d’un axe central : la sortie unilatérale de la France de l’Union européenne (article 50 TUE), de la zone euro et de l’OTAN.",
+      "candidates": ["francois-asselineau"],
+      "leaders": [
+        { "name": "François Asselineau", "role": "Président-fondateur & candidat 2027" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "25 000+", "note": "Adhérents revendiqués par le parti" },
+      "elections": [
+        { "label": "Présidentielle 2017 (1er tour)", "pct": 0.92, "detail": "François Asselineau" },
+        { "label": "Européennes 2024", "pct": 1.02, "detail": "Liste François Asselineau" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé par cotisations et dons d’adhérents."
+      },
+      "planks": [
+        { "theme": "Souveraineté", "text": "Activation de l’article 50 pour quitter l’UE, retour à une monnaie nationale et retrait de l’OTAN." },
+        { "theme": "Démocratie", "text": "Instauration du RIC toutes matières et renationalisation des monopoles stratégiques." }
+      ],
+      "sources": [
+        { "label": "Site officiel UPR", "url": "https://www.upr.fr/" }
+      ]
+    },
+    {
+      "id": "lp",
+      "name": "Les Patriotes",
+      "acronym": "LP",
+      "color": "#284c7c",
+      "founded": 2017,
+      "headquarters": "Paris",
+      "website": "https://les-patriotes.fr/",
+      "nuance": "Droite souverainiste",
+      "family": "extreme-droite",
+      "spectrum": 86,
+      "ideologies": ["Frexit", "Souverainisme", "Opposition vaccinale/sanitaire", "Gaullisme souverainiste"],
+      "summary": "Parti fondé en septembre 2017 par Florian Philippot après son départ du Front national. Les Patriotes défendent le Frexit, la sortie de l’OTAN, l’arrêt des livraisons d’armes à l’Ukraine et la défense des libertés individuelles.",
+      "candidates": ["florian-philippot"],
+      "leaders": [
+        { "name": "Florian Philippot", "role": "Président-fondateur & candidat 2027" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "Non publié", "note": "Adhérents non consolidés publiquement" },
+      "elections": [
+        { "label": "Européennes 2024", "pct": 0.93, "detail": "Liste Florian Philippot" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé par cotisations et dons privés."
+      },
+      "planks": [
+        { "theme": "Europe & paix", "text": "Sortie de l’Union européenne, de l’euro et de l’OTAN ; fin des sanctions et livraisons d’armes." },
+        { "theme": "Libertés", "text": "Défense de l’argent liquide et opposition à l’identité numérique obligatoire." }
+      ],
+      "sources": [
+        { "label": "Site officiel Les Patriotes", "url": "https://les-patriotes.fr/" }
+      ]
+    },
+    {
+      "id": "pa",
+      "name": "Parti animaliste",
+      "acronym": "PA",
+      "color": "#7b4397",
+      "founded": 2016,
+      "headquarters": "Paris",
+      "website": "https://parti-animaliste.fr/",
+      "nuance": "Cause animale / Transverse",
+      "family": "transverse",
+      "spectrum": 44,
+      "ideologies": ["Protection animale", "Écologie", "Transition agricole", "Transpartisan"],
+      "summary": "Créé en 2016 pour placer la condition animale au cœur du débat politique. Fort de 2 % aux européennes de 2024, le Parti animaliste défend la fin de l’élevage intensif, l’abolition de la corrida et de la chasse à courre, et une alimentation végétalisée.",
+      "candidates": ["mira-markovic"],
+      "leaders": [
+        { "name": "Hélène Thouy", "role": "Co-fondatrice & figure nationale" },
+        { "name": "Mira Markovic", "role": "Candidate 2027" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "Non publié", "note": "Mouvement citoyen transpartisan" },
+      "elections": [
+        { "label": "Européennes 2024", "pct": 2.00, "detail": "Liste Hélène Thouy (~500 000 voix)" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé par cotisations et dons (hors 1re fraction législatives 2024)."
+      },
+      "planks": [
+        { "theme": "Condition animale", "text": "Création d’un ministère de la Condition animale, sortie de l’élevage intensif et interdiction des pratiques cruelles." },
+        { "theme": "Agriculture", "text": "Accompagnement financier des éleveurs vers des pratiques respectueuses du vivant." }
+      ],
+      "sources": [
+        { "label": "Site officiel Parti animaliste", "url": "https://parti-animaliste.fr/" }
+      ]
+    },
+    {
+      "id": "eqx",
+      "name": "Équinoxe",
+      "acronym": "EQX",
+      "color": "#2f7d6e",
+      "founded": 2021,
+      "headquarters": "Paris",
+      "website": "https://parti-equinoxe.fr/",
+      "nuance": "Écologie pro-nucléaire / Transverse",
+      "family": "transverse",
+      "spectrum": 47,
+      "ideologies": ["Écologie scientifique", "Pro-nucléaire", "Décarbonation", "Pragmatisme"],
+      "summary": "Jeune parti écologiste fondé en 2021 se positionnant en dehors du clivage gauche-droite traditionnel. Équinoxe associe ambition climatique forte (sobriété, décarbonation) et soutien assumé à l’énergie nucléaire.",
+      "candidates": ["antoine-mikolajczak"],
+      "leaders": [
+        { "name": "Marine Cholley", "role": "Co-fondatrice & tête de liste européennes 2024" },
+        { "name": "Antoine Mikolajczak", "role": "Candidat 2027" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "2 500+", "note": "Adhérents revendiqués" },
+      "elections": [
+        { "label": "Européennes 2024", "pct": 0.30, "detail": "Liste Marine Cholley (première participation nationale)" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financé par cotisations et dons."
+      },
+      "planks": [
+        { "theme": "Énergie & climat", "text": "Sortie accélérée des fossiles grâce au nucléaire et aux renouvelables, planification industrielle bas-carbone." }
+      ],
+      "sources": [
+        { "label": "Site officiel Équinoxe", "url": "https://parti-equinoxe.fr/" }
+      ]
+    },
+    {
+      "id": "nslf",
+      "name": "Nous sommes la France",
+      "acronym": "NSLF",
+      "color": "#4b5e73",
+      "founded": 2026,
+      "headquarters": "Paris",
+      "website": "https://www.natachapolony.fr/",
+      "nuance": "Républicanisme souverainiste / Transverse",
+      "family": "transverse",
+      "spectrum": 52,
+      "ideologies": ["Républicanisme", "Souverainisme civique", "École républicaine", "Réindustrialisation"],
+      "summary": "Mouvement citoyen et républicain lancé en 2026 autour de la journaliste et essayiste Natacha Polony, mettant l’accent sur la souveraineté démocratique, le redressement de l’école publique, les services publics et la réindustrialisation.",
+      "candidates": ["natacha-polony"],
+      "leaders": [
+        { "name": "Natacha Polony", "role": "Fondatrice & candidate 2027" }
+      ],
+      "seats": {
+        "an": 0,
+        "anGroup": "Aucun député",
+        "senat": 0,
+        "senatGroup": "Aucun sénateur",
+        "pe": 0,
+        "peGroup": "Aucun eurodéputé"
+      },
+      "members": { "count": "Non publié", "note": "Mouvement créé en 2026" },
+      "elections": [
+        { "label": "Scrutins nationaux", "pct": 0, "detail": "Lancé en 2026 en vue de la présidentielle 2027" }
+      ],
+      "funding": {
+        "amountM": 0,
+        "year": 2026,
+        "note": "Financement par dons et cotisations citoyennes."
+      },
+      "planks": [
+        { "theme": "École & culture", "text": "Refondation exigeante de l’instruction publique et transmission des savoirs fondamentaux." },
+        { "theme": "Souveraineté", "text": "Protection stratégique des filières industrielles, agricoles et énergétiques." }
+      ],
+      "sources": [
+        { "label": "Nous Votons · Fiche Natacha Polony", "url": "https://nousvotons.fr/?tab=candidats" }
+      ]
+    }
+  ]
+}
