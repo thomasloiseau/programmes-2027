@@ -562,7 +562,7 @@ header nav{flex-wrap:wrap}
 .news-candidates.candidate-strip {
   grid-template-columns: none;
   grid-auto-flow: column;
-  grid-auto-columns: clamp(89px, 8.2vw, 112px);
+  grid-auto-columns: clamp(98px, 8.8vw, 118px);
   overflow-x: auto;
   padding: 2px 2px 7px;
   scrollbar-width: thin;
@@ -3066,9 +3066,9 @@ body.modal-open, body.nav-open { overflow: hidden; }
 
 .quiz-formats-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
-  max-width: 920px;
+  max-width: 1120px;
 }
 .quiz-format-card {
   display: flex;
@@ -5690,6 +5690,26 @@ html[data-theme="dark"] .support-badge-rallied {
   border-color: #dfc084 !important;
   background: #fffcf5 !important;
 }
+.news-person .status-chip {
+  margin: 0 auto;
+  padding: 2px 5px;
+  font-size: .56rem;
+  letter-spacing: 0;
+  line-height: 1.15;
+  max-width: calc(100% - 4px);
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.news-person .status-chip::before {
+  width: 4px;
+  height: 4px;
+}
+.news-person.is-withdrawn,
+.news-person.is-pending-vote {
+  min-width: 0;
+  overflow: hidden;
+  padding: 9px 4px 8px;
+}
 .status-chip-pending {
   background: #b86a08;
   color: #fff;
@@ -5855,4 +5875,30 @@ html[data-theme="dark"] .legal-section a {
 html[data-theme="dark"] .legal-section code {
   background: #1a2f27;
   color: #9beac7;
+}
+
+/* Questionnaire original 20 / 50 / 100 — contexte & toggle retirés */
+.quiz-question-context {
+  margin: -6px 0 18px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: #f3f8f5;
+  border-left: 3px solid #2a7b5f;
+  font-size: .86rem;
+  line-height: 1.5;
+  color: #466057;
+}
+.quiz-withdrawn-toggle {
+  margin-top: 8px;
+  display: inline-flex;
+}
+@media (max-width: 960px) {
+  .quiz-formats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+html[data-theme="dark"] .quiz-question-context {
+  background: #172721;
+  border-left-color: #48a37f;
+  color: #b5cdc3;
 }

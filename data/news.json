@@ -1,6 +1,169 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "articles": [
+    {
+      "id": "nouvelobs-sondage-odoxa-lisnard-lepen-philippe-20261208",
+      "people": [
+        "lisnard",
+        "lepen",
+        "melenchon",
+        "philippe",
+        "glucksmann"
+      ],
+      "media": "nouvelobs",
+      "date": "2026-12-08",
+      "format": "Article",
+      "title": "Sondage Odoxa : David Lisnard crédité de 17,5 % au premier tour et donné gagnant face à Marine Le Pen au second",
+      "summary": "Le Nouvel Obs publie les résultats de l’enquête Odoxa réalisée les 2 et 3 décembre avec Public Sénat et la presse régionale : Marine Le Pen reste en tête au premier tour (30,5 %) devant Jean-Luc Mélenchon (19,5 %) et David Lisnard (17,5 %), qui devancerait Édouard Philippe (9 %) et l’emporterait 53 % contre 47 % au second tour face à la candidate du RN.",
+      "url": "https://www.nouvelobs.com/politique/20261208.OBS172070/presidentielle-2027-selon-notre-sondage-exclusif-lisnard-depasserait-le-pen-au-second-tour.html"
+    },
+    {
+      "id": "ps-retailleau-recours-dates-presidentielle-20261208",
+      "people": [
+        "retailleau"
+      ],
+      "media": "ps",
+      "date": "2026-12-08",
+      "format": "Interview",
+      "title": "Bruno Retailleau saisit le Conseil constitutionnel pour contester la date du second tour le 2 mai 2027",
+      "summary": "Public Sénat rapporte que le candidat des Républicains Bruno Retailleau a déposé un recours devant le Conseil constitutionnel contre la tenue du second tour le dimanche 2 mai 2027, au lendemain des manifestations du 1er mai, invoquant un risque pour la sincérité du scrutin.",
+      "url": "https://www.publicsenat.fr/actualites/politique/atteinte-grave-a-la-sincerite-du-scrutin-bruno-retailleau-souhaite-modifier-les-dates-de-lelection-presidentielle"
+    },
+    {
+      "id": "bfmtv-kasbarian-ralliement-lisnard-attal-20261208",
+      "people": [
+        "lisnard",
+        "attal"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-08",
+      "format": "Vidéo",
+      "title": "L’ancien ministre Guillaume Kasbarian quitte Renaissance et explique son ralliement à David Lisnard",
+      "summary": "Dans un entretien vidéo sur BFMTV, le député et ancien ministre du Logement Guillaume Kasbarian, jusque-là proche de Gabriel Attal, justifie son départ de Renaissance et son soutien à la candidature de David Lisnard au nom d’une « cohérence idéologique ».",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-il-y-a-une-coherence-ideologique-l-ancien-ministre-macroniste-guillaume-kasbarian-explique-pourquoi-il-rejoint-la-campagne-de-david-lisnard_VN-202612080735.html"
+    },
+    {
+      "id": "cnews-philippe-ligne-depart-fin-fevrier-20261208",
+      "people": [
+        "philippe"
+      ],
+      "media": "cnews",
+      "date": "2026-12-08",
+      "format": "Interview",
+      "title": "Édouard Philippe fixe à « fin février » l’échéance pour trancher sur la ligne de départ à droite et au centre",
+      "summary": "CNews relaie les déclarations d’Édouard Philippe sur RTL mardi 8 décembre : confronté au recul de ses intentions de vote dans les sondages, le candidat d’Horizons estime qu’il faudra décider à « la fin du mois de février » qui représentera le bloc central et la droite au premier tour.",
+      "url": "https://www.cnews.fr/france/2026-12-08/presidentielle-2027-il-faudra-decider-fin-fevrier-qui-sera-sur-la-ligne-de-depart"
+    },
+    {
+      "id": "info-philippe-c-a-vous-bilan-macron-20261208",
+      "people": [
+        "philippe"
+      ],
+      "media": "info",
+      "date": "2026-12-08",
+      "format": "Interview",
+      "title": "Sur France 5, Édouard Philippe critique « l’instabilité ministérielle » et « l’immobilisme » du second quinquennat",
+      "summary": "franceinfo rapporte l’intervention d’Édouard Philippe dans « C à vous » sur France 5, au cours de laquelle le candidat d’Horizons revient sur son soutien de 2022 à Emmanuel Macron et déplore l’incapacité de la France à ramener son déficit public sous les 5 % du PIB.",
+      "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-il-faut-un-seul-candidat-de-la-droite-et-du-centre-plaide-de-nouveau-bruno-retailleau_8319501.html"
+    },
+    {
+      "id": "bfmtv-vrai-faux-melenchon-sedition-knafo-20261208",
+      "people": [
+        "melenchon"
+      ],
+      "media": "bfmtv",
+      "date": "2026-12-08",
+      "format": "Vérification",
+      "title": "Vrai ou Faux : Jean-Luc Mélenchon a-t-il été condamné pour « sédition », comme l’affirme Sarah Knafo ?",
+      "summary": "BFMTV vérifie l’affirmation de l’eurodéputée Reconquête Sarah Knafo selon laquelle Jean-Luc Mélenchon aurait été condamné pour « sédition » : le leader de LFI a bien été condamné en 2019 pour rébellion et provocation, mais jamais pour sédition, terme absent du Code pénal.",
+      "url": "https://www.bfmtv.com/politique/elections/presidentielle/vrai-faux-jean-luc-melenchon-a-t-il-ete-condamne-pour-sedition-comme-l-affirme-sarah-knafo_AN-202612080699.html"
+    },
+    {
+      "id": "mediapart-glucksmann-ps-melenchon-lepen-20261208",
+      "people": [
+        "glucksmann",
+        "melenchon",
+        "lepen"
+      ],
+      "media": "mediapart",
+      "date": "2026-12-08",
+      "format": "Article",
+      "title": "« Fureur contre fureur » : la formule de Raphaël Glucksmann sur LFI et le RN suscite des tensions jusqu’au PS",
+      "summary": "Mediapart relate les réactions critiques provoquées jusque dans les rangs socialistes par le discours de Raphaël Glucksmann renvoyant dos à dos La France insoumise et le Rassemblement national, le premier secrétaire du PS Olivier Faure mettant en garde contre une « banalisation ».",
+      "url": "https://www.mediapart.fr/journal/politique/081226/le-pen-contre-melenchon-fureur-contre-fureur-glucksmann-choque-jusqu-au-ps"
+    },
+    {
+      "id": "libe-melenchon-lfi-reunion-privas-programme-20261208",
+      "people": [
+        "melenchon"
+      ],
+      "media": "libe",
+      "date": "2026-12-08",
+      "format": "Article",
+      "title": "Campagne de LFI : en Ardèche, les réunions publiques mettent l’accent sur L’Avenir en commun",
+      "summary": "Libération rend compte de la tournée départementale de La France insoumise à Privas, organisée autour de figures du mouvement en l’absence de Jean-Luc Mélenchon et centrée sur la présentation du programme L’Avenir en commun.",
+      "url": "https://www.liberation.fr/politique/elections/meeting-de-lfi-a-privas-les-electeurs-de-melenchon-viennent-pour-le-programme-rien-que-le-programme-20261208_3BGAABHVGFA53PXVSRH6ESJ4QU/"
+    },
+    {
+      "id": "lm-lepen-ambassadeur-ukraine-aide-defense-20261208",
+      "people": [
+        "lepen"
+      ],
+      "media": "lm",
+      "date": "2026-12-08",
+      "format": "Article",
+      "title": "L’ambassadeur d’Ukraine tente de convaincre Marine Le Pen de maintenir le soutien militaire à Kiev",
+      "summary": "Le Monde révèle que l’ambassadeur d’Ukraine en France Vadym Omelchenko a rencontré Marine Le Pen le 16 novembre pour défendre l’intérêt industriel français de l’aide à Kiev, alors que la candidate du RN propose d’interrompre ce financement six mois après son éventuelle élection.",
+      "url": "https://www.lemonde.fr/international/article/2026/12/08/quand-l-ambassadeur-d-ukraine-en-france-tente-de-convaincre-marine-le-pen-de-revoir-sa-position-sur-l-aide-a-son-pays_6819538_3210.html"
+    },
+    {
+      "id": "libe-lepen-livret-sante-votes-rn-20261208",
+      "people": [
+        "lepen"
+      ],
+      "media": "libe",
+      "date": "2026-12-08",
+      "format": "Article",
+      "title": "2027 : le projet de « livret santé » de Marine Le Pen confronté aux votes des députés RN",
+      "summary": "Libération examine un document préparatoire du livret santé de Marine Le Pen comportant un important volet de prévention, en soulignant les divergences avec les votes des députés du Rassemblement national à l’Assemblée sur les textes liés à la santé publique.",
+      "url": "https://www.liberation.fr/politique/elections/2027-le-livret-sante-de-marine-le-pen-vient-contredire-les-votes-des-deputes-rn-20261208_ANZZLNZ7GNGPLHS7YIK4ZXYSHQ/"
+    },
+    {
+      "id": "lf-lepen-budget-retraites-rn-20261208",
+      "people": [
+        "lepen"
+      ],
+      "media": "lf",
+      "date": "2026-12-08",
+      "format": "Article",
+      "title": "Budget 2027 : le RN accentue la pression sur les retraites sans déclencher la censure",
+      "summary": "Le Figaro décrypte la stratégie de Marine Le Pen et des députés du Rassemblement national autour du budget 2027 : le parti exclut de provoquer la chute du gouvernement à quelques mois de la présidentielle tout en cherchant à obtenir des concessions sur les retraites.",
+      "url": "https://www.lefigaro.fr/politique/budget-2027-le-jeu-du-rn-qui-fait-monter-la-pression-pour-obtenir-des-concessions-sur-les-retraites-20261208"
+    },
+    {
+      "id": "franceinter-lepen-rome-meloni-alliances-20261208",
+      "people": [
+        "lepen"
+      ],
+      "media": "franceinter",
+      "date": "2026-12-08",
+      "format": "Interview",
+      "title": "Le petit carnet de campagne : la stratégie d’alliances européennes de Marine Le Pen après Rome",
+      "summary": "Dans sa chronique matinale sur France Inter, la rédaction revient sur le déplacement de Marine Le Pen à Rome à l’invitation de Giorgia Meloni et sur sa recherche de partenaires européens dans la perspective de 2027.",
+      "url": "https://www.radiofrance.fr/franceinter/podcasts/le-petit-carnet-de-campagne/petits-carnets-de-campagne-du-mardi-08-decembre-2026-5631805"
+    },
+    {
+      "id": "rmc-dupont-aignan-maisons-un-euro-20261208",
+      "people": [
+        "nicolas-dupont-aignan"
+      ],
+      "media": "rmc",
+      "date": "2026-12-08",
+      "format": "Interview",
+      "title": "Nicolas Dupont-Aignan propose un dispositif national de maisons à 1 euro pour les zones en déclin",
+      "summary": "RMC analyse la proposition du candidat de Debout la France Nicolas Dupont-Aignan visant à aider les communes à acquérir des logements abandonnés pour les céder à 1 euro sous condition de rénovation pendant dix ans, tout en relevant l’absence de chiffrage du coût global.",
+      "url": "https://rmc.bfmtv.com/actualites/politique/presidentielle-nicolas-dupont-aignan-veut-generaliser-les-maisons-a-1-euro-sans-chiffrer-le-cout-du-dispositif_AV-202612080563.html"
+    },
     {
       "id": "lcp-grand-oral-app-huit-candidats-20261207",
       "people": [
@@ -2140,7 +2303,7 @@
       "id": "lcp-20261121-ruffin-retrait",
       "date": "2026-11-21",
       "media": "lcp",
-      "format": "article",
+      "format": "Article",
       "title": "François Ruffin se retire de la présidentielle 2027 sans soutenir aucun candidat de gauche",
       "summary": "Réuni en Parlement avec son mouvement Debout !, le député de la Somme acte l’échec de son projet de primaire commune et annonce son retrait de la course à l’Élysée.",
       "url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de",
