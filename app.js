@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'lot14-partis-2027';
+const DATA_VERSION = 'lot15-propositions-p1-p2-2027';
 const tabs = new Set(['home', 'explore', 'faq', 'candidats', 'partis', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];

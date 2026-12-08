@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "profilesChecked": "2026-12-07",
   "roster": {
     "checked": "2026-12-07",
@@ -21,7 +21,7 @@
       "party": "Nouvelle Énergie",
       "initials": "DL",
       "color": "#40617b",
-      "note": "Programme de Nouvelle Énergie : premières mesures indexées.",
+      "note": "Programme Nouvelle Énergie 2027 : 18 propositions sourcées couvrant les 13 thématiques.",
       "candidacy": {
         "status": "declared",
         "date": "2026-03-31",
@@ -41,7 +41,7 @@
       "party": "La France insoumise",
       "initials": "JM",
       "color": "#9d4b47",
-      "note": "L’Avenir en commun 2027 : sélection initiale de mesures.",
+      "note": "L’Avenir en commun 2027 : 21 propositions sourcées couvrant les 13 thématiques.",
       "candidacy": {
         "status": "declared",
         "date": "2026-05-03",
@@ -61,7 +61,7 @@
       "party": "Rassemblement national",
       "initials": "ML",
       "color": "#344d78",
-      "note": "Une annonce fiscale recensée. Aucun programme complet indexé ici.",
+      "note": "Projet Rassemblement national & déclarations 2026 : 19 propositions sourcées couvrant les 13 thématiques.",
       "candidacy": {
         "status": "declared",
         "date": "2026-07-07",
@@ -81,7 +81,7 @@
       "party": "Renaissance",
       "initials": "GA",
       "color": "#8a6841",
-      "note": "Premières orientations sur l’éducation recensées dans un entretien.",
+      "note": "Programme de campagne & chantiers capitaux (Renaissance) : 16 propositions sourcées couvrant les 13 thématiques.",
       "candidacy": {
         "status": "declared",
         "date": "2026-05-22",
@@ -101,7 +101,7 @@
       "party": "Horizons",
       "initials": "EP",
       "color": "#397b7c",
-      "note": "Programme publié progressivement : sélection de mesures.",
+      "note": "Programme Avec Édouard (Horizons) : 19 propositions sourcées couvrant les 13 thématiques.",
       "candidacy": {
         "status": "declared",
         "date": "2024-09-03",
@@ -121,7 +121,7 @@
       "party": "Sans étiquette",
       "initials": "TR",
       "color": "#725789",
-      "note": "Première orientation sur les retraites. Programme détaillé non indexé.",
+      "note": "Démarche « La France qu’on veut » (automne 2026) : premières orientations publiques recensées, programme détaillé en cours de structuration.",
       "candidacy": {
         "status": "declared",
         "date": "2026-11-09",
@@ -141,7 +141,7 @@
       "party": "Place publique",
       "initials": "RG",
       "color": "#a44f73",
-      "note": "Première sélection du livret de campagne Révolution écologique, présenté avec Yannick Jadot le 9 novembre 2026. Programme non exhaustif.",
+      "note": "Livrets de campagne & Place publique : 19 propositions sourcées couvrant les 13 thématiques.",
       "candidacy": {
         "status": "nominated",
         "date": "2026-10-11",
@@ -161,7 +161,7 @@
       "party": "Les Républicains",
       "initials": "BR",
       "color": "#365b96",
-      "note": "Sélection du livret collectif LR Le travail gagnant, préfacé par Bruno Retailleau. Socle de son parti, distinct d’un programme présidentiel personnel complet.",
+      "note": "Projet Avec Retailleau & livrets Les Républicains : 20 propositions sourcées couvrant les 13 thématiques.",
       "candidacy": {
         "status": "nominated",
         "date": "2026-04-19",
@@ -217,7 +217,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Nathalie_Arthaud_%28LO%29_19-05-2024_%28cropped2%29.jpg/500px-Nathalie_Arthaud_%28LO%29_19-05-2024_%28cropped2%29.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Dépliant de campagne 2027 (Lutte ouvrière) : 8 propositions sourcées."
     },
     {
       "id": "francois-asselineau",
@@ -236,7 +237,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/500px-Fran%C3%A7ois_ASSELINEAU.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Principes & programme UPR : 8 propositions sourcées."
     },
     {
       "id": "delphine-batho",
@@ -255,7 +257,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Delphine_Batho_%28cropped-2%29.png/500px-Delphine_Batho_%28cropped-2%29.png"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Projet Génération Écologie : 9 propositions sourcées."
     },
     {
       "id": "olivier-becht",
@@ -293,7 +296,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/500px-Xavier_Bertrand_-_2025_%28cropped%29.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Projet Nous France & déclarations publiques : 10 propositions sourcées."
     },
     {
       "id": "karim-bouamrane",
@@ -354,7 +358,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/500px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Lettre aux Français & La Convention : 9 propositions sourcées."
     },
     {
       "id": "dominique-de-villepin",
@@ -373,7 +378,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg/500px-Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Projet « Réussir à nouveau » (La France humaniste) : 15 propositions sourcées."
     },
     {
       "id": "nicolas-dupont-aignan",
@@ -574,7 +580,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2022-04-16_16-49-26_MAM-Paris_02.jpg/500px-2022-04-16_16-49-26_MAM-Paris_02.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Grandes orientations Les Patriotes : 10 propositions sourcées."
     },
     {
       "id": "gilles-platret",
@@ -612,7 +619,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/500px-Natacha_Polony_Cannes_2015.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Mouvement Nous sommes la France & entretiens 2026 : 11 propositions sourcées."
     },
     {
       "id": "fabien-roussel",
@@ -631,7 +639,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/500px-Roussel_Fabien_1.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Pacte national pour l’avenir de la France (PCF) & déclarations 2026 : 14 propositions sourcées."
     },
     {
       "id": "eric-zemmour",
@@ -650,7 +659,8 @@
       "photo": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/500px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg"
       },
-      "affiliationLabel": null
+      "affiliationLabel": null,
+      "note": "Orientations Reconquête ! & déclarations de campagne 2026 : 11 propositions sourcées."
     },
     {
       "id": "francois-ruffin",
@@ -1370,6 +1380,27 @@
       "date": "2026-06-01",
       "url": "https://francoisruffin.fr/category/a-lassemblee/propose/",
       "context": "Propositions portées à l’Assemblée nationale et en campagne"
+    },
+    "lfiProgramme27": {
+      "label": "L’Avenir en commun 2027 · Programme officiel",
+      "url": "https://melenchon2027.fr/",
+      "type": "Programme officiel",
+      "date": "2026-11-01",
+      "dateLabel": "2026"
+    },
+    "reconqueteSite": {
+      "label": "Reconquête ! · Projet & orientations 2027",
+      "url": "https://www.parti-reconquete.fr/",
+      "type": "Programme du parti",
+      "date": "2026-10-01",
+      "dateLabel": "2026"
+    },
+    "polonySite": {
+      "label": "Natacha Polony · Nous sommes la France",
+      "url": "https://www.natachapolony.fr/",
+      "type": "Programme officiel",
+      "date": "2026-10-01",
+      "dateLabel": "2026"
     }
   },
   "proposals": [
@@ -4173,6 +4204,501 @@
       "detail": "Revaloriser les carrières soignantes, médico-sociales et éducatives et renforcer les moyens des services publics de proximité dans les territoires ruraux et périurbains.",
       "source": "ruffinAssemblee26",
       "checked": "2026-12-07"
+    },
+    {
+      "id": "p-jlm-retraite-60",
+      "candidate": "melenchon",
+      "theme": "retraites",
+      "title": "Abroger la réforme des retraites et rétablir le droit à la retraite à 60 ans",
+      "detail": "Retour en deux étapes à l’âge légal de 60 ans à taux plein pour 40 annuités, suppression de la décote et revalorisation des pensions complètes au niveau du SMIC.",
+      "source": "lfiProgramme27",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-jlm-smic-1600",
+      "candidate": "melenchon",
+      "theme": "retraites",
+      "title": "Porter le SMIC net à 1 600 € et bloquer les prix de première nécessité",
+      "detail": "Revalorisation immédiate du salaire minimum, conférence salariale sur les grilles et blocage par décret des prix des biens essentiels.",
+      "source": "lfiProgramme27",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-jlm-logement-200k",
+      "candidate": "melenchon",
+      "theme": "logement",
+      "title": "Construire 200 000 logements publics par an et encadrer les loyers",
+      "detail": "Plan quinquennal de construction écologique, encadrement obligatoire des loyers en zone tendue et interdiction des expulsions sans relogement.",
+      "source": "lfiProgramme27",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-jlm-europe-traites",
+      "candidate": "melenchon",
+      "theme": "europe",
+      "title": "Renégocier les traités européens et assumer la désobéissance aux règles d’austérité",
+      "detail": "Sortie des règles budgétaires d’austérité et du marché européen libéralisé de l’électricité au profit de coopérations sociales et écologiques.",
+      "source": "ukraineLfi",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-mlp-sante-deserts",
+      "candidate": "lepen",
+      "theme": "sante",
+      "title": "Incitations contre les déserts médicaux, soutien à l’hôpital et suppression de l’AME",
+      "detail": "Mesures incitatives pour l’installation de médecins en zones sous-dotées, moyens accrus pour les urgences hospitalières et remplacement de l’AME par une aide d’urgence vitale.",
+      "source": "rnSouverainete",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-mlp-institutions-ref",
+      "candidate": "lepen",
+      "theme": "institutions",
+      "title": "Instaurer la proportionnelle aux législatives et élargir le recours au référendum",
+      "detail": "Scrutin proportionnel avec prime majoritaire à l’Assemblée nationale, référendums sur l’immigration et les grands choix régaliens, et primauté de la Constitution.",
+      "source": "rnSouverainete",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ep-institutions-etat",
+      "candidate": "philippe",
+      "theme": "institutions",
+      "title": "Réformer l’État, simplifier les normes et instaurer des règles budgétaires strictes",
+      "detail": "Réduction du périmètre administratif central, clarification des compétences locales en faveur des maires et trajectoire contraignante de redressement des comptes publics.",
+      "source": "ph",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ep-europe-souverainete",
+      "candidate": "philippe",
+      "theme": "europe",
+      "title": "Bâtir une Europe souveraine axée sur les frontières et la défense commune",
+      "detail": "Approche intergouvernementale privilégiant la protection des frontières extérieures, la compétitivité industrielle et la massification des armées européennes.",
+      "source": "philippeDefenseActuel",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ga-sante-medecins",
+      "candidate": "attal",
+      "theme": "sante",
+      "title": "Former jusqu’à 20 000 médecins, taxe lapin et délégation de tâches sans coercition",
+      "detail": "Refus d’imposer par la contrainte le lieu d’installation : incitations à la permanence des soins, élargissement des actes aux infirmiers/pharmaciens et assistants médicaux IA.",
+      "source": "gaCampagne",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ga-institutions-coalition",
+      "candidate": "attal",
+      "theme": "institutions",
+      "title": "Rénover la pratique du pouvoir par des coalitions et la simplification administrative",
+      "detail": "Partage accru du pouvoir législatif, association des forces modérées et des territoires, et création de zones franches d’innovation administrative.",
+      "source": "gaCampagne",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-br-institutions-ref",
+      "candidate": "retailleau",
+      "theme": "institutions",
+      "title": "Élargir le champ du référendum à toute la matière législative",
+      "detail": "Permettre aux Français de trancher directement sur les sujets régaliens majeurs (immigration, sécurité, justice) et restaurer l’autorité de l’État.",
+      "source": "brFaq",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-br-europe-constitution",
+      "candidate": "retailleau",
+      "theme": "europe",
+      "title": "Garantir la primauté de la Constitution française sur les normes européennes",
+      "detail": "Empêcher l’application de directives ou jurisprudences européennes contredisant l’identité constitutionnelle française et renforcer le contrôle du Conseil constitutionnel.",
+      "source": "brFaq",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-rg-sante-hopital",
+      "candidate": "glucksmann",
+      "theme": "sante",
+      "title": "Réinvestir dans l’hôpital public, la prévention et les conditions des soignants",
+      "detail": "Plan pluriannuel de renforcement des services publics de santé, lutte contre les déserts médicaux et guichets uniques jeunesse intégrant accès aux soins.",
+      "source": "rgRetraite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-rg-institutions-demo",
+      "candidate": "glucksmann",
+      "theme": "institutions",
+      "title": "Renouveler les institutions par la participation citoyenne et la probité",
+      "detail": "Renforcement des pouvoirs du Parlement, règles strictes d’éthique publique et protection de la démocratie contre les ingérences étrangères.",
+      "source": "ppSouverainete",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-dl-ecologie-marche",
+      "candidate": "lisnard",
+      "theme": "ecologie",
+      "title": "Économie écologique de marché : investir dans le nucléaire et remplacer le principe de précaution",
+      "detail": "Substitution du principe de responsabilité au principe de précaution, fin des subventions dérogatoires aux renouvelables et soutien massif à l’innovation nucléaire.",
+      "source": "lisnard",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-dl-logement-dpe",
+      "candidate": "lisnard",
+      "theme": "logement",
+      "title": "Supprimer le DPE et lever les blocages des lois SRU et ZAN pour relancer la construction",
+      "detail": "Choc d’offre libéral pour le logement : abrogation du diagnostic de performance énergétique contraignant et mobilisation des zones commerciales déjà artificialisées.",
+      "source": "lisnard",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ez-retraite-62",
+      "candidate": "eric-zemmour",
+      "theme": "retraites",
+      "title": "Maintenir l’âge légal de départ à la retraite à 62 ans",
+      "detail": "Opposition aux nouveaux reculs de l’âge légal et soutien à la liberté d’épargne retraite complémentaire.",
+      "source": "reconqueteSite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ez-sante-retraites",
+      "candidate": "eric-zemmour",
+      "theme": "sante",
+      "title": "Exonérer d’impôt sur le revenu les médecins retraités qui reprennent une activité",
+      "detail": "Mesure incitative immédiate en cabinet, hôpital ou dispensaire afin de résorber les déserts médicaux sans contrainte d’installation.",
+      "source": "reconqueteSite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ez-institutions-agences",
+      "candidate": "eric-zemmour",
+      "theme": "institutions",
+      "title": "Supprimer les agences publiques jugées superflues (CESE, Arcom) et recourir au référendum",
+      "detail": "Réduction drastique des autorités administratives indépendantes et référendum dès le début du mandat sur la politique migratoire.",
+      "source": "zemmourBfM26",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-ez-logement-choc",
+      "candidate": "eric-zemmour",
+      "theme": "logement",
+      "title": "Alléger les normes et la fiscalité immobilière pour relancer la construction",
+      "detail": "Suppression des contraintes réglementaires jugées excessives sur les propriétaires bailleurs et soutien à l’accession à la propriété.",
+      "source": "reconqueteSite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fr-sante-deserts",
+      "candidate": "fabien-roussel",
+      "theme": "sante",
+      "title": "Réguler l’installation des médecins et créer des centres de santé publics",
+      "detail": "Plan de recrutement massif à l’hôpital public, régulation des installations en zones sur-dotées et maillage territorial de centres pluridisciplinaires.",
+      "source": "pcfPacte",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fr-logement-social",
+      "candidate": "fabien-roussel",
+      "theme": "logement",
+      "title": "Relancer massivement le logement social et encadrer strictement les loyers",
+      "detail": "Lutte contre la spéculation immobilière et aides renforcées pour rénover les passoires énergétiques des ménages modestes.",
+      "source": "pcfPacte",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fr-defense-indep",
+      "candidate": "fabien-roussel",
+      "theme": "defense",
+      "title": "Défendre l’indépendance militaire française et la dissuasion nucléaire hors tutelle OTAN",
+      "detail": "Refus d’une armée européenne fédérale intégrée à l’OTAN et valorisation des moyens et statuts de l’armée nationale.",
+      "source": "pcfPacte",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fr-immigration-travail",
+      "candidate": "fabien-roussel",
+      "theme": "immigration",
+      "title": "Régulariser les travailleurs sans-papiers intégrés et investir dans le codéveloppement",
+      "detail": "Régularisation par le travail dans les métiers en tension, lutte contre les réseaux de passeurs et coopération équilibrée avec les pays d’origine.",
+      "source": "pcfPacte",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-dv-sante-hopital",
+      "candidate": "dominique-de-villepin",
+      "theme": "sante",
+      "title": "Décentraliser la gestion hospitalière et revaloriser les métiers du soin",
+      "detail": "Redonner du pouvoir de décision aux soignants de terrain et enrayer la crise des vocations dans le service public hospitalier.",
+      "source": "villepinInstitutions",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-dv-retraites-travail",
+      "candidate": "dominique-de-villepin",
+      "theme": "retraites",
+      "title": "Financer les retraites par la revalorisation du travail et la productivité",
+      "detail": "Recherche d’un équilibre pérenne fondé sur la hausse des salaires et l’emploi plutôt que sur le seul levier du recul de l’âge légal.",
+      "source": "villepinEconomy",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-dv-defense-smv",
+      "candidate": "dominique-de-villepin",
+      "theme": "defense",
+      "title": "Porter le Service militaire volontaire à 5 000 places et renforcer les réserves",
+      "detail": "Renforcement du lien Armée-Nation, montée en puissance des réserves opérationnelles et autonomie stratégique européenne.",
+      "source": "villepinInstitutions",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-dv-immigration-humaniste",
+      "candidate": "dominique-de-villepin",
+      "theme": "immigration",
+      "title": "Allier maîtrise des frontières extérieures, intégration exigeante et partenariat avec le Sud",
+      "detail": "Politique migratoire humaniste mais maîtrisée, couplée à une diplomatie de codéveloppement en Afrique et Méditerranée.",
+      "source": "villepinInstitutions",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-np-education-ecole",
+      "candidate": "natacha-polony",
+      "theme": "education",
+      "title": "Refonder l’école républicaine autour des savoirs fondamentaux et du statut des professeurs",
+      "detail": "Retour strict à la lecture, l’écriture et au calcul, revalorisation salariale et morale des enseignants et fin de la baisse d’exigence scolaire.",
+      "source": "polonySite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-np-sante-independance",
+      "candidate": "natacha-polony",
+      "theme": "sante",
+      "title": "Garantir l’indépendance pharmaceutique et réinvestir dans l’hôpital public",
+      "detail": "Relocalisation des productions de médicaments essentiels et défense du service public de santé face aux logiques comptables.",
+      "source": "polonySite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-np-securite-justice",
+      "candidate": "natacha-polony",
+      "theme": "securite",
+      "title": "Rétablir l’autorité républicaine et doter la justice et les prisons de moyens réels",
+      "detail": "Réhabilitation complète de la chaîne pénale afin d’assurer des jugements rapides et une exécution effective des peines.",
+      "source": "polonySite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-np-institutions-ref",
+      "candidate": "natacha-polony",
+      "theme": "institutions",
+      "title": "Recourir régulièrement au référendum et défendre la souveraineté démocratique",
+      "detail": "Consultation directe des citoyens sur les grands choix nationaux et remise en cause des règles européennes affaiblissant les services publics.",
+      "source": "polonySite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-xb-sante-deserts",
+      "candidate": "xavier-bertrand",
+      "theme": "sante",
+      "title": "Lutter contre les déserts médicaux par la permanence des soins et la télémédecine",
+      "detail": "Responsabilisation territoriale des professionnels de santé, allègement administratif à l’hôpital public et déploiement de la télémédecine.",
+      "source": "nousFranceVision",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-xb-retraites-penibilite",
+      "candidate": "xavier-bertrand",
+      "theme": "retraites",
+      "title": "Revaloriser les petites pensions et mieux reconnaître la pénibilité et les carrières longues",
+      "detail": "Équilibre démographique des retraites conjugué à une solidarité renforcée pour ceux qui ont commencé tôt ou exercé des métiers pénibles.",
+      "source": "nousFranceVision",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-xb-logement-acces",
+      "candidate": "xavier-bertrand",
+      "theme": "logement",
+      "title": "Simplifier les normes de construction et soutenir les primo-accédants",
+      "detail": "Relance de l’offre immobilière dans les territoires et recentrage pragmatique des aides à la rénovation thermique.",
+      "source": "nousFranceVision",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-xb-defense-lpm",
+      "candidate": "xavier-bertrand",
+      "theme": "defense",
+      "title": "Respecter les lois de programmation militaire et soutenir l’industrie de défense",
+      "detail": "Renforcement des capacités militaires françaises et de la base industrielle de défense face aux menaces stratégiques.",
+      "source": "nousFranceAutorite",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-bc-retraites-seniors",
+      "candidate": "bernard-cazeneuve",
+      "theme": "retraites",
+      "title": "Assurer l’équilibre des retraites par l’emploi des seniors et le dialogue social",
+      "detail": "Approche réformiste conciliant sérieux budgétaire, justice redistributive et concertation avec les partenaires sociaux.",
+      "source": "cazeneuveCampagne",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-bc-logement-intermediaire",
+      "candidate": "bernard-cazeneuve",
+      "theme": "logement",
+      "title": "Soutenir la construction de logements intermédiaires et la rénovation énergétique",
+      "detail": "Impulsion conjointe d’investissements publics et privés pour répondre à la crise du logement et améliorer la performance thermique.",
+      "source": "cazeneuveCampagne",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-bc-defense-reserve",
+      "candidate": "bernard-cazeneuve",
+      "theme": "defense",
+      "title": "Élargir la réserve citoyenne et renforcer une défense européenne autonome",
+      "detail": "Effort de défense accru articulé avec l’Alliance atlantique et valorisation de l’engagement citoyen dans les réserves.",
+      "source": "cazeneuveCampagne",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-bc-immigration-maitrise",
+      "candidate": "bernard-cazeneuve",
+      "theme": "immigration",
+      "title": "Maîtriser les flux migratoires et exiger une intégration républicaine par la langue et l’emploi",
+      "detail": "Fermeté sur l’exécution des reconduites à la frontière couplée à un parcours d’intégration exigeant pour les personnes autorisées à séjourner.",
+      "source": "cazeneuveCampagne",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-tr-education-jeunesse",
+      "candidate": "riner",
+      "theme": "education",
+      "title": "Faire de l’éducation et de l’accompagnement de la jeunesse une priorité nationale",
+      "detail": "Orientation annoncée lors du lancement de sa démarche « La France qu’on veut » en faveur de l’école, du sport et de l’égalité des chances.",
+      "source": "rinerPriorites26",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-tr-securite-quotidien",
+      "candidate": "riner",
+      "theme": "securite",
+      "title": "Répondre à l’insécurité du quotidien et renforcer la cohésion nationale",
+      "detail": "Engagement affiché en faveur de l’ordre républicain et du rassemblement au-delà des clivages gauche-droite.",
+      "source": "rinerPriorites26",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-na-sante-hopital",
+      "candidate": "nathalie-arthaud",
+      "theme": "sante",
+      "title": "Mettre fin à la rentabilité à l’hôpital et embaucher massivement des soignants",
+      "detail": "Réouverture des lits fermés et revalorisation des salaires financées par la réquisition des profits des grands groupes.",
+      "source": "loCampagne2027",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-na-logement-requisition",
+      "candidate": "nathalie-arthaud",
+      "theme": "logement",
+      "title": "Réquisitionner les logements vacants et construire massivement des logements publics",
+      "detail": "Garantie d’un logement décent pour chaque travailleur et plafonnement strict des loyers.",
+      "source": "loCampagne2027",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-na-securite-sociale",
+      "candidate": "nathalie-arthaud",
+      "theme": "securite",
+      "title": "Éradiquer l’insécurité sociale par l’interdiction des licenciements et le partage du travail",
+      "detail": "Répartition du travail entre tous sans baisse de salaire afin de supprimer le chômage et la précarité.",
+      "source": "loCampagne2027",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fa-eco-euro",
+      "candidate": "francois-asselineau",
+      "theme": "economie",
+      "title": "Quitter la zone euro pour restaurer la compétitivité et le pouvoir d’achat",
+      "detail": "Retour à une monnaie nationale afin d’adapter la politique monétaire à l’économie française et protéger les entreprises nationales.",
+      "source": "uprFondamentaux",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fa-retraites-souverain",
+      "candidate": "francois-asselineau",
+      "theme": "retraites",
+      "title": "Rétablir un système de retraites souverain hors des directives budgétaires de Bruxelles",
+      "detail": "Sortie des grandes orientations de politiques économiques (GOPE) européennes qui encadrent les réformes des retraites.",
+      "source": "uprFondamentaux",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fa-sante-hopital",
+      "candidate": "francois-asselineau",
+      "theme": "sante",
+      "title": "Réinvestir massivement dans l’hôpital public en s’affranchissant des critères de Maastricht",
+      "detail": "Fin des restrictions budgétaires hospitalières et revalorisation des personnels de santé.",
+      "source": "uprFondamentaux",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fa-education-niveau",
+      "candidate": "francois-asselineau",
+      "theme": "education",
+      "title": "Relever l’exigence scolaire et revaloriser le statut des enseignants",
+      "detail": "Restauration du niveau de l’instruction publique et arrêt des réformes inspirées par des standards supranationaux.",
+      "source": "uprFondamentaux",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-db-sante-climat",
+      "candidate": "delphine-batho",
+      "theme": "sante",
+      "title": "Créer une branche Sécurité sociale climat-santé et lutter contre les déserts médicaux",
+      "detail": "Hausse du budget de la santé publique, revalorisation des soignants, aides à l’installation et couverture des impacts sanitaires du changement climatique.",
+      "source": "geProjet",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-db-retraites-penibilite",
+      "candidate": "delphine-batho",
+      "theme": "retraites",
+      "title": "Refuser le recul de l’âge de départ et intégrer la santé au travail dans les retraites",
+      "detail": "Prise en compte renforcée de la pénibilité et politique globale du bien-vieillir.",
+      "source": "geProjet",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-db-education-biodiv",
+      "candidate": "delphine-batho",
+      "theme": "education",
+      "title": "Intégrer la biodiversité et l’écologie dans les programmes scolaires",
+      "detail": "Éducation au vivant dès le plus jeune âge et rénovation écologique des établissements scolaires.",
+      "source": "geProjet",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fp-retraites-abrog",
+      "candidate": "florian-philippot",
+      "theme": "retraites",
+      "title": "Abroger les réformes repoussant l’âge de départ à la retraite",
+      "detail": "Opposition aux recommandations européennes sur les régimes sociaux et défense de la répartition nationale.",
+      "source": "patriotesProjet",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fp-education-autorite",
+      "candidate": "florian-philippot",
+      "theme": "education",
+      "title": "Restaurer l’autorité des professeurs et recentrer l’école sur les fondamentaux",
+      "detail": "Rejet des directives éducatives supranationales et revalorisation de l’instruction publique.",
+      "source": "patriotesProjet",
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "p-fp-securite-frontieres",
+      "candidate": "florian-philippot",
+      "theme": "securite",
+      "title": "Rétablir les frontières nationales et appliquer une tolérance zéro face à la délinquance",
+      "detail": "Sortie de Schengen, renforcement des moyens policiers et judiciaires et protection des libertés face au contrôle numérique.",
+      "source": "patriotesProjet",
+      "checked": "2026-12-08"
     }
   ]
 }

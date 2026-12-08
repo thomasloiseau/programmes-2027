@@ -5825,7 +5825,9 @@
       },
       "socials": {
         "x": "https://x.com/NPolony"
-      }
+      },
+      "affiliationUrl": "https://www.natachapolony.fr/",
+      "affiliationLinkLabel": "Site officiel de Natacha Polony"
     },
     "fabien-roussel": {
       "photo": {
