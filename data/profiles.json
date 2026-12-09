@@ -3174,6 +3174,15 @@
           "source": {
             "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA335999",
             "label": "Assemblée nationale · Mandat"
+          },
+          "allowance": {
+            "amount": 7637.39,
+            "unit": "bruts par mois",
+            "context": "Barème de l’Assemblée nationale · 5 953,34 € nets par mois avant impôt sur le revenu.",
+            "source": {
+              "label": "Assemblée nationale · Barème des députés",
+              "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+            }
           }
         }
       ],
@@ -3373,6 +3382,15 @@
           "source": {
             "url": "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/je-suis-lucide-je-ne-suis-pas-le-favori-olivier-becht-depute-du-haut-rhin-declare-sa-candidature-a-l-election-presidentielle-3422486.html",
             "label": "France 3 Grand Est · Entretien"
+          },
+          "allowance": {
+            "amount": 7637.39,
+            "unit": "bruts par mois",
+            "context": "Barème de l’Assemblée nationale · 5 953,34 € nets par mois avant impôt sur le revenu.",
+            "source": {
+              "label": "Assemblée nationale · Barème des députés",
+              "url": "https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute"
+            }
           }
         }
       ],

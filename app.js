@@ -1,6 +1,6 @@
 'use strict';
 
-const DATA_VERSION = 'lot18-hd-avatars-2027';
+const DATA_VERSION = 'lot19-cand-content-2027';
 const CAN_USE_CLEAN_PATHS = /^https?:$/i.test(location.protocol);
 const tabs = new Set(['home', 'explore', 'faq', 'candidats', 'partis', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
@@ -799,6 +799,51 @@ function setupProfiles() {
       }
       const counter = panel.querySelector('[data-support-count]');
       if (counter) counter.textContent = `${shown} soutien${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}`;
+      return;
+    }
+    const propThemeBtn = event.target.closest('[data-cand-prop-theme]');
+    if (propThemeBtn) {
+      const targetTheme = propThemeBtn.dataset.candPropTheme;
+      const panel = $('#profilePanel');
+      for (const b of panel.querySelectorAll('[data-cand-prop-theme]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.candPropTheme === targetTheme));
+      }
+      for (const sec of panel.querySelectorAll('.profile-topic[data-prop-theme]')) {
+        sec.hidden = targetTheme !== 'all' && sec.dataset.propTheme !== targetTheme;
+      }
+      return;
+    }
+    const newsTypeBtn = event.target.closest('[data-cand-news-type]');
+    if (newsTypeBtn) {
+      const panel = $('#profilePanel');
+      for (const b of panel.querySelectorAll('[data-cand-news-type]')) {
+        b.setAttribute('aria-pressed', String(b === newsTypeBtn));
+      }
+      applyCandidateNewsFilters(panel);
+      return;
+    }
+    if (event.target.closest('[data-cand-news-reset]')) {
+      const panel = $('#profilePanel');
+      for (const b of panel.querySelectorAll('[data-cand-news-type]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.candNewsType === 'all'));
+      }
+      const searchEl = panel.querySelector('[data-cand-news-search]');
+      const mediaEl = panel.querySelector('[data-cand-news-media]');
+      const sortEl = panel.querySelector('[data-cand-news-sort]');
+      if (searchEl) searchEl.value = '';
+      if (mediaEl) mediaEl.value = 'all';
+      if (sortEl) sortEl.value = 'desc';
+      applyCandidateNewsFilters(panel);
+    }
+  });
+  profile.addEventListener('input', event => {
+    if (event.target.matches('[data-cand-news-search]')) {
+      applyCandidateNewsFilters($('#profilePanel'));
+    }
+  });
+  profile.addEventListener('change', event => {
+    if (event.target.matches('[data-cand-news-media], [data-cand-news-sort]')) {
+      applyCandidateNewsFilters($('#profilePanel'));
     }
   });
   profile.addEventListener('keydown', handleProfileTabKey);
@@ -1091,6 +1136,20 @@ function showProfile(id) {
     ? `<a class="cand-hero-photo-credit" href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer" title="Photo : ${esc(photo.author)} · ${esc(photo.license)}">PHOTO · ${esc(photo.author)} (${esc(photo.license)})</a>`
     : '';
 
+  const ralliedCount = (core?.candidates ?? []).filter(c => c.candidacy?.status === 'withdrawn' && c.candidacy?.endorsed === id).length;
+  const pastMandatesCount = getPastMandates(profile).length;
+  const tabCounts = {
+    parcours: profile.timeline?.length || 0,
+    propositions: propCount,
+    mandats: (profile.currentMandates?.length || 0) + pastMandatesCount,
+    elections: profile.presidentialHistory?.runs?.length || 0,
+    justice: profile.justice?.items?.length || 0,
+    budget: profile.budget?.length || 0,
+    soutiens: (profile.supports?.length || 0) + ralliedCount,
+    votes: profile.hasAssemblyVotes ? 0 : (profilesData.otherVotes?.[id]?.length || 0),
+    actualites: newsData ? newsData.articles.filter(a => a.people.includes(id)).length : 0
+  };
+
   const profileEl = $('#candidateProfile');
   profileEl.style.setProperty('--candidate', person.color || '#1c6449');
   profileEl.innerHTML = `
@@ -1129,7 +1188,7 @@ function showProfile(id) {
     ${showSpecialAlert ? `<div class="cand-status-alert-wrap">${renderCandidacy(person.candidacy)}</div>` : ''}
     <div class="profile-workspace profile-workspace-full">
       <div class="profile-tabs" role="tablist" aria-label="Rubriques de la fiche candidat">
-        ${profileTabs.map(([tab, label]) => `<button type="button" role="tab" id="profile-tab-${tab}" aria-controls="profilePanel" aria-selected="false" tabindex="-1" data-profile-tab="${tab}">${label}</button>`).join('')}
+        ${profileTabs.map(([tab, label]) => `<button type="button" role="tab" id="profile-tab-${tab}" aria-controls="profilePanel" aria-selected="false" tabindex="-1" data-profile-tab="${tab}"><span>${label}</span>${tabCounts[tab] ? `<em class="profile-tab-count">${tabCounts[tab]}</em>` : ''}</button>`).join('')}
       </div>
       <section id="profilePanel" class="profile-career profile-panel" role="tabpanel" tabindex="0"></section>
     </div>`;
@@ -1166,53 +1225,286 @@ function handleProfileTabKey(event) {
 
 function renderProfileCareer(person, profile) {
   const { bio, timeline = [], careerPeriods } = profile;
-  return `${careerPeriods ? renderCareerChart(careerPeriods, profilesData.profilesChecked ?? core.profilesChecked) : ''}
-    <h4>Parcours professionnel et politique</h4>
-    ${bio ? `<div class="profile-biography"><p>${esc(bio.text)}</p>${profileLink(bio.source.url, bio.source.label)}</div>` : ''}
-    ${timeline.length ? `<ol class="profile-timeline">
+  const hasBothOverview = Boolean(bio && careerPeriods);
+  const overviewHtml = (bio || careerPeriods) ? `
+    <div class="cand-career-overview${hasBothOverview ? ' has-two-cols' : ''}">
+      ${bio ? `<div class="profile-biography"><p class="cand-bio-kicker">Repères biographiques</p><p>${esc(bio.text)}</p>${profileLink(bio.source.url, bio.source.label)}</div>` : ''}
+      ${careerPeriods ? `<div class="cand-career-chart-card">${renderCareerChart(careerPeriods, profilesData.profilesChecked ?? core.profilesChecked)}</div>` : ''}
+    </div>` : '';
+  return `${overviewHtml}
+    ${timeline.length ? `<h4>Étapes clés du parcours <span class="cand-section-count">${timeline.length}</span></h4>
+    <ol class="profile-timeline">
       ${timeline.map(step => `<li>
         <div class="profile-period"><strong>${esc(step.period)}</strong><span>${esc(step.category)}</span></div>
         <h5>${esc(step.title)}</h5>
         ${step.detail ? `<p>${esc(step.detail)}</p>` : ''}
         ${profileLink(step.source.url, step.source.label)}
       </li>`).join('')}
-    </ol>` : ''}`;
+    </ol>` : (!overviewHtml ? '<h4>Parcours professionnel et politique</h4><p>Aucun repère de parcours documenté dans cette fiche.</p>' : '')}`;
 }
 
 function renderProfileProposals(person, profile) {
   const proposals = core.proposals.filter(proposal => proposal.candidate === person.id);
   const { programmeNote, positions = [] } = profile;
-  const sections = core.themes.map(([id, title]) => {
-    const items = proposals.filter(proposal => proposal.theme === id);
-    if (!items.length) return '';
-    return `<section class="profile-topic">
+  const coveredThemes = core.themes
+    .map(([id, title]) => ({ id, title, items: proposals.filter(proposal => proposal.theme === id) }))
+    .filter(t => t.items.length > 0);
+
+  const themeFilterHtml = coveredThemes.length > 1 ? `
+    <div class="cand-prop-filters" role="group" aria-label="Filtrer les propositions par thème">
+      <button type="button" class="cand-theme-chip" data-cand-prop-theme="all" aria-pressed="true">Tous les thèmes <span>${proposals.length}</span></button>
+      ${coveredThemes.map(t => `<button type="button" class="cand-theme-chip" data-cand-prop-theme="${esc(t.id)}" aria-pressed="false">${esc(t.title)} <span>${t.items.length}</span></button>`).join('')}
+    </div>` : '';
+
+  const sections = coveredThemes.map(({ id, title, items }) => `<section class="profile-topic" data-prop-theme="${esc(id)}">
       <h5>${esc(title)} <span>${items.length}</span></h5>
-      <ul class="record-list">${items.map(proposal => {
+      <ul class="record-list cand-prop-grid">${items.map(proposal => {
         const source = core.sources[proposal.source];
-        return `<li><h6>${esc(proposal.title)}</h6>
+        return `<li class="cand-prop-card">
+          <h6>${esc(proposal.title)}</h6>
           ${proposal.detail ? `<p>${esc(proposal.detail)}</p>` : ''}
           <p class="profile-record-source">${esc(source.type)} · ${profileLink(source.url + (proposal.page ? '#page=' + proposal.page : ''), source.label)}</p>
         </li>`;
       }).join('')}</ul>
-    </section>`;
-  }).join('');
+    </section>`).join('');
 
-  return `<h4>Programme et propositions</h4>
+  return `<h4>Programme et propositions${proposals.length ? ` <span class="cand-section-count">${proposals.length}</span>` : ''}</h4>
     ${programmeNote ? `<p class="profile-programme-note">${esc(programmeNote)}</p>` : ''}
+    ${themeFilterHtml}
     ${sections || '<p>Aucune mesure de campagne détaillée recensée dans le comparateur.</p>'}
     ${positions.length ? `<section class="profile-earlier">
-      <h5>Orientations et repères de programme</h5>
-      <ul class="record-list">${positions.map(position => `<li>
+      <h5>Orientations et repères de programme <span>${positions.length}</span></h5>
+      <ul class="record-list cand-prop-grid">${positions.map(position => `<li class="cand-prop-card">
         <p class="aux-meta">${esc(position.context)}</p><h6>${esc(position.title)}</h6><p>${esc(position.detail)}</p>
         <p class="profile-record-source">${profileLink(position.source.url, position.source.label)}</p>
       </li>`).join('')}</ul>
     </section>` : ''}`;
 }
 
+function formatMandateDuration(start, end) {
+  if (!start || !end) return '';
+  const months = monthNumber(end) - monthNumber(start);
+  if (!Number.isFinite(months) || months <= 0) return '';
+  const years = Math.floor(months / 12);
+  const rem = months % 12;
+  if (years > 0 && rem >= 2) return `${years} an${years > 1 ? 's' : ''} ${rem} mois`;
+  if (years > 0) return `${years} an${years > 1 ? 's' : ''}`;
+  return `${months} mois`;
+}
+
+function getPastMandates(profile) {
+  const fromPeriods = (profile?.careerPeriods ?? [])
+    .filter(p => (p.type === 'mandate' || p.type === 'government') && p.end)
+    .sort((a, b) => monthNumber(b.end) - monthNumber(a.end) || monthNumber(b.start) - monthNumber(a.start))
+    .map(p => ({
+      kind: p.type === 'government' ? 'Gouvernement' : 'Mandat électif',
+      isGov: p.type === 'government',
+      periodLabel: `${periodDate(p.start)} – ${periodDate(p.end)}`,
+      duration: formatMandateDuration(p.start, p.end),
+      title: p.title,
+      detail: '',
+      source: p.source
+    }));
+  if (fromPeriods.length) return fromPeriods;
+
+  return (profile?.timeline ?? [])
+    .filter(t => (t.category === 'Mandat' || t.category === 'Gouvernement') && /\d{4}\s*[–-]\s*(19\d\d|20[01]\d|202[0-5])\b/.test(t.period || ''))
+    .map(t => ({
+      kind: t.category === 'Gouvernement' ? 'Gouvernement' : 'Mandat électif',
+      isGov: t.category === 'Gouvernement',
+      periodLabel: t.period,
+      duration: '',
+      title: t.title,
+      detail: t.detail || '',
+      source: t.source
+    }));
+}
+
+function indicativeMandateBenchmark(title) {
+  const t = normalize(title || '');
+  const govSource = {
+    label: 'Décret n° 2012-983 (Légifrance)',
+    url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026311964'
+  };
+  if (t.includes('premier ministre')) {
+    const amount = t.includes('secretaire')
+      ? '~10 157 à 16 038 € bruts / mois'
+      : (t.includes('ministre') && t.replace(/premier ministre/g, '').includes('ministre'))
+        ? '~10 692 à 16 038 € bruts / mois'
+        : '~16 038 € bruts / mois';
+    return { amount, source: govSource };
+  }
+  if (t.includes('ministre')) {
+    const amount = t.includes('secretaire')
+      ? '~10 157 à 10 692 € bruts / mois'
+      : '~10 692 € bruts / mois';
+    return { amount, source: govSource };
+  }
+  if (t.includes('secretaire d')) {
+    return { amount: '~10 157 € bruts / mois', source: govSource };
+  }
+  if (t.includes('depute europeen') || t.includes('deputee europeenne')) {
+    return {
+      amount: '11 255 € bruts / mois',
+      source: {
+        label: 'Parlement européen · Rémunération',
+        url: 'https://www.europarl.europa.eu/meps/fr/about/meps'
+      }
+    };
+  }
+  if (/\bdeputee?\b/.test(t)) {
+    return {
+      amount: '7 637 € bruts / mois',
+      source: {
+        label: 'Assemblée nationale · Barème des députés',
+        url: 'https://www.assemblee-nationale.fr/dyn/synthese/deputes-groupes-parlementaires/la-situation-materielle-du-depute'
+      }
+    };
+  }
+  if (/\bsenateu?r|\bsenatrice/.test(t)) {
+    return {
+      amount: '7 637 € bruts / mois',
+      source: {
+        label: 'Sénat · Indemnité parlementaire',
+        url: 'https://www.senat.fr/connaitre-le-senat/role-et-fonctionnement/lindemnite-parlementaire.html'
+      }
+    };
+  }
+  return null;
+}
+
+function formatMonthsFr(totalMonths) {
+  if (!Number.isFinite(totalMonths) || totalMonths <= 0) return '0 mois';
+  const years = Math.floor(totalMonths / 12);
+  const rem = totalMonths % 12;
+  if (years > 0 && rem > 0) return `${years} an${years > 1 ? 's' : ''} ${rem} mois`;
+  if (years > 0) return `${years} an${years > 1 ? 's' : ''}`;
+  return `${totalMonths} mois`;
+}
+
+function mandateCareerTotals(profile) {
+  const checked = profilesData?.profilesChecked ?? core?.profilesChecked ?? '2026-12-07';
+  const lastMonth = monthNumber(checked);
+  const allMonths = new Set();
+  const govMonths = new Set();
+  for (const p of (profile?.careerPeriods ?? [])) {
+    if (p.type !== 'mandate' && p.type !== 'government') continue;
+    const startM = monthNumber(p.start);
+    const endM = p.end ? Math.min(monthNumber(p.end), lastMonth) : lastMonth;
+    for (let m = startM; m < endM; m++) {
+      allMonths.add(m);
+      if (p.type === 'government') govMonths.add(m);
+    }
+  }
+  return { totalMonths: allMonths.size, govMonths: govMonths.size, checked };
+}
+
+function renderMandatesSummaryBanner(current, past, profile) {
+  const { totalMonths, govMonths, checked } = mandateCareerTotals(profile);
+  const monthlyItems = current.filter(m => m.allowance && /mois/i.test(m.allowance.unit || ''));
+  const hasMeetingOnly = !monthlyItems.length && current.some(m => m.allowance);
+
+  let allowanceMain = '0 €';
+  let allowanceSub = 'Aucun mandat électif en cours';
+  if (current.length > 0) {
+    if (monthlyItems.length > 0) {
+      const sum = monthlyItems.reduce((acc, m) => acc + (Number(m.allowance.amount) || 0), 0);
+      const allNet = monthlyItems.every(m => /net/i.test(m.allowance.unit || ''));
+      const allBrut = monthlyItems.every(m => /brut/i.test(m.allowance.unit || ''));
+      const unitLbl = allNet ? 'nets / mois' : allBrut ? 'bruts / mois' : '/ mois';
+      allowanceMain = `${euros.format(sum)} ${unitLbl}`;
+      allowanceSub = current.length > 1
+        ? (monthlyItems.length < current.length
+            ? `${monthlyItems.length}/${current.length} mandat${current.length > 1 ? 's' : ''} documenté${monthlyItems.length > 1 ? 's' : ''} · hors cumul`
+            : 'Avant plafond légal de cumul · hors frais')
+        : 'Barème officiel · hors frais de mandat';
+    } else if (hasMeetingOnly) {
+      allowanceMain = 'Par réunion';
+      allowanceSub = 'Indemnité non mensuelle (voir détail ci-dessous)';
+    } else {
+      allowanceMain = 'Non documentée';
+      allowanceSub = 'Indemnité locale selon strate / HATVP';
+    }
+  }
+
+  const durationMain = totalMonths > 0 ? formatMonthsFr(totalMonths) : 'Aucun';
+  const durationSub = totalMonths > 0
+    ? (govMonths > 0
+        ? `Dont ${formatMonthsFr(govMonths)} au gouvernement · sans double-comptage`
+        : `Calculé mois par mois sans double-comptage (au ${fmt(checked)})`)
+    : 'Aucune durée de mandat documentée';
+
+  return `<div class="mandates-kpis" aria-label="Synthèse des mandats">
+    <div class="vote-kpi">
+      <span>Durée cumulée (mandats &amp; gouv.)</span>
+      <strong>${esc(durationMain)}</strong>
+      <small>${esc(durationSub)}</small>
+    </div>
+    <div class="vote-kpi">
+      <span>Mandats &amp; fonctions recensés</span>
+      <strong>${current.length + past.length}</strong>
+      <small>${current.length} en cours · ${past.length} passé${past.length > 1 ? 's' : ''}</small>
+    </div>
+    <div class="vote-kpi">
+      <span>Indemnité mensuelle en cours</span>
+      <strong>${esc(allowanceMain)}</strong>
+      <small>${esc(allowanceSub)}</small>
+    </div>
+  </div>`;
+}
+
 function renderProfileMandates(person, profile) {
-  const { currentMandates } = profile;
-  return currentMandates ? renderMandates(currentMandates)
-    : '<h4>Mandats et indemnités</h4><p>Aucun mandat détaillé dans cette fiche.</p>';
+  const current = profile.currentMandates ?? [];
+  const past = getPastMandates(profile);
+  const summaryBanner = renderMandatesSummaryBanner(current, past, profile);
+  const currentBlock = `<section class="profile-module" aria-label="Mandats en cours">
+    <h4>Mandats en cours${current.length ? ` <span class="cand-section-count">${current.length}</span>` : ''}</h4>
+    ${current.length ? `<ul class="mandate-list">
+      ${current.map(({ title, details, source, allowance }) => `
+        <li>
+          <div class="mandate-office">
+            <h5>${esc(title)}</h5>
+            <p>${esc(details)}</p>
+            ${source ? profileLink(source.url, source.label) : ''}
+          </div>
+          <div class="mandate-allowance">
+            ${allowance ? `<strong>${euros.format(allowance.amount)} ${esc(allowance.unit)}</strong>
+              <p>${esc(allowance.context)}</p>
+              ${allowance.source ? profileLink(allowance.source.url, allowance.source.label) : ''}` : '<p>Montant mensuel actuel non documenté.</p>'}
+          </div>
+        </li>`).join('')}
+    </ul><p class="profile-note">Indemnités de fonction hors frais de mandat. Les montants sont affichés par mandat et peuvent être soumis à un plafond de cumul.</p>`
+      : `<div class="mandate-empty-box"><p>${esc(person.name)} n’exerce aucun mandat électif en cours recensé à ce jour.</p></div>`}
+  </section>`;
+
+  const hasAnyBenchmark = past.some(item => Boolean(indicativeMandateBenchmark(item.title)));
+  const pastBlock = past.length ? `<section class="past-mandates-section" aria-label="Anciens mandats et fonctions exercées">
+    <h4>Anciens mandats et fonctions exercées <span class="cand-section-count">${past.length}</span></h4>
+    <p class="aux-note">Frise chronologique des mandats électifs et fonctions gouvernementales terminés, du plus récent au plus ancien.</p>
+    <ol class="past-mandates-timeline">
+      ${past.map(item => {
+        const bench = indicativeMandateBenchmark(item.title);
+        return `<li class="past-mandate-card${item.isGov ? ' is-gov' : ''}">
+          <div class="past-mandate-top">
+            <span class="past-mandate-period">${esc(item.periodLabel)}</span>
+            <span class="past-mandate-kind${item.isGov ? ' is-gov' : ''}">${esc(item.kind)}</span>
+            ${item.duration ? `<span class="past-mandate-dur">${esc(item.duration)}</span>` : ''}
+          </div>
+          <h5>${esc(item.title)}</h5>
+          ${item.detail ? `<p>${esc(item.detail)}</p>` : ''}
+          ${bench ? `<div class="past-mandate-benchmark">
+            <span class="past-mandate-bench-label">Repère barème actuel :</span>
+            <strong>${esc(bench.amount)}</strong>
+            <span class="past-mandate-bench-src">· ${profileLink(bench.source.url, bench.source.label)}</span>
+          </div>` : ''}
+          ${item.source ? `<p class="profile-record-source">${profileLink(item.source.url, item.source.label)}</p>` : ''}
+        </li>`;
+      }).join('')}
+    </ol>
+    ${hasAnyBenchmark ? '<p class="profile-note">Les montants « Repère barème actuel » sont fournis à titre indicatif sur la base des barèmes légaux en vigueur (hors frais de mandat) pour les fonctions nationales et européennes. Ils ne constituent pas la rémunération exacte perçue à l’époque (évolution des grilles, passage au franc/euro, plafonnement en cas de cumul de mandats).</p>' : ''}
+  </section>` : (!current.length ? '<p class="profile-note">Aucun mandat électif ni fonction gouvernementale antérieure recensée pour cette candidature.</p>' : '');
+
+  return `${summaryBanner}${currentBlock}${pastBlock}`;
 }
 
 function renderParrainagesCard(person, history) {
@@ -1362,9 +1654,9 @@ function renderProfileElections(person, profile) {
 
 function renderProfileBudget(person, profile) {
   const budget = profile.budget ?? [];
-  return `<h4>Budget et mesures chiffrées</h4>
+  return `<h4>Budget et mesures chiffrées${budget.length ? ` <span class="cand-section-count">${budget.length}</span>` : ''}</h4>
     ${budget.length ? `<p class="aux-note">Les montants correspondent aux périodes et périmètres indiqués par les sources.</p>
-    <ul class="record-list">${budget.map(b => `<li><p class="aux-meta">${esc(b.kind)} · ${esc(b.period)}</p><h5>${esc(b.amount)}</h5><p>${esc(b.detail)}</p>${profileLink(b.source.url, b.source.label)}</li>`).join('')}</ul>` : '<p>Aucun chiffrage budgétaire documenté dans cette fiche.</p>'}`;
+    <ul class="record-list cand-budget-grid">${budget.map(b => `<li class="cand-budget-card"><p class="aux-meta">${esc(b.kind)} · ${esc(b.period)}</p><h5>${esc(b.amount)}</h5><p>${esc(b.detail)}</p><p class="profile-record-source">${profileLink(b.source.url, b.source.label)}</p></li>`).join('')}</ul>` : '<p>Aucun chiffrage budgétaire documenté dans cette fiche.</p>'}`;
 }
 
 function renderProfileJustice(person, profile) {
@@ -1530,6 +1822,74 @@ function renderProfileVotes(person, profile) {
     ${voteLinks.length ? `<div class="votes-archive-links"><h5>Archives parlementaires officielles</h5><ul class="source-links">${voteLinks.map(s => `<li>${profileLink(s.url, s.label)}</li>`).join('')}</ul></div>` : ''}`;
 }
 
+function applyCandidateNewsFilters(panel) {
+  if (!panel) return;
+  const activeType = panel.querySelector('[data-cand-news-type][aria-pressed="true"]')?.dataset.candNewsType || 'all';
+  const q = normalize(panel.querySelector('[data-cand-news-search]')?.value.trim() || '');
+  const mediaFilter = panel.querySelector('[data-cand-news-media]')?.value || 'all';
+  const sortOrder = panel.querySelector('[data-cand-news-sort]')?.value || 'desc';
+
+  const articlesGrid = panel.querySelector('[data-cand-news-articles]');
+  const checksBlock = panel.querySelector('[data-cand-news-checks]');
+  const items = articlesGrid ? [...articlesGrid.querySelectorAll('[data-cand-news-item]')] : [];
+
+  if (articlesGrid && items.length > 1) {
+    items.sort((a, b) => {
+      const da = a.dataset.newsDate || '';
+      const db = b.dataset.newsDate || '';
+      return sortOrder === 'asc' ? da.localeCompare(db) : db.localeCompare(da);
+    });
+    for (const el of items) articlesGrid.appendChild(el);
+  }
+
+  let shownArticles = 0;
+  for (const el of items) {
+    const matchType =
+      activeType === 'all' ||
+      (activeType === 'broadcast' && el.dataset.isBroadcast === '1') ||
+      (activeType === 'press' && el.dataset.isPress === '1') ||
+      (activeType === 'video' && el.dataset.isYt === '1');
+    const matchMedia = mediaFilter === 'all' || el.dataset.newsMedia === mediaFilter;
+    const matchQ = !q || (el.dataset.newsSearch || '').includes(q);
+    const visible = activeType !== 'checks' && matchType && matchMedia && matchQ;
+    el.hidden = !visible;
+    if (visible) shownArticles++;
+  }
+
+  let shownChecks = 0;
+  if (checksBlock) {
+    const checkItems = [...checksBlock.querySelectorAll('[data-cand-check-item]')];
+    const allowChecks = (activeType === 'all' || activeType === 'checks') && mediaFilter === 'all';
+    for (const el of checkItems) {
+      const matchQ = !q || (el.dataset.newsSearch || '').includes(q);
+      const visible = allowChecks && matchQ;
+      el.hidden = !visible;
+      if (visible) shownChecks++;
+    }
+    checksBlock.hidden = shownChecks === 0;
+  }
+
+  const totalShown = shownArticles + shownChecks;
+  const emptyEl = panel.querySelector('[data-cand-news-empty]');
+  if (emptyEl) emptyEl.hidden = totalShown > 0;
+
+  const countEl = panel.querySelector('[data-cand-news-count]');
+  if (countEl) {
+    if (activeType === 'checks') {
+      countEl.textContent = `${shownChecks} vérification${shownChecks > 1 ? 's' : ''} affichée${shownChecks > 1 ? 's' : ''}`;
+    } else {
+      const parts = [`${shownArticles} publication${shownArticles > 1 ? 's' : ''}`];
+      if (shownChecks) parts.push(`${shownChecks} vérification${shownChecks > 1 ? 's' : ''}`);
+      countEl.textContent = parts.join(' · ');
+    }
+  }
+
+  const resetBtn = panel.querySelector('[data-cand-news-reset]');
+  if (resetBtn) {
+    resetBtn.hidden = activeType === 'all' && !q && mediaFilter === 'all' && sortOrder === 'desc';
+  }
+}
+
 function renderProfileNews(person) {
   if (!newsData || !mediaData) {
     ensureNewsLoaded().then(() => {
@@ -1539,21 +1899,72 @@ function renderProfileNews(person) {
     });
     return '<h4>Articles, interviews et vérifications</h4><p class="aux-note">Chargement du suivi médias…</p>';
   }
-  const articles = newsData.articles.filter(article => article.people.includes(person.id));
+  const articles = [...newsData.articles.filter(article => article.people.includes(person.id))]
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const checks = newsData.factChecks.filter(check => check.people.includes(person.id));
   const channelIds = new Set(mediaData.channels.map(c => c.id));
   const paperIds = new Set(mediaData.newspapers.map(p => p.id));
   const broadcastCount = articles.filter(a => channelIds.has(a.media)).length;
   const pressCount = articles.filter(a => paperIds.has(a.media)).length;
   const ytCount = articles.filter(a => articleYouTubeUrl(a)).length;
+  const totalCount = articles.length + checks.length;
 
-  return `<h4>Interviews, passages médias et presse</h4>
-    <p class="aux-note">${broadcastCount} passage${broadcastCount === 1 ? '' : 's'} TV/Radio/YouTube · ${pressCount} publication${pressCount === 1 ? '' : 's'} presse · ${ytCount} vidéo${ytCount === 1 ? '' : 's'} YouTube</p>
-    ${articles.length ? `<div class="profile-news-grid">${articles.map(renderNewsArticle).join('')}</div>` : '<p>Aucune interview ou publication recensée pour cette candidature.</p>'}
-    ${checks.length ? `<section class="news-block"><h5>Déclarations vérifiées</h5><div class="profile-news-grid">${checks.map(renderNewsCheck).join('')}</div></section>` : ''}
+  const mediaOptions = [...new Map(
+    articles.map(a => [a.media, mediaInfo(a.media).name])
+  ).entries()].sort((a, b) => a[1].localeCompare(b[1], 'fr'));
+
+  const toolbarHtml = totalCount > 0 ? `
+    <div class="cand-news-toolbar">
+      <div class="cand-news-chips" role="group" aria-label="Filtrer par format">
+        <button type="button" class="cand-theme-chip" data-cand-news-type="all" aria-pressed="true">Tout <span>${totalCount}</span></button>
+        ${broadcastCount ? `<button type="button" class="cand-theme-chip" data-cand-news-type="broadcast" aria-pressed="false">TV / Radio / Web <span>${broadcastCount}</span></button>` : ''}
+        ${pressCount ? `<button type="button" class="cand-theme-chip" data-cand-news-type="press" aria-pressed="false">Presse <span>${pressCount}</span></button>` : ''}
+        ${ytCount ? `<button type="button" class="cand-theme-chip" data-cand-news-type="video" aria-pressed="false">Vidéos YouTube <span>${ytCount}</span></button>` : ''}
+        ${checks.length ? `<button type="button" class="cand-theme-chip" data-cand-news-type="checks" aria-pressed="false">Vérifications <span>${checks.length}</span></button>` : ''}
+      </div>
+      <div class="cand-news-controls">
+        <input type="search" class="cand-news-input" data-cand-news-search placeholder="Rechercher un titre, un média, un sujet…" aria-label="Filtrer les actualités du candidat">
+        ${mediaOptions.length > 1 ? `<select class="cand-news-select" data-cand-news-media aria-label="Filtrer par média">
+          <option value="all">Tous les médias (${mediaOptions.length})</option>
+          ${mediaOptions.map(([mId, mName]) => `<option value="${esc(mId)}">${esc(mName)}</option>`).join('')}
+        </select>` : ''}
+        ${articles.length > 1 ? `<select class="cand-news-select" data-cand-news-sort aria-label="Trier par date">
+          <option value="desc">Plus récents d’abord</option>
+          <option value="asc">Plus anciens d’abord</option>
+        </select>` : ''}
+      </div>
+      <div class="cand-news-status-row">
+        <p class="cand-news-count" data-cand-news-count aria-live="polite">${articles.length} publication${articles.length > 1 ? 's' : ''}${checks.length ? ` · ${checks.length} vérification${checks.length > 1 ? 's' : ''}` : ''}</p>
+        <button type="button" class="cand-news-reset" data-cand-news-reset hidden>Réinitialiser les filtres</button>
+      </div>
+    </div>` : '';
+
+  const articlesHtml = articles.length ? `<div class="profile-news-grid" data-cand-news-articles>${articles.map(article => {
+    const media = mediaInfo(article.media);
+    const show = article.show ? showById.get(article.show) : null;
+    const isB = channelIds.has(article.media) ? '1' : '0';
+    const isP = paperIds.has(article.media) ? '1' : '0';
+    const isY = articleYouTubeUrl(article) ? '1' : '0';
+    const haystack = normalize([article.title, article.summary, media.name, show?.name, article.format].filter(Boolean).join(' '));
+    return `<div class="cand-news-item" data-cand-news-item data-is-broadcast="${isB}" data-is-press="${isP}" data-is-yt="${isY}" data-news-media="${esc(article.media)}" data-news-date="${esc(article.date || '')}" data-news-search="${esc(haystack)}">${renderNewsArticle(article)}</div>`;
+  }).join('')}</div>` : '<p class="aux-note">Aucune interview ou publication recensée pour cette candidature.</p>';
+
+  const checksHtml = checks.length ? `<section class="news-block cand-news-checks" data-cand-news-checks>
+    <h5>Déclarations vérifiées <span class="cand-section-count">${checks.length}</span></h5>
+    <div class="profile-news-grid">${checks.map(check => {
+      const haystack = normalize([check.title, check.statement, check.check, check.verdict, check.speaker].filter(Boolean).join(' '));
+      return `<div class="cand-news-item" data-cand-check-item data-news-search="${esc(haystack)}">${renderNewsCheck(check)}</div>`;
+    }).join('')}</div>
+  </section>` : '';
+
+  return `<h4>Interviews, passages médias et presse${totalCount ? ` <span class="cand-section-count">${totalCount}</span>` : ''}</h4>
+    ${toolbarHtml}
+    ${articlesHtml}
+    ${checksHtml}
+    <p class="cand-news-empty aux-note" data-cand-news-empty hidden>Aucun résultat ne correspond à ces filtres.</p>
     <div class="profile-news-actions">
-      <button type="button" class="secondary profile-news-link" data-news-person="${esc(person.id)}" data-news-open-tab="channels">Voir ses passages TV / Radio / YouTube</button>
-      <button type="button" class="secondary profile-news-link" data-news-person="${esc(person.id)}" data-news-open-tab="press">Voir sa couverture presse (Top 20)</button>
+      <button type="button" class="secondary profile-news-link" data-news-person="${esc(person.id)}" data-news-open-tab="channels">Voir ses passages TV / Radio / YouTube →</button>
+      <button type="button" class="secondary profile-news-link" data-news-person="${esc(person.id)}" data-news-open-tab="press">Voir sa couverture presse (Top 20) →</button>
     </div>`;
 }
 
@@ -6220,6 +6631,7 @@ function setMobileMenuOpen(open) {
   const backdrop = $('#mobileMenuBackdrop');
   if (!nav || !btn) return;
   nav.classList.toggle('is-open', open);
+  if (!open) closeNavDropdowns();
   btn.setAttribute('aria-expanded', String(open));
   btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   if (backdrop) backdrop.hidden = !open;
