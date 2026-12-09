@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Nous Votons — Redirection</title>
+  <script>
+    (function () {
+      var target = location.pathname + location.search + location.hash;
+      try { sessionStorage.setItem('nv-spa-redirect', target); } catch (e) {}
+      location.replace('/?nv_path=' + encodeURIComponent(target));
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirection vers <a href="/">Nous Votons</a>…</p>
+</body>
+</html>

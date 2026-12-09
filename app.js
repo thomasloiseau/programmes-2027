@@ -1,6 +1,7 @@
 'use strict';
 
-const DATA_VERSION = 'lot16-faq-p3-2027';
+const DATA_VERSION = 'lot18-hd-avatars-2027';
+const CAN_USE_CLEAN_PATHS = /^https?:$/i.test(location.protocol);
 const tabs = new Set(['home', 'explore', 'faq', 'candidats', 'partis', 'duel', 'quiz', 'actualites', 'sondages', 'election', 'bilan', 'sources', 'saved']);
 const newsTabOrder = ['channels', 'press', 'feed', 'owners'];
 const bilanTabOrder = ['governments', 'reforms', 'crises', 'finance'];
@@ -71,9 +72,10 @@ function jsonFrom(url) {
 function loadDataset(name) {
   if (!cache[name]) {
     const embedded = document.getElementById('data-' + name);
+    const dataPrefix = CAN_USE_CLEAN_PATHS ? '/data/' : 'data/';
     cache[name] = embedded
       ? Promise.resolve().then(() => JSON.parse(embedded.textContent))
-      : jsonFrom(`data/${name}.json?v=${DATA_VERSION}`);
+      : jsonFrom(`${dataPrefix}${name}.json?v=${DATA_VERSION}`);
     cache[name].catch(() => { delete cache[name]; });
   }
   return cache[name];
@@ -108,10 +110,15 @@ function avatar(c) {
   return '<span class="avatar" style="--candidate:' + esc(c.color) + '">' + esc(c.initials) + '</span>';
 }
 
-function profilePortrait(person, lazy = false) {
+function profilePortrait(person, lazy = false, variant = 'avatar') {
   const photo = person.photo ?? profilesData?.profiles?.[person.id]?.photo;
+  const imgSrc = photo
+    ? (CAN_USE_CLEAN_PATHS
+        ? ((variant === 'hero' && photo.hero) ? `${photo.hero}?v=${DATA_VERSION}` : (photo.avatar ? `${photo.avatar}?v=${DATA_VERSION}` : photo.url))
+        : photo.url)
+    : '';
   return `<span class="profile-photo" style="--candidate:${esc(person.color)}" aria-hidden="true">
-    <span>${esc(person.initials)}</span>${photo ? `<img src="${esc(photo.url)}" alt="" decoding="async" referrerpolicy="no-referrer"${lazy ? ' loading="lazy"' : ''}>` : ''}
+    <span>${esc(person.initials)}</span>${imgSrc ? `<img src="${esc(imgSrc)}" alt="" decoding="async" referrerpolicy="no-referrer"${lazy ? ' loading="lazy"' : ''}>` : ''}
   </span>`;
 }
 
@@ -205,204 +212,73 @@ function renderNavigation() {
   }
 }
 
-let homeShuffledIds = null;
-let homeDataLoading = false;
+let landingWired = false;
+
+function daysUntilFirstRound() {
+  const targetTs = new Date('2027-04-18T08:00:00+02:00').getTime();
+  return Math.max(0, Math.ceil((targetTs - Date.now()) / 86400000));
+}
+
+function renderLandingSearchResults() {
+  const input = $('#landingCandSearch');
+  const box = $('#landingCandResults');
+  if (!input || !box || !core) return;
+  const raw = input.value.trim();
+  const words = normalize(raw).split(/\s+/).filter(Boolean);
+  if (!words.length) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const hits = visibleCandidates()
+    .filter(c => {
+      const hay = normalize(`${c.name} ${c.party} ${c.affiliationLabel || ''}`);
+      return words.every(w => hay.includes(w));
+    })
+    .slice(0, 7);
+  if (!hits.length) {
+    box.innerHTML = '<div class="landing-cand-empty">Aucun candidat trouvé.</div>';
+    box.hidden = false;
+    return;
+  }
+  box.innerHTML = hits.map(c => `<button type="button" class="landing-cand-hit${candStatusClass(c)}" data-open-candidate-profile="${esc(c.id)}">
+    ${profilePortrait(c, true)}
+    <span><strong>${esc(c.name)}${statusChipHtml(c)}</strong><small>${esc(c.party)}</small></span>
+    <span class="landing-cand-go">→</span>
+  </button>`).join('');
+  box.hidden = false;
+}
 
 function renderHomeBento() {
-  const host = $('#homeBentoDynamic');
-  if (!host || !core) return;
+  const daysEl = $('#landingDaysLeft');
+  if (daysEl) daysEl.textContent = `J–${daysUntilFirstRound()}`;
+  document.title = 'Nous Votons — Présidentielle 2027';
 
-  // Trigger lazy load of polls + news + media for live dashboard widgets
-  if ((!pollsData || !newsData || !mediaData) && !homeDataLoading) {
-    homeDataLoading = true;
-    Promise.all([
-      loadDataset('polls').then(d => { pollsData = d; }).catch(() => {}),
-      loadDataset('news').then(d => { newsData = d; }).catch(() => {}),
-      loadDataset('media').then(d => { mediaData = d; indexMediaCatalog(); }).catch(() => {})
-    ]).finally(() => {
-      homeDataLoading = false;
-      if (view === 'home') renderHomeBento();
-    });
-  }
-
-  // 1. Dynamic countdown to 1er tour (18 avril 2027)
-  const targetTs = new Date('2027-04-18T08:00:00+02:00').getTime();
-  const daysLeft = Math.max(0, Math.ceil((targetTs - Date.now()) / 86400000));
-
-  // 2. Top 5 Polls summary (averaged across latest 3 polls, active visible candidates)
-  let pollsHtml = '<p class="bento-loading">Chargement des derniers sondages…</p>';
-  let pollSubtitle = 'Moyenne des derniers sondages 1er tour';
-  if (pollsData?.polls?.length) {
-    const sortedPolls = [...pollsData.polls].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    const recent = sortedPolls.slice(0, 3);
-    const prev = sortedPolls.slice(3, 6);
-    const latest = recent[0];
-    if (latest) {
-      pollSubtitle = `Dernier : ${latest.institute}${latest.date ? ' · ' + fmt(latest.date) : ''} (${sortedPolls.length} sondages suivis)`;
+  if (!landingWired) {
+    landingWired = true;
+    const inp = $('#landingCandSearch');
+    const box = $('#landingCandResults');
+    if (inp && box) {
+      inp.addEventListener('input', renderLandingSearchResults);
+      inp.addEventListener('focus', () => { if (inp.value.trim()) renderLandingSearchResults(); });
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          const first = box.querySelector('[data-open-candidate-profile]');
+          if (first) {
+            e.preventDefault();
+            inp.value = '';
+            box.hidden = true;
+            openCandidate(first.dataset.openCandidateProfile);
+          }
+        } else if (e.key === 'Escape') {
+          box.hidden = true;
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.landing-quick-find')) box.hidden = true;
+      });
     }
-    const activeSet = new Set(visibleCandidates().filter(c => !isWithdrawn(c)).map(c => c.id));
-    const avgOf = (list, cid) => {
-      const vals = list.map(p => p.scores?.[cid]).filter(v => typeof v === 'number');
-      return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
-    };
-    const rows = [...activeSet]
-      .map(cid => {
-        const cur = avgOf(recent, cid);
-        if (cur === null) return null;
-        const old = avgOf(prev, cid);
-        const delta = old !== null ? cur - old : null;
-        return { person: candidate(cid), avg: cur, delta };
-      })
-      .filter(Boolean)
-      .sort((a, b) => b.avg - a.avg)
-      .slice(0, 5);
-    const maxVal = Math.max(...rows.map(r => r.avg), 30);
-    pollsHtml = `<ul class="bento-poll-list">${rows.map(r => {
-      const pct = Math.max(8, Math.round((r.avg / maxVal) * 100));
-      const dStr = r.delta !== null && Math.abs(r.delta) >= 0.3
-        ? `<span class="bento-delta ${r.delta > 0 ? 'is-up' : 'is-down'}">${r.delta > 0 ? '▲' : '▼'} ${Math.abs(r.delta).toFixed(1).replace('.', ',')}</span>`
-        : '<span class="bento-delta is-flat">•</span>';
-      return `<li>
-        <button type="button" class="bento-poll-row" data-home-profile="${esc(r.person.id)}">
-          ${profilePortrait(r.person, true)}
-          <span class="bento-poll-who"><strong>${esc(r.person.name)}</strong><small>${esc(r.person.party)}</small></span>
-          <span class="bento-poll-bar-wrap" aria-hidden="true"><span class="bento-poll-bar" style="width:${pct}%;background:${esc(r.person.color || '#1d5d4a')}"></span></span>
-          <span class="bento-poll-val">${r.avg.toFixed(1).replace('.', ',')} %</span>
-          ${dStr}
-        </button>
-      </li>`;
-    }).join('')}</ul>`;
   }
-
-  // 3. Latest 4 news articles from nightly watch
-  let newsHtml = '<p class="bento-loading">Chargement de la veille quotidienne…</p>';
-  let newsSubtitle = 'Veille quotidienne sourcée';
-  if (newsData?.articles?.length) {
-    const fresh = newsData.articles.filter(a => a.date).slice(0, 4);
-    if (newsData.updated) newsSubtitle = `Veille actualisée le ${fmt(newsData.updated)} · ${newsData.articles.length} entrées`;
-    newsHtml = `<ul class="bento-news-list">${fresh.map(a => {
-      const med = mediaInfo(a.media);
-      return `<li>
-        <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" class="bento-news-item">
-          <div class="bento-news-meta">
-            <span class="bento-news-media">${esc(med.name)}</span>
-            <span class="bento-news-fmt">${esc(a.format || 'Article')}</span>
-            <time datetime="${esc(a.date)}">${fmt(a.date)}</time>
-          </div>
-          <strong>${esc(a.title)}</strong>
-        </a>
-      </li>`;
-    }).join('')}</ul>`;
-  }
-
-  // 4. Random neutral sample of 8 active visible candidates
-  const activeCands = visibleCandidates().filter(c => !isWithdrawn(c));
-  if (!homeShuffledIds) {
-    homeShuffledIds = shuffleInPlace(activeCands.map(c => c.id));
-  }
-  const activeById = new Map(activeCands.map(c => [c.id, c]));
-  const sampleCands = homeShuffledIds.map(id => activeById.get(id)).filter(Boolean).slice(0, 8);
-  const withdrawnCount = visibleCandidates().filter(isWithdrawn).length;
-
-  // Popular duel presets (filtered to existing candidates)
-  const duelPresets = [
-    ['lepen', 'attal'],
-    ['melenchon', 'glucksmann'],
-    ['philippe', 'retailleau']
-  ].filter(([a, b]) => candidate(a) && candidate(b));
-
-  host.innerHTML = `
-    <div class="bento-row-top">
-      <article class="bento-card bento-countdown">
-        <span class="bento-countdown-bg" aria-hidden="true">J–${daysLeft}</span>
-        <p class="bento-card-kicker">COMPTE À REBOURS</p>
-        <div class="bento-countdown-num">J–${daysLeft}</div>
-        <h3>Avant le 1er tour</h3>
-        <p class="bento-countdown-dates">1er tour : <strong>18 avril 2027</strong><br>2nd tour : <strong>2 mai 2027</strong></p>
-        <div class="bento-next-step">
-          <span>Prochaine étape officielle</span>
-          <strong>Parrainages d’élus · Février 2027</strong>
-        </div>
-        <button type="button" class="bento-card-link" data-view="election">Calendrier &amp; règles du scrutin →</button>
-      </article>
-
-      <article class="bento-card bento-polls">
-        <div class="bento-card-head">
-          <div>
-            <p class="bento-card-kicker">INTENTIONS DE VOTE · 1ER TOUR</p>
-            <h3>Tendance des sondages</h3>
-            <p class="bento-card-sub">${esc(pollSubtitle)}</p>
-          </div>
-          <button type="button" class="bento-pill-btn" data-view="sondages">Tous les sondages →</button>
-        </div>
-        ${pollsHtml}
-      </article>
-    </div>
-
-    <div class="bento-row-mid">
-      <article class="bento-card bento-news">
-        <div class="bento-card-head">
-          <div>
-            <p class="bento-card-kicker">ACTUALITÉS &amp; MÉDIAS</p>
-            <h3>Derniers articles &amp; interviews</h3>
-            <p class="bento-card-sub">${esc(newsSubtitle)}</p>
-          </div>
-          <button type="button" class="bento-pill-btn" data-view="actualites">Toute l’actu →</button>
-        </div>
-        ${newsHtml}
-      </article>
-
-      <div class="bento-side-stack">
-        <article class="bento-card bento-duel-card">
-          <p class="bento-card-kicker">FACE-À-FACE 1 CONTRE 1</p>
-          <h3>Comparer deux candidats</h3>
-          <p class="bento-card-sub">Propositions, FAQ, votes communs à l’Assemblée et parcours côte à côte.</p>
-          <div class="bento-duel-presets">
-            ${duelPresets.map(([a, b]) => `<button type="button" class="bento-duel-chip" data-open-duel="${esc(a)},${esc(b)}"><span>${esc(candidateLastName(candidate(a)))}</span><em>vs</em><span>${esc(candidateLastName(candidate(b)))}</span></button>`).join('')}
-          </div>
-          <button type="button" class="bento-card-link" data-view="duel">Composer mon duel →</button>
-        </article>
-
-        <article class="bento-card bento-bilan-card">
-          <p class="bento-card-kicker">BILAN 2007–2026</p>
-          <h3>Finances &amp; quinquennats</h3>
-          <div class="bento-bilan-kpis">
-            <div><span>Dette publique</span><strong>~3 482 Md€</strong><small>117 % du PIB</small></div>
-            <div><span>Historique</span><strong>4 quinquennats</strong><small>€ constants INSEE</small></div>
-          </div>
-          <button type="button" class="bento-card-link bento-link-light" data-view="bilan">Explorer le bilan complet →</button>
-        </article>
-      </div>
-    </div>
-
-    <article class="bento-card bento-cands-card">
-      <div class="bento-card-head">
-        <div>
-          <p class="bento-card-kicker">ORDRE ALÉATOIRE IMPARTIAL</p>
-          <h3>Découvrir les personnalités suivies</h3>
-          <p class="bento-card-sub">${activeCands.length} candidatures et intentions actives${withdrawnCount ? ` · ${withdrawnCount} retirée${withdrawnCount > 1 ? 's' : ''}` : ''} · Parcours, votes, justice, soutiens et réseaux officiels.</p>
-        </div>
-        <button type="button" class="bento-pill-btn" data-view="candidats">Les ${visibleCandidates().length} fiches →</button>
-      </div>
-      <div class="bento-cands-grid">
-        ${sampleCands.map(p => `<button type="button" class="bento-cand-tile${candStatusClass(p)}" data-home-profile="${esc(p.id)}">
-          ${profilePortrait(p, true)}
-          <span><strong>${esc(p.name)}${statusChipHtml(p)}</strong><small>${esc(p.party)}</small></span>
-        </button>`).join('')}
-      </div>
-    </article>
-
-    <div class="bento-trust-bar">
-      <span class="bento-trust-title">Sources publiques &amp; transparence :</span>
-      <a href="https://data.assemblee-nationale.fr/" target="_blank" rel="noopener noreferrer">Assemblée nationale</a>
-      <a href="https://www.commission-des-sondages.fr/" target="_blank" rel="noopener noreferrer">Commission des sondages</a>
-      <a href="https://www.insee.fr/" target="_blank" rel="noopener noreferrer">INSEE</a>
-      <a href="https://www.ccomptes.fr/" target="_blank" rel="noopener noreferrer">Cour des comptes</a>
-      <a href="https://www.legifrance.gouv.fr/" target="_blank" rel="noopener noreferrer">Légifrance</a>
-      <button type="button" class="bento-trust-btn" data-view="sources">Notre méthode</button>
-      <button type="button" class="bento-trust-btn" id="openLegalHome">Mentions légales &amp; sans cookies</button>
-    </div>
-  `;
 }
 
 function renderSavedSummary(savedProps) {
@@ -685,15 +561,119 @@ const profileTabs = [
 ];
 let activeProfileTab = profileTabs[0][0];
 
+function candidateFromUrl() {
+  const m = location.pathname.match(/^\/candidats\/([^/?#]+)\/?$/i);
+  if (m) return decodeURIComponent(m[1]);
+  const url = new URL(window.location.href);
+  return url.searchParams.get('candidat') || '';
+}
+
+function partyFromUrl() {
+  const m = location.pathname.match(/^\/partis\/([^/?#]+)\/?$/i);
+  if (m) return decodeURIComponent(m[1]);
+  const url = new URL(window.location.href);
+  return url.searchParams.get('party') || '';
+}
+
+function syncCandidateUrl(push = true) {
+  if (view !== 'candidats') return;
+  let nextHref;
+  if (CAN_USE_CLEAN_PATHS) {
+    nextHref = activeProfile ? `/candidats/${encodeURIComponent(activeProfile)}` : '/candidats';
+  } else {
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', 'candidats');
+    if (activeProfile) url.searchParams.set('candidat', activeProfile);
+    else url.searchParams.delete('candidat');
+    nextHref = url.pathname + url.search;
+  }
+  const currentHref = location.pathname + location.search;
+  if (nextHref === currentHref) return;
+  try {
+    if (push) window.history.pushState(null, '', nextHref);
+    else window.history.replaceState(null, '', nextHref);
+  } catch (error) {
+    if (error.name !== 'SecurityError') throw error;
+  }
+}
+
+function syncCandidatesMode() {
+  const dirEl = $('#candidatesDirectory');
+  const detEl = $('#candidateDetailWrap');
+  if (!dirEl || !detEl) return;
+  const hasDetail = Boolean(activeProfile && core && candidate(activeProfile));
+  dirEl.hidden = hasDetail;
+  detEl.hidden = !hasDetail;
+}
+
+function openCandidatesList(push = true) {
+  activeProfile = '';
+  if (view !== 'candidats') {
+    view = 'candidats';
+    renderNavigation();
+  }
+  syncCandidateUrl(push);
+  syncCandidatesMode();
+  document.title = 'Les candidats — Nous Votons · Présidentielle 2027';
+  ensureProfilesLoaded().then(() => {
+    renderProfileChoices();
+    syncCandidatesMode();
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCandidate(id, opts = {}) {
+  const { push = true, tab = null, scroll = true } = opts;
+  if (!id || (core && !candidate(id))) {
+    openCandidatesList(push);
+    return;
+  }
+  if (hiddenCandidates.has(id)) {
+    hiddenCandidates.delete(id);
+    saveHiddenCandidates();
+    applyHiddenCandidatesEverywhere();
+  }
+  activeProfile = id;
+  if (tab && profileTabs.some(([k]) => k === tab)) activeProfileTab = tab;
+  if (view !== 'candidats') {
+    view = 'candidats';
+    renderNavigation();
+  }
+  syncCandidateUrl(push);
+  syncCandidatesMode();
+  ensureProfilesLoaded().then(() => {
+    showProfile(id);
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
 function ensureProfilesLoaded() {
   if (!partiesData) {
     loadDataset('parties').then(d => {
       partiesData = d;
-      if (view === 'candidats' && activeProfile) showProfile(activeProfile);
+      if (view === 'candidats' && activeProfile && profilesReady) showProfile(activeProfile);
     }).catch(() => {});
   }
-  if (profilesReady) return Promise.resolve();
-  $('#candidateProfile').innerHTML = '<div class="empty" style="grid-column:1/-1;margin:20px">Chargement des fiches candidats…</div>';
+  if (!pollsData) {
+    loadDataset('polls').then(d => {
+      pollsData = d;
+      if (view === 'candidats' && activeProfile && profilesReady) showProfile(activeProfile);
+    }).catch(() => {});
+  }
+  if (profilesReady) {
+    const urlCand = candidateFromUrl();
+    if (urlCand && candidate(urlCand) && activeProfile !== urlCand) activeProfile = urlCand;
+    syncCandidatesMode();
+    if (activeProfile && candidate(activeProfile)) showProfile(activeProfile);
+    else renderProfileChoices();
+    return Promise.resolve();
+  }
+  const urlCand = candidateFromUrl();
+  if (urlCand && (!core || candidate(urlCand))) activeProfile = urlCand;
+  syncCandidatesMode();
+  if (activeProfile) {
+    $('#candidateProfile').innerHTML = '<div class="empty" style="margin:24px">Chargement de la fiche candidat…</div>';
+  }
   return loadDataset('profiles').then(d => {
     profilesData = d;
     if (!profilesReady) {
@@ -701,7 +681,7 @@ function ensureProfilesLoaded() {
       setupProfiles();
     }
   }).catch(() => {
-    $('#candidateProfile').innerHTML = '<div class="empty" style="grid-column:1/-1;margin:20px">Les fiches candidats n’ont pas pu être chargées. Rechargez la page.</div>';
+    $('#candidateProfile').innerHTML = '<div class="empty" style="margin:24px">Les fiches candidats n’ont pas pu être chargées. Rechargez la page.</div>';
   });
 }
 
@@ -735,11 +715,23 @@ function renderProfileChoices() {
   }
   const reshuffleBtn = $('#profileReshuffleBtn');
   if (reshuffleBtn) reshuffleBtn.hidden = profileSortMode !== 'random';
-  $('#profileChooser').innerHTML = choices.length ? choices.map(person => `
-    <button type="button" class="${candStatusClass(person).trim()}" data-profile="${esc(person.id)}" aria-pressed="${person.id === activeProfile}" aria-controls="candidateProfile">
-      ${profilePortrait(person, true)}
-      <span><strong>${esc(person.name)}${statusChipHtml(person)}</strong><small>${esc(person.affiliationLabel ?? person.party)}</small></span>
-    </button>`).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>';
+  $('#profileChooser').innerHTML = choices.length ? choices.map(person => {
+    const propCount = core.proposals.filter(p => p.candidate === person.id).length;
+    const linkedParty = findPartyForCandidate(person.id);
+    return `<button type="button" class="cand-dir-card${candStatusClass(person)}" style="--candidate:${esc(person.color || '#1d5d4a')}" data-profile="${esc(person.id)}" role="listitem">
+      <div class="cand-dir-card-top">
+        ${profilePortrait(person, true)}
+        <div class="cand-dir-card-info">
+          <strong>${esc(person.name)}${statusChipHtml(person)}</strong>
+          <small>${esc(person.affiliationLabel ?? person.party)}</small>
+        </div>
+      </div>
+      <div class="cand-dir-card-foot">
+        <span class="cand-dir-pill">${propCount ? `${propCount} proposition${propCount > 1 ? 's' : ''}` : 'Fiche bio & parcours'}${linkedParty ? ` · ${esc(linkedParty.acronym)}` : ''}</span>
+        <span class="cand-dir-arrow">Ouvrir →</span>
+      </div>
+    </button>`;
+  }).join('') : '<p class="candidate-empty">Aucun candidat trouvé.</p>';
 }
 
 function setupProfiles() {
@@ -747,28 +739,44 @@ function setupProfiles() {
   $('#candidats').addEventListener('error', hideFailedPortrait, true);
   $('#profileSearch').addEventListener('input', renderProfileChoices);
   $('#candidats').addEventListener('click', event => {
+    if (event.target.closest('[data-candidates-back]')) {
+      openCandidatesList(true);
+      return;
+    }
     const sortBtn = event.target.closest('[data-profile-sort]');
     if (sortBtn) {
       profileSortMode = sortBtn.dataset.profileSort;
       renderProfileChoices();
-      if (activeProfile) showProfile(activeProfile);
       return;
     }
     if (event.target.closest('#profileReshuffleBtn')) {
       profileRandomOrder = shuffleInPlace(core.candidates.map(c => c.id));
       renderProfileChoices();
-      if (activeProfile) showProfile(activeProfile);
     }
   });
   chooser.addEventListener('click', event => {
     const button = event.target.closest('[data-profile]');
-    if (button && button.dataset.profile !== activeProfile) showProfile(button.dataset.profile);
+    if (button) openCandidate(button.dataset.profile);
   });
   const profile = $('#candidateProfile');
   profile.addEventListener('click', event => {
+    const copyBtn = event.target.closest('[data-copy-cand-link]');
+    if (copyBtn && activeProfile) {
+      const shareUrl = location.protocol.startsWith('http')
+        ? `${location.origin}/candidats/${encodeURIComponent(activeProfile)}`
+        : `https://nousvotons.fr/candidats/${encodeURIComponent(activeProfile)}`;
+      copyText(shareUrl, 'Lien de la fiche copié !');
+      return;
+    }
+    const jumpTab = event.target.closest('[data-jump-profile-tab]');
+    if (jumpTab) {
+      showProfileTab(jumpTab.dataset.jumpProfileTab);
+      $('#profilePanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     const jumpBtn = event.target.closest('[data-jump-profile]');
     if (jumpBtn) {
-      showProfile(jumpBtn.dataset.jumpProfile);
+      openCandidate(jumpBtn.dataset.jumpProfile);
       return;
     }
     const button = event.target.closest('[data-profile-tab]');
@@ -795,9 +803,13 @@ function setupProfiles() {
   });
   profile.addEventListener('keydown', handleProfileTabKey);
   renderProfileChoices();
-  const initialList = orderedProfileCandidates(false);
-  if (initialList.length) showProfile(initialList[0].id);
-  else if (core.candidates.length) showProfile(core.candidates[0].id);
+  if (activeProfile && candidate(activeProfile)) {
+    syncCandidatesMode();
+    showProfile(activeProfile);
+  } else {
+    activeProfile = '';
+    syncCandidatesMode();
+  }
 }
 
 function ageInYears(birthDate, now = new Date()) {
@@ -978,71 +990,144 @@ function renderCareerChart(periods = [], checked) {
   </section>`;
 }
 
+function splitCandidateDisplayName(name) {
+  const s = String(name ?? '').trim();
+  const special = s.match(/^(.*?)\s+(LE PEN|de VILLEPIN)$/i);
+  if (special) return { first: special[1].trim(), last: special[2].trim() };
+  const idx = s.lastIndexOf(' ');
+  if (idx === -1) return { first: '', last: s };
+  return { first: s.slice(0, idx).trim(), last: s.slice(idx + 1).trim() };
+}
+
+function candidatePollRank(cid) {
+  if (!pollsData?.polls?.length) return null;
+  const recent = [...pollsData.polls].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+  const scores = new Map();
+  for (const p of recent) {
+    for (const [id, v] of Object.entries(p.scores || {})) {
+      if (!scores.has(id)) scores.set(id, []);
+      scores.get(id).push(v);
+    }
+  }
+  const ranked = [...scores.entries()]
+    .map(([id, vals]) => ({ id, avg: vals.reduce((a, b) => a + b, 0) / vals.length }))
+    .sort((a, b) => b.avg - a.avg);
+  const pos = ranked.findIndex(r => r.id === cid);
+  if (pos === -1) return null;
+  return { rank: pos + 1, total: ranked.length, avg: ranked[pos].avg };
+}
+
 function showProfile(id) {
   activeProfile = id;
+  syncCandidatesMode();
   const person = candidate(id);
+  if (!person) return;
   const profile = profilesData.profiles[id] ?? {};
-  const { birthDate, birthYear, birthNote, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo } = profile;
-  for (const button of $('#profileChooser').querySelectorAll('[data-profile]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.profile === id));
-  }
+  const { birthDate, birthYear, birthNote, birthPlace, birthSource, affiliationLabel, affiliationUrl, affiliationLinkLabel, photo, mandates, socials } = profile;
+  document.title = `${person.name} — Nous Votons · Présidentielle 2027`;
 
-  const birth = birthDate ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(birthDate + 'T12:00:00')) : '';
-  const approxAge = !birthDate && birthYear ? (new Date().getFullYear() - birthYear) : null;
-  const birthBlock = birth
-    ? `<div class="profile-birth">
-        <strong>${ageInYears(birthDate)} ans</strong>
-        <span><time datetime="${esc(birthDate)}">${esc(birth)}</time>${birthPlace ? ' · ' + esc(birthPlace) : ''}</span>
-        ${birthSource ? profileLink(birthSource.url, 'Source biographique · ' + birthSource.label) : ''}
-      </div>`
-    : (birthYear || birthPlace || birthNote)
-      ? `<div class="profile-birth">
-          <strong>${approxAge ? `~${approxAge} ans (né(e) en ${birthYear})` : 'Repères biographiques'}</strong>
-          <span>${esc([birthPlace, birthNote].filter(Boolean).join(' · '))}</span>
-          ${birthSource ? profileLink(birthSource.url, 'Source biographique · ' + birthSource.label) : ''}
-        </div>`
-      : '';
+  const linkedParty = findPartyForCandidate(id);
+  const propCount = core.proposals.filter(p => p.candidate === id).length;
+  const pollRank = candidatePollRank(id);
+  const daysLeft = daysUntilFirstRound();
+  const { first, last } = splitCandidateDisplayName(person.name);
+
+  // Build crisp 1-line subtitle (role · age · birth year & place)
+  const currentMandateTitle = mandates?.[0]?.title || '';
+  const birthYearNum = birthDate ? birthDate.slice(0, 4) : (birthYear ? String(birthYear) : '');
+  const ageTxt = birthDate ? `${ageInYears(birthDate)} ans` : (birthYear ? `~${new Date().getFullYear() - birthYear} ans` : '');
+  const bornTxt = birthYearNum ? `né(e) en ${birthYearNum}${birthPlace ? ' à ' + birthPlace : ''}` : (birthPlace || birthNote || '');
+  const subtitleParts = [currentMandateTitle, ageTxt, bornTxt].filter(Boolean);
+
+  // Candidacy status kicker label
+  const candStatus = person.candidacy?.status || 'declared';
+  const statusKickerMap = {
+    declared: 'CANDIDAT DÉCLARÉ',
+    nominated: 'CANDIDAT INVESTI',
+    intention: 'INTENTION ANNONCÉE',
+    official: 'CANDIDAT OFFICIEL',
+    pending_vote: 'CANDIDATURE SOUMISE À VOTE',
+    withdrawn: 'CANDIDATURE RETIRÉE'
+  };
+  const kickerStatus = statusKickerMap[candStatus] || 'CANDIDAT 2027';
+
+  // Prev/next & duel partner
   const ordered = orderedProfileCandidates(false);
   const pos = ordered.findIndex(c => c.id === id);
   const prevCand = pos >= 0 && ordered.length > 1 ? ordered[(pos - 1 + ordered.length) % ordered.length] : null;
   const nextCand = pos >= 0 && ordered.length > 1 ? ordered[(pos + 1) % ordered.length] : null;
-  const duelPartner = ordered.find(c => c.id !== id && !isWithdrawn(c)) || ordered.find(c => c.id !== id);
-  const quickNavHtml = ordered.length > 1 ? `<div class="profile-quick-nav">
-    ${prevCand ? `<button type="button" class="profile-nav-btn" data-jump-profile="${esc(prevCand.id)}" title="Fiche précédente : ${esc(prevCand.name)}">← ${profilePortrait(prevCand, true)}<span>${esc(candidateLastName(prevCand))}</span></button>` : '<span></span>'}
-    <div class="profile-nav-mid">
-      <span class="profile-nav-pos">Fiche ${pos + 1} / ${ordered.length}</span>
-      ${duelPartner ? `<button type="button" class="profile-duel-btn" data-open-duel="${esc(id)},${esc(duelPartner.id)}">⚔️ Comparer en Duel</button>` : ''}
+  const duelPartner = (id !== 'lepen' && candidate('lepen') && !hiddenCandidates.has('lepen'))
+    ? candidate('lepen')
+    : (ordered.find(c => c.id !== id && !isWithdrawn(c)) || ordered.find(c => c.id !== id));
+
+  const topBarHtml = `<div class="cand-top-bar">
+    <nav class="cand-breadcrumb" aria-label="Fil d’Ariane">
+      <button type="button" class="cand-bc-link" data-view="home">Accueil</button>
+      <span class="cand-bc-sep" aria-hidden="true">›</span>
+      <button type="button" class="cand-bc-link" data-candidates-back>Candidats</button>
+      <span class="cand-bc-sep" aria-hidden="true">›</span>
+      <span class="cand-bc-current" aria-current="page">${esc(person.name)}</span>
+    </nav>
+    <div class="cand-top-actions">
+      <button type="button" class="cand-share-btn" data-copy-cand-link title="Copier le lien direct de la fiche">🔗 Copier le lien</button>
+      ${pollRank ? `<span class="cand-rank-meta"><strong>${String(pollRank.rank).padStart(2, '0')}</strong> / ${pollRank.total} aux sondages</span>` : `<span class="cand-rank-meta"><strong>${String(pos + 1).padStart(2, '0')}</strong> / ${ordered.length}</span>`}
+      ${ordered.length > 1 ? `<div class="cand-avatar-nav">
+        ${prevCand ? `<button type="button" class="cand-avatar-step" data-jump-profile="${esc(prevCand.id)}" title="Précédent : ${esc(prevCand.name)}"><span aria-hidden="true">←</span>${profilePortrait(prevCand, true)}</button>` : ''}
+        ${nextCand ? `<button type="button" class="cand-avatar-step" data-jump-profile="${esc(nextCand.id)}" title="Suivant : ${esc(nextCand.name)}">${profilePortrait(nextCand, true)}<span aria-hidden="true">→</span></button>` : ''}
+      </div>` : ''}
     </div>
-    ${nextCand ? `<button type="button" class="profile-nav-btn" data-jump-profile="${esc(nextCand.id)}" title="Fiche suivante : ${esc(nextCand.name)}"><span>${esc(candidateLastName(nextCand))}</span>${profilePortrait(nextCand, true)} →</button>` : '<span></span>'}
-  </div>` : '';
+  </div>`;
+
+  // Compact translucent social icons in hero
+  const socialIconsHtml = socials && typeof socials === 'object'
+    ? SOCIAL_PLATFORMS
+        .filter(([key]) => typeof socials[key] === 'string' && socials[key].trim())
+        .map(([key, label, icon]) => `<a class="cand-hero-social" href="${esc(socials[key])}" target="_blank" rel="noopener noreferrer" title="${esc(label)}" aria-label="${esc(label)}">${icon}</a>`)
+        .join('')
+    : '';
+
+  const showSpecialAlert = isWithdrawn(person) || isPendingVote(person);
+  const photoCreditBadge = photo
+    ? `<a class="cand-hero-photo-credit" href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer" title="Photo : ${esc(photo.author)} · ${esc(photo.license)}">PHOTO · ${esc(photo.author)} (${esc(photo.license)})</a>`
+    : '';
 
   const profileEl = $('#candidateProfile');
   profileEl.style.setProperty('--candidate', person.color || '#1c6449');
   profileEl.innerHTML = `
-    ${quickNavHtml}
-    <div class="profile-identity">
-      <div class="profile-portrait">
-        ${profilePortrait(person)}
-        ${photo ? `<p class="profile-credit">Photo ${profileLink(photo.source, photo.author)} · ${profileLink(photo.licenseUrl, photo.license)}${photo.cropped ? ' · Recadrage Commons' : ''}</p>` : ''}
-      </div>
-      <div class="profile-info">
-        <h3>${esc(person.name)}</h3>
-        <div class="profile-party-row">
-          <p class="profile-party">${esc(affiliationLabel ?? person.party)}</p>
-          ${(() => {
-            const linkedParty = findPartyForCandidate(id);
-            return linkedParty
-              ? `<button type="button" class="profile-party-jump" data-open-party="${esc(linkedParty.id)}">Fiche du parti (${esc(linkedParty.acronym)}) →</button>`
-              : '';
-          })()}
+    ${topBarHtml}
+    <section class="cand-hero-banner${candStatusClass(person)}" aria-label="Présentation de ${esc(person.name)}">
+      <div class="cand-hero-left">
+        <p class="cand-hero-kicker"><span class="cand-hero-dot" aria-hidden="true"></span>${esc(kickerStatus)} · PRÉSIDENTIELLE 2027 · J–${daysLeft}</p>
+        <h2 class="cand-hero-name">
+          ${first ? `<span class="cand-hero-first">${esc(first)}</span>` : ''}
+          <span class="cand-hero-last">${esc(last)}</span>
+        </h2>
+        ${subtitleParts.length ? `<p class="cand-hero-sub">${esc(subtitleParts.join(' · '))}${birthSource ? ` · <a class="cand-hero-bio-src" href="${esc(birthSource.url)}" target="_blank" rel="noopener noreferrer">Source bio ↗</a>` : ''}</p>` : ''}
+        <div class="cand-hero-pills">
+          ${linkedParty
+            ? `<button type="button" class="cand-party-cartouche" data-open-party="${esc(linkedParty.id)}" title="Voir la fiche du parti ${esc(linkedParty.name)}"><span class="cand-party-badge" style="color:${esc(linkedParty.color)}">${esc(linkedParty.acronym)}</span><span class="cand-party-name">${esc(linkedParty.name)}</span></button>`
+            : `<span class="cand-hero-glass-pill">${esc(affiliationLabel ?? person.party)}</span>`}
+          ${linkedParty ? `<span class="cand-hero-glass-pill cand-hero-orient-pill">${partyOrientationArcSvg(linkedParty.spectrum, '#ffffff')}<span>${esc(linkedParty.nuance)}</span></span>` : ''}
+          <button type="button" class="cand-hero-glass-pill cand-hero-prog-pill" data-jump-profile-tab="propositions">
+            ${propCount ? `✓ ${propCount} proposition${propCount > 1 ? 's' : ''} sourcée${propCount > 1 ? 's' : ''}` : 'Parcours & repères'}
+          </button>
+          ${duelPartner ? `<button type="button" class="cand-hero-glass-pill cand-hero-duel-pill" data-open-duel="${esc(id)},${esc(duelPartner.id)}">⚔️ Comparer avec ${esc(candidateLastName(duelPartner))} →</button>` : ''}
         </div>
-        ${affiliationUrl ? `<p class="profile-affiliation">${profileLink(affiliationUrl, affiliationLinkLabel ?? 'Site officiel du parti')}</p>` : ''}
-        ${renderCandidacy(person.candidacy)}
-        ${birthBlock}
-        ${renderProfileSocials(profile.socials)}
+        <div class="cand-hero-meta-row">
+          ${person.candidacy?.source ? `<a class="cand-hero-ext-link" href="${esc(person.candidacy.source.url)}" target="_blank" rel="noopener noreferrer">${esc(person.candidacy.source.label)} ↗</a>` : ''}
+          ${affiliationUrl ? `<a class="cand-hero-ext-link" href="${esc(affiliationUrl)}" target="_blank" rel="noopener noreferrer">${esc(affiliationLinkLabel ?? 'Site officiel')} ↗</a>` : ''}
+          ${socialIconsHtml ? `<div class="cand-hero-socials" aria-label="Réseaux sociaux officiels">${socialIconsHtml}</div>` : ''}
+        </div>
       </div>
-    </div>
-    <div class="profile-workspace">
+      <div class="cand-hero-right">
+        <div class="cand-hero-photo-frame">
+          ${profilePortrait(person, false, 'hero')}
+          ${photoCreditBadge}
+        </div>
+      </div>
+    </section>
+    ${showSpecialAlert ? `<div class="cand-status-alert-wrap">${renderCandidacy(person.candidacy)}</div>` : ''}
+    <div class="profile-workspace profile-workspace-full">
       <div class="profile-tabs" role="tablist" aria-label="Rubriques de la fiche candidat">
         ${profileTabs.map(([tab, label]) => `<button type="button" role="tab" id="profile-tab-${tab}" aria-controls="profilePanel" aria-selected="false" tabindex="-1" data-profile-tab="${tab}">${label}</button>`).join('')}
       </div>
@@ -1591,12 +1676,7 @@ function setupQuiz() {
     const profileJump = event.target.closest('[data-quiz-open-profile]');
     if (profileJump) {
       clearQuizKeyTimer();
-      const cid = profileJump.dataset.quizOpenProfile;
-      changeView('candidats');
-      ensureProfilesLoaded().then(() => {
-        showProfile(cid);
-        $('#candidats').scrollIntoView({ block: 'start' });
-      });
+      openCandidate(profileJump.dataset.quizOpenProfile);
       return;
     }
     const propJump = event.target.closest('[data-quiz-open-proposals]');
@@ -3134,12 +3214,7 @@ function setupPolls() {
   $('#sondages').addEventListener('click', e => {
     const openProfile = e.target.closest('[data-open-candidate-profile]');
     if (openProfile) {
-      const cid = openProfile.dataset.openCandidateProfile;
-      changeView('candidats');
-      ensureProfilesLoaded().then(() => {
-        showProfile(cid);
-        $('#candidats').scrollIntoView({ block: 'start' });
-      });
+      openCandidate(openProfile.dataset.openCandidateProfile);
       return;
     }
     const presetBtn = e.target.closest('[data-poll-chart-preset]');
@@ -3954,17 +4029,7 @@ function setupBilan() {
     }
     const jump = e.target.closest('[data-open-candidate-profile]');
     if (!jump) return;
-    const cid = jump.dataset.openCandidateProfile;
-    if (hiddenCandidates.has(cid)) {
-      hiddenCandidates.delete(cid);
-      saveHiddenCandidates();
-      applyHiddenCandidatesEverywhere();
-    }
-    changeView('candidats');
-    ensureProfilesLoaded().then(() => {
-      showProfile(cid);
-      $('#candidats').scrollIntoView({ block: 'start' });
-    });
+    openCandidate(jump.dataset.openCandidateProfile);
   });
 
   setBilanTab(activeBilanTab);
@@ -5130,23 +5195,33 @@ function findPartyForCandidate(cid) {
   return partiesData.parties.find(pt => (pt.candidates || []).includes(cid)) || null;
 }
 
-function syncPartyUrl() {
+function syncPartyUrl(push = false) {
   if (view !== 'partis') return;
-  const url = new URL(window.location.href);
-  url.searchParams.set('tab', 'partis');
-  if (activePartyId) url.searchParams.set('party', activePartyId);
-  else url.searchParams.delete('party');
-  const keepHash = url.hash && url.hash !== '#' && !url.hash.startsWith('#tab=') ? url.hash : '';
-  try { window.history.replaceState(null, '', url.pathname + url.search + keepHash); } catch {}
+  let nextHref;
+  if (CAN_USE_CLEAN_PATHS) {
+    nextHref = activePartyId ? `/partis/${encodeURIComponent(activePartyId)}` : '/partis';
+  } else {
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', 'partis');
+    if (activePartyId) url.searchParams.set('party', activePartyId);
+    else url.searchParams.delete('party');
+    nextHref = url.pathname + url.search;
+  }
+  if (nextHref === location.pathname + location.search) return;
+  try {
+    if (push) window.history.pushState(null, '', nextHref);
+    else window.history.replaceState(null, '', nextHref);
+  } catch {}
 }
 
 function openParty(partyId) {
   activePartyId = partyId || '';
   activePartyTab = 'essentiel';
   if (view !== 'partis') {
-    changeView('partis');
+    view = 'partis';
+    renderNavigation();
   }
-  syncPartyUrl();
+  syncPartyUrl(true);
   ensurePartiesLoaded().then(() => {
     renderParties();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5290,9 +5365,7 @@ function ensurePartiesLoaded() {
         }
         const candJump = e.target.closest('[data-party-open-cand]');
         if (candJump) {
-          const cid = candJump.dataset.partyOpenCand;
-          changeView('candidats');
-          ensureProfilesLoaded().then(() => { showProfile(cid); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+          openCandidate(candJump.dataset.partyOpenCand);
           return;
         }
         const propJump = e.target.closest('[data-party-open-props]');
@@ -5334,7 +5407,7 @@ function ensurePartiesLoaded() {
     }
   }
 
-  const reqParty = new URLSearchParams(window.location.search).get('party');
+  const reqParty = partyFromUrl();
   if (reqParty && !activePartyId) activePartyId = reqParty;
 
   if (partiesReady) {
@@ -5930,8 +6003,7 @@ $('#globalSearchModal')?.addEventListener('click', e => {
   const candBtn = e.target.closest('[data-gs-cand]');
   if (candBtn) {
     closeGlobalSearch();
-    changeView('candidats');
-    ensureProfilesLoaded().then(() => { showProfile(candBtn.dataset.gsCand); $('#candidats').scrollIntoView({ block: 'start' }); });
+    openCandidate(candBtn.dataset.gsCand);
     return;
   }
   const partyBtn = e.target.closest('[data-gs-party]');
@@ -6054,9 +6126,8 @@ function applyHiddenCandidatesEverywhere() {
   renderProposalCandidates();
   if (profilesReady) {
     renderProfileChoices();
-    if (hiddenCandidates.has(activeProfile)) {
-      const first = visibleCandidates()[0];
-      if (first) showProfile(first.id);
+    if (activeProfile && hiddenCandidates.has(activeProfile)) {
+      openCandidatesList(false);
     }
   }
   if (newsReady) {
@@ -6217,6 +6288,9 @@ document.addEventListener('keydown', e => {
    ROUTING & BOOTSTRAP
    =========================== */
 function tabFromUrl() {
+  const pathClean = location.pathname.replace(/\/+$/, '') || '/';
+  if (pathClean === '/candidats' || /^\/candidats\/[^/]+$/i.test(pathClean)) return 'candidats';
+  if (pathClean === '/partis' || /^\/partis\/[^/]+$/i.test(pathClean)) return 'partis';
   const url = new URL(window.location.href);
   const fragmentTab = url.hash.startsWith('#tab=') ? url.hash.slice(5) : null;
   const tab = fragmentTab ?? url.searchParams.get('tab');
@@ -6229,21 +6303,42 @@ function tabFromUrl() {
 }
 
 function changeView(tab) {
-  if (!tabs.has(tab) || tab === view) return;
+  if (!tabs.has(tab)) return;
+  if (tab === view) {
+    if (tab === 'candidats' && activeProfile) openCandidatesList(true);
+    return;
+  }
 
-  const url = new URL(window.location.href);
-  if (tab === 'home') url.searchParams.delete('tab');
-  else url.searchParams.set('tab', tab);
-  if (tab !== 'duel') {
-    url.searchParams.delete('a');
-    url.searchParams.delete('b');
+  let cleanHref;
+  if (CAN_USE_CLEAN_PATHS) {
+    if (tab === 'home') {
+      cleanHref = '/';
+    } else if (tab === 'candidats') {
+      cleanHref = activeProfile ? `/candidats/${encodeURIComponent(activeProfile)}` : '/candidats';
+    } else if (tab === 'partis') {
+      cleanHref = activePartyId ? `/partis/${encodeURIComponent(activePartyId)}` : '/partis';
+    } else {
+      const sp = new URLSearchParams();
+      sp.set('tab', tab);
+      if (tab === 'duel' && duelA && duelB) {
+        sp.set('a', duelA);
+        sp.set('b', duelB);
+      }
+      cleanHref = '/?' + sp.toString();
+    }
+  } else {
+    const url = new URL(window.location.href);
+    if (tab === 'home') url.searchParams.delete('tab');
+    else url.searchParams.set('tab', tab);
+    if (tab !== 'duel') {
+      url.searchParams.delete('a');
+      url.searchParams.delete('b');
+    }
+    if (tab !== 'partis') url.searchParams.delete('party');
+    if (tab !== 'candidats') url.searchParams.delete('candidat');
+    url.searchParams.delete('welcome');
+    cleanHref = url.pathname + url.search;
   }
-  if (tab !== 'partis') {
-    url.searchParams.delete('party');
-  }
-  url.searchParams.delete('welcome');
-  const keepHash = url.hash && url.hash !== '#' && !url.hash.startsWith('#tab=') ? url.hash : '';
-  const cleanHref = url.pathname + url.search + keepHash;
 
   try {
     window.history.pushState(null, '', cleanHref);
@@ -6259,8 +6354,13 @@ function changeView(tab) {
 
 function restoreViewFromUrl() {
   const tab = tabFromUrl();
-  if (tab === view) return;
+  const nextCand = tab === 'candidats' ? candidateFromUrl() : '';
+  const nextParty = tab === 'partis' ? partyFromUrl() : '';
+  const changed = tab !== view || (tab === 'candidats' && nextCand !== (activeProfile || '')) || (tab === 'partis' && nextParty !== (activePartyId || ''));
+  if (!changed) return;
   view = tab;
+  if (tab === 'candidats') activeProfile = nextCand;
+  if (tab === 'partis') activePartyId = nextParty;
   if (core) render();
   else renderNavigation();
 }
@@ -6291,11 +6391,23 @@ document.addEventListener('click', e => {
     return;
   }
 
+  const landingQuizBtn = e.target.closest('[data-landing-quiz]');
+  if (landingQuizBtn) {
+    const mode = landingQuizBtn.dataset.landingQuiz;
+    changeView('quiz');
+    ensureQuizLoaded().then(() => {
+      const restored = restoreQuizRun(mode);
+      quizRun = restored || null;
+      if (!quizRun) startFreshQuiz(mode);
+      renderQuiz(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    return;
+  }
+
   const homeProf = e.target.closest('[data-home-profile]');
   if (homeProf) {
-    const cid = homeProf.dataset.homeProfile;
-    changeView('candidats');
-    ensureProfilesLoaded().then(() => { showProfile(cid); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    openCandidate(homeProf.dataset.homeProfile);
     return;
   }
 
@@ -6321,11 +6433,13 @@ document.addEventListener('click', e => {
     return;
   }
 
-  const profJump = e.target.closest('#duel [data-open-candidate-profile]');
-  if (profJump) {
-    const cid = profJump.dataset.openCandidateProfile;
-    changeView('candidats');
-    ensureProfilesLoaded().then(() => { showProfile(cid); $('#candidats').scrollIntoView({ block: 'start' }); });
+  const anyProfJump = e.target.closest('[data-open-candidate-profile]');
+  if (anyProfJump && !anyProfJump.closest('#sondages') && !anyProfJump.closest('#bilan')) {
+    const inp = $('#landingCandSearch');
+    const box = $('#landingCandResults');
+    if (inp) inp.value = '';
+    if (box) box.hidden = true;
+    openCandidate(anyProfJump.dataset.openCandidateProfile);
     return;
   }
 
@@ -6359,9 +6473,13 @@ document.addEventListener('click', e => {
   const v = e.target.closest('[data-view]');
   if (v) {
     setMobileMenuOpen(false);
+    if (v.dataset.view === 'candidats') {
+      openCandidatesList(true);
+      return;
+    }
     if (v.dataset.view === 'partis' && activePartyId) {
       activePartyId = '';
-      syncPartyUrl();
+      syncPartyUrl(true);
       if (view === 'partis') {
         renderParties();
         window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -31,7 +31,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/David_Lisnard_en_2026_%28cropped%29.jpg/500px-David_Lisnard_en_2026_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/David_Lisnard_en_2026_%28cropped%29.jpg/500px-David_Lisnard_en_2026_%28cropped%29.jpg",
+        "avatar": "/img/candidates/lisnard.jpg",
+        "hero": "/img/candidates/lisnard-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -51,7 +53,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Portrait_officiel_JLM_20-01-2026.jpg/500px-Portrait_officiel_JLM_20-01-2026.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Portrait_officiel_JLM_20-01-2026.jpg/500px-Portrait_officiel_JLM_20-01-2026.jpg",
+        "avatar": "/img/candidates/melenchon.jpg",
+        "hero": "/img/candidates/melenchon-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -71,7 +75,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/500px-Marine_Le_Pen_2025_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/500px-Marine_Le_Pen_2025_%28cropped%29.jpg",
+        "avatar": "/img/candidates/lepen.jpg",
+        "hero": "/img/candidates/lepen-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -91,7 +97,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/500px-Gabriel_Attal_2025_%28close_crop%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/500px-Gabriel_Attal_2025_%28close_crop%29.jpg",
+        "avatar": "/img/candidates/attal.jpg",
+        "hero": "/img/candidates/attal-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -111,7 +119,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edouard_Philippe_en_2025.png/500px-Edouard_Philippe_en_2025.png"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edouard_Philippe_en_2025.png/500px-Edouard_Philippe_en_2025.png",
+        "avatar": "/img/candidates/philippe.jpg",
+        "hero": "/img/candidates/philippe-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -131,7 +141,9 @@
         }
       },
       "photo": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Teddy_Riner_Cannes_2016.jpg"
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Teddy_Riner_Cannes_2016.jpg",
+        "avatar": "/img/candidates/riner.jpg",
+        "hero": "/img/candidates/riner-hero.jpg"
       },
       "affiliationLabel": "Sans étiquette · La France qu’on veut"
     },
@@ -151,7 +163,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg/500px-1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg/500px-1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg",
+        "avatar": "/img/candidates/glucksmann.jpg",
+        "hero": "/img/candidates/glucksmann-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -171,7 +185,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg/500px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg/500px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%283x4_cropped%29.jpg",
+        "avatar": "/img/candidates/retailleau.jpg",
+        "hero": "/img/candidates/retailleau-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -196,7 +212,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Huma2023MarineTondelier_%28cropped%29.jpg/500px-Huma2023MarineTondelier_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Huma2023MarineTondelier_%28cropped%29.jpg/500px-Huma2023MarineTondelier_%28cropped%29.jpg",
+        "avatar": "/img/candidates/tondelier.jpg",
+        "hero": "/img/candidates/tondelier-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -215,7 +233,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Nathalie_Arthaud_%28LO%29_19-05-2024_%28cropped2%29.jpg/500px-Nathalie_Arthaud_%28LO%29_19-05-2024_%28cropped2%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Nathalie_Arthaud_%28LO%29_19-05-2024_%28cropped2%29.jpg/500px-Nathalie_Arthaud_%28LO%29_19-05-2024_%28cropped2%29.jpg",
+        "avatar": "/img/candidates/nathalie-arthaud.jpg",
+        "hero": "/img/candidates/nathalie-arthaud-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Dépliant de campagne 2027 (Lutte ouvrière) : 8 propositions sourcées."
@@ -235,7 +255,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/500px-Fran%C3%A7ois_ASSELINEAU.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/500px-Fran%C3%A7ois_ASSELINEAU.jpg",
+        "avatar": "/img/candidates/francois-asselineau.jpg",
+        "hero": "/img/candidates/francois-asselineau-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Principes & programme UPR : 8 propositions sourcées."
@@ -255,7 +277,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Delphine_Batho_%28cropped-2%29.png/500px-Delphine_Batho_%28cropped-2%29.png"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Delphine_Batho_%28cropped-2%29.png/500px-Delphine_Batho_%28cropped-2%29.png",
+        "avatar": "/img/candidates/delphine-batho.jpg",
+        "hero": "/img/candidates/delphine-batho-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Projet Génération Écologie : 9 propositions sourcées."
@@ -275,7 +299,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/500px-Olivier_Becht_2023_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/500px-Olivier_Becht_2023_%28cropped%29.jpg",
+        "avatar": "/img/candidates/olivier-becht.jpg",
+        "hero": "/img/candidates/olivier-becht-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Démarche « Projet France » (becht2027.fr) & entretiens 2026 : 7 propositions sourcées."
@@ -295,7 +321,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/500px-Xavier_Bertrand_-_2025_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/500px-Xavier_Bertrand_-_2025_%28cropped%29.jpg",
+        "avatar": "/img/candidates/xavier-bertrand.jpg",
+        "hero": "/img/candidates/xavier-bertrand-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Projet Nous France & déclarations publiques : 10 propositions sourcées."
@@ -319,7 +347,9 @@
         "reason": "Estime que la social-démocratie doit se rassembler autour d’une candidature unique capable de l’emporter face aux blocs RN et LFI ; indique se reconnaître à 90 % dans les positions de Raphaël Glucksmann et rallie sa campagne sans contrepartie."
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/500px-Karim_Bouamrane_en_2026_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/500px-Karim_Bouamrane_en_2026_%28cropped%29.jpg",
+        "avatar": "/img/candidates/karim-bouamrane.jpg",
+        "hero": "/img/candidates/karim-bouamrane-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -338,7 +368,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg/500px-2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Juan_Branco_portrait.png/500px-Juan_Branco_portrait.png",
+        "avatar": "/img/candidates/juan-branco.jpg",
+        "hero": "/img/candidates/juan-branco-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -357,7 +389,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/500px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/500px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg",
+        "avatar": "/img/candidates/bernard-cazeneuve.jpg",
+        "hero": "/img/candidates/bernard-cazeneuve-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Lettre aux Français & La Convention : 9 propositions sourcées."
@@ -377,7 +411,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg/500px-Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg/500px-Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
+        "avatar": "/img/candidates/dominique-de-villepin.jpg",
+        "hero": "/img/candidates/dominique-de-villepin-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Projet « Réussir à nouveau » (La France humaniste) : 15 propositions sourcées."
@@ -397,7 +433,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg/500px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg/500px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais_%28cropped%29.jpg",
+        "avatar": "/img/candidates/nicolas-dupont-aignan.jpg",
+        "hero": "/img/candidates/nicolas-dupont-aignan-hero.jpg"
       },
       "affiliationLabel": null
     },
@@ -416,7 +454,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png/500px-Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png/500px-Sylvain_Durif%2C_sur_une_aire_d%27autoroute%2C_en_2013.png",
+        "avatar": "/img/candidates/sylvain-durif.jpg",
+        "hero": "/img/candidates/sylvain-durif-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Candidature déclarée sans programme détaillé publié à ce stade."
@@ -436,7 +476,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clara_Egger.jpg/500px-Clara_Egger.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Clara_Egger.jpg/500px-Clara_Egger.jpg",
+        "avatar": "/img/candidates/clara-egger.jpg",
+        "hero": "/img/candidates/clara-egger-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Solution démocratique (RIC & décentralisation) : 3 propositions sourcées."
@@ -456,7 +498,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/500px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/500px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg",
+        "avatar": "/img/candidates/anasse-kazib.jpg",
+        "hero": "/img/candidates/anasse-kazib-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Programme Révolution permanente 2027 : 8 propositions sourcées."
@@ -494,7 +538,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/500px-Lalanne_2021_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/500px-Lalanne_2021_%28cropped%29.jpg",
+        "avatar": "/img/candidates/francis-lalanne.jpg",
+        "hero": "/img/candidates/francis-lalanne-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Annonce de candidature France Libre : 3 propositions sourcées."
@@ -550,7 +596,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Antoine_Mikolajczak.png/500px-Antoine_Mikolajczak.png"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Antoine_Mikolajczak.png/500px-Antoine_Mikolajczak.png",
+        "avatar": "/img/candidates/antoine-mikolajczak.jpg",
+        "hero": "/img/candidates/antoine-mikolajczak-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Programme Équinoxe 2027 & contre-budget : 9 propositions sourcées."
@@ -588,7 +636,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2022-04-16_16-49-26_MAM-Paris_02.jpg/500px-2022-04-16_16-49-26_MAM-Paris_02.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Florian_Philippot_%28cropped%29.JPG/500px-Florian_Philippot_%28cropped%29.JPG",
+        "avatar": "/img/candidates/florian-philippot.jpg",
+        "hero": "/img/candidates/florian-philippot-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Grandes orientations Les Patriotes : 10 propositions sourcées."
@@ -608,7 +658,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GPlatret.jpg/500px-GPlatret.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GPlatret.jpg/500px-GPlatret.jpg",
+        "avatar": "/img/candidates/gilles-platret.jpg",
+        "hero": "/img/candidates/gilles-platret-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Déclaration de candidature & orientations : 5 propositions sourcées."
@@ -628,7 +680,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/500px-Natacha_Polony_Cannes_2015.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/500px-Natacha_Polony_Cannes_2015.jpg",
+        "avatar": "/img/candidates/natacha-polony.jpg",
+        "hero": "/img/candidates/natacha-polony-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Mouvement Nous sommes la France & entretiens 2026 : 11 propositions sourcées."
@@ -648,7 +702,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/500px-Roussel_Fabien_1.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/500px-Roussel_Fabien_1.jpg",
+        "avatar": "/img/candidates/fabien-roussel.jpg",
+        "hero": "/img/candidates/fabien-roussel-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Pacte national pour l’avenir de la France (PCF) & déclarations 2026 : 14 propositions sourcées."
@@ -668,7 +724,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/500px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/500px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg",
+        "avatar": "/img/candidates/eric-zemmour.jpg",
+        "hero": "/img/candidates/eric-zemmour-hero.jpg"
       },
       "affiliationLabel": null,
       "note": "Orientations Reconquête ! & déclarations de campagne 2026 : 11 propositions sourcées."
@@ -693,7 +751,9 @@
         }
       },
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fran%C3%A7ois_Ruffin_%28cropped%29.jpg/500px-Fran%C3%A7ois_Ruffin_%28cropped%29.jpg"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fran%C3%A7ois_Ruffin_%28cropped%29.jpg/500px-Fran%C3%A7ois_Ruffin_%28cropped%29.jpg",
+        "avatar": "/img/candidates/francois-ruffin.jpg",
+        "hero": "/img/candidates/francois-ruffin-hero.jpg"
       },
       "affiliationLabel": null
     }

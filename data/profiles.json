@@ -15,7 +15,9 @@
         "author": "Grégor Sauvagère",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/lisnard.jpg",
+        "hero": "/img/candidates/lisnard-hero.jpg"
       },
       "timeline": [
         {
@@ -264,7 +266,9 @@
         "author": "jlm2017.fr",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/melenchon.jpg",
+        "hero": "/img/candidates/melenchon-hero.jpg"
       },
       "timeline": [
         {
@@ -890,7 +894,9 @@
         "author": "Vox España",
         "license": "CC0 1.0",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/lepen.jpg",
+        "hero": "/img/candidates/lepen-hero.jpg"
       },
       "timeline": [
         {
@@ -1227,7 +1233,9 @@
         "author": "Ismail Aissoub",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/attal.jpg",
+        "hero": "/img/candidates/attal-hero.jpg"
       },
       "timeline": [
         {
@@ -1521,7 +1529,9 @@
         "author": "Maxime Davaine",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/philippe.jpg",
+        "hero": "/img/candidates/philippe-hero.jpg"
       },
       "timeline": [
         {
@@ -1845,7 +1855,9 @@
         "author": "Georges Biard",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.fr",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/riner.jpg",
+        "hero": "/img/candidates/riner-hero.jpg"
       },
       "timeline": [
         {
@@ -1971,7 +1983,9 @@
         "author": "European Union 2024 - Source : EP",
         "license": "European Parliament",
         "licenseUrl": "https://www.europarl.europa.eu/legal-notice/",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/glucksmann.jpg",
+        "hero": "/img/candidates/glucksmann-hero.jpg"
       },
       "timeline": [
         {
@@ -2236,7 +2250,9 @@
         "author": "Anthony Montardy",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/retailleau.jpg",
+        "hero": "/img/candidates/retailleau-hero.jpg"
       },
       "timeline": [
         {
@@ -2484,7 +2500,9 @@
         "author": "Selbymay",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/tondelier.jpg",
+        "hero": "/img/candidates/tondelier-hero.jpg"
       },
       "timeline": [
         {
@@ -2685,7 +2703,9 @@
         "author": "Kokluts",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/nathalie-arthaud.jpg",
+        "hero": "/img/candidates/nathalie-arthaud-hero.jpg"
       },
       "affiliationUrl": "https://www.lutte-ouvriere.org/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -2864,7 +2884,9 @@
         "author": "Union Populaire Républicaine",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/francois-asselineau.jpg",
+        "hero": "/img/candidates/francois-asselineau-hero.jpg"
       },
       "affiliationUrl": "https://www.upr.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -3080,7 +3102,9 @@
         "author": "DeuxSevres79",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/delphine-batho.jpg",
+        "hero": "/img/candidates/delphine-batho-hero.jpg"
       },
       "affiliationUrl": "https://www.generationecologie.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -3279,7 +3303,9 @@
         "author": "Palácio do Planalto from Brasilia, Brasil",
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/olivier-becht.jpg",
+        "hero": "/img/candidates/olivier-becht-hero.jpg"
       },
       "bio": {
         "text": "Olivier Becht est député du Haut-Rhin et ancien ministre délégué chargé du Commerce extérieur. Il a présenté à Rixheim une candidature sans étiquette.",
@@ -3436,7 +3462,9 @@
         "author": "Claudio Centonze / European Union, 2025 / EC - Audiovisual Service",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/xavier-bertrand.jpg",
+        "hero": "/img/candidates/xavier-bertrand-hero.jpg"
       },
       "affiliationUrl": "https://www.nousfrance.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -3659,7 +3687,9 @@
         "author": "Oumma",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/karim-bouamrane.jpg",
+        "hero": "/img/candidates/karim-bouamrane-hero.jpg"
       },
       "affiliationUrl": "https://www.lafrancehumaineetforte.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -3823,12 +3853,14 @@
     },
     "juan-branco": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg/500px-2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg",
-        "author": "Web Summit",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "cropped": false
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Juan_Branco_portrait.png/500px-Juan_Branco_portrait.png",
+        "avatar": "/img/candidates/juan-branco.jpg",
+        "hero": "/img/candidates/juan-branco-hero.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Juan_Branco_portrait.png",
+        "author": "Yale University",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "cropped": true
       },
       "affiliationUrl": "https://ruches.org/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -3954,7 +3986,9 @@
         "author": "Jérémy Barande",
         "license": "CC BY-SA 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/bernard-cazeneuve.jpg",
+        "hero": "/img/candidates/bernard-cazeneuve-hero.jpg"
       },
       "affiliationUrl": "https://bc2027.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -4143,7 +4177,9 @@
         "author": "Georges Seguin (Okki)",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/dominique-de-villepin.jpg",
+        "hero": "/img/candidates/dominique-de-villepin-hero.jpg"
       },
       "affiliationUrl": "https://lafrancehumaniste.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -4320,7 +4356,9 @@
         "author": "Debout la France",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/nicolas-dupont-aignan.jpg",
+        "hero": "/img/candidates/nicolas-dupont-aignan-hero.jpg"
       },
       "affiliationUrl": "https://www.debout-la-france.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -4550,7 +4588,9 @@
         "author": "chatzefratz",
         "license": "CC BY 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/sylvain-durif.jpg",
+        "hero": "/img/candidates/sylvain-durif-hero.jpg"
       },
       "bio": {
         "text": "Sylvain Durif a annoncé une candidature sans parti. Il avait déjà entrepris une démarche de candidature en 2017.",
@@ -4636,7 +4676,9 @@
         "author": "Thomas Binet",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/clara-egger.jpg",
+        "hero": "/img/candidates/clara-egger-hero.jpg"
       },
       "affiliationUrl": "https://solutiondemocratique.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -4742,7 +4784,9 @@
         "author": "PabloMorao27",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/anasse-kazib.jpg",
+        "hero": "/img/candidates/anasse-kazib-hero.jpg"
       },
       "affiliationUrl": "https://anasse2027.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -4967,7 +5011,9 @@
         "author": "Thomas Bresson",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/francis-lalanne.jpg",
+        "hero": "/img/candidates/francis-lalanne-hero.jpg"
       },
       "bio": {
         "text": "Chanteur et auteur-compositeur, Francis Lalanne a annoncé sa candidature avec le mouvement France Libre.",
@@ -5378,7 +5424,9 @@
         "author": "JodyPriour",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/antoine-mikolajczak.jpg",
+        "hero": "/img/candidates/antoine-mikolajczak-hero.jpg"
       }
     },
     "manolo-mlekuz": {
@@ -5437,12 +5485,14 @@
     },
     "florian-philippot": {
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2022-04-16_16-49-26_MAM-Paris_02.jpg/500px-2022-04-16_16-49-26_MAM-Paris_02.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:2022-04-16_16-49-26_MAM-Paris_02.jpg",
-        "author": "Thomas Bresson",
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-        "cropped": false
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Florian_Philippot_%28cropped%29.JPG/500px-Florian_Philippot_%28cropped%29.JPG",
+        "avatar": "/img/candidates/florian-philippot.jpg",
+        "hero": "/img/candidates/florian-philippot-hero.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Florian_Philippot_(cropped).JPG",
+        "author": "Jérémy-Günther-Heinz Jähnick",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "cropped": true
       },
       "affiliationUrl": "https://les-patriotes.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -5573,7 +5623,10 @@
         "source": "https://commons.wikimedia.org/wiki/File:GPlatret.jpg",
         "author": "Jérémy Viger",
         "license": "CC0",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "avatar": "/img/candidates/gilles-platret.jpg",
+        "hero": "/img/candidates/gilles-platret-hero.jpg",
+        "cropped": true
       },
       "bio": {
         "text": "Gilles Platret est maire de Chalon-sur-Saône. Ancien vice-président des Républicains, il a annoncé une candidature en dehors de son ancienne formation.",
@@ -5713,7 +5766,9 @@
         "author": "Georges Biard",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/natacha-polony.jpg",
+        "hero": "/img/candidates/natacha-polony-hero.jpg"
       },
       "bio": {
         "text": "Essayiste et journaliste, Natacha Polony a dirigé la rédaction de Marianne. Elle est candidate avec le mouvement Nous sommes la France.",
@@ -5840,7 +5895,9 @@
         "author": "Zouhair NAKARA",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/fabien-roussel.jpg",
+        "hero": "/img/candidates/fabien-roussel-hero.jpg"
       },
       "affiliationUrl": "https://www.pcf.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -6081,7 +6138,9 @@
         "author": "Anh De France",
         "license": "CC0",
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "cropped": false
+        "cropped": true,
+        "avatar": "/img/candidates/eric-zemmour.jpg",
+        "hero": "/img/candidates/eric-zemmour-hero.jpg"
       },
       "affiliationUrl": "https://www.parti-reconquete.fr/",
       "affiliationLinkLabel": "Site du parti ou de la campagne",
@@ -6315,7 +6374,9 @@
         "author": "Thinkerview",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "cropped": true
+        "cropped": true,
+        "avatar": "/img/candidates/francois-ruffin.jpg",
+        "hero": "/img/candidates/francois-ruffin-hero.jpg"
       },
       "affiliationUrl": "https://debout.fr/",
       "affiliationLinkLabel": "Site du mouvement Debout !",
